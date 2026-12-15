@@ -4,7 +4,7 @@ import cmu.s3d.ltl.*
 import cmu.s3d.ltl.learning.AlloyMaxBase
 import cmu.s3d.ltl.macro.constraint.ProductConstraintAutomaton
 import cmu.s3d.ltl.macro.dag.*
-import cmu.s3d.ltl.macro.kernel.UFreeLassoOracle
+import cmu.s3d.ltl.macro.kernel.WitnessLassoOracle
 import cmu.s3d.ltl.samples2ltl.TaskParser
 import edu.mit.csail.sdg.alloy4.A4Reporter
 import edu.mit.csail.sdg.parser.CompUtil
@@ -70,7 +70,7 @@ class CompactEncodingTest {
                 val id = NodeId("u$i"); nodes.add(UnaryNode(id,op,root)); root=id
             }
             val dag = FormulaDag(root,nodes)
-            val (positive,negative) = traces.partition { UFreeLassoOracle.evaluate(dag,it)[0] }
+            val (positive,negative) = traces.partition { WitnessLassoOracle.evaluate(dag,it)[0] }
             val context = MacroCompilationContext(plan,positive,negative)
             val selected = context.catalog.entries.single { candidate ->
                 candidate.qIn == entry.qIn && candidate.qOut == entry.qOut &&
@@ -83,7 +83,7 @@ class CompactEncodingTest {
             val solution = TranslateAlloyToKodkod.execute_command(A4Reporter.NOP,world.allReachableSigs,world.allCommands.first(),options)
             assertTrue(solution.satisfiable(),entry.word.toString())
             for ((i,positions) in context.positions.withIndex()) {
-                val expected = UFreeLassoOracle.evaluate(dag,positions.trace)
+                val expected = WitnessLassoOracle.evaluate(dag,positions.trace)
                 for (at in expected.indices) {
                     val actual = solution.eval(CompUtil.parseOneExpression_fromString(world,"R->P$at in ev$i")) as Boolean
                     assertEquals(expected[at],actual,"word=${entry.word}, trace=$i position=$at")

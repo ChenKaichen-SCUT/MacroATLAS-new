@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{paperlemma}{Lemma}
+\newtheorem{papertheorem}[paperlemma]{Theorem}
+\setcounter{secnumdepth}{0}
+\title{Strong Until in MacroATLAS}
+\author{Technical supplement}
+\date{}
+\begin{document}
+\maketitle
+\noindent A candidate is an acyclic, root-reachable syntax DAG. Contraction
+keeps its binary nodes, leaves, named nodes, and shared unary nodes as
+anchors. An external root port and the child ports of anchors record
+the intervening private unary chains. A chain's fiber records its unary
+action, input and output constraint states, and whether it is empty.
+The size is the number of active anchors plus the sum of the lengths
+of the chosen chains. Repair maximizes the number of distinct old
+direct parent--child pairs retained, then minimizes this size.
+\input{strong-until}
+\end{document}

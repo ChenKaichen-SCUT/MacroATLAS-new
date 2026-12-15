@@ -28,7 +28,7 @@ sealed class MacroEligibility<out Q : Any> {
 
     /** Machine-readable unsupported category. */
     enum class Code {
-        INVALID_STRUCTURE, UNTIL, DISALLOWED_UNARY, UNKNOWN_PROTECTED_NODE,
+        INVALID_STRUCTURE, DISALLOWED_BINARY, DISALLOWED_UNARY, UNKNOWN_PROTECTED_NODE,
         UNHANDLED_ALLOY_CONSTRAINTS, AUTOMATON_EVALUATION_FAILED
     }
 

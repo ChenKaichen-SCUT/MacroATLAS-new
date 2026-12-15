@@ -3,6 +3,31 @@
 All commands run from the artifact root. Stored evidence is read-only input to
 analysis. Fresh solver runs go to a new directory and never update `results/raw/`.
 
+## Strong Until
+
+Use the [quick start](README.md) for the current build and [validation record](VALIDATION.md)
+for the checks on the extension. The explicit learner modes use the same
+operator alphabet, B, b and objective. Run the following commands from this
+repository to replay the original inputs in fresh directories.
+
+```sh
+python3 scripts/check_until.py
+python3 scripts/run_experiments.py --suite original --output runs/restored-solvers
+python3 scripts/run_experiments.py --suite original --kind translation --output runs/restored-translation
+python3 scripts/run_experiments.py --suite original --kind oracle --output runs/restored-oracle
+```
+
+For one case append `--task 5to10Traces/0154.trace`. The `benchmark` suite
+continues to read the historical U-free counterparts. Outputs are never
+pooled across suites. A fresh directory is required even on a retry.
+
+The frozen historical evidence is available
+[upstream](https://github.com/ChenKaichen-SCUT/MacroATLAS/tree/9b97a5022104bc577ff54da7e1da6f947c1120c5).
+Run sections 1 and 5 there, including the archival statistics, figures and
+anonymous export. This fork carries no historical results tree. The six
+original oracle tests include one read of the pinned small-case reference
+CSV, verified in memory by SHA-256 if the archive is absent.
+
 ## Environment
 
 Recommended platform: x86-64 Linux. The paper reports Ubuntu 22.04, an Intel
@@ -99,7 +124,7 @@ The selected case is `5to10Traces/0000.trace`. Expected values:
 | Translation clauses | 121,118 | 100,564 |
 
 The independent SMT run returns `OPTIMAL` with size 3 under Z3 4.14.1. The
-oracle integration suite contains six tests, including parsing all 623 inputs,
+historical oracle integration suite contains six tests, including parsing all 623 inputs,
 125 small plain cases, and one example from each official constraint profile.
 
 ### Save Docker outputs

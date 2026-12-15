@@ -41,14 +41,14 @@ class MacroSemanticsTests {
         var truthComparisons = 0
         for (dag in dags) {
             val ids = dag.nodes.keys.toList()
-            val truths = lassos.map { UFreeLassoOracle.evaluate(dag, it) }
+            val truths = lassos.map { WitnessLassoOracle.evaluate(dag, it) }
             for (mask in 0 until (1 shl ids.size)) {
                 val protected = ids.filterIndexed { i, _ -> mask and (1 shl i) != 0 }.toSet()
                 for (profile in profiles()) {
                     val transformed = canonical(dag, profile, protected)
                     roundTrips++
                     for ((i, trace) in lassos.withIndex()) {
-                        assertContentEquals(truths[i], UFreeLassoOracle.evaluate(transformed, trace),
+                        assertContentEquals(truths[i], WitnessLassoOracle.evaluate(transformed, trace),
                             "exhaustive DAG=$dag protected=$protected profile=${profile.javaClass.simpleName} lasso=$trace")
                         truthComparisons++
                     }
@@ -138,7 +138,7 @@ class MacroSemanticsTests {
             try {
                 val transformed = canonical(dag, profiles[iteration % profiles.size], protected)
                 if (transformed.size() < dag.size()) reductions++
-                assertContentEquals(UFreeLassoOracle.evaluate(dag, lasso), UFreeLassoOracle.evaluate(transformed, lasso))
+                assertContentEquals(WitnessLassoOracle.evaluate(dag, lasso), WitnessLassoOracle.evaluate(transformed, lasso))
                 val originalOrder = FormulaDag(dag.root, dag.nodes.values.toList().asReversed().associateBy { it.id })
                 assertEquals(transformed, canonical(originalOrder, profiles[iteration % profiles.size], protected))
             } catch (failure: AssertionError) {
@@ -162,12 +162,12 @@ class MacroSemanticsTests {
             "!" to booleanArrayOf(false, true)
         )) {
             val b = TestDags()
-            assertContentEquals(expected, UFreeLassoOracle.evaluate(b.dag(b.chain(w, b.atom())), trace))
+            assertContentEquals(expected, WitnessLassoOracle.evaluate(b.dag(b.chain(w, b.atom())), trace))
         }
         val looping = LassoTrace(loop = listOf(State(mapOf("p" to false)), State(mapOf("p" to true))))
         for (w in listOf("F", "GF")) {
             val b = TestDags()
-            assertContentEquals(booleanArrayOf(true, true), UFreeLassoOracle.evaluate(b.dag(b.chain(w, b.atom())), looping))
+            assertContentEquals(booleanArrayOf(true, true), WitnessLassoOracle.evaluate(b.dag(b.chain(w, b.atom())), looping))
         }
         for (operator in listOf(BinaryOperator.AND, BinaryOperator.OR, BinaryOperator.IMPLIES)) {
             val b = TestDags()
@@ -178,7 +178,7 @@ class MacroSemanticsTests {
                 BinaryOperator.OR -> booleanArrayOf(true, true)
                 else -> booleanArrayOf(false, true)
             }
-            assertContentEquals(expected, UFreeLassoOracle.evaluate(dag, trace))
+            assertContentEquals(expected, WitnessLassoOracle.evaluate(dag, trace))
         }
     }
 
@@ -189,9 +189,9 @@ class MacroSemanticsTests {
         val transformed = canonical(dag, NnfAutomaton(), emptySet())
         for ((traces, positive) in listOf(task.positiveExamples to true, task.negativeExamples to false)) {
             for (trace in traces) {
-                val originalTruth = UFreeLassoOracle.evaluate(dag, trace)
+                val originalTruth = WitnessLassoOracle.evaluate(dag, trace)
                 assertEquals(positive, originalTruth[0])
-                assertContentEquals(originalTruth, UFreeLassoOracle.evaluate(transformed, trace))
+                assertContentEquals(originalTruth, WitnessLassoOracle.evaluate(transformed, trace))
             }
         }
     }

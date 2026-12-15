@@ -11,4 +11,4 @@ ENV PATH="${JAVA_HOME}/bin:${PATH}"
 FROM runtime AS artifact
 COPY . .
 RUN chmod +x lib/open-wbo scripts/build.sh && sh scripts/build.sh
-CMD ["python3", "scripts/check_results.py"]
+CMD ["python3", "scripts/check_until.py"]

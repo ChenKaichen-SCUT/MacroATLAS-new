@@ -1,6 +1,5 @@
 package cmu.s3d.ltl.macro.search
 
-import cmu.s3d.ltl.macro.constraint.BinaryOperator
 import cmu.s3d.ltl.macro.dag.*
 
 /**
@@ -37,8 +36,7 @@ object SmallFormulaBound {
                 if (matches(dag)) return 2
             }
             if (plan.binaryBudget > 0) for (operator in plan.allowedBinaryOperators) {
-                if (operator == BinaryOperator.UNTIL ||
-                    !plan.automaton.isAccepting(plan.automaton.binaryState(operator, state, state))) continue
+                if (!plan.automaton.isAccepting(plan.automaton.binaryState(operator, state, state))) continue
                 val dag = FormulaDag(root, listOf(BinaryNode(root, operator, leaf, leaf), literal))
                 if (matches(dag)) return 2
             }

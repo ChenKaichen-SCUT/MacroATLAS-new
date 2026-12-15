@@ -88,7 +88,6 @@ object RecognizedConstraintAnalyzer {
     fun analyze(task: Task, binaryBudget: Int?, nodeBudget: Int = task.maxNumOfOP + task.literals.size,
                 minimumSize: Boolean = true): MacroTaskAnalysis {
         fun unsupported(reason: MacroUnsupportedReason, detail: String) = MacroTaskAnalysis.Unsupported(listOf(reason), detail)
-        if ("Until" !in task.excludedOperators) return unsupported(MacroUnsupportedReason.BINARY_TEMPORAL_UNTIL_REQUIRED, "The candidate alphabet includes U")
         if (binaryBudget == null) return unsupported(MacroUnsupportedReason.BINARY_BUDGET_MISSING, "Specify --macro-max-binary")
         if (nodeBudget < 1 || binaryBudget < 0) return unsupported(MacroUnsupportedReason.INVALID_BUDGET, "Require B >= 1 and b >= 0")
         if (!minimumSize) return unsupported(MacroUnsupportedReason.UNSUPPORTED_OBJECTIVE, "Only minimum size and recognized repair are supported")
@@ -102,7 +101,7 @@ object RecognizedConstraintAnalyzer {
         val oldEdges = linkedSetOf<ProtectedEdge>()
         var repair = false
         val unary = UnaryOperator.LEXICAL_ORDER.filter { it.atlasName !in task.excludedOperators }
-        val binary = BinaryOperator.values().filter { it != BinaryOperator.UNTIL && it.atlasName !in task.excludedOperators }
+        val binary = BinaryOperator.values().filter { it.atlasName !in task.excludedOperators }
         fun <Q : Any> minimized(automaton: ConstraintAutomaton<Q>) =
             MinimizedConstraintAutomaton(automaton, task.literals, unary, binary)
         fun label(name: String): MacroLabel? = when {
@@ -200,9 +199,12 @@ object RecognizedConstraintAnalyzer {
                 end = m.range.last + 1
                 if (m.groupValues[1].isNotEmpty()) {
                     val name = m.groupValues[1]
-                    require(Regex("(?:Neg|X|F|G|And|Or|Imply)[0-9]+").matches(name))
+                    // The Alloy extractor recovers the operator by stripping the numeric
+                    // suffix. A misleading prefix would silently change the decoded label.
+                    val parent = m.groupValues[2]
+                    require(name.startsWith(parent) && name.drop(parent.length).matches(Regex("[0-9]+")))
                     require(name !in identities && name !in task.literals)
-                    identities[name] = requireNotNull(label(m.groupValues[2]))
+                    identities[name] = requireNotNull(label(parent)).also { require(it !is MacroLabel.Literal) }
                 }
             }
             require(text.substring(end).isBlank())
@@ -224,7 +226,7 @@ object RecognizedConstraintAnalyzer {
                     tokens("no l & r") -> identity.add(MacroIdentityConstraint.LeftNotEqualRight)
                     else -> {
                         val required = Regex("(x[0-9]+) in childrenAndSelfOf \\[ root \\]").matchEntire(body)
-                        val rootKind = Regex("root in (Neg|X|F|G|And|Or|Imply)").matchEntire(body)
+                        val rootKind = body.removePrefix("root in ").takeIf { body.startsWith("root in ") && it in operatorNames }
                         val direct = Regex("([A-Za-z_][A-Za-z_0-9]*) \\. (l|r) = ([A-Za-z_][A-Za-z_0-9]*)").matchEntire(body)
                         val reach = Regex("([A-Za-z_][A-Za-z_0-9]*) in childrenOf \\[ ([A-Za-z_][A-Za-z_0-9]*) \\]").matchEntire(body)
                         val keepReach = Regex("([A-Za-z_][A-Za-z_0-9]*) in childrenAndSelfOf \\[ root \\]").matchEntire(body)
@@ -237,7 +239,7 @@ object RecognizedConstraintAnalyzer {
                                 // If the literal is referenced by identity elsewhere, this also proves its reachability.
                                 reachable.add(p)
                             }
-                            rootKind != null -> profiles.add(RootOperatorAutomaton(rootKind.groupValues[1]))
+                            rootKind != null -> profiles.add(RootOperatorAutomaton(rootKind))
                             direct != null -> {
                                 val src = protect(direct.groupValues[1]); val dst = protect(direct.groupValues[3])
                                 val port = if (direct.groupValues[2] == "r") PortKind.RIGHT

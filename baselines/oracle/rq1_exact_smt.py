@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent finite-DAG SMT oracle for the matched U-free benchmark.
+"""Independent finite-DAG SMT oracle for bounded LTL, including strong Until.
 
 The encoding is written directly in Z3, without Alloy, ATLAS-B's model, or
 MacroATLAS's automata. Each UNSAT query is saved as replayable SMT-LIB.
@@ -19,7 +19,7 @@ import z3
 
 
 UNARY = ("!", "X", "F", "G")
-BINARY = ("&", "|", "->")
+BINARY = ("&", "|", "->", "U")
 CUSTOM_HASHES = {
     'nnf_template': {'26a1c5cdf634c218b7ec6578b1e99d466faacef0ee46f3f0bf3df29e92cfa4f7',
                      '45efdf2ac6601915ba5a4a2cb7ae27bb967933be1a1beebd11b26b0af231a3cb'},
@@ -94,6 +94,8 @@ def parse_task(path: Path, B: int, b: int, category: str) -> Task:
             states = tuple(tuple(bit.strip() == "1" for bit in state.split(","))
                            for state in state_part.split(";"))
             loop = int(loop_part.split("[")[0]) if loop_part.split("[")[0] else 0
+            if loop == len(states):  # ATLAS stutters at the end of a finite trace.
+                loop -= 1
             if not states or not 0 <= loop < len(states):
                 raise ValueError("Invalid lasso")
             result.append(Trace(states, loop))
@@ -123,6 +125,8 @@ def parse_task(path: Path, B: int, b: int, category: str) -> Task:
     if category in TINY_CUSTOM_TEXT:
         if custom != TINY_CUSTOM_TEXT[category]:
             raise ValueError('Tiny RQ1 constraint differs from its frozen profile')
+    elif category == 'named':
+        named_profile(custom, allowed, ap)
     elif category == 'plain':
         if custom:
             raise ValueError('Plain case unexpectedly has a custom constraint')
@@ -142,6 +146,74 @@ def _and(items):
 
 def _active_constraints(custom: str) -> str:
     return re.sub(r"/\*[\s\S]*?\*/|//[^\n]*|--[^\n]*", " ", custom)
+
+
+@dataclass
+class NamedProfile:
+    labels: dict[str, str]
+    root: str
+    direct: list[tuple[str, str, str]]
+    edges: set[tuple[str, str]]
+
+
+def named_profile(text, alphabet, ap):
+    """Exact subset for named differential cases, separate from frozen profiles.
+
+    Only numbered declarations, a named root, direct child facts, hard root
+    membership and one optional set of scored pairs are admitted.
+    """
+    operators = {'Neg': '!', 'X': 'X', 'F': 'F', 'G': 'G',
+                 'And': '&', 'Or': '|', 'Imply': '->', 'Until': 'U'}
+    labels, direct, edges, required = {}, [], set(), set()
+    root = None
+    text = _active_constraints(text)
+    block = re.compile(r'one\s+sig\s+(\w+)\s+extends\s+(\w+)\s*\{\s*\}|fact\s*\{([^{}]*)\}')
+    if block.sub('', text).strip():
+        raise ValueError('Unrecognized named declaration')
+    for name, parent, body in block.findall(text):
+        if name:
+            if (name in labels or operators.get(parent) not in alphabet or
+                    not re.fullmatch(parent + '[0-9]+', name)):
+                raise ValueError('Invalid named operator')
+            labels[name] = operators[parent]
+            continue
+        # Preserve token boundaries, including the two words around "in".
+        body = re.sub(r'\s*([.=\[\]&()+]|->)\s*', r'\1', body.strip())
+        if match := re.fullmatch(r'root=(\w+)', body):
+            if root is not None:
+                raise ValueError('Multiple named roots')
+            root = match[1]
+            required.add(root)
+        elif match := re.fullmatch(r'(\w+)\.([lr])=(\w+)', body):
+            direct.append(match.groups())
+        elif match := re.fullmatch(r'(\w+)\s+in\s+childrenAndSelfOf\[root\]', body):
+            required.add(match[1])
+        elif match := re.fullmatch(r'maxsome\[2\]subDAG\[root\]&\((\w+->\w+(?:\+\w+->\w+)*)\)', body):
+            if edges:
+                raise ValueError('Multiple repair objectives')
+            edges = {tuple(pair.split('->')) for pair in match[1].split('+')}
+        else:
+            raise ValueError('Unrecognized named fact')
+    refs = required | {n for a, _, b in direct for n in (a, b)} | {n for edge in edges for n in edge}
+    labels.update({f'x{i}': f'x{i}' for i in range(ap) if f'x{i}' in refs})
+    if root is None or not refs <= labels.keys():
+        raise ValueError('Missing root or unresolved identity')
+    for a, port, _ in direct:
+        if labels[a] not in BINARY and (port == 'r' or labels[a] not in UNARY):
+            raise ValueError('Invalid child port')
+    for _ in labels:
+        required.update(b for a, _, b in direct if a in required)
+    if required != labels.keys():
+        raise ValueError('All names must be hard-reachable')
+    return NamedProfile(labels, root, direct, edges)
+
+
+def maximum_retention(task):
+    if task.category == 'named':
+        return len(named_profile(task.custom, task.operators, task.ap).edges)
+    if task.category == 'repair':
+        return 5 if 'G0' in _active_constraints(task.custom) else 4
+    return int(task.category == 'tiny_repair')
 
 
 class ExactEncoding:
@@ -191,6 +263,21 @@ class ExactEncoding:
             s.add(z3.AtMost(*[self.kind_is(i, f"x{a}") for i in range(n)], 1))
         s.add(z3.PbLe([(self.is_binary(i), 1) for i in range(n)], t.b))
 
+    def _loop_witness(self, i: int, trace: Trace, rows):
+        """Disjunction over the first right witness during one turn from loop entry.
+
+        At the last stored index we substitute this expression for the recursive
+        successor. Only strictly smaller DAG nodes occur in it, even for a
+        singleton loop. Sharing the prefix conjunction keeps the AST linear.
+        """
+        prefix = z3.BoolVal(True)
+        witnesses = []
+        for p in range(trace.loop, len(trace.states)):
+            column = [rows[j][p] for j in range(i)]
+            witnesses.append(z3.And(prefix, self.choose(self.right, i, column)))
+            prefix = z3.And(prefix, self.choose(self.left, i, column))
+        return _or(witnesses)
+
     def _semantics(self):
         s, n, task = self.solver, self.size, self.task
         for ti, trace in enumerate(task.traces):
@@ -211,6 +298,7 @@ class ExactEncoding:
                 future_any.append(any_row)
                 future_all.append(all_row)
             for i in range(n):
+                loop_witness = self._loop_witness(i, trace, rows) if i and "U" in task.operators else None
                 for p in range(len(trace.states)):
                     v = rows[i][p]
                     for a in range(task.ap):
@@ -226,7 +314,11 @@ class ExactEncoding:
                         elif op == 'G': expr = self.choose(self.left, i, [future_all[j][p] for j in range(i)])
                         elif op == '&': expr = z3.And(lv, rv)
                         elif op == '|': expr = z3.Or(lv, rv)
-                        else: expr = z3.Implies(lv, rv)
+                        elif op == '->': expr = z3.Implies(lv, rv)
+                        elif op == 'U':
+                            tail = rows[i][p+1] if p+1 < len(trace.states) else loop_witness
+                            expr = z3.Or(rv, z3.And(lv, tail))
+                        else: raise ValueError(f"Unsupported operator: {op}")
                         s.add(z3.Implies(self.kind_is(i, op), v == expr))
             s.add(rows[n-1][0] == (ti < len(task.positive)))
 
@@ -259,6 +351,17 @@ class ExactEncoding:
     def _custom(self):
         t, n, s = self.task, self.size, self.solver
         text = _active_constraints(t.custom)
+        if t.category == "named":
+            spec = named_profile(t.custom, t.operators, t.ap)
+            named = {name: z3.Int(f"named_{name}") for name in spec.labels}
+            for name, idx in named.items():
+                s.add(_or(z3.And(idx == i, self.kind_is(i, spec.labels[name])) for i in range(n)))
+            s.add(z3.Distinct(*named.values()), named[spec.root] == n-1)
+            for a, port, b in spec.direct:
+                refs = self.left if port == 'l' else self.right
+                s.add(_or(z3.And(named[a] == i, refs[i] == named[b]) for i in range(1, n)))
+            self._score_pairs(named, sorted(spec.edges))
+            return
         if t.category == "plain":
             if text.strip():
                 raise ValueError("Unexpected custom constraint in plain case")
@@ -358,9 +461,15 @@ class ExactEncoding:
         if "maxsome[2]" not in text or "no l & r" not in text or "lone n.~(l+r)" not in text:
             raise ValueError("Unknown repair constraint")
         named = {name:z3.Int(f"named_{name}") for name in names}
-        for name, idx in named.items():
-            s.add(idx >= 0, idx < n)
-            s.add(_or(z3.And(idx == i, self.kind_is(i, names[name])) for i in range(n)))
+        # Robot declarations outside the reachable DAG need not be retained.
+        # Distinct negative sentinels represent absent identities. Reaching
+        # a unique literal necessarily reaches that literal's identity.
+        for number, (name, idx) in enumerate(named.items(), 1):
+            absent = idx == -number if self.kept_at_least < len(edges) else z3.BoolVal(False)
+            s.add(z3.Or(absent, _or(z3.And(idx == i, self.kind_is(i, names[name])) for i in range(n))))
+            if name.startswith('x'):
+                for i in range(n):
+                    s.add(z3.Implies(self.kind_is(i, name), idx == i))
         s.add(z3.Distinct(*named.values()))
         s.add(self.kind_is(n-1, "&"))
         for i in range(1,n):
@@ -373,6 +482,14 @@ class ExactEncoding:
             incoming += [z3.And(self.is_binary(j),self.left[j]==i) for j in range(i+1,n)]
             incoming += [z3.And(self.is_binary(j),self.right[j]==i) for j in range(i+1,n)]
             s.add(z3.Implies(self.kind[i] >= self.task.ap,z3.AtMost(*incoming,1)))
+        self._score_pairs(named, edges)
+
+    def _score_pairs(self, named, edges):
+        n, s = self.size, self.solver
+        if not edges:
+            s.add(z3.BoolVal(self.kept_at_least == 0))
+            self.repair_names, self.repair_edges = named, edges
+            return
         kept=[]
         for source,target in edges:
             kept.append(_or(z3.And(named[source]==i,named[target]==j,
@@ -446,8 +563,9 @@ class ExactEncoding:
         result={'nodes':nodes,'root':self.size-1,'size':self.size,'binaryNodes':sum(x['label'] in BINARY for x in nodes)}
         if hasattr(self,'repair_names'):
             names={key:model.eval(value).as_long() for key,value in self.repair_names.items()}
-            result['namedNodes']=names
-            result['keptEdges']=sum(names[b] in [nodes[names[a]].get('left'),nodes[names[a]].get('right')]
+            result['namedNodes']={name: i for name,i in names.items() if i >= 0}
+            result['keptEdges']=sum(names[a] >= 0 and names[b] >= 0 and
+                                    names[b] in [nodes[names[a]].get('left'),nodes[names[a]].get('right')]
                                     for a,b in self.repair_edges)
         if hasattr(self,'weak_and0'):
             result['namedNodes']={'And0':model.eval(self.weak_and0).as_long()}
@@ -458,10 +576,28 @@ class ExactEncoding:
         return result
 
 
+def _until_values(trace: Trace, left, right):
+    # Concrete least fixed point, independent of the symbolic loop cut.
+    row = [False] * len(trace.states)
+    while True:
+        updated = [r or (l and row[trace.next(i)]) for i, (l, r) in enumerate(zip(left, right))]
+        if row == updated:
+            return row
+        row = updated
+
+
 def evaluate_witness(task: Task, witness: dict) -> bool:
     nodes=witness['nodes']
     custom=_active_constraints(task.custom)
-    if not nodes or len(nodes)>task.B or sum(x['label'] in BINARY for x in nodes)>task.b:
+    binary_count = sum(x['label'] in BINARY for x in nodes)
+    if not nodes or len(nodes)>task.B or binary_count>task.b:
+        return False
+    if (witness.get('root', len(nodes)-1) != len(nodes)-1 or
+            witness.get('size', len(nodes)) != len(nodes) or
+            witness.get('binaryNodes', binary_count) != binary_count):
+        return False
+    if any(('left' in node) != (node['label'] in UNARY+BINARY) or
+           ('right' in node) != (node['label'] in BINARY) for node in nodes):
         return False
     allowed={f'x{a}' for a in range(task.ap)} | set(task.operators)
     if any(node['id']!=i or node['label'] not in allowed for i,node in enumerate(nodes)):
@@ -479,7 +615,21 @@ def evaluate_witness(task: Task, witness: dict) -> bool:
     if len(descendants(len(nodes)-1))!=len(nodes):return False
     if len({x['label'] for x in nodes if x['label'].startswith('x')}) != sum(x['label'].startswith('x') for x in nodes):
         return False
-    if task.category in TINY_CUSTOM_TEXT:
+    if task.category == 'named':
+        spec = named_profile(task.custom, task.operators, task.ap)
+        names = witness.get('namedNodes', {})
+        if names.keys() != spec.labels.keys() or len(set(names.values())) != len(names):
+            return False
+        if any(not 0 <= i < len(nodes) or nodes[i]['label'] != spec.labels[a] for a, i in names.items()):
+            return False
+        if names[spec.root] != len(nodes)-1:
+            return False
+        for a, port, b in spec.direct:
+            if nodes[names[a]].get('left' if port == 'l' else 'right') != names[b]:
+                return False
+        if witness.get('keptEdges') != sum(names[b] in children(names[a]) for a, b in spec.edges):
+            return False
+    elif task.category in TINY_CUSTOM_TEXT:
         family=task.category.removeprefix('tiny_')
         if task.custom!=TINY_CUSTOM_TEXT[task.category]:return False
         if family in ('nnf','cnf','dnf'):
@@ -522,11 +672,13 @@ def evaluate_witness(task: Task, witness: dict) -> bool:
                 right={i for i in descendants(node['right']) if nodes[i]['label'].startswith('x')}
                 if left & right:return False
     elif task.category=='repair':
-        ra='G0' in task.custom
+        ra='G0' in custom
         names=witness.get('namedNodes',{})
         labels=({'And0':'&','F0':'F','G0':'G','Neg0':'!','x0':'x0','x2':'x2'} if ra else
                 {'And0':'&','F0':'F','F1':'F','x0':'x0','x1':'x1'})
-        if set(names)!=set(labels) or len(set(names.values()))!=len(names):return False
+        if not names.keys() <= labels.keys() or len(set(names.values()))!=len(names):return False
+        if any(n['label'].startswith('x') and n['label'] in labels and
+               names.get(n['label']) != n['id'] for n in nodes):return False
         if any(not 0<=idx<len(nodes) or nodes[idx]['label']!=labels[name] for name,idx in names.items()):return False
         if nodes[-1]['label']!='&':return False
         if any(n['label'] in BINARY and n['left']==n['right'] for n in nodes):return False
@@ -537,7 +689,7 @@ def evaluate_witness(task: Task, witness: dict) -> bool:
         if not ra and any(n['label']=='!' and not nodes[n['left']]['label'].startswith('x') for n in nodes):return False
         edges=([('And0','G0'),('G0','Neg0'),('Neg0','x2'),('And0','F0'),('F0','x0')] if ra else
                [('And0','F0'),('F0','x0'),('And0','F1'),('F1','x1')])
-        if witness.get('keptEdges')!=sum(names[b] in children(names[a]) for a,b in edges):return False
+        if witness.get('keptEdges')!=sum(a in names and b in names and names[b] in children(names[a]) for a,b in edges):return False
     elif task.category.startswith('weakening_'):
         consequent=task.category=='weakening_b3'
         if nodes[-1]['label']!='G' or nodes[nodes[-1]['left']]['label']!='->':return False
@@ -578,6 +730,7 @@ def evaluate_witness(task: Task, witness: dict) -> bool:
             elif label=='&':row=[a and b for a,b in zip(val[node['left']],val[node['right']])]
             elif label=='|':row=[a or b for a,b in zip(val[node['left']],val[node['right']])]
             elif label=='->':row=[not a or b for a,b in zip(val[node['left']],val[node['right']])]
+            elif label=='U':row=_until_values(trace,val[node['left']],val[node['right']])
             else:return False
             val.append(row)
         if val[-1][0]!=expect:return False

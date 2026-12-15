@@ -4,7 +4,7 @@ import cmu.s3d.ltl.*
 import cmu.s3d.ltl.macro.constraint.*
 import cmu.s3d.ltl.macro.dag.NodeId
 import cmu.s3d.ltl.macro.kernel.PortKind
-import cmu.s3d.ltl.macro.kernel.UFreeLassoOracle
+import cmu.s3d.ltl.macro.kernel.WitnessLassoOracle
 import cmu.s3d.ltl.macro.unary.UnaryOperator
 import org.junit.jupiter.api.Test
 import java.io.File
@@ -24,8 +24,8 @@ class MacroDifferentialTest {
         assertEquals(expected?.size,result.dag?.size(),case)
         assertEquals(expected?.kept,result.assignment?.keptEdges,case)
         result.dag?.let { dag ->
-            assertTrue(pos.all { UFreeLassoOracle.evaluate(dag,it)[0] },case)
-            assertTrue(neg.none { UFreeLassoOracle.evaluate(dag,it)[0] },case)
+            assertTrue(pos.all { WitnessLassoOracle.evaluate(dag,it)[0] },case)
+            assertTrue(neg.none { WitnessLassoOracle.evaluate(dag,it)[0] },case)
         }
         return result.dag != null
     }

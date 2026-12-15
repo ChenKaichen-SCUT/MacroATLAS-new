@@ -56,15 +56,16 @@ class AlloySolutionDagExtractorTests {
     }
 
     @Test
-    fun untilRemainsRepresentableFromARealSolutionButIsIneligible() {
+    fun untilRemainsAnOrderedAnchorThroughRealSolutionRoundTrip() {
         val solution = assertNotNull(task("example0007").buildLearner().learn())
         val dag = AlloySolutionDagExtractor().extract(solution)
         assertEquals(solution.getLTL2(), FormulaDagRenderer.render(dag))
         assertTrue(dag.nodes.values.any { it is BinaryNode && it.operator == BinaryOperator.UNTIL })
         val result = MacroEligibilityAnalyzer(NnfAutomaton()).analyze(dag)
-        assertTrue(result is MacroEligibility.Unsupported)
-        assertTrue(result.reasons.any { it.code == MacroEligibility.Code.UNTIL })
-        assertFailsWith<IllegalArgumentException> { AnchorExtractor.extract(result) }
+        val raw = AnchorExtractor.extract(result)
+        for (n in dag.nodes.values.filterIsInstance<BinaryNode>()) assertEquals(n, raw.actualAnchors[n.id])
+        assertEquals(dag, MacroDagExpander.expandOriginal(raw))
+        assertTrue(MacroRoundTripVerifier.verify(dag, FiberMacroCanonicalizer.canonicalize(raw)).isValid)
     }
 
     @Test

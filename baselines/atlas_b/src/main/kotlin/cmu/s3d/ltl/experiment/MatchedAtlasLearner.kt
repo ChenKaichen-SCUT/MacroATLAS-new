@@ -3,6 +3,8 @@ package cmu.s3d.ltl.experiment
 import cmu.s3d.ltl.learning.*
 import cmu.s3d.ltl.samples2ltl.Task
 import cmu.s3d.ltl.macro.analysis.*
+import cmu.s3d.ltl.macro.constraint.BinaryOperator
+import cmu.s3d.ltl.macro.unary.UnaryOperator
 import cmu.s3d.ltl.macro.dag.*
 import cmu.s3d.ltl.macro.kernel.*
 import cmu.s3d.ltl.macro.search.*
@@ -16,6 +18,12 @@ import java.io.File
  */
 class MatchedAtlasLearner<Q : Any>(private val task: Task, private val plan: MacroConstraintPlan<Q>,
                                  private val options: A4Options, private val reporter: A4Reporter = A4Reporter.NOP) {
+    init {
+        // Signatures come from the task, whereas the cardinality constraint
+        // comes from the plan. A mismatch could give ATLAS-B uncounted U nodes.
+        require(plan.allowedBinaryOperators == BinaryOperator.values().filter { it.atlasName !in task.excludedOperators })
+        require(plan.allowedUnaryOperators == UnaryOperator.LEXICAL_ORDER.filter { it.atlasName !in task.excludedOperators })
+    }
     private val repair = plan.objective as? MacroObjective.Repair
     private val source = task.buildLearner(options, minimized = false)
     private fun union(xs: List<String>, empty: String = "none") = xs.joinToString(" + ").ifEmpty { empty }
@@ -32,10 +40,11 @@ class MatchedAtlasLearner<Q : Any>(private val task: Task, private val plan: Mac
         // Original generator emits `next =` for a one-position task. This experimental
         // variant supplies the mathematically identical empty binary relation; OFF is untouched.
         model = model.replace(Regex("(?m)^(\\s*)next =\\s*$"), "$1ordering/next = none->none")
-        // Shorter traces must not follow global ordering edges outside their own range.
-        // Original ATLAS remains untouched; ATLAS-B must match concrete lasso semantics.
+        // X and the recursive step of Until must both use the trace-local successor.
+        // Preserve the original futureIdx guard on the right operand of Until.
         model = model.replace("i.(next+lasso)", "i.((next :> seqRange) + lasso)")
         val binaries = union(plan.allowedBinaryOperators.map { it.atlasName })
+        val binaryBound = minOf(plan.binaryBudget, costScope)
         val pairs = union(repair?.oldEdges?.map { "${it.source.value}->${it.target.value}" } ?: emptyList(),"none->none")
         val namedNonLiterals = union(plan.protectedIdentities.filter { it.label !is MacroLabel.Literal }.map { it.id.value })
         val extra = """
@@ -46,7 +55,7 @@ class MatchedAtlasLearner<Q : Any>(private val task: Task, private val plan: Mac
             fact ExperimentBounds {
               DAGNode = experimentReach + Literal + ($namedNonLiterals)
               #experimentReach <= $costScope
-              #(experimentReach & ($binaries)) <= ${plan.binaryBudget}
+              #(experimentReach & ($binaries)) <= $binaryBound
               minsome ExperimentCost.used
             }
         """.trimIndent()
@@ -161,8 +170,10 @@ class MatchedAtlasLearner<Q : Any>(private val task: Task, private val plan: Mac
                 for(t in traces) check(ConcreteLassoEvaluator.values(dag,t).getValue(dag.root)[0]==positive) {
                     "Trace classification failed: ${FormulaDagRenderer.render(dag)}, expected=$positive, trace=$t"
                 }
+            check(dag.nodes.keys.containsAll(plan.requiredProtectedIdentities))
+            val activeNames = plan.protectedIdentities.map { it.id }.filter { it in dag.nodes }
             val macro=FiberMacroCanonicalizer.canonicalize(AnchorExtractor.extract(MacroEligibilityAnalyzer(plan.automaton).analyze(
-                dag,plan.protectedIdentities.map { it.id },plan.allowedUnaryOperators)))
+                dag, activeNames, plan.allowedUnaryOperators, allowedBinaryOperators = plan.allowedBinaryOperators)))
             check(MacroRoundTripVerifier.verify(dag,macro).isValid)
         } catch(e:Exception) { throw MacroVerificationException(e) }
     }

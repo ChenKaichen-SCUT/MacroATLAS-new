@@ -3,6 +3,9 @@
 
 import csv
 import dataclasses
+import hashlib
+import io
+import urllib.request
 from pathlib import Path
 import sys
 import unittest
@@ -75,7 +78,19 @@ class ExactSmtIntegration(unittest.TestCase):
             self.assertEqual(task.source_sha256,row['input_sha256'])
 
     def test_125_plain_cases_match_frozen_reference(self):
-        reference = {r['task']: r for r in read_rows(ATLAS/'results/raw/rq1_small_smt.csv')}
+        # This source-only fork keeps historical results in the pinned upstream
+        # repository. Read the original CSV in memory when no archive is mounted.
+        path = ATLAS/'results/raw/rq1_small_smt.csv'
+        if path.is_file():
+            raw = path.read_bytes()
+        else:
+            url = ('https://raw.githubusercontent.com/ChenKaichen-SCUT/MacroATLAS/'
+                   '9b97a5022104bc577ff54da7e1da6f947c1120c5/results/raw/rq1_small_smt.csv')
+            with urllib.request.urlopen(url, timeout=60) as response:
+                raw = response.read()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         'df8a35686c45351ff807088c83602413a29821d5d7e258f6ddd8d9e616560949')
+        reference = {r['task']: r for r in csv.DictReader(io.StringIO(raw.decode()))}
         observed = 0
         for path in sorted((ATLAS/'datasets/small/plain').glob('*.trace')):
             row = reference['plain/' + path.name]

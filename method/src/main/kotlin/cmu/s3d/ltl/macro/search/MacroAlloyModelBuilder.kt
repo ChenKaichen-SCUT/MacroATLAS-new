@@ -123,7 +123,12 @@ class MacroAlloyModelBuilder<Q : Any>(val context: MacroCompilationContext<Q>, v
             line("no A$i.graph & (${union((firstAnonymous..i).map { "A$it" })})")
         line("#(lab.bin) <= ${minOf(p.binaryBudget, k)}")
         if (p.uniqueLiteralIdentities) for ((i, label) in p.labels.withIndex())
-            if (label is MacroLabel.Literal) line("lone lab.T$i")
+            if (label is MacroLabel.Literal) {
+                line("lone lab.T$i")
+                // A reached AP with an optional identity must use that identity.
+                val named = p.protectedIdentities.indexOfFirst { it.label == label }
+                if (named in 0 until k) line("lab.T$i in A$named")
+            }
         for ((i, protected) in p.protectedIdentities.withIndex()) {
             if (i >= k) line("no R.target") // Contradictory protected count is a supported UNSAT task.
             else if (protected.id in p.requiredProtectedIdentities)
@@ -216,7 +221,11 @@ class MacroAlloyModelBuilder<Q : Any>(val context: MacroCompilationContext<Q>, v
                         BinaryOperator.AND -> "left[a].ev & right[a].ev"
                         BinaryOperator.OR -> "left[a].ev + right[a].ev"
                         BinaryOperator.IMPLIES -> "($range - left[a].ev) + right[a].ev"
-                        BinaryOperator.UNTIL -> error("U is unsupported")
+                        // Both operands are *port* values, after their unary fibers.
+                        // Guard the recursive step by eventual right truth on this
+                        // trace. Otherwise a left-only cycle admits a spurious model.
+                        BinaryOperator.UNTIL ->
+                            "right[a].ev + (left[a].ev & $next.(a.av) & $future.(right[a].ev))"
                     }
                 }
                 line("all a: active | a.lab = T$i implies a.av = ($rhs)")

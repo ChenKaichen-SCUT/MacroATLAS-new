@@ -35,12 +35,24 @@ object ConcreteLassoEvaluator {
             }
             is BinaryNode -> {
                 val l = values.getValue(node.left); val r = values.getValue(node.right)
-                BooleanArray(n) { when (node.operator) {
-                    BinaryOperator.AND -> l[it] && r[it]
-                    BinaryOperator.OR -> l[it] || r[it]
-                    BinaryOperator.IMPLIES -> !l[it] || r[it]
-                    BinaryOperator.UNTIL -> error("U is outside the macro fragment")
-                } }
+                when (node.operator) {
+                    BinaryOperator.AND -> BooleanArray(n) { l[it] && r[it] }
+                    BinaryOperator.OR -> BooleanArray(n) { l[it] || r[it] }
+                    BinaryOperator.IMPLIES -> BooleanArray(n) { !l[it] || r[it] }
+                    BinaryOperator.UNTIL -> {
+                        // Least fixed point in two backwards passes. First compute
+                        // truth at the loop entry with a false boundary (one tour
+                        // suffices). Then use that boundary for the entire trace.
+                        var holds = false
+                        for (i in n - 1 downTo loopStart) holds = r[i] || (l[i] && holds)
+                        BooleanArray(n).also { row ->
+                            for (i in n - 1 downTo 0) {
+                                holds = r[i] || (l[i] && holds)
+                                row[i] = holds
+                            }
+                        }
+                    }
+                }
             }
         }
         return values
@@ -59,6 +71,11 @@ object FinalSolutionVerifier {
         check(macro.actualAnchors.size <= plan.anchorSlotBudget)
         if (plan.uniqueLiteralIdentities) check(dag.nodes.values.filterIsInstance<LiteralNode>().map { it.proposition }.distinct().size ==
             dag.nodes.values.count { it is LiteralNode })
+        for (node in dag.nodes.values) check(when (node) {
+            is LiteralNode -> node.proposition in plan.propositions
+            is UnaryNode -> node.operator in plan.allowedUnaryOperators
+            is BinaryNode -> node.operator in plan.allowedBinaryOperators
+        }) { "Reconstructed node outside the task alphabet: $node" }
         val evaluation = DagConstraintEvaluator(plan.automaton).evaluate(dag)
         check(plan.automaton.isAccepting(evaluation.rootState))
         check(context.originalPositives.all { ConcreteLassoEvaluator.values(dag,it).getValue(dag.root)[0] })

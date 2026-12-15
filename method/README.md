@@ -10,7 +10,7 @@ code and remain unchanged so that moving files does not change behavior.
 | :--- | :--- | :--- |
 | Parse inputs | `samples2ltl/TaskParser.kt` | Parse labeled lasso traces, operator alphabet, bounds, and custom constraints |
 | Recognize the supported domain | `macro/search/RecognizedConstraintAnalyzer.kt` | Construct the constraint plan, protected identities, budgets, and objective |
-| Classify unary words | `macro/unary/UnaryNormalizer.kt` | Compute the behavior class of a U-free unary word |
+| Classify unary words | `macro/unary/UnaryNormalizer.kt` | Compute the behavior class of a word over !, X, F, G |
 | Preserve constraint state | `macro/constraint/` | Constraint automata and their product states |
 | Construct fibers | `macro/fiber/FiberTable.kt` | Bounded breadth-first enumeration with shortest representatives |
 | Build the macro representation | `macro/kernel/` | Anchors, ports, contraction, canonicalization, and expansion |
@@ -32,9 +32,30 @@ size. The final concrete verifier checks the expanded output, not only the
 compressed representation. These invariants are documented in source comments
 and exercised by the tests under `src/test/kotlin/`.
 
-The implementation allocates `K = min(B, p + 3b + 2)` anchor slots, as described
-in the manuscript's implementation details. The artifact does not replace this
-with a tighter theoretical bound.
+With p required identities the implementation allocates at most
+`min(B, p + 3b + 2)` anchor slots. Each optional identity may reserve
+an inactive slot outside B. Only reachable nodes contribute to cost.
+
+## Until and structural constraints
+
+The parser maps the task symbol `U` to the Alloy signature `Until`.
+The analyzer derives both alphabets from the task. A numbered declaration
+such as `Until0 extends Until` retains its identity separately from its
+operator. Named left and right facts select distinct ordered ports. Raw
+constraints outside the recognized grammar are rejected by forced search.
+
+The ATLAS NNF fact permits valid Until subtrees and requires the child of
+Neg to be a literal. Propositional, CNF, DNF and the Boolean positions in
+the fixed G and response templates exclude temporal nodes. The Peterson
+outer shape alone permits temporal arguments. Weakening restricts all
+strict descendants of its implication to Boolean syntax. No profile adds
+an operator absent from the input.
+
+The generated Until equation uses the trace-local successor and reflexive
+future relations, with both child values taken after their selected unary
+words. The concrete verifier scans the loop then the whole trace backwards.
+It checks every anchor and port bit as well as the reconstructed formula.
+See [the proof](../theory/strong-until.pdf) and [validation](../VALIDATION.md).
 
 ## Commands
 

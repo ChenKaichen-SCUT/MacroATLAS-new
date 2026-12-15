@@ -18,7 +18,7 @@ import time
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'baselines/oracle'))
-MANIFESTS={'benchmark':'benchmark/manifest.csv','small':'small/manifest.csv',
+MANIFESTS={'original':'benchmark/manifest.csv','benchmark':'benchmark/manifest.csv','small':'small/manifest.csv',
            'unary':'unary/manifest.csv','binary':'discussion/binary_manifest.csv',
            'profile':'discussion/profile_manifest.csv'}
 NAMES={'atlas-b':'ATLAS-B','macro':'MacroATLAS'}
@@ -84,7 +84,7 @@ def learner(args,row,path,folder,method):
 
 def oracle_worker(args):
     """Ascending exact sizes prove minimality; repair priorities remain lexicographic."""
-    from rq1_exact_smt import parse_task,check_size
+    from rq1_exact_smt import parse_task,check_size,maximum_retention
     import z3
     if z3.get_version_string() != '4.14.1':
         raise RuntimeError('This artifact requires Z3 4.14.1; install requirements.txt.')
@@ -97,15 +97,15 @@ def oracle_worker(args):
     assert task.source_sha256==row['input_sha256']
     folder=Path(args.output);begin=time.monotonic();steps=[];final=None
     tiny=row['category'].startswith('tiny_')
-    repair=row['category'] in {'repair','tiny_repair'}
-    priorities=(1,0) if row['category']=='tiny_repair' else ((5 if 'G0' in task.custom else 4),) if repair else (0,)
+    # Only descend a retention level after every admissible size is UNSAT.
+    priorities=range(maximum_retention(task), -1, -1)
     for kept in priorities:
         for size in range(1,task.B+1):
             seconds=args.oracle_query_seconds
             if not tiny:seconds=min(seconds,4500-(time.monotonic()-begin)-1)
             if seconds<=0:final=dict(status='TIMEOUT',reason='CASE_DEADLINE');break
             dest=folder/f'kept_{kept}'/f'size_{size:03d}'
-            record=check_size(task,size,dest,int(seconds*1000),kept);steps.append(record)
+            record=check_size(task,size,dest,max(1,int(seconds*1000)),kept);steps.append(record)
             if record['status']=='sat':
                 witness=load(dest/'witness.json')
                 final=dict(status='SAT' if tiny else 'OPTIMAL',objectivePrimary=witness.get('keptEdges',0),objectiveSecondary=size,verification='PASSED')
@@ -113,25 +113,35 @@ def oracle_worker(args):
             if record['status']=='unknown':
                 final=dict(status='TIMEOUT' if 'timeout' in record['reasonUnknown'].lower() else 'UNKNOWN',reason=record['reasonUnknown']);break
         if final:break
-    # Failure at maximum repair retention does not establish infeasibility at lower retention.
     if final is None:
-        final=dict(status='UNKNOWN',reason='REPAIR_MAX_KEPT_NOT_FOUND') if repair and not tiny else dict(status='UNSAT')
+        final=dict(status='UNSAT')
     final.update(task=row['task'],totalSec=time.monotonic()-begin,z3Version=z3.get_version_string(),steps=steps)
     save(folder/'result.json',final)
 
 
 def main(args):
     if os.name!='posix':raise SystemExit('Run inside Linux or the supplied Docker image.')
-    if args.kind=='translation' and args.suite!='benchmark':raise SystemExit('Translation uses only the frozen benchmark scopes.')
-    if args.kind=='oracle' and args.suite not in {'benchmark','small'}:raise SystemExit('Oracle suites: benchmark, small.')
+    if args.kind=='translation' and args.suite not in {'original','benchmark'}:raise SystemExit('Translation uses only the frozen benchmark scopes.')
+    if args.kind=='oracle' and args.suite not in {'original','benchmark','small'}:raise SystemExit('Oracle suites: original, benchmark, small.')
     if args.limit is not None and args.limit<1:raise SystemExit('--limit must be positive')
     manifest=ROOT/'datasets'/MANIFESTS[args.suite]
     with manifest.open() as f: data=list(csv.DictReader(f))
+    inputs=manifest.parent
+    if args.suite=='original':
+        # Use the original bytes with the matched B, b and translation scope.
+        # qStates is a measurement of the historical adapted alphabet only.
+        inputs=ROOT/'datasets/original'
+        for row in data:
+            row['input_sha256']=row['original_sha256']
+            row.pop('qStates',None)
     if args.task:
         data=[r for r in data if r['task']==args.task]
         if len(data)!=1:raise SystemExit('Task must match exactly one manifest entry.')
     if args.limit:data=data[:args.limit]
-    output=Path(args.output).resolve();output.mkdir(parents=True,exist_ok=False)
+    output=Path(args.output).resolve()
+    if any(output.is_relative_to(ROOT/d) for d in ('datasets','results')):
+        raise SystemExit('Keep new runs outside frozen inputs and historical evidence.')
+    output.mkdir(parents=True,exist_ok=False)
     methods=args.methods.split(',')
     if any(m not in NAMES for m in methods):raise SystemExit('Methods: atlas-b,macro')
     if args.suite=='profile':methods=['macro']
@@ -144,7 +154,9 @@ def main(args):
     save(output/'configuration.json',config)
     observations=[]
     for row in data:
-        path=manifest.parent/row['task'];assert hashlib.sha256(path.read_bytes()).hexdigest()==row['input_sha256']
+        path=inputs/row['task']
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=row['input_sha256']:
+            raise ValueError('Input digest mismatch: '+str(path))
         for method in methods:
             folder=output/'jobs'/row['task'].removesuffix('.trace')/method
             if args.kind=='oracle':
@@ -156,7 +168,7 @@ def main(args):
                 result=load(folder/'result.json')
                 if state!='OK':result=dict(status=state,totalSec=wall)
             else:result=learner(args,row,path,folder,method)
-            record={**result,'task':row['task'],'algorithm':NAMES.get(method,'SMT Oracle'),
+            record={**result,'suite':args.suite,'task':row['task'],'algorithm':NAMES.get(method,'SMT Oracle'),
                     'B':row['B'],'b':row['b'],'inputSha256':row['input_sha256']}
             save(folder/'replay.json',record)
             observations.append({k:v for k,v in record.items() if isinstance(v,(str,int,float,bool))})

@@ -5,15 +5,16 @@ import cmu.s3d.ltl.macro.constraint.BinaryOperator
 import cmu.s3d.ltl.macro.dag.*
 import cmu.s3d.ltl.macro.unary.UnaryOperator
 
-/** Independent test-only U-free semantics; does not call normalizer, fiber table or macro code. */
-internal object UFreeLassoOracle {
+/** Independent test-only witness semantics; does not call normalizer, fiber table or macro code. */
+internal object WitnessLassoOracle {
     fun evaluate(dag: FormulaDag, trace: LassoTrace): BooleanArray {
-        require(trace.loop.isNotEmpty()) { "An infinite lasso needs a nonempty loop" }
         val size = trace.length()
-        fun successor(i: Int): Int = if (i == size - 1) trace.prefix.size else i + 1
+        require(size > 0)
+        val loop = if (trace.loop.isEmpty()) size - 1 else trace.prefix.size
+        fun successor(i: Int): Int = if (i == size - 1) loop else i + 1
         val states = HashMap<NodeId, BooleanArray>()
         for (id in dag.postOrder()) states[id] = when (val node = dag.node(id)) {
-            is LiteralNode -> BooleanArray(size) { trace.getStateAt(it).values.getValue(node.proposition) }
+            is LiteralNode -> BooleanArray(size) { trace.getStateAt(it).values[node.proposition] == true }
             is UnaryNode -> {
                 val child = states.getValue(node.child)
                 BooleanArray(size) { start -> when (node.operator) {
@@ -35,12 +36,20 @@ internal object UFreeLassoOracle {
             is BinaryNode -> {
                 val left = states.getValue(node.left)
                 val right = states.getValue(node.right)
-                require(node.operator != BinaryOperator.UNTIL) { "Test oracle is U-free" }
                 BooleanArray(size) { i -> when (node.operator) {
                     BinaryOperator.AND -> left[i] && right[i]
                     BinaryOperator.OR -> left[i] || right[i]
                     BinaryOperator.IMPLIES -> !left[i] || right[i]
-                    BinaryOperator.UNTIL -> error("U is unsupported")
+                    BinaryOperator.UNTIL -> {
+                        // A first witness precedes the first repeated position.
+                        var p = i
+                        var steps = 0
+                        while (steps < size && !right[p] && left[p]) {
+                            p = successor(p)
+                            steps++
+                        }
+                        right[p]
+                    }
                 } }
             }
         }

@@ -5,7 +5,7 @@ import cmu.s3d.ltl.macro.constraint.ConstraintAutomaton
 import cmu.s3d.ltl.macro.dag.*
 import cmu.s3d.ltl.macro.unary.UnaryOperator
 
-/** Checks the U-free, explicitly supplied constraint envelope; does not parse Alloy text. */
+/** Checks the explicitly supplied constraint envelope; does not parse Alloy text. */
 class MacroEligibilityAnalyzer<Q : Any>(private val automaton: ConstraintAutomaton<Q>) {
     /**
      * Analyze the supplied profile. Pass Task.customConstraints as unhandledAlloyConstraints
@@ -18,7 +18,8 @@ class MacroEligibilityAnalyzer<Q : Any>(private val automaton: ConstraintAutomat
         dag: FormulaDag,
         protectedNodeIds: Collection<NodeId> = emptySet(),
         allowedUnaryOperators: Collection<UnaryOperator> = UnaryOperator.LEXICAL_ORDER,
-        unhandledAlloyConstraints: String? = null
+        unhandledAlloyConstraints: String? = null,
+        allowedBinaryOperators: Collection<BinaryOperator> = BinaryOperator.values().toList()
     ): MacroEligibility<Q> {
         val reasons = ArrayList<MacroEligibility.Reason>()
         try {
@@ -27,8 +28,8 @@ class MacroEligibilityAnalyzer<Q : Any>(private val automaton: ConstraintAutomat
             reasons.add(MacroEligibility.Reason(MacroEligibility.Code.INVALID_STRUCTURE, e.message ?: "Invalid DAG"))
         }
         for ((id, node) in dag.nodes) {
-            if (node is BinaryNode && node.operator == BinaryOperator.UNTIL)
-                reasons.add(MacroEligibility.Reason(MacroEligibility.Code.UNTIL, "Binary U is outside the macro fragment", id))
+            if (node is BinaryNode && node.operator !in allowedBinaryOperators)
+                reasons.add(MacroEligibility.Reason(MacroEligibility.Code.DISALLOWED_BINARY, "Binary ${node.operator.symbol} is not allowed", id))
             if (node is UnaryNode && node.operator !in allowedUnaryOperators)
                 reasons.add(MacroEligibility.Reason(MacroEligibility.Code.DISALLOWED_UNARY, "Unary ${node.operator.symbol} is not allowed", id))
         }

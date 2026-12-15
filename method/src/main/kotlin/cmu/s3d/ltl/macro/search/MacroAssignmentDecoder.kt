@@ -43,7 +43,13 @@ object MacroAssignmentDecoder {
             when (val label = plan.labels[assignment.anchors.getValue(i).label]) {
                 is MacroLabel.Literal -> LiteralNode(id, label.proposition)
                 is MacroLabel.Unary -> UnaryNode(id, label.operator, heads.getValue(MacroPort(id, PortKind.CHILD)))
-                is MacroLabel.Binary -> BinaryNode(id, label.operator, heads.getValue(MacroPort(id, PortKind.LEFT)), heads.getValue(MacroPort(id, PortKind.RIGHT)))
+                is MacroLabel.Binary -> {
+                    // Preserve port order even for equal targets. Two fibers can
+                    // realize different operands of the same Until anchor.
+                    val left = heads.getValue(MacroPort(id, PortKind.LEFT))
+                    val right = heads.getValue(MacroPort(id, PortKind.RIGHT))
+                    BinaryNode(id, label.operator, left, right)
+                }
             }
         }.values.associateBy { it.id }
         val rootState = edges.getValue(MacroPort.ROOT).fiberKey.qOut

@@ -29,7 +29,7 @@ data class LiteralNode(override val id: NodeId, val proposition: String) : Formu
 /** One unary operator applied to one child. */
 data class UnaryNode(override val id: NodeId, val operator: UnaryOperator, val child: NodeId) : FormulaNode()
 
-/** Ordered binary operator; U is representable here but rejected by macro eligibility. */
+/** Ordered child references, including the invariant and witness operands of strong Until. */
 data class BinaryNode(
     override val id: NodeId,
     val operator: BinaryOperator,

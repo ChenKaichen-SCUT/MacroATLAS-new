@@ -1,0 +1,114 @@
+\subsubsection{Ordered temporal anchors and strong Until}
+\label{sec:strong-until}
+
+Let the task select a subset of the binary alphabet
+$\{\land,\lor,\to,U\}$. Every occurrence of $U$ in the syntax DAG is
+a binary anchor. Its left and right ports carry the invariant and the
+witness condition, respectively. Each port may select its own unary
+word over the permitted subset of $\Gamma=\{\neg,X,F,G\}$. An anchor
+used at several ports consumes one node of the total budget $B$ and,
+if binary, one unit of the binary budget $b$. The operator at a binary
+anchor never becomes a letter of a unary word. In particular, negation
+normalization on an edge stops at the target subformula, even when its
+root is $U$. No dual temporal operator is required.
+
+For one stored lasso with $n$ positions and loop entry $h$, let
+$P_\rho=\{0,\ldots,n-1\}$ and define $s(i)=i+1$ for $i<n-1$ and
+$s(n-1)=h$. Write $D_i=\{s^k(i): k\geq 0\}$, including $i$.
+Let $L_a,R_a\subseteq P_\rho$ be the two port valuations of a selected
+$U$ anchor $a$, \emph{after} applying the edge words to their targets.
+The order of visits starting at $i$ is $s^0(i),s^1(i),\ldots$.
+Define the witness set
+\begin{equation}
+ W_a=\{i\in P_\rho:\ \exists k<|D_i|,\quad
+ s^k(i)\in R_a\ \land\ \forall j<k,\ s^j(i)\in L_a\}.
+ \label{eq:until-witness}
+\end{equation}
+Here $j,k$ range over nonnegative integers. A witness at distance zero
+imposes no condition on the left operand. Set
+$E_a=\{i\in P_\rho:D_i\cap R_a\ne\varnothing\}$ and let
+$s^{-1}(V)=\{i:s(i)\in V\}$ denote preimage. The macro model constrains
+the anchor valuation $V_a$ by
+\begin{equation}
+ V_a=R_a\ \cup\ \bigl(L_a\cap s^{-1}(V_a)\cap E_a\bigr).
+ \label{eq:until-guard}
+\end{equation}
+The relations for $s$ and its reflexive transitive closure are local to
+the trace shape $(n,h)$. The Alloy joins of these relations with $V_a$
+and $R_a$ compute $s^{-1}(V_a)$ and $E_a$, respectively. The construction
+uses the existing anchor and port valuations. It requires no additional
+syntax nodes or unrolling budget.
+
+\begin{paperlemma}[Unique strong-Until valuation]
+\label{lem:until}
+For any two port valuations, Eq.~\eqref{eq:until-guard} has exactly one
+solution. It is $W_a$, the standard infinite-trace strong-Until valuation
+and the least fixed point of $T(V)=R_a\cup(L_a\cap s^{-1}(V))$.
+\end{paperlemma}
+\begin{proof}
+The first $|D_i|$ visits from $i$ are distinct. Every later visit repeats
+one of these positions with the same infinite suffix. A first right
+witness must therefore occur during those visits, and a left failure
+before it rules out every later witness. This proves Eq.~\eqref{eq:until-witness}
+for the infinite trace. Iterating $T$ from the empty set yields after $m$
+steps exactly the positions with witness distance less than $m$, by
+induction on $m$. The sequence stabilizes by $n$ steps at $W_a$. Since
+$W_a\subseteq E_a$, this solution also satisfies Eq.~\eqref{eq:until-guard}.
+
+For uniqueness, every position outside $E_a$ is forced false and each
+position in $R_a$ is forced true. At each remaining position let $d>0$
+be the distance to the first right witness. Its successor has distance
+$d-1$. The equation fixes membership by the left operand and the already
+determined successor value. Induction on $d$ leaves no freedom. In
+particular, a loop with the left operand always true and the right
+operand always false has the unique value false at every position.
+The unguarded equation $V=T(V)$ would also allow the entire loop to be true.
+\end{proof}
+
+\begin{papertheorem}[Extension of the unary quotient to ordered Until]
+\label{thm:until-extension}
+Fix an acyclic skeleton with ordered ports and fixed protected identities.
+Suppose each edge replacement preserves the two constraint states, the
+empty-word flag, and the action of the word on every position of every
+relevant trace for every target valuation. Then each anchor retains its
+valuation and constraint state, including in DAGs with arbitrarily nested
+or shared $U$ nodes. Under closure of the candidate domain under these
+replacements, complete skeleton and fiber coverage, and hard constraints
+determined by these states and skeleton observations, shortest such
+representatives preserve bounded feasibility and optimal values for
+minimum size and for direct-pair retention followed by minimum size.
+\end{papertheorem}
+\begin{proof}
+Process the syntax DAG in child-before-parent order. At a $U$ anchor,
+the induction hypothesis and edge actions give the same ordered pair
+$(L_a,R_a)$ on both sides, at \emph{every} position. Lemma~\ref{lem:until}
+therefore fixes the same valuation on both sides. The state transition
+$\delta_U(q_L,q_R)$ receives the same two output states in the same order.
+The other operators act compositionally on their child valuations and
+states. A shared subformula is evaluated once and the argument applies
+to every use. Temporal recursion along $s$ introduces no cycle in the
+syntax DAG.
+
+Every original feasible DAG thus supplies a satisfying macro assignment
+by contracting private unary paths and choosing shortest representatives.
+Conversely, expansion with fresh path interiors realizes the selected
+states and the unique valuations of every satisfying assignment.
+The two ports remain distinct even when their targets coincide. An old
+direct pair survives exactly when some corresponding port is empty and
+points at the named target. Counting the pair once preserves retention.
+Each $U$ contributes two ports and one binary node in both directions.
+Only the number of private unary nodes can decrease on contraction and
+replacement. Expansion realizes exactly the encoded cost. These two maps
+give both inequalities for the optimum, including lexicographic priority
+of retention over cost.
+\end{proof}
+
+For the full fiber key, equality of normalized unary actions holds on
+all infinite traces. The implementation can additionally group keys
+with the same input and output states and emptiness flag when their
+Boolean functions agree for all target vectors on every sampled lasso
+shape. In that case the theorem concerns the given sample. Agreement
+only at position zero would be insufficient. For example, with an
+always-true left operand, changing a future right value from false to
+true can change the initial value of $U$ even when the current right
+value stays false.

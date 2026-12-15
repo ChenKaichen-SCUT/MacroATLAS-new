@@ -2,6 +2,7 @@ package cmu.s3d.ltl.experiment
 
 import cmu.s3d.ltl.learning.AlloyMaxBase
 import cmu.s3d.ltl.samples2ltl.*
+import cmu.s3d.ltl.macro.constraint.BinaryOperator
 import cmu.s3d.ltl.macro.dag.*
 import cmu.s3d.ltl.macro.search.*
 import edu.mit.csail.sdg.translator.A4Options
@@ -123,6 +124,7 @@ object ExperimentMain {
                 val reporter=BackendMetrics()
                 data["solverMode"]=if(mode=="atlas-b") "ATLAS_B" else "MACRO"
                 data["nodeBudget"]=plan.nodeBudget;data["binaryBudget"]=plan.binaryBudget
+                data["untilAllowed"]=BinaryOperator.UNTIL in plan.allowedBinaryOperators
                 data["protectedCount"]=plan.protectedIdentities.size;data["anchorSlotBudget"]=plan.anchorSlotBudget
                 data["objectiveKind"]=if(plan.objective is MacroObjective.Repair) "REPAIR" else "MIN_EXPANDED_SIZE"
                 write("metadata.json",data);write("analysis.json",data)
@@ -180,6 +182,7 @@ object ExperimentMain {
         return mapOf("learnedDagNodes" to dag.size(),
             "learnedUnaryNodes" to dag.nodes.values.count { it is UnaryNode },
             "learnedBinaryNodes" to dag.nodes.values.count { it is BinaryNode },
+            "learnedUntilNodes" to dag.nodes.values.count { it is BinaryNode && it.operator == BinaryOperator.UNTIL },
             "learnedUnaryDepth" to (chain.values.maxOrNull() ?: 0),
             "learnedHasSharing" to dag.nodes.keys.any { dag.indegree(it)>1 })
     }

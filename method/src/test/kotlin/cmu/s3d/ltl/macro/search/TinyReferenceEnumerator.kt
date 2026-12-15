@@ -4,7 +4,7 @@ import cmu.s3d.ltl.LassoTrace
 import cmu.s3d.ltl.macro.analysis.DagConstraintEvaluator
 import cmu.s3d.ltl.macro.dag.*
 import cmu.s3d.ltl.macro.kernel.PortKind
-import cmu.s3d.ltl.macro.kernel.UFreeLassoOracle
+import cmu.s3d.ltl.macro.kernel.WitnessLassoOracle
 
 /** Test-only exhaustive ordered DAGs, including sharing and repeated children.
  * Every rooted DAG has a topological numbering with its root last. No macro/fiber code is used.
@@ -48,12 +48,16 @@ internal object TinyReferenceEnumerator {
                 dag.nodes.values.count { it is LiteralNode }) continue
             if (repair == null && best != null && dag.size() > best.size) break
             if (!plan.automaton.isAccepting(DagConstraintEvaluator(plan.automaton).evaluate(dag).rootState)) continue
-            if (positives.any { !UFreeLassoOracle.evaluate(dag,it)[0] } || negatives.any { UFreeLassoOracle.evaluate(dag,it)[0] }) continue
+            if (positives.any { !WitnessLassoOracle.evaluate(dag,it)[0] } || negatives.any { WitnessLassoOracle.evaluate(dag,it)[0] }) continue
             val protected = plan.protectedIdentities
             val map = linkedMapOf<NodeId,NodeId>()
             fun assign(i: Int) {
                 if (i < protected.size) {
                     val spec = protected[i]
+                    val literal = spec.label as? MacroLabel.Literal
+                    val reachedLiteral = plan.uniqueLiteralIdentities && literal != null &&
+                        dag.nodes.values.any { it is LiteralNode && it.proposition == literal.proposition }
+                    if (spec.id !in plan.requiredProtectedIdentities && !reachedLiteral) assign(i+1)
                     for (n in dag.nodes.values) {
                         val matches = when (val l = spec.label) {
                             is MacroLabel.Literal -> n is LiteralNode && n.proposition == l.proposition
@@ -88,7 +92,9 @@ internal object TinyReferenceEnumerator {
                     }
                     if (!valid) return
                 }
-                val kept = repair?.oldEdges?.count { map.getValue(it.target) in dag.children(map.getValue(it.source)) } ?: 0
+                val kept = repair?.oldEdges?.count {
+                    it.source in map && it.target in map && map.getValue(it.target) in dag.children(map.getValue(it.source))
+                } ?: 0
                 val candidate = Optimum(kept,dag.size())
                 if (best == null || candidate.kept > best!!.kept || (candidate.kept == best!!.kept && candidate.size < best!!.size)) best = candidate
             }

@@ -4,7 +4,7 @@ import cmu.s3d.ltl.*
 import cmu.s3d.ltl.macro.constraint.*
 import cmu.s3d.ltl.macro.dag.*
 import cmu.s3d.ltl.macro.fiber.FiberTable
-import cmu.s3d.ltl.macro.kernel.UFreeLassoOracle
+import cmu.s3d.ltl.macro.kernel.WitnessLassoOracle
 import cmu.s3d.ltl.macro.unary.*
 import cmu.s3d.ltl.samples2ltl.Task
 import cmu.s3d.ltl.samples2ltl.TaskParser
@@ -50,7 +50,7 @@ class MacroDomainsTest {
                 val nodes = arrayListOf<FormulaNode>(LiteralNode(NodeId("p"),"p"))
                 var child = NodeId("p")
                 for((i,op) in e.word.operators.asReversed().withIndex()) { val id = NodeId("u$i"); nodes.add(UnaryNode(id,op,child)); child=id }
-                val expected = UFreeLassoOracle.evaluate(FormulaDag(child,nodes),trace)
+                val expected = WitnessLassoOracle.evaluate(FormulaDag(child,nodes),trace)
                 assertContentEquals(expected,positions.evaluate(e.key.semanticType,BooleanArray(length) { states[it].values.getValue("p") }))
                 comparisons++
             }
@@ -99,7 +99,9 @@ class MacroDomainsTest {
         val repair = "one sig F0 extends F {} fact { root = F0 } fact { F0.l = x0 } fact { maxsome[2] subDAG[root] & (F0->x0) }"
         assertIs<MacroTaskAnalysis.Supported>(RecognizedConstraintAnalyzer.analyze(task(repair),0))
         fun reason(t: Task,b: Int?,minimum: Boolean=true) = (RecognizedConstraintAnalyzer.analyze(t,b,minimumSize=minimum) as MacroTaskAnalysis.Unsupported).reasons
-        assertEquals(listOf(MacroUnsupportedReason.BINARY_TEMPORAL_UNTIL_REQUIRED),reason(task(excluded=emptyList()),1))
+        val full = assertIs<MacroTaskAnalysis.Supported>(RecognizedConstraintAnalyzer.analyze(task(excluded=emptyList()),1))
+        assertEquals(BinaryOperator.values().toList(), full.plan.allowedBinaryOperators)
+        assertIs<MacroTaskAnalysis.Unsupported>(RecognizedConstraintAnalyzer.analyze(task("fact { root in Until }"),1))
         assertEquals(listOf(MacroUnsupportedReason.BINARY_BUDGET_MISSING),reason(task(),null))
         assertEquals(listOf(MacroUnsupportedReason.UNSUPPORTED_OBJECTIVE),reason(task(),1,false))
         assertIs<MacroTaskAnalysis.Unsupported>(RecognizedConstraintAnalyzer.analyze(task("fact { root in G }",listOf("Until","G")),1))

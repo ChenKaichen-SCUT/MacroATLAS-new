@@ -7,7 +7,7 @@ import cmu.s3d.ltl.macro.unary.UnaryOperator
 
 enum class MacroSolverMode { OFF, AUTO, FORCE }
 enum class MacroUnsupportedReason {
-    BINARY_TEMPORAL_UNTIL_REQUIRED, UNKNOWN_CUSTOM_ALLOY_CONSTRAINT,
+    UNKNOWN_CUSTOM_ALLOY_CONSTRAINT,
     UNSUPPORTED_OBJECTIVE, PROTECTED_IDENTITY_NOT_RESOLVABLE, BINARY_BUDGET_MISSING,
     INVALID_BUDGET, INVALID_TRACE, UNSUPPORTED_BACKEND
 }
@@ -39,7 +39,7 @@ class MacroConstraintPlan<Q : Any>(
     val automaton: ConstraintAutomaton<Q>, propositions: Collection<String>,
     val nodeBudget: Int, val binaryBudget: Int,
     allowedUnaryOperators: Collection<UnaryOperator> = UnaryOperator.LEXICAL_ORDER,
-    allowedBinaryOperators: Collection<BinaryOperator> = listOf(BinaryOperator.AND, BinaryOperator.OR, BinaryOperator.IMPLIES),
+    allowedBinaryOperators: Collection<BinaryOperator> = BinaryOperator.values().toList(),
     protectedIdentities: Collection<ProtectedIdentity> = emptyList(),
     identityConstraints: Collection<MacroIdentityConstraint> = emptyList(),
     val objective: MacroObjective = MacroObjective.MinExpandedSize,
@@ -53,13 +53,18 @@ class MacroConstraintPlan<Q : Any>(
     val protectedIdentities = immutableList(protectedIdentities.sortedBy { it.id })
     val requiredProtectedIdentities = immutableSet(requiredProtectedIdentities.sorted())
     val identityConstraints = immutableList(identityConstraints)
-    val anchorSlotBudget: Int = minOf(nodeBudget.toLong(), protectedIdentities.size + 3L * binaryBudget + 2).toInt()
+    // Optional identities have dedicated slots even when outside the reachable
+    // formula. Only active slots consume B. For wholly required names this is
+    // the original min(B, p + 3b + 2) bound.
+    val anchorSlotBudget: Int = minOf(
+        nodeBudget.toLong() + this.protectedIdentities.size - this.requiredProtectedIdentities.size,
+        this.protectedIdentities.size + 3L * binaryBudget + 2
+    ).toInt()
     val labels: List<MacroLabel> = immutableList(this.propositions.map { MacroLabel.Literal(it) } +
         this.allowedUnaryOperators.map { MacroLabel.Unary(it) } + this.allowedBinaryOperators.map { MacroLabel.Binary(it) })
     init {
         require(nodeBudget >= 1 && binaryBudget >= 0)
         require(this.propositions.isNotEmpty())
-        require(BinaryOperator.UNTIL !in this.allowedBinaryOperators)
         require(requiredRootUnary == null || requiredRootUnary in this.allowedUnaryOperators)
         require(requiredRootUnary == null || (this.protectedIdentities.isEmpty() && objective is MacroObjective.MinExpandedSize))
         require(this.protectedIdentities.map { it.id }.distinct().size == this.protectedIdentities.size)

@@ -82,9 +82,9 @@ class DagAnalysisTests {
         val g = b.unary(UnaryOperator.G, p, "G\$0")
         val dag = b.dag(b.binary(BinaryOperator.UNTIL, p, g))
         val result = MacroEligibilityAnalyzer(NnfAutomaton()).analyze(dag, listOf(NodeId("G")),
-            listOf(UnaryOperator.NOT), "fact { some G }")
+            listOf(UnaryOperator.NOT), "fact { some G }", allowedBinaryOperators = emptyList())
         assertTrue(result is MacroEligibility.Unsupported)
-        assertEquals(setOf(MacroEligibility.Code.UNTIL, MacroEligibility.Code.DISALLOWED_UNARY,
+        assertEquals(setOf(MacroEligibility.Code.DISALLOWED_BINARY, MacroEligibility.Code.DISALLOWED_UNARY,
             MacroEligibility.Code.UNKNOWN_PROTECTED_NODE, MacroEligibility.Code.UNHANDLED_ALLOY_CONSTRAINTS),
             result.reasons.map { it.code }.toSet())
         assertFailsWith<MacroIneligibleException> { AnchorExtractor.extract(result) }

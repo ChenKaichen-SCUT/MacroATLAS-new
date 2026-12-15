@@ -47,18 +47,23 @@ class MacroCliTest {
         File("target/phase3-smoke-results.txt").writeText(summary.toString())
     }
 
-    @Test fun autoFallbackAndForceRejectionPreserveOriginalDomain() {
+    @Test fun untilRunsNativelyAndAutoStillHandlesUnsupportedAndBoundedUnsat() {
         val u="method/src/test/resources/samples2ltl/example0000.trace"
         val auto=cli("--_run",u,"--macro","auto","--macro-max-binary","1")
-        assertEquals(0,auto.first); assertTrue(auto.second.contains("BINARY_TEMPORAL_UNTIL_REQUIRED"))
-        assertTrue(auto.second.contains("\"solverMode\":\"ORIGINAL\""))
+        assertEquals(0,auto.first,auto.second)
+        assertTrue(auto.second.contains("\"solverMode\":\"MACRO\""),auto.second)
         val force=cli("-f",u,"--macro","force","--macro-max-binary","1")
-        assertTrue(force.first!=0); assertFalse(force.second.contains("solverMode\":\"ORIGINAL"))
+        assertEquals(0,force.first,force.second)
+        assertTrue(force.second.contains("\"solverMode\":\"MACRO\""),force.second)
+        assertFalse(force.second.contains("solverMode\":\"ORIGINAL"))
         val unknown=File("target/unknown.trace")
         unknown.writeText(File("method/src/test/resources/macro/literal.trace").readText()
             .replace("1::0","1;1::0").replace("0::0","0;0::0")+"---\nfact { some DAGNode }\n")
         val fallback=cli("--_run",unknown.path,"--macro","auto","--macro-max-binary","1")
         assertEquals(0,fallback.first,fallback.second); assertTrue(fallback.second.contains("UNKNOWN_CUSTOM_ALLOY_CONSTRAINT"))
+        val rejected=cli("-f",unknown.path,"--macro","force","--macro-max-binary","1")
+        assertTrue(rejected.first!=0)
+        assertFalse(rejected.second.contains("solverMode\":\"ORIGINAL"))
         val unsat=cli("--_run","method/src/test/resources/macro/next.trace","--macro","auto","--macro-max-binary","0","--macro-max-nodes","1")
         assertEquals(0,unsat.first,unsat.second)
         assertTrue(unsat.second.contains("\"fallbackReason\":\"BOUNDED_MACRO_UNSAT\""),unsat.second)
