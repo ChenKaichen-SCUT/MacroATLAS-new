@@ -1,4 +1,31 @@
-# MacroATLAS with strong Until
+# MacroATLAS with strong Until and lexicographic repair
+
+## Complete bounded search
+
+Build with `sh scripts/build.sh` on x86-64 Linux. For the independent oracle
+use Python 3.10+ with `z3-solver==4.14.1.0`. To run a complete search and a
+fixed-budget comparison in separate fresh directories, use
+
+```sh
+RUN="$(mktemp -d)"
+python3 scripts/solve_extensions.py --request examples/extensions/A04.json --output "$RUN/b-only"
+python3 scripts/solve_extensions.py --request examples/extensions/C15.json --engine macro --output "$RUN/repair"
+python3 scripts/solve_extensions.py --request examples/extensions/C15.json --engine macro --b 1 --output "$RUN/fixed"
+```
+
+Each `result.json` reports the domain, exact status, ordered objective vector,
+certificate, rounds and a topologically numbered witness when feasible.
+The default is native macro search. It starts at zero binary nodes and
+proves a full-domain result. Specifying `--b` selects a fixed subproblem.
+Use `--search full` for a single complete solve. The interface supports
+`macro`, `atlas-b`, `tiny` and `smt`. It never invokes the original ATLAS.
+The v1 fragment admits typed structure, count comparisons, optional names,
+pair or port retention and count minimization or maximization. Minimum DAG
+size is always the last priority.
+
+[Input language and examples](docs/extensions.md) · [Proof](theory/extensions.pdf) · [Validation](VALIDATION-EXTENSIONS.md) · [Reproduction](REPRODUCING.md)
+
+## Strong Until and restored alphabets
 
 MacroATLAS learns size-optimal, structurally constrained LTL syntax DAGs from
 positive and negative lasso traces. This version handles strong Until (`U`) as

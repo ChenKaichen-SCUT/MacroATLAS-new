@@ -37,28 +37,28 @@ class FiberCatalog<Q : Any>(registry: ConstraintStateRegistry<Q>, positions: Lis
     val unquotientedSize: Int
     init {
         val plan = registry.plan
-        val table = FiberTable(plan.automaton, registry.states, plan.nodeBudget, plan.allowedUnaryOperators)
+        val table = FiberTable(plan.automaton, registry.states, plan.nodeBudget, plan.allowedUnaryOperators, plan.observation)
         val ordered = table.entries.entries.sortedWith(compareBy(
             { registry.stateId(it.key.qIn) }, { it.key.semanticType.xCount },
             { it.key.semanticType.tail.ordinal }, { it.key.semanticType.negated },
-            { it.key.nonEmpty }, { registry.stateId(it.key.qOut) }
+            { it.key.nonEmpty }, { registry.stateId(it.key.qOut) }, { it.key.observedCounts.joinToString(",") }
         ))
         unquotientedSize = ordered.size
         // On a fixed sample, different normalized unary words can induce exactly the
         // same Boolean function on every lasso while reaching the same constraint
         // state.  Longer representatives in such a class are strictly dominated by
-        // the shortest one for both supported objectives.  Keep nonempty identity
+        // the shortest one when all higher priorities and their observations agree.  Keep nonempty identity
         // separate because identity/sharing constraints observe that distinction.
         val shapes = positions.distinctBy { it.successor to it.loopStart }
         val selected = if (shapes.isEmpty()) ordered else ordered.groupBy { e ->
-            listOf(registry.stateId(e.key.qIn), registry.stateId(e.key.qOut), e.key.nonEmpty) +
+            listOf(registry.stateId(e.key.qIn), registry.stateId(e.key.qOut), e.key.nonEmpty, e.key.observedCounts) +
                 shapes.map { it.semanticFunctionKey(e.key.semanticType) }
         }.values.map { group ->
             group.minWith(compareBy<Map.Entry<FiberKey<Q>, FiberRepresentative>>({ it.value.length }, { it.value.word }))
         }.sortedWith(compareBy(
             { registry.stateId(it.key.qIn) }, { it.key.semanticType.xCount },
             { it.key.semanticType.tail.ordinal }, { it.key.semanticType.negated },
-            { it.key.nonEmpty }, { registry.stateId(it.key.qOut) }
+            { it.key.nonEmpty }, { registry.stateId(it.key.qOut) }, { it.key.observedCounts.joinToString(",") }
         ))
         entries = immutableList(selected.mapIndexed { i, e ->
             CatalogEntry(i, e.key, registry.stateId(e.key.qIn), registry.stateId(e.key.qOut), e.value.word)
@@ -123,7 +123,8 @@ class LassoPositions(val trace: LassoTrace, maxShift: Int) {
     }
 }
 
-class MacroCompilationContext<Q : Any>(val plan: MacroConstraintPlan<Q>, positives: List<LassoTrace>, negatives: List<LassoTrace>) {
+class MacroCompilationContext<Q : Any>(val plan: MacroConstraintPlan<Q>, positives: List<LassoTrace>, negatives: List<LassoTrace>,
+                                         val sampleQuotient: Boolean = true) {
     val originalPositives = immutableList(positives)
     val originalNegatives = immutableList(negatives)
     /** Exact ultimately-periodic-word canonicalization; samples with the same infinite
@@ -152,7 +153,7 @@ class MacroCompilationContext<Q : Any>(val plan: MacroConstraintPlan<Q>, positiv
     val registryNanoseconds = System.nanoTime() - registryStart
     val positions = (this.positives + this.negatives).map { LassoPositions(it, plan.nodeBudget) }
     private val fiberStart = System.nanoTime()
-    val catalog = FiberCatalog(registry, positions)
+    val catalog = FiberCatalog(registry, if (sampleQuotient) positions else emptyList())
     val fiberNanoseconds = System.nanoTime() - fiberStart
     // Match Original ATLAS input semantics: omitted declared values are false and
     // undeclared columns do not participate in the learned formula.

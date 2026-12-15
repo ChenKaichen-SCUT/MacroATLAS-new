@@ -12,7 +12,8 @@ class MacroDag<Q : Any>(
     val originalNodeCount: Int,
     val constraintRootState: Q,
     allowedUnaryOperators: Collection<UnaryOperator>,
-    internal val automaton: ConstraintAutomaton<Q>
+    internal val automaton: ConstraintAutomaton<Q>,
+    val observation: cmu.s3d.ltl.macro.fiber.CountObservation = cmu.s3d.ltl.macro.fiber.CountObservation()
 ) {
     /** The external virtual root, never reconstructed as an LTL node. */
     val virtualRoot = VirtualRoot

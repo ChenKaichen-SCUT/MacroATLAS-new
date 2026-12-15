@@ -1,0 +1,1397 @@
+{
+  "status": "PASS",
+  "gates": {
+    "G1": {
+      "status": "PASS",
+      "total": 43,
+      "passed": 43,
+      "failed": 0,
+      "skipped": 0,
+      "unknown": 0,
+      "timeout": 0,
+      "mismatches": 0,
+      "missing": 0,
+      "counts": {
+        "kitACalls": 42,
+        "additionalDefaultA04": 1,
+        "alsoChecked": [
+          "C15",
+          "project/boundaries"
+        ]
+      },
+      "steps": [
+        "omitted",
+        "project",
+        "run",
+        "verify",
+        "proofs"
+      ],
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "versionRef": "versions",
+      "logs": [
+        "../extension-evidence/joint-01/omitted.log",
+        "../extension-evidence/joint-01/project.log",
+        "../extension-evidence/joint-01/run.log",
+        "../extension-evidence/joint-01/verify.log",
+        "../extension-evidence/joint-01/proofs.log"
+      ],
+      "code": [
+        "method/src/main/kotlin/cmu/s3d/ltl/app/CLI.kt",
+        "method/src/main/kotlin/cmu/s3d/ltl/experiment/ExperimentMain.kt",
+        "method/src/main/kotlin/cmu/s3d/ltl/extensions/Search.kt",
+        "method/src/main/kotlin/cmu/s3d/ltl/extensions/LegacyBridge.kt"
+      ]
+    },
+    "G2": {
+      "status": "PASS",
+      "total": 93,
+      "passed": 93,
+      "failed": 0,
+      "skipped": 0,
+      "unknown": 0,
+      "timeout": 0,
+      "mismatches": 0,
+      "missing": 0,
+      "counts": {
+        "kitBCalls": 93,
+        "validInputs": 15,
+        "additionalTemplateTasks": 11
+      },
+      "steps": [
+        "build",
+        "project",
+        "run",
+        "verify",
+        "proofs"
+      ],
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "versionRef": "versions",
+      "logs": [
+        "../extension-evidence/joint-01/build.log",
+        "../extension-evidence/joint-01/project.log",
+        "../extension-evidence/joint-01/run.log",
+        "../extension-evidence/joint-01/verify.log",
+        "../extension-evidence/joint-01/proofs.log"
+      ],
+      "code": [
+        "method/src/main/kotlin/cmu/s3d/ltl/extensions/ProblemCompiler.kt",
+        "method/src/main/kotlin/cmu/s3d/ltl/extensions/Problem.kt",
+        "method/src/main/kotlin/cmu/s3d/ltl/macro/fiber",
+        "method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroCompilationContext.kt",
+        "method/src/main/kotlin/cmu/s3d/ltl/macro/kernel",
+        "method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroDecisions.kt"
+      ]
+    },
+    "G3": {
+      "status": "PASS",
+      "total": 94,
+      "passed": 94,
+      "failed": 0,
+      "skipped": 0,
+      "unknown": 0,
+      "timeout": 0,
+      "mismatches": 0,
+      "missing": 0,
+      "counts": {
+        "kitCCalls": 94,
+        "validInputs": 15
+      },
+      "steps": [
+        "project",
+        "run",
+        "verify",
+        "proofs"
+      ],
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "versionRef": "versions",
+      "logs": [
+        "../extension-evidence/joint-01/project.log",
+        "../extension-evidence/joint-01/run.log",
+        "../extension-evidence/joint-01/verify.log",
+        "../extension-evidence/joint-01/proofs.log"
+      ],
+      "code": [
+        "method/src/main/kotlin/cmu/s3d/ltl/extensions/AlloyDecisions.kt",
+        "method/src/main/kotlin/cmu/s3d/ltl/extensions/Expanded.kt",
+        "method/src/main/kotlin/cmu/s3d/ltl/extensions/Search.kt",
+        "baselines/oracle/extension_encoding.py",
+        "baselines/oracle/extensions.py"
+      ]
+    },
+    "G4": {
+      "status": "PASS",
+      "total": 207,
+      "passed": 207,
+      "failed": 0,
+      "skipped": 0,
+      "unknown": 0,
+      "timeout": 0,
+      "mismatches": 0,
+      "missing": 0,
+      "counts": {
+        "jvm": 129,
+        "python": 19,
+        "legacyUntilTasks": 12,
+        "seededTasks": 36,
+        "legacyCompositeTasks": 11,
+        "comparisonScope": "Check entries. The same semantic task may occur in more than one suite."
+      },
+      "steps": [
+        "build",
+        "python",
+        "until",
+        "project",
+        "proofs"
+      ],
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "versionRef": "versions",
+      "logs": [
+        "../extension-evidence/joint-01/build.log",
+        "../extension-evidence/joint-01/python.log",
+        "../extension-evidence/joint-01/until.log",
+        "../extension-evidence/joint-01/project.log",
+        "../extension-evidence/joint-01/proofs.log"
+      ],
+      "code": [
+        "method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroDecisions.kt",
+        "baselines/atlas_b/src/main/kotlin/cmu/s3d/ltl/experiment/MatchedDecisions.kt",
+        "method/src/main/kotlin/cmu/s3d/ltl/extensions/OrderedEnumeration.kt",
+        "baselines/oracle/extensions.py",
+        "scripts/check_extensions.py"
+      ]
+    },
+    "G5": {
+      "status": "PASS",
+      "total": 62,
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0,
+      "unknown": 0,
+      "timeout": 0,
+      "mismatches": 0,
+      "missing": 0,
+      "counts": {
+        "kitDCalls": 12,
+        "additionalRejectionCalls": 24,
+        "entryAndBoundaryCalls": 12,
+        "jvmContracts": 8,
+        "pythonContracts": 6,
+        "expectedTimeoutCalls": 2,
+        "manifestEntriesPerSuite": 623,
+        "note": "Injected non-decisions asserted by tests are not unexpected solver failures."
+      },
+      "steps": [
+        "build",
+        "python",
+        "project",
+        "run",
+        "verify"
+      ],
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "versionRef": "versions",
+      "logs": [
+        "../extension-evidence/joint-01/build.log",
+        "../extension-evidence/joint-01/python.log",
+        "../extension-evidence/joint-01/project.log",
+        "../extension-evidence/joint-01/run.log",
+        "../extension-evidence/joint-01/verify.log"
+      ],
+      "code": [
+        "method/src/test/kotlin/cmu/s3d/ltl/macro/search/ExtensionContractsTest.kt",
+        "baselines/oracle/test_extensions.py",
+        "baselines/oracle/extension_verify.py",
+        "scripts/check_extensions.py"
+      ]
+    },
+    "G6": {
+      "status": "PASS",
+      "total": 241,
+      "passed": 241,
+      "failed": 0,
+      "skipped": 0,
+      "unknown": 0,
+      "timeout": 0,
+      "mismatches": 0,
+      "missing": 0,
+      "counts": {
+        "statuses": {
+          "OPTIMAL": 195,
+          "UNSAT": 34,
+          "UNSUPPORTED": 2,
+          "INVALID_INPUT": 10
+        },
+        "byEngine": {
+          "atlas-b": 36,
+          "macro": 127,
+          "smt": 42,
+          "tiny": 36
+        },
+        "groups": {
+          "A": 42,
+          "B": 93,
+          "C": 94,
+          "D": 12
+        },
+        "byMode": {
+          "full": 150,
+          "adaptive": 78,
+          "fixed": 13
+        },
+        "run": 241,
+        "verifySameRecords": 241,
+        "referenceChecksSeparate": 113,
+        "referenceCases": 36,
+        "hiddenFallback": 0
+      },
+      "steps": [
+        "reference",
+        "plan",
+        "run",
+        "verify",
+        "proofs"
+      ],
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "versionRef": "versions",
+      "logs": [
+        "../extension-evidence/joint-01/reference.log",
+        "../extension-evidence/joint-01/plan.log",
+        "../extension-evidence/joint-01/run.log",
+        "../extension-evidence/joint-01/verify.log",
+        "../extension-evidence/joint-01/proofs.log"
+      ],
+      "code": [
+        "scripts/solve_extensions.py",
+        "scripts/validate_extensions.py"
+      ]
+    },
+    "G7": {
+      "status": "PASS",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "unknown": 0,
+      "timeout": 0,
+      "mismatches": 0,
+      "missing": 0,
+      "counts": {
+        "unit": "artifact checks",
+        "categories": [
+          "build",
+          "help",
+          "supplement",
+          "draft",
+          "examples and docs",
+          "unchanged kit and frozen paths",
+          "unchanged solver, tests and theory"
+        ],
+        "supplementPages": 7,
+        "draftPages": 23
+      },
+      "steps": [
+        "versions",
+        "status",
+        "whitespace",
+        "kit-before",
+        "frozen-before",
+        "untracked-before",
+        "build",
+        "help",
+        "manuscript",
+        "kit-after",
+        "frozen-after",
+        "untracked-after"
+      ],
+      "exitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "versionRef": "versions",
+      "logs": [
+        "../extension-evidence/joint-01/versions.log",
+        "../extension-evidence/joint-01/status.log",
+        "../extension-evidence/joint-01/whitespace.log",
+        "../extension-evidence/joint-01/kit-before.log",
+        "../extension-evidence/joint-01/frozen-before.log",
+        "../extension-evidence/joint-01/untracked-before.log",
+        "../extension-evidence/joint-01/build.log",
+        "../extension-evidence/joint-01/help.log",
+        "../extension-evidence/joint-01/manuscript.log",
+        "../extension-evidence/joint-01/kit-after.log",
+        "../extension-evidence/joint-01/frozen-after.log",
+        "../extension-evidence/joint-01/untracked-after.log"
+      ],
+      "code": [
+        "README.md",
+        "REPRODUCING.md",
+        "docs",
+        "theory",
+        "examples/extensions",
+        "VALIDATION-EXTENSIONS.md"
+      ]
+    }
+  },
+  "baseHead": "31dbf65ebd05297874daab4df5cd779067d04fd8",
+  "committed": false,
+  "published": false,
+  "build": {
+    "dirty": true,
+    "statusAtBuild": "../extension-evidence/joint-01/status.log",
+    "statusLinesAtBuild": 65,
+    "sourceHash": "a7f24b387cc3915534dfaeac47f4971fc23150667137d0f91f49bd4f6a2993ce",
+    "files": 173,
+    "sourceBefore": "../extension-evidence/joint-01/source-before.json",
+    "sourceAfter": "../extension-evidence/joint-01/source-after.json",
+    "sameSources": true,
+    "environment": {
+      "BUILD_THEORY": "1",
+      "PDFLATEX": "pdflatex.exe",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "versions": {
+    "os": "Ubuntu 26.04 LTS under WSL2 x86_64",
+    "jdk": "21.0.13.1",
+    "maven": "3.9.9",
+    "kotlin": "1.7.0",
+    "python": "3.14.4",
+    "z3": "4.14.1",
+    "alloyMax": "1.0.3",
+    "alloyDecisions": "SAT4J",
+    "tex": "TeX Live 2026",
+    "openWboSha256": "857c3ef8b626b439ac6f07d497f028de3f29683f9e7777f19afd90bcca461eb1",
+    "log": "../extension-evidence/joint-01/versions.log"
+  },
+  "kit": {
+    "sha256": "61e95b8a8e90c4f4c4f8406caaab1c14beaf0aeb2144022b7da64dbc5a8454a5",
+    "files": 90,
+    "beforeAfter": true,
+    "unchangedExpected": true,
+    "referenceMatches": true
+  },
+  "commands": {
+    "build": {
+      "exit": 0,
+      "command": [
+        "sh",
+        "scripts/build.sh"
+      ],
+      "log": "../extension-evidence/joint-01/build.log"
+    },
+    "frozen-after": {
+      "exit": 0,
+      "command": [
+        "git",
+        "-c",
+        "core.filemode=false",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--",
+        "datasets",
+        "baselines/atlas",
+        "results"
+      ],
+      "log": "../extension-evidence/joint-01/frozen-after.log"
+    },
+    "frozen-before": {
+      "exit": 0,
+      "command": [
+        "git",
+        "-c",
+        "core.filemode=false",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--",
+        "datasets",
+        "baselines/atlas",
+        "results"
+      ],
+      "log": "../extension-evidence/joint-01/frozen-before.log"
+    },
+    "head": {
+      "exit": 0,
+      "command": [
+        "git",
+        "-c",
+        "core.filemode=false",
+        "rev-parse",
+        "HEAD"
+      ],
+      "log": "../extension-evidence/joint-01/head.log"
+    },
+    "help": {
+      "exit": 0,
+      "command": [
+        "python3",
+        "scripts/solve_extensions.py",
+        "--help"
+      ],
+      "log": "../extension-evidence/joint-01/help.log"
+    },
+    "kit-after": {
+      "exit": 0,
+      "command": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "log": "../extension-evidence/joint-01/kit-after.log"
+    },
+    "kit-before": {
+      "exit": 0,
+      "command": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "log": "../extension-evidence/joint-01/kit-before.log"
+    },
+    "manuscript": {
+      "exit": 0,
+      "command": [
+        "latexmk.exe",
+        "-g",
+        "-xelatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "main.tex"
+      ],
+      "log": "../extension-evidence/joint-01/manuscript.log"
+    },
+    "omitted": {
+      "exit": 0,
+      "command": [
+        "python3",
+        "scripts/solve_extensions.py",
+        "--request",
+        "/mnt/e/MacroATLAS/extension-evidence/kit/cases/A04.json",
+        "--engine",
+        "macro",
+        "--output",
+        "/mnt/e/MacroATLAS/extension-evidence/joint-01/omitted"
+      ],
+      "log": "../extension-evidence/joint-01/omitted.log"
+    },
+    "plan": {
+      "exit": 0,
+      "command": [
+        "python3",
+        "-B",
+        "/mnt/e/MacroATLAS/extension-evidence/kit/checks/accept.py",
+        "plan"
+      ],
+      "log": "../extension-evidence/joint-01/plan.log"
+    },
+    "project": {
+      "exit": 0,
+      "command": [
+        "python3",
+        "scripts/check_extensions.py",
+        "--seed",
+        "21267",
+        "--output",
+        "/mnt/e/MacroATLAS/extension-evidence/joint-01/project"
+      ],
+      "log": "../extension-evidence/joint-01/project.log"
+    },
+    "proofs": {
+      "exit": 0,
+      "command": [
+        "python3",
+        "-B",
+        "../extension-evidence/inspect_proofs.py",
+        "../extension-evidence/joint-01"
+      ],
+      "log": "../extension-evidence/joint-01/proofs.log"
+    },
+    "python": {
+      "exit": 0,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "baselines/oracle",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "log": "../extension-evidence/joint-01/python.log"
+    },
+    "reference": {
+      "exit": 0,
+      "command": [
+        "python3",
+        "-B",
+        "/mnt/e/MacroATLAS/extension-evidence/kit/checks/reference.py"
+      ],
+      "log": "../extension-evidence/joint-01/reference.log"
+    },
+    "run": {
+      "exit": 0,
+      "command": [
+        "python3",
+        "-B",
+        "/mnt/e/MacroATLAS/extension-evidence/kit/checks/accept.py",
+        "run",
+        "--repo",
+        "/mnt/e/MacroATLAS/implementation",
+        "--out",
+        "/mnt/e/MacroATLAS/extension-evidence/joint-01/blackbox"
+      ],
+      "log": "../extension-evidence/joint-01/run.log"
+    },
+    "status": {
+      "exit": 0,
+      "command": [
+        "git",
+        "-c",
+        "core.filemode=false",
+        "status",
+        "--short",
+        "-uall"
+      ],
+      "log": "../extension-evidence/joint-01/status.log"
+    },
+    "until": {
+      "exit": 0,
+      "command": [
+        "python3",
+        "scripts/check_until.py"
+      ],
+      "log": "../extension-evidence/joint-01/until.log"
+    },
+    "untracked-after": {
+      "exit": 0,
+      "command": [
+        "git",
+        "-c",
+        "core.filemode=false",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "--",
+        "datasets",
+        "baselines/atlas",
+        "results"
+      ],
+      "log": "../extension-evidence/joint-01/untracked-after.log"
+    },
+    "untracked-before": {
+      "exit": 0,
+      "command": [
+        "git",
+        "-c",
+        "core.filemode=false",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "--",
+        "datasets",
+        "baselines/atlas",
+        "results"
+      ],
+      "log": "../extension-evidence/joint-01/untracked-before.log"
+    },
+    "verify": {
+      "exit": 0,
+      "command": [
+        "python3",
+        "-B",
+        "/mnt/e/MacroATLAS/extension-evidence/kit/checks/accept.py",
+        "verify",
+        "--out",
+        "/mnt/e/MacroATLAS/extension-evidence/joint-01/blackbox"
+      ],
+      "log": "../extension-evidence/joint-01/verify.log"
+    },
+    "versions": {
+      "exit": 0,
+      "command": [
+        "sh",
+        "-ec",
+        "\n        uname -srmo\n        cat /etc/os-release\n        java -version\n        mvn -version\n        python3 --version\n        python3 -c 'import z3;print(\"Z3\",z3.get_version_string())'\n        grep -A1 'kotlin-maven-plugin' pom.xml\n        sha256sum lib/AlloyMax-1.0.3.jar lib/open-wbo\n        \"${PDFLATEX:-pdflatex}\" --version\n    "
+      ],
+      "log": "../extension-evidence/joint-01/versions.log"
+    },
+    "whitespace": {
+      "exit": 0,
+      "command": [
+        "git",
+        "-c",
+        "core.filemode=false",
+        "diff",
+        "--check",
+        "HEAD"
+      ],
+      "log": "../extension-evidence/joint-01/whitespace.log"
+    }
+  },
+  "examples": {
+    "A01": {
+      "status": "OPTIMAL",
+      "B": 1,
+      "b": 0,
+      "objective": [
+        1
+      ],
+      "certificate": "EXHAUSTED",
+      "dag": [
+        {
+          "op": "x0",
+          "args": []
+        }
+      ],
+      "bindings": {},
+      "binaryUsed": 0,
+      "rounds": [
+        {
+          "b": 0,
+          "objective": [
+            1
+          ],
+          "status": "OPTIMAL"
+        }
+      ],
+      "path": "../extension-evidence/joint-01/blackbox/A01-macro-adaptive-B-on/result.json"
+    },
+    "A02": {
+      "status": "OPTIMAL",
+      "B": 5,
+      "b": 0,
+      "objective": [
+        2
+      ],
+      "certificate": "SIZE_BOUND",
+      "dag": [
+        {
+          "op": "x0",
+          "args": []
+        },
+        {
+          "op": "F",
+          "args": [
+            0
+          ]
+        }
+      ],
+      "bindings": {},
+      "binaryUsed": 0,
+      "rounds": [
+        {
+          "b": 0,
+          "objective": [
+            2
+          ],
+          "status": "OPTIMAL"
+        }
+      ],
+      "path": "../extension-evidence/joint-01/blackbox/A02-macro-adaptive-B-on/result.json"
+    },
+    "A03": {
+      "status": "OPTIMAL",
+      "B": 5,
+      "b": 1,
+      "objective": [
+        3
+      ],
+      "certificate": "SIZE_BOUND",
+      "dag": [
+        {
+          "op": "x0",
+          "args": []
+        },
+        {
+          "op": "x1",
+          "args": []
+        },
+        {
+          "op": "Until",
+          "args": [
+            0,
+            1
+          ]
+        }
+      ],
+      "bindings": {
+        "Until0": 2
+      },
+      "binaryUsed": 1,
+      "rounds": [
+        {
+          "b": 0,
+          "objective": null,
+          "status": "UNSAT"
+        },
+        {
+          "b": 1,
+          "objective": [
+            3
+          ],
+          "status": "OPTIMAL"
+        }
+      ],
+      "path": "../extension-evidence/joint-01/blackbox/A03-macro-adaptive-B-on/result.json"
+    },
+    "A04": {
+      "status": "OPTIMAL",
+      "B": 4,
+      "b": 3,
+      "objective": [
+        4
+      ],
+      "certificate": "EXHAUSTED",
+      "dag": [
+        {
+          "op": "x0",
+          "args": []
+        },
+        {
+          "op": "Until",
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "op": "Until",
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "op": "Until",
+          "args": [
+            1,
+            2
+          ]
+        }
+      ],
+      "bindings": {},
+      "binaryUsed": 3,
+      "rounds": [
+        {
+          "b": 0,
+          "objective": null,
+          "status": "UNSAT"
+        },
+        {
+          "b": 1,
+          "objective": null,
+          "status": "UNSAT"
+        },
+        {
+          "b": 2,
+          "objective": null,
+          "status": "UNSAT"
+        },
+        {
+          "b": 3,
+          "objective": [
+            4
+          ],
+          "status": "OPTIMAL"
+        }
+      ],
+      "path": "../extension-evidence/joint-01/blackbox/A04-macro-adaptive-B-on/result.json"
+    },
+    "A05": {
+      "status": "UNSAT",
+      "B": 4,
+      "b": 3,
+      "objective": null,
+      "certificate": "EXHAUSTED",
+      "dag": null,
+      "bindings": {},
+      "binaryUsed": null,
+      "rounds": [
+        {
+          "b": 0,
+          "objective": null,
+          "status": "UNSAT"
+        },
+        {
+          "b": 1,
+          "objective": null,
+          "status": "UNSAT"
+        },
+        {
+          "b": 2,
+          "objective": null,
+          "status": "UNSAT"
+        },
+        {
+          "b": 3,
+          "objective": null,
+          "status": "UNSAT"
+        }
+      ],
+      "path": "../extension-evidence/joint-01/blackbox/A05-macro-adaptive-B-on/result.json"
+    },
+    "A06": {
+      "status": "OPTIMAL",
+      "B": 4,
+      "b": 2,
+      "objective": [
+        4,
+        3
+      ],
+      "certificate": "PREFIX_BOUND",
+      "dag": [
+        {
+          "op": "x0",
+          "args": []
+        },
+        {
+          "op": "And",
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "op": "And",
+          "args": [
+            1,
+            0
+          ]
+        }
+      ],
+      "bindings": {
+        "And0": 2,
+        "And1": 1
+      },
+      "binaryUsed": 2,
+      "rounds": [
+        {
+          "b": 0,
+          "objective": null,
+          "status": "UNSAT"
+        },
+        {
+          "b": 1,
+          "objective": [
+            1,
+            2
+          ],
+          "status": "OPTIMAL"
+        },
+        {
+          "b": 2,
+          "objective": [
+            4,
+            3
+          ],
+          "status": "OPTIMAL"
+        }
+      ],
+      "path": "../extension-evidence/joint-01/blackbox/A06-macro-adaptive-B-on/result.json"
+    },
+    "B02": {
+      "status": "OPTIMAL",
+      "B": 5,
+      "b": 3,
+      "objective": [
+        5
+      ],
+      "certificate": "SIZE_BOUND",
+      "dag": [
+        {
+          "op": "x0",
+          "args": []
+        },
+        {
+          "op": "x1",
+          "args": []
+        },
+        {
+          "op": "F",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "F",
+          "args": [
+            2
+          ]
+        },
+        {
+          "op": "Until",
+          "args": [
+            0,
+            3
+          ]
+        }
+      ],
+      "bindings": {
+        "Until0": 4
+      },
+      "binaryUsed": 1,
+      "rounds": [
+        {
+          "b": 0,
+          "objective": null,
+          "status": "UNSAT"
+        },
+        {
+          "b": 1,
+          "objective": [
+            5
+          ],
+          "status": "OPTIMAL"
+        },
+        {
+          "b": 2,
+          "objective": [
+            5
+          ],
+          "status": "OPTIMAL"
+        },
+        {
+          "b": 3,
+          "objective": [
+            5
+          ],
+          "status": "OPTIMAL"
+        }
+      ],
+      "path": "../extension-evidence/joint-01/blackbox/B02-macro-adaptive-B-on/result.json"
+    },
+    "C02": {
+      "status": "OPTIMAL",
+      "B": 3,
+      "b": 2,
+      "objective": [
+        0,
+        3
+      ],
+      "certificate": "EXHAUSTED",
+      "dag": [
+        {
+          "op": "x1",
+          "args": []
+        },
+        {
+          "op": "x0",
+          "args": []
+        },
+        {
+          "op": "Until",
+          "args": [
+            0,
+            1
+          ]
+        }
+      ],
+      "bindings": {
+        "Until0": 2
+      },
+      "binaryUsed": 1,
+      "rounds": [
+        {
+          "b": 0,
+          "objective": null,
+          "status": "UNSAT"
+        },
+        {
+          "b": 1,
+          "objective": [
+            0,
+            3
+          ],
+          "status": "OPTIMAL"
+        },
+        {
+          "b": 2,
+          "objective": [
+            0,
+            3
+          ],
+          "status": "OPTIMAL"
+        }
+      ],
+      "path": "../extension-evidence/joint-01/blackbox/C02-macro-adaptive-B-on/result.json"
+    },
+    "C10": {
+      "status": "OPTIMAL",
+      "B": 4,
+      "b": 3,
+      "objective": [
+        2,
+        1,
+        4
+      ],
+      "certificate": "EXHAUSTED",
+      "dag": [
+        {
+          "op": "x0",
+          "args": []
+        },
+        {
+          "op": "F",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "F",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "Until",
+          "args": [
+            2,
+            0
+          ]
+        }
+      ],
+      "bindings": {
+        "Until0": 3
+      },
+      "binaryUsed": 1,
+      "rounds": [
+        {
+          "b": 0,
+          "objective": null,
+          "status": "UNSAT"
+        },
+        {
+          "b": 1,
+          "objective": [
+            2,
+            1,
+            4
+          ],
+          "status": "OPTIMAL"
+        },
+        {
+          "b": 2,
+          "objective": [
+            2,
+            1,
+            4
+          ],
+          "status": "OPTIMAL"
+        },
+        {
+          "b": 3,
+          "objective": [
+            2,
+            1,
+            4
+          ],
+          "status": "OPTIMAL"
+        }
+      ],
+      "path": "../extension-evidence/joint-01/blackbox/C10-macro-adaptive-B-on/result.json"
+    },
+    "C11": {
+      "status": "OPTIMAL",
+      "B": 4,
+      "b": 3,
+      "objective": [
+        2,
+        0,
+        2
+      ],
+      "certificate": "EXHAUSTED",
+      "dag": [
+        {
+          "op": "x0",
+          "args": []
+        },
+        {
+          "op": "Until",
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "bindings": {
+        "Until0": 1
+      },
+      "binaryUsed": 1,
+      "rounds": [
+        {
+          "b": 0,
+          "objective": null,
+          "status": "UNSAT"
+        },
+        {
+          "b": 1,
+          "objective": [
+            2,
+            0,
+            2
+          ],
+          "status": "OPTIMAL"
+        },
+        {
+          "b": 2,
+          "objective": [
+            2,
+            0,
+            2
+          ],
+          "status": "OPTIMAL"
+        },
+        {
+          "b": 3,
+          "objective": [
+            2,
+            0,
+            2
+          ],
+          "status": "OPTIMAL"
+        }
+      ],
+      "path": "../extension-evidence/joint-01/blackbox/C11-macro-adaptive-B-on/result.json"
+    },
+    "C15": {
+      "status": "OPTIMAL",
+      "B": 4,
+      "b": 3,
+      "objective": [
+        3,
+        1,
+        4
+      ],
+      "certificate": "EXHAUSTED",
+      "dag": [
+        {
+          "op": "x0",
+          "args": []
+        },
+        {
+          "op": "And",
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "op": "F",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "And",
+          "args": [
+            1,
+            2
+          ]
+        }
+      ],
+      "bindings": {
+        "And0": 3,
+        "And1": 1
+      },
+      "binaryUsed": 2,
+      "rounds": [
+        {
+          "b": 0,
+          "objective": null,
+          "status": "UNSAT"
+        },
+        {
+          "b": 1,
+          "objective": [
+            1,
+            1,
+            3
+          ],
+          "status": "OPTIMAL"
+        },
+        {
+          "b": 2,
+          "objective": [
+            3,
+            1,
+            4
+          ],
+          "status": "OPTIMAL"
+        },
+        {
+          "b": 3,
+          "objective": [
+            3,
+            1,
+            4
+          ],
+          "status": "OPTIMAL"
+        }
+      ],
+      "path": "../extension-evidence/joint-01/blackbox/C15-macro-adaptive-B-on/result.json"
+    }
+  },
+  "project": {
+    "seed": 21267,
+    "status": "PASS",
+    "comparisons": 36,
+    "optimal": 20,
+    "unsat": 16,
+    "combinedProfiles": 11,
+    "boundaries": 12,
+    "invalidOrUnsupported": 24,
+    "contracts": {
+      "jvm": 8,
+      "python": 6
+    },
+    "differentialCalls": 144,
+    "discrepancies": 0
+  },
+  "audit": {
+    "semanticCalls": 418,
+    "atlas-b": 83,
+    "rounds": 643,
+    "decisionQueries": 2354,
+    "alloyModels": 1284,
+    "verifiedProbeWitnesses": 546,
+    "verifiedRoundWitnesses": 387,
+    "rangeLevels": 74,
+    "macro": 169,
+    "smt": 83,
+    "smtModels": 1070,
+    "tiny": 83,
+    "tinyDags": 48114,
+    "tinyBindings": 111620,
+    "exhaustiveLevels": 128,
+    "strictExclusionLevels": 627,
+    "unsatRounds": 256,
+    "strictlyReducedRounds": 58,
+    "expectedRejections": 12
+  },
+  "note": "Gates share evidence. Counts must not be added. Timeout and unknown fields denote unexpected outcomes.",
+  "runRoot": "../extension-evidence/joint-01/",
+  "report": "VALIDATION-EXTENSIONS.md",
+  "changeList": {
+    "modified": [
+      "README.md",
+      "REPRODUCING.md",
+      "baselines/atlas_b/src/main/kotlin/cmu/s3d/ltl/experiment/MatchedAtlasLearner.kt",
+      "baselines/oracle/rq1_exact_smt.py",
+      "method/src/main/kotlin/cmu/s3d/ltl/app/CLI.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/experiment/ExperimentMain.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/fiber/FiberKey.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/fiber/FiberTable.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/FiberMacroCanonicalizer.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/MacroDag.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/MacroRoundTripVerifier.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/search/FinalSolutionVerifier.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroAlloyModelBuilder.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroAssignmentDecoder.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroCompilationContext.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroConstraintPlan.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroLearner.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/search/RecognizedConstraintAnalyzer.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/search/SmallFormulaBound.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/samples2ltl/TaskParser.kt",
+      "method/src/test/kotlin/cmu/s3d/ltl/macro/search/Rq1TinyMain.kt",
+      "method/src/test/kotlin/cmu/s3d/ltl/macro/search/TinyReferenceEnumerator.kt",
+      "pom.xml",
+      "scripts/build.sh"
+    ],
+    "added": [
+      "VALIDATION-EXTENSIONS.md",
+      "acceptance-summary.json",
+      "baselines/atlas_b/src/main/kotlin/cmu/s3d/ltl/experiment/MatchedDecisions.kt",
+      "baselines/oracle/extension_encoding.py",
+      "baselines/oracle/extension_spec.py",
+      "baselines/oracle/extension_verify.py",
+      "baselines/oracle/extensions.py",
+      "baselines/oracle/test_extensions.py",
+      "docs/extension-progress.md",
+      "docs/extensions.md",
+      "docs/strong-until-progress.md",
+      "examples/extensions/A02.json",
+      "examples/extensions/A02.trace",
+      "examples/extensions/A03.json",
+      "examples/extensions/A03.trace",
+      "examples/extensions/A04.json",
+      "examples/extensions/A04.trace",
+      "examples/extensions/A05.json",
+      "examples/extensions/A05.trace",
+      "examples/extensions/A06.json",
+      "examples/extensions/A06.trace",
+      "examples/extensions/B02.json",
+      "examples/extensions/B02.trace",
+      "examples/extensions/C02.json",
+      "examples/extensions/C02.trace",
+      "examples/extensions/C15.json",
+      "examples/extensions/C15.trace",
+      "method/src/main/kotlin/cmu/s3d/ltl/extensions/AlloyDecisions.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/extensions/Expanded.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/extensions/ExtensionMain.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/extensions/LegacyBridge.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/extensions/OrderedEnumeration.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/extensions/Problem.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/extensions/ProblemCompiler.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/extensions/Search.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/fiber/CountObservation.kt",
+      "method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroDecisions.kt",
+      "method/src/test/kotlin/cmu/s3d/ltl/macro/search/ExtensionContractsTest.kt",
+      "scripts/build_theory.sh",
+      "scripts/check_extensions.py",
+      "scripts/solve_extensions.py",
+      "scripts/validate_extensions.py",
+      "theory/extensions.pdf",
+      "theory/extensions.tex",
+      "theory/manuscript-extension.tex",
+      "theory/prepare_draft.py"
+    ]
+  }
+}

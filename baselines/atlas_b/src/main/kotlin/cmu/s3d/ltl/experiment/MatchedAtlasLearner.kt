@@ -69,10 +69,17 @@ class MatchedAtlasLearner<Q : Any>(private val task: Task, private val plan: Mac
     /** The same bound-zero model used by the learner, without invoking the solver. */
     fun modelAtScope(costScope: Int): String {
         require(costScope in 1..plan.nodeBudget)
+        plan.extension?.let { p ->
+            require(costScope==p.B) { "Lexicographic decision models use the entire B scope" }
+            return cmu.s3d.ltl.extensions.LegacyBridge.model(p,"atlas-b",plan.binaryBudget)
+        }
         return template(costScope)
     }
 
     fun solve(directory: File): MacroSolveResult {
+        plan.extension?.let { p ->
+            return cmu.s3d.ltl.extensions.LegacyBridge.solve(p,"atlas-b",plan.binaryBudget,"fixed",directory,false)
+        }
         directory.mkdirs()
         var encodingNanos = 0L; var solverNanos = 0L; var decodeNanos = 0L; var verifyNanos = 0L
         var modelBytes = 0

@@ -144,6 +144,11 @@ object FinalSolutionVerifier {
             }
             offset += pos.successor.size
         }
+        plan.extension?.let { problem ->
+            check(cmu.s3d.ltl.extensions.Expanded(problem,dag).feasible(plan.binaryBudget)) {
+                "Expanded DAG violates the compositional problem"
+            }
+        }
         return dag
     }
 }

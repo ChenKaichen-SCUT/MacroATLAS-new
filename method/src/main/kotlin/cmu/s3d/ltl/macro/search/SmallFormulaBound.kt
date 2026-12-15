@@ -12,7 +12,7 @@ import cmu.s3d.ltl.macro.dag.*
 object SmallFormulaBound {
     fun <Q : Any> optimum(context: MacroCompilationContext<Q>): Int? {
         val plan = context.plan
-        if (plan.objective !is MacroObjective.MinExpandedSize ||
+        if (plan.extension != null || plan.objective !is MacroObjective.MinExpandedSize ||
             plan.protectedIdentities.isNotEmpty() || plan.identityConstraints.isNotEmpty()) return null
         val positives = context.originalPositives
         val negatives = context.originalNegatives

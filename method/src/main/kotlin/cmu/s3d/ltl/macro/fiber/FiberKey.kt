@@ -11,5 +11,6 @@ data class FiberKey<Q : Any>(
     val qIn: Q,
     val semanticType: SemanticType,
     val nonEmpty: Boolean,
-    val qOut: Q
+    val qOut: Q,
+    val observedCounts: List<Int> = emptyList()
 )

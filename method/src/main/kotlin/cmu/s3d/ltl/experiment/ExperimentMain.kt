@@ -14,11 +14,20 @@ object ExperimentMain {
     @JvmStatic fun main(args: Array<String>) {
         require(args.size%2==0) { "Expected --key value pairs" }
         val a=args.toList().chunked(2).associate { it[0].removePrefix("--") to it[1] }
-        val b=a["b"]?.toInt() ?: 2
+        val requested=a["b"]?.toInt()
+        val search = a["search"] ?: if(requested==null) "adaptive" else "fixed"
+        require(search in listOf("adaptive","full","fixed") && (search=="fixed")== (requested!=null) &&
+            (requested==null || requested>=0)) { "Invalid --search/--b combination" }
+        fun effective(task:Task):Int {
+            val B = a["B"]?.toInt() ?: task.maxNumOfOP+task.literals.size
+            val upper = if(BinaryOperator.values().all { it.atlasName in task.excludedOperators }) 0 else B-1
+            return minOf(requested ?: upper,upper)
+        }
         val directory=File(a.getValue("output")).apply { mkdirs() }
-        if(a["mode"]=="coverage") { coverage(File(a.getValue("root")),b,directory);return }
+        if(a["mode"]=="coverage") { coverage(File(a.getValue("root")),requested,directory);return }
         if(a["mode"]=="inspect") {
             val task=TaskParser.parseTask(File(a.getValue("file")).readText())
+            val b=effective(task)
             val nodeBudget=a["B"]?.toInt() ?: task.maxNumOfOP+task.literals.size
             val analysis=RecognizedConstraintAnalyzer.analyze(task,b,nodeBudget)
             val result=when(analysis) {
@@ -38,6 +47,7 @@ object ExperimentMain {
         }
         if(a["mode"]=="emit-scope") {
             val task=TaskParser.parseTask(File(a.getValue("file")).readText())
+            val b=effective(task)
             val budget=a["B"]?.toInt() ?: task.maxNumOfOP+task.literals.size
             val scope=a.getValue("scope").toInt()
             require(scope in 1..budget)
@@ -47,14 +57,17 @@ object ExperimentMain {
             val variant=a.getValue("variant")
             val model=when(variant) {
                 "atlas-b" -> MatchedAtlasLearner(task,plan,AlloyMaxBase.defaultAlloyOptions()).modelAtScope(scope)
-                "macro" -> MacroAlloyModelBuilder(MacroCompilationContext(plan,task.positiveExamples,task.negativeExamples),scope).build()
+                "macro" -> plan.extension?.let {
+                    require(scope==it.B)
+                    cmu.s3d.ltl.extensions.LegacyBridge.model(it,"macro",b)
+                } ?: MacroAlloyModelBuilder(MacroCompilationContext(plan,task.positiveExamples,task.negativeExamples),scope).build()
                 else -> error("Expected --variant atlas-b|macro")
             }
             directory.resolve("model.als").writeText(model)
             directory.resolve("model-info.json").writeText(metadataJson(mapOf(
                 "variant" to variant,"nodeBudget" to budget,"binaryBudget" to b,
                 "costScope" to scope,"scopeMeaning" to "expanded_formula_size_upper_bound",
-                "objective" to "minimum_expanded_size","solverInvoked" to false,
+                "objective" to (if(plan.extension!=null) "feasibility" else "minimum_expanded_size"),"solverInvoked" to false,
                 "modelBytes" to model.toByteArray().size)) + "\n")
             return
         }
@@ -64,11 +77,21 @@ object ExperimentMain {
         write("verification.json",mapOf("status" to "IN_PROGRESS"))
         try {
             val task=TaskParser.parseTask(File(a.getValue("file")).readText())
+            val b=effective(task)
             data["nodeBudget"]=a["B"]?.toInt() ?: task.maxNumOfOP+task.literals.size
             data["binaryBudget"]=if(a["mode"]=="original") "UNRESTRICTED" else b
             val options=AlloyMaxBase.defaultAlloyOptions().apply { solver=A4Options.SatSolver.OpenWBOWeighted }
             val mode=a.getValue("mode")
             require(mode in listOf("original","atlas-b","macro","auto"))
+            if (mode!="original" && (requested==null || a["search"]!=null)) {
+                val parsed=RecognizedConstraintAnalyzer.compile(task,data.getValue("nodeBudget") as Int)
+                val engine=if (mode=="atlas-b") "atlas-b" else "macro"
+                val solved=cmu.s3d.ltl.extensions.LegacyBridge.solve(parsed,engine,requested,search,directory,engine=="macro")
+                data.putAll(solved.metadata)
+                data["status"]=if (data["solverStatus"]=="OPTIMAL") "SAT" else data.getValue("solverStatus")
+                println("${a.getValue("file")},${task.toCSVString()},${data["solverSec"]},\"${solved.formula}\"")
+                return
+            }
             val analyzeStart=System.nanoTime()
             val analysis=if(mode=="original") null else RecognizedConstraintAnalyzer.analyze(task,b,a["B"]?.toInt() ?: task.maxNumOfOP+task.literals.size)
             data["analysisSec"]=(System.nanoTime()-analyzeStart)/1e9
@@ -141,16 +164,18 @@ object ExperimentMain {
                 val result=solve(plan)
                 data.putAll(result.metadata);data.putAll(reporter.metadata())
                 result.dag?.let { data.putAll(formulaStructure(it)) }
-                data["status"]=if(result.dag==null) "UNSAT" else "SAT"
-                if(mode=="auto" && result.dag==null) {
+                data["domain"]="FIXED"
+                data["requestedBinaries"]=requested ?: b
+                data["status"]=if(result.metadata["solverStatus"]=="OPTIMAL") "SAT" else result.metadata.getValue("solverStatus")
+                if(mode=="auto" && data["status"]=="UNSAT" && plan.extension==null) {
                     runOriginal(AutoDomainSafety.BOUNDED_UNSAT,
                         "The b-bounded macro domain is UNSAT; Original determines the unrestricted result",data.toMap())
                 } else {
-                    if(mode!="atlas-b") {
+                    if(mode!="atlas-b" && plan.extension==null) {
                         data["objectivePrimary"]=result.assignment?.keptEdges ?: 0
                         data["objectiveSecondary"]=result.assignment?.expandedSize ?: 0
                     }
-                    data["objectiveKind"]=if(plan.objective is MacroObjective.Repair) "REPAIR" else "MIN_EXPANDED_SIZE"
+                    if (plan.extension==null) data["objectiveKind"]=if(plan.objective is MacroObjective.Repair) "REPAIR" else "MIN_EXPANDED_SIZE"
                     data["searchNodeUniverse"]=result.metadata["searchNodeUniverse"] ?:
                         if(mode=="atlas-b") plan.nodeBudget+task.literals.size else plan.anchorSlotBudget
                     data["anchorSlotBudget"]=plan.anchorSlotBudget
@@ -161,7 +186,13 @@ object ExperimentMain {
                 }
             }
         } catch(e:Exception) {
-            data["status"]=if(e is MacroVerificationException) "VERIFICATION_FAILED" else "ERROR"
+            data["status"]=when(e) {
+                is MacroVerificationException -> "VERIFICATION_FAILED"
+                is cmu.s3d.ltl.extensions.Incomplete -> e.status.name
+                is cmu.s3d.ltl.extensions.Unsupported -> "UNSUPPORTED"
+                is IllegalArgumentException -> "INVALID_INPUT"
+                else -> "ERROR"
+            }
             data["error"]="${e.javaClass.simpleName}: ${e.message}"
             write("verification.json",mapOf("status" to "FAILED","detail" to data.getValue("error")))
             e.printStackTrace(System.err)
@@ -170,7 +201,7 @@ object ExperimentMain {
             write("metadata.json",data);write("analysis.json",data)
             write("timing.json",data.filterKeys { it.endsWith("Sec") })
         }
-        if(data["status"] in listOf("ERROR","VERIFICATION_FAILED")) exitProcess(1)
+        if(data["status"] in listOf("ERROR","VERIFICATION_FAILED","UNKNOWN","TIMEOUT")) exitProcess(1)
     }
 
     private fun formulaStructure(dag: FormulaDag): Map<String,Any> {
@@ -187,21 +218,24 @@ object ExperimentMain {
             "learnedHasSharing" to dag.nodes.keys.any { dag.indegree(it)>1 })
     }
 
-    private fun coverage(root:File,b:Int,directory:File) {
+    private fun coverage(root:File,requested:Int?,directory:File) {
         val rows=arrayListOf<String>();val supported=arrayListOf<String>()
         fun csv(xs:List<Any>)=xs.joinToString(","){"\"${it.toString().replace("\"","\"\"")}\""}
         rows.add(csv(listOf("task","family","supported","reason","nodeBudget","operatorSet","binaryBudgetUsed","protectedCount","recognizedFeatures")))
         for(file in root.walkTopDown().filter { it.isFile&&it.extension=="trace" }.sortedBy { it.relativeTo(root).invariantSeparatorsPath }) {
             val path=file.relativeTo(root).invariantSeparatorsPath
             try {
-                val task=TaskParser.parseTask(file.readText());val analysis=RecognizedConstraintAnalyzer.analyze(task,b)
+                val task=TaskParser.parseTask(file.readText())
+                val b=requested ?: if(BinaryOperator.values().any { it.atlasName !in task.excludedOperators })
+                    task.maxNumOfOP+task.literals.size-1 else 0
+                val analysis=RecognizedConstraintAnalyzer.analyze(task,b)
                 val supportedPlan=(analysis as? MacroTaskAnalysis.Supported)?.plan
                 val reason=(analysis as? MacroTaskAnalysis.Unsupported)?.reasons?.joinToString(";") ?: "SUPPORTED_MACRO"
                 if(supportedPlan!=null)supported.add(path)
                 rows.add(csv(listOf(path,path.substringBefore('/'),supportedPlan!=null,reason,task.maxNumOfOP+task.literals.size,
                     (listOf("Neg","X","F","G","And","Or","Imply","Until")-task.excludedOperators.toSet()).joinToString(";"),b,
                     supportedPlan?.protectedIdentities?.size ?: "",(analysis as? MacroTaskAnalysis.Supported)?.recognizedFeatures?.joinToString(";") ?: "")))
-            } catch(e:Exception) { rows.add(csv(listOf(path,path.substringBefore('/'),false,"OTHER_INPUT_FORMAT", "","",b,"","${e.javaClass.simpleName}: ${e.message}"))) }
+            } catch(e:Exception) { rows.add(csv(listOf(path,path.substringBefore('/'),false,"OTHER_INPUT_FORMAT", "","",requested ?: "AUTO","","${e.javaClass.simpleName}: ${e.message}"))) }
         }
         directory.resolve("coverage.csv").writeText(rows.joinToString("\n")+"\n")
         directory.resolve("supported_tasks.txt").writeText(supported.joinToString("\n",postfix=if(supported.isEmpty()) "" else "\n"))

@@ -1,0 +1,119 @@
+% Insert in place of Algorithm 1 in the strong-Until revision.
+\subsubsection{Compositional constraints and one-bound search}
+\label{sec:one-bound}
+We extend the preceding specialization to conjunctions of root labels,
+typed name equalities, immediate port constraints, strict descent, root
+reachability, child inequality, parent restrictions, literal negations,
+recognized subtree profiles and cardinality tests on reachable labels.
+The compiler checks signatures and arities before applying any simplification.
+Hard identities are injective, with reachability entailed by root facts and
+the closure under required child and descent relations. An optional old
+identity may be unbound. If bound, it uses a distinct reachable vertex and
+is protected. A proposition in a repair score binds exactly when present.
+
+Let $P$ denote all reserved names and $P_r$ the required ones.
+Lemma~\ref{lem:macro-size} counts active anchors. Including inactive slots,
+the implementation can safely reserve
+$K=\max\{|P|,\min(B+|P|-|P_r|,|P|+3k+2)\}$
+at binary limit $k$. At most $B-|P_r|$ anonymous vertices fit in a
+feasible graph, and at most $2k+2$ anonymous anchors are needed by the lemma.
+The additional slack leaves both bounds safe. A required count exceeding
+the size budget is inconsistent.
+
+\begin{paperlemma}[Compositional replacement]
+\label{lem:observations}
+The two quotient stages preserve the extended hard predicates and every
+priority preceding minimum size if the word key includes all relevant
+capped unary counts and retains its state endpoints and emptiness.
+\end{paperlemma}
+\begin{proof}
+Each private unary vertex belongs to one port, including the virtual root
+port. Thus each operator count is the sum of its active anchor count and its
+occurrences in the selected words, once per use. For optimized operator
+counts the cap is $B$. For a unary operator with hard thresholds alone,
+discard constant tests on $[0,B]$ and use the smaller of $B$ and one above
+the largest remaining threshold. Equal saturated totals decide each such
+test identically. For nonnegative $x,y$, $\min(c,\min(c,x)+y)=\min(c,x+y)$.
+Hence the observation survives prefixing and aggregation. Together with
+deterministic state and action transitions, this licenses shortest-word
+selection already during breadth-first search.
+
+The second stage replaces the action component of each completed key by
+its Boolean function on every position and every possible target row of
+each canonical sample shape. Keep the remaining components unchanged.
+Induction on the skeleton preserves all sample rows, including the ordered
+port rows of nested and shared Until anchors by Lemma~\ref{lem:until}.
+For this second stage the equivalence is sample-relative.
+
+Reachability uses the directed skeleton. A direct protected edge requires
+the correct target and an empty port. Children are identical exactly when
+both ports are empty and targets coincide. Count each distinct source of
+empty child ports once as a parent, and one private last vertex per
+nonempty port into the target. The virtual source itself is excluded.
+The predicates therefore survive reconstruction. Projecting direct
+ordered triples onto source and target gives the pair relation.
+Intersection with a deduplicated old set preserves pair or ordered-port
+scores, including zero for missing endpoints. Length can only decrease.
+\end{proof}
+
+\begin{papertheorem}[Complete search under a size bound]
+\label{thm:complete-lex}
+For this fragment, under the domain, enumeration and exact-solver
+assumptions of Theorem~\ref{thm:exactness}, Algorithm~\ref{alg:macro-search}
+preserves feasibility and the entire lexicographically optimal vector.
+It returns one optimal witness when feasible and completed.
+\end{papertheorem}
+\begin{proof}
+By Lemma~\ref{lem:observations}, contraction followed by replacement gives
+a feasible vector at least as good. Expansion with fresh internal vertices
+per use realizes the same vector as the model. Thus the fixed-domain
+optima agree. Under earlier optimal equalities, a feasible threshold
+and exclusion of the next better integer (or a range endpoint) prove
+the next optimum. Induction locks the priorities in order, always retaining
+the full $B$ scope.
+
+Every finite rooted DAG has a leaf, so $h=B-1$ suffices, or $h=0$ with no
+binary operators. The subdomains are nested. Outside the current subdomain
+any candidate needs at least $k+1$ binary vertices and a distinct leaf.
+When every earlier priority reaches its optimistic bound (number of
+distinct old items, $B$ for a count maximum, zero for a count minimum),
+a size of at most $k+2$ suffices even at equality. Ties may remain.
+An incomplete decision or failed verification gives no certificate.
+\end{proof}
+
+\begin{algorithm}[!htbp]
+\caption{Exact macro search and reconstruction with optional binary limit}
+\label{alg:macro-search}
+\begin{algorithmic}[1]
+\Require Typed input problem $I$, size bound $B$, optional fixed $b$, strategy, sample grouping flag.
+\Ensure One optimal DAG and its vector, a domain-specific infeasibility result, or a non-decision.
+\State $p\gets\mathrm{compile}(I)$, $O\gets\mathrm{planObservations}(p)$
+\State Set $h$ as in Theorem~\ref{thm:complete-lex}
+\State Let $L$ be $[\min(b,h)]$ for fixed, $[h]$ for full, or $[0,\ldots,h]$ for adaptive
+\For{$k\in L$ in order}
+\State Instantiate fresh slots and constraints for $p,O,k,B$
+\State $\mathcal F\gets\mathrm{buildGlobalFibers}(p,O,B)$
+\If{grouping is enabled and sample shapes exist}
+\State $\mathcal F\gets\mathrm{quotientBySampleShapes}(\mathcal F,O,S)$
+\EndIf
+\State Encode each $U$ anchor using Eq.~\eqref{eq:until-guard}
+\State $r\gets\mathrm{solveFixedLex}(p,\mathcal F,k,B)$
+\If{incomplete or failed $\mathrm{verifyExpanded}(r,p,k)$}
+\State \Return non-decision
+\EndIf
+\State Record $r$ and its certificate for this round
+\If{fixed or $k=h$}
+\State \Return $r$ with its domain
+\EndIf
+\If{feasible, all prefix bounds attained, and $\mathrm{size}(r)\le k+2$}
+\State \Return $r$ with a full-domain bound certificate
+\EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+If $q$ states are reachable, the first table has at most
+$20(B+1)q^2\prod_o(c_o+1)$ keys by counting actions, state pairs, emptiness
+and capped coordinates. Up to $h+1$ exact rounds may be needed. The
+additional observations can enlarge the table. The historical experiments
+below concern the original fixed-budget profiles.

@@ -1,0 +1,13 @@
+1::0
+---
+0::0
+---
+&,F
+---
+[3]
+---
+
+---
+one sig And0 extends And {}
+fact { root = And0 }
+fact { #(F & childrenAndSelfOf[root]) = 1 }

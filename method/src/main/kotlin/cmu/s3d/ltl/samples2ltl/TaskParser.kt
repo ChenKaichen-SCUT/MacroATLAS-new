@@ -64,7 +64,7 @@ object TaskParser {
     )
 
     fun parseTask(task: String): Task {
-        val parts = task.split("---")
+        val parts = task.split("---", limit = 6)
         val positives = parts[0].trim()
         val negatives = parts[1].trim()
         val operators = parts[2].trim()
@@ -104,7 +104,7 @@ object TaskParser {
         return if (examples.isBlank())
             emptyList()
         else
-            examples.lines().map {
+            examples.lines().filterNot { it.isBlank() }.map {
                 val line = it.trim()
                 val parts = line.split("::")
                 val trace = parseTrace(parts[0])

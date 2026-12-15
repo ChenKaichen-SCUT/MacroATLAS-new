@@ -3,6 +3,68 @@
 All commands run from the artifact root. Stored evidence is read-only input to
 analysis. Fresh solver runs go to a new directory and never update `results/raw/`.
 
+## Compositional constraints, complete search and repair
+
+Use the environment below from the repository root. The Java build expects
+Maven on PATH, the included AlloyMax jar and the bundled Linux Open-WBO.
+The historical Python regressions check a hash-pinned upstream reference in
+memory and need network access. The extension solvers operate independently
+of the reference answers.
+
+```sh
+python3 -m pip install z3-solver==4.14.1.0
+export KIT=/absolute/path/to/unpacked-kit
+RUN="$(mktemp -d)"
+python3 -B scripts/validate_extensions.py --kit "$KIT" --output "$RUN/joint"
+```
+
+The runner enables the theory build. Install pdfLaTeX with Latin Modern,
+microtype, ams, fancyhdr and hyperref. In WSL with Windows TeX Live on PATH,
+export `PDFLATEX=pdflatex.exe` first. The default executable on Linux is
+`pdflatex`. The runner saves per-command logs, exit codes, versions,
+source hashes and git inventory. It validates the original kit before and
+after solving. It uses the external checker only for testing. Its output
+directory must be new. The final before/after manifest covers method,
+baselines, libraries, pom, scripts, examples and theory.
+
+For a manual run, use a separate fresh directory. These are the corresponding
+steps. The reference enumerator is an independent check on the fixtures.
+
+```sh
+set -eu
+RUN="$(mktemp -d)"
+(cd "$KIT" && sha256sum -c SHA256SUMS)
+python3 -B "$KIT/checks/reference.py" > "$RUN/reference.log"
+python3 -B "$KIT/checks/accept.py" plan
+BUILD_THEORY=1 sh scripts/build.sh
+python3 -m unittest discover -s baselines/oracle -p 'test_*.py' -v
+python3 scripts/check_until.py
+python3 scripts/check_extensions.py --seed 21267 --output "$RUN/project"
+python3 scripts/solve_extensions.py --request "$KIT/cases/A04.json" --engine macro --output "$RUN/omitted"
+python3 -B "$KIT/checks/accept.py" run --repo "$PWD" --out "$RUN/blackbox"
+python3 -B "$KIT/checks/accept.py" verify --out "$RUN/blackbox"
+(cd "$KIT" && sha256sum -c SHA256SUMS)
+git diff --exit-code HEAD -- baselines/atlas datasets results
+```
+
+The project checker uses the compiled JUnit classes, regenerates the seeded
+tasks, invokes all four real engines, reevaluates their expanded witnesses
+and replays the failure-path tests. Neither performance suite is part of this
+validation. The historical fixed-budget experiments below are separate.
+See [v1 usage](docs/extensions.md) and the [joint report](VALIDATION-EXTENSIONS.md).
+
+To rebuild only the standalone supplement run `sh scripts/build_theory.sh`.
+The PDF is written under `target/theory/`. The manuscript insert
+`theory/manuscript-extension.tex` replaces the original algorithm block in
+the strong-Until revision. If that editable ACM manuscript is available,
+the following optional command copies the required sources into a **new**
+sibling folder and builds the preview. The original sources remain unchanged.
+
+```sh
+python3 -B theory/prepare_draft.py --source ../paper --output ../paper-extensions-preview
+(cd ../paper-extensions-preview && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex)
+```
+
 ## Strong Until
 
 Use the [quick start](README.md) for the current build and [validation record](VALIDATION.md)

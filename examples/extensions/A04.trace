@@ -1,0 +1,11 @@
+1::0
+---
+0::0
+---
+U
+---
+[3]
+---
+
+---
+fact { #(Until & childrenAndSelfOf[root]) = 3 }

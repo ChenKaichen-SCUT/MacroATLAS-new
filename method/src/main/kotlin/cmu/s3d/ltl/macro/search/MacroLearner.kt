@@ -10,7 +10,7 @@ import edu.mit.csail.sdg.translator.*
 import java.io.File
 
 data class MacroSolveResult(val dag: FormulaDag?, val assignment: MacroAssignment?, val metadata: Map<String, Any>) {
-    val formula: String get() = dag?.let { FormulaDagRenderer.render(it) } ?: "UNSAT"
+    val formula: String get() = dag?.let { FormulaDagRenderer.render(it) } ?: metadata["solverStatus"].toString()
 }
 
 enum class MacroCostStrategy { BOUNDED_SAT, WEIGHTED_MAXSAT }
@@ -29,6 +29,10 @@ class MacroLearner<Q : Any>(val context: MacroCompilationContext<Q>, private val
         this(MacroCompilationContext(plan, positives, negatives), options, A4Reporter.NOP, costStrategy)
 
     fun solve(debugDirectory: File? = null, printModel: Boolean = false): MacroSolveResult {
+        context.plan.extension?.let { p ->
+            return cmu.s3d.ltl.extensions.LegacyBridge.solve(p,"macro",context.plan.binaryBudget,
+                "fixed",debugDirectory,context.sampleQuotient,printModel)
+        }
         require(options.solver in listOf(A4Options.SatSolver.SAT4JMax, A4Options.SatSolver.OpenWBO, A4Options.SatSolver.OpenWBOWeighted,
             A4Options.SatSolver.POpenWBO, A4Options.SatSolver.POpenWBOAuto)) { "Macro optimization requires an AlloyMax backend" }
         var builder = MacroAlloyModelBuilder(context)

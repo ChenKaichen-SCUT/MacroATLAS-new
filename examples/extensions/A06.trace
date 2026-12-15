@@ -1,0 +1,12 @@
+1::0
+---
+0::0
+---
+&
+---
+[2]
+---
+
+---
+one sig And0 extends And {}
+fact { root = And0 }

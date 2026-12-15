@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "trace": "C15.trace",
+  "B": 4,
+  "optional": {
+    "And1": "And"
+  },
+  "objectives": [
+    {
+      "kind": "retain-ports",
+      "items": [
+        [
+          "And0",
+          "L",
+          "And1"
+        ],
+        [
+          "And0",
+          "R",
+          "x0"
+        ],
+        [
+          "And1",
+          "L",
+          "x0"
+        ],
+        [
+          "And1",
+          "R",
+          "x0"
+        ]
+      ]
+    },
+    {
+      "kind": "min-count",
+      "op": "F"
+    },
+    {
+      "kind": "min-size"
+    }
+  ]
+}

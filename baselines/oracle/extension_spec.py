@@ -1,0 +1,236 @@
+"""Independent v1 parser. Only trace decoding and LTL semantics come from the older Python oracle."""
+from dataclasses import dataclass
+import json
+import operator
+import re
+
+from rq1_exact_smt import parse_task, BINARY
+
+OP = dict(Neg="!", F="F", G="G", X="X", And="&", Or="|", Imply="->", Until="U")
+FULL = {v: k for k, v in OP.items()}
+CMP = {"=": operator.eq, "<=": operator.le, ">=": operator.ge, "<": operator.lt, ">": operator.gt}
+ID = r"[a-zA-Z_][a-zA-Z_0-9]*"
+TOKEN = re.compile(r"//[^\n]*|--[^\n]*|/\*.*?\*/|" + ID + r"|\d+|->|&&|<=|>=|[^\s]", re.S)
+FIXED = {
+    "nnf": "all n: Neg | n.l in Literal",
+    "tree": "all n: DAGNode | lone n.~(l+r)",
+    "tree_ops": "all n: DAGNode - Literal | lone n.~(l+r)",
+    "different": "no l & r",
+    "prop": "all n: DAGNode | n in (Literal + Neg + And + Or + Imply)",
+    "bool": "all n: DAGNode | n in (Literal + Neg + And + Or)",
+    "cnf": "all n: Or | no childrenOf[n] & And",
+    "dnf": "all n: And | no childrenOf[n] & Or",
+    "global": "all n: childrenAndSelfOf[root.l] | n in (Literal + Neg + And + Or + Imply)",
+    "imp": "root.l in Imply",
+    "future": "root.l.r in F",
+    "response": "all n: childrenAndSelfOf[root.l.l] + childrenAndSelfOf[root.l.r.l] | n in (Literal + Neg + And + Or + Imply)",
+    "disjoint": "all n: root.*(l+r) | (n.l.*(l+r) & n.r.*(l+r) & Literal) = none",
+    "body": """all imply: Imply {
+        all n: childrenOf[imply] | n in (Literal + And + Or + Neg)
+        all n: childrenOf[imply] & Neg | n.l in Literal
+        all n: childrenAndSelfOf[imply.l] & Or | no childrenOf[n] & And
+        all n: childrenAndSelfOf[imply.r] & And | no childrenOf[n] & Or
+    }""",
+    "lhs": "Imply0.l = x0 or (Imply0.l in And and Imply0.l.l = x0)",
+    "rhs": "Imply0.r = x1 or (Imply0.r in Or and Imply0.r.l = x1)",
+    "rhs_and": "Imply0.r = And0 or (Imply0.r in Or and Imply0.r.l = And0)",
+    "and12": "(And0->x1 + And0->x2) in subDAG[Imply0.r]",
+}
+GRAMMAR = [(kind, re.escape(" ".join(TOKEN.findall(text)))) for kind, text in FIXED.items()]
+GRAMMAR.extend([
+    ("root_kind", rf"root in ({ID})"), ("root", rf"root = ({ID})"),
+    ("reach", rf"({ID}) in (?:childrenAndSelfOf \[ root \]|root \. \* \( l \+ r \))"),
+    ("below", rf"({ID}) in childrenOf \[ ({ID}) \]"),
+    ("direct", rf"({ID}) \. (l|r) = ({ID})"),
+    ("count", rf"# \( ({ID}) & childrenAndSelfOf \[ root \] \) (<=|>=|=|<|>) ([0-9]+)"),
+    ("old", rf"maxsome \[ 2 \] subDAG \[ root \] & \( ({ID} -> {ID}(?: \+ {ID} -> {ID})*) \)"),
+])
+
+
+class Unsupported(ValueError):
+    pass
+
+
+def need(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def unique(pairs):
+    result = {}
+    for k, v in pairs:
+        need(k not in result, f"duplicate JSON key {k}")
+        result[k] = v
+    return result
+
+
+@dataclass(frozen=True)
+class Goal:
+    kind: str
+    op: str = ""
+    items: tuple = ()
+
+    @property
+    def maximum(self):
+        return self.kind.startswith("retain-") or self.kind == "max-count"
+
+    def upper(self, B):
+        return len(self.items) if self.kind.startswith("retain-") else B
+
+
+class Spec:
+    def __init__(self, request):
+        obj = json.loads(request.read_bytes(), object_pairs_hook=unique)
+        need(isinstance(obj, dict) and {"schema", "B", "trace"} <= obj.keys() <=
+             {"schema", "B", "trace", "optional", "objectives"}, "v1 fields")
+        need(type(obj["schema"]) is int and obj["schema"] == 1 and type(obj["B"]) is int
+             and 1 <= obj["B"] <= 2147483647 and isinstance(obj["trace"], str), "schema, B or trace")
+        self.B = obj["B"]
+        self.task = parse_task(request.parent / obj["trace"], self.B, self.B-1, "extensions")
+        self.hi = self.B-1 if set(self.task.operators).intersection(BINARY) else 0
+        self.aps = {f"x{i}" for i in range(self.task.ap)}
+        self.hard, self.optional = {}, {}
+        self.rules, self.old = [], None
+        self._parse()
+        opt = obj.get("optional", {})
+        need(isinstance(opt, dict), "optional must be an object")
+        for key, label in opt.items():
+            self._decl(key, label, self.optional)
+        self.names = {**self.hard, **self.optional}
+        self.goals = self._goals(obj)
+        self._references()
+
+    def _operator(self, name):
+        need(isinstance(name, str) and OP.get(name) in self.task.operators, f"unknown or excluded signature {name}")
+        return name
+
+    def _decl(self, key, label, target):
+        self._operator(label)
+        need(re.fullmatch(label+r"[0-9]+", key) and key not in self.hard and key not in self.optional,
+             f"duplicate or mistyped declaration {key}")
+        target[key] = label
+
+    def _parse(self):
+        words = [w for w in TOKEN.findall(self.task.custom) if not w.startswith(("//", "--", "/*"))]
+        for w in words:
+            if w in OP:
+                self._operator(w)
+            if re.fullmatch(r"x[0-9]+", w):
+                need(w in self.aps, f"AP {w} out of range")
+        text = " ".join(words)
+        original = len(text)
+        link = False
+        while text:
+            decl = re.match(rf"one sig ({ID}) extends ({ID}) \{{ \}}( \{{ l = Imply0 \}})?(?= |$)", text)
+            if decl:
+                key, label, body = decl.groups()
+                self._decl(key, label, self.hard)
+                if body:
+                    need(key == "G0", "unsupported signature body")
+                    link = True
+                text = text[decl.end():].lstrip()
+                continue
+            if text.startswith(("pred ", "fun ", "open ", "abstract ", "sig ")):
+                raise Unsupported(f"unsupported statement at {original-len(text)}")
+            need(text.startswith("fact { "), f"expected fact at {original-len(text)}")
+            text = text[7:]
+            while True:
+                offset = original-len(text)
+                for kind, regex in GRAMMAR:
+                    m = re.match(regex + "(?= |$)", text)
+                    if not m:
+                        continue
+                    args = m.groups()
+                    if kind == "old":
+                        need(self.old is None, "more than one legacy objective")
+                        self.old = [x.split(" -> ") for x in args[0].split(" + ")]
+                    else:
+                        if kind == "count":
+                            n = args[2].lstrip("0") or "0"
+                            args = (self._operator(args[0]), args[1], min(self.B+1, int(n) if len(n)<=10 else self.B+1))
+                        if kind == "root_kind":
+                            self._operator(args[0])
+                        self.rules.append((kind, *args))
+                    text = text[m.end():].lstrip()
+                    break
+                else:
+                    if text.startswith(("all ", "some ", "no ", "lone ", "one ", "let ", "not ", "(", "or ", "root .", "# DAGNode")) or re.match(rf"{ID} (?:in |\. [lr] (?:\.|in))", text):
+                        raise Unsupported(f"unsupported relation at {offset}: {text[:70]}")
+                    raise ValueError(f"invalid clause at {offset}: {text[:70]}")
+                if text.startswith("}"):
+                    text = text[1:].lstrip()
+                    break
+                text = re.sub(r"^(?:and|&&) ", "", text)
+        kinds = {rule[0] for rule in self.rules}
+        if kinds & {"cnf","dnf","bool"} and not ({"bool","nnf"} <= kinds and kinds & {"cnf","dnf"}):
+            raise Unsupported("incomplete normal form at program end")
+        if kinds & {"future","imp","response","global"} and ("root_kind","G") not in self.rules:
+            raise Unsupported("missing root shape at program end")
+        if kinds & {"future","imp","response"} and not {"imp","future"} <= kinds:
+            raise Unsupported("incomplete response at program end")
+        weak = kinds & {"body","lhs","rhs","rhs_and","and12"}
+        if weak or link:
+            if not (link and ("root","G0") in self.rules and
+                    weak in ({"body","lhs","rhs"}, {"body","lhs","rhs_and","and12"})):
+                raise Unsupported("incomplete weakening at program end")
+            self.rules.append(("direct","G0","l","Imply0"))
+            if "and12" in kinds:
+                self.rules.append(("below","And0","Imply0"))
+        robot = {"And0->G0","G0->Neg0","Neg0->x2","And0->F0","F0->x0"}
+        other = {"And0->F0","F0->x0","And0->F1","F1->x1"}
+        edges = {"->".join(row) for row in (self.old or [])}
+        if (edges == robot or edges == other and "nnf" in kinds) and {"tree_ops","different"} <= kinds and ("root_kind","And") in self.rules:
+            for n in {a for a, _ in self.old}:
+                need(n in self.hard, f"missing Robot declaration {n}")
+                self.optional[n] = self.hard.pop(n)
+
+    def _goals(self, obj):
+        need(self.old is None or "objectives" not in obj, "mixed old/new objectives")
+        default = ([dict(kind="retain-pairs", items=self.old)] if self.old is not None else []) + [dict(kind="min-size")]
+        raw = obj.get("objectives", default)
+        need(isinstance(raw,list) and raw, "empty or invalid objectives")
+        result = []
+        for g in raw:
+            need(isinstance(g,dict) and isinstance(g.get("kind"),str), "invalid goal")
+            kind = g["kind"]
+            if kind == "min-size":
+                need(len(g) == 1, "size fields")
+                result.append(Goal(kind))
+            elif kind in ("max-count","min-count"):
+                need(set(g)=={"kind","op"}, "count fields")
+                result.append(Goal(kind, self._operator(g["op"])))
+            else:
+                need(kind in ("retain-pairs","retain-ports") and set(g)=={"kind","items"}
+                     and isinstance(g["items"],list), "invalid retention fields")
+                ports = kind=="retain-ports"
+                seen = {}
+                for row in g["items"]:
+                    need(isinstance(row,list) and len(row)==2+ports and all(isinstance(x,str) for x in row), "bad retention item")
+                    u, v = row[0], row[-1]
+                    need(u in self.names and (v in self.names or v in self.aps), f"unknown endpoint in {row}")
+                    if ports:
+                        need(row[1] in (("L","R") if OP[self.names[u]] in BINARY else ("C",)), "bad port")
+                        need(seen.setdefault((u,row[1]),v)==v, "conflicting old targets")
+                result.append(Goal(kind,items=tuple(dict.fromkeys(map(tuple,g["items"])))))
+        need(result[-1].kind=="min-size" and sum(g.kind=="min-size" for g in result)==1, "unique final size required")
+        return result
+
+    def _references(self):
+        reachable, edges = set(), []
+        for kind,*args in self.rules:
+            if kind in ("reach","root"):
+                need(args[0] in self.hard or args[0] in self.aps, f"undeclared hard identity {args[0]}")
+                reachable.add(args[0])
+            if kind in ("direct","below"):
+                a,b = (args[0],args[2]) if kind=="direct" else (args[1],args[0])
+                need(a in self.hard and (b in self.hard or b in self.aps), f"invalid hard edge {a},{b}")
+                if kind=="direct" and args[1]=="r":
+                    need(OP[self.hard[a]] in BINARY, "unary r")
+                edges.append((a,b))
+        while True:
+            extra = {b for a,b in edges if a in reachable} - reachable
+            if not extra:
+                break
+            reachable.update(extra)
+        if self.hard.keys()-reachable:
+            raise Unsupported(f"unreachable hard identities at program end: {self.hard.keys()-reachable}")

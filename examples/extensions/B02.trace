@@ -1,0 +1,12 @@
+1,0;0,1::1
+---
+1,0::0
+---
+F,U
+---
+[3]
+---
+
+---
+one sig Until0 extends Until {}
+fact { root = Until0 Until0.l = x0 x1 in childrenAndSelfOf[root] #(F & childrenAndSelfOf[root]) = 2 }

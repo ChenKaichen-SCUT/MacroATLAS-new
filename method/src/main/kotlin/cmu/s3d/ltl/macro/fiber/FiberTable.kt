@@ -20,7 +20,8 @@ class FiberTable<Q : Any>(
     private val automaton: ConstraintAutomaton<Q>,
     inputStates: Collection<Q>,
     val maxUnaryLength: Int,
-    allowedOperators: Collection<UnaryOperator> = UnaryOperator.LEXICAL_ORDER
+    allowedOperators: Collection<UnaryOperator> = UnaryOperator.LEXICAL_ORDER,
+    val observation: CountObservation = CountObservation()
 ) {
     /** Defensive snapshot of the requested child-state domain. */
     val inputStates: Set<Q> = Collections.unmodifiableSet(LinkedHashSet(inputStates))
@@ -54,14 +55,18 @@ class FiberTable<Q : Any>(
      */
     fun replay(qIn: Q, word: UnaryWord): FiberKey<Q> {
         var qOut = qIn
-        for (operator in word.operators.asReversed()) qOut = automaton.unaryState(operator, qOut)
-        return FiberKey(qIn, UnaryNormalizer.normalize(word), !word.isEmpty(), qOut)
+        var counts = observation.zero
+        for (operator in word.operators.asReversed()) {
+            qOut = automaton.unaryState(operator, qOut)
+            counts = observation.prefix(operator, counts)
+        }
+        return FiberKey(qIn, UnaryNormalizer.normalize(word), !word.isEmpty(), qOut, counts)
     }
 
     private fun build(): LinkedHashMap<FiberKey<Q>, FiberRepresentative> {
         val result = LinkedHashMap<FiberKey<Q>, FiberRepresentative>()
         for (qIn in inputStates) {
-            val initial = FiberKey(qIn, SemanticType.IDENTITY, false, qIn)
+            val initial = FiberKey(qIn, SemanticType.IDENTITY, false, qIn, observation.zero)
             val empty = FiberRepresentative(UnaryWord.EMPTY)
             result[initial] = empty
             var frontier = linkedMapOf(initial to empty)
@@ -74,7 +79,8 @@ class FiberTable<Q : Any>(
                             qIn,
                             UnaryNormalizer.prefix(operator, key.semanticType),
                             true,
-                            automaton.unaryState(operator, key.qOut)
+                            automaton.unaryState(operator, key.qOut),
+                            observation.prefix(operator, key.observedCounts)
                         )
                         // Already completed layers have strictly shorter witnesses.
                         if (successor in result) continue

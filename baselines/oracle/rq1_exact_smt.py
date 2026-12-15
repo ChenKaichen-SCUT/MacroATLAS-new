@@ -81,7 +81,7 @@ class Task:
 
 def parse_task(path: Path, B: int, b: int, category: str) -> Task:
     raw = path.read_bytes()
-    parts = raw.decode().split("---")
+    parts = raw.decode().split("---", 5)
     if len(parts) < 4:
         raise ValueError("Malformed .trace: fewer than four sections")
 
@@ -91,6 +91,9 @@ def parse_task(path: Path, B: int, b: int, category: str) -> Task:
             if not line.strip():
                 continue
             state_part, _, loop_part = line.strip().partition("::")
+            if category == "extensions" and any(bit.strip() not in {"0","1"}
+                                                   for state in state_part.split(";") for bit in state.split(",")):
+                raise ValueError("Expected a sample of bits")
             states = tuple(tuple(bit.strip() == "1" for bit in state.split(","))
                            for state in state_part.split(";"))
             loop = int(loop_part.split("[")[0]) if loop_part.split("[")[0] else 0
@@ -117,12 +120,18 @@ def parse_task(path: Path, B: int, b: int, category: str) -> Task:
         raise ValueError("Unsupported alphabet")
     allowed = tuple(x for x in allowed_raw if x != 'prop')
     raw_bound = parts[3].strip()
+    if category == "extensions":
+        if not re.fullmatch(r"\[[0-9]+\]|[0-9]+",raw_bound) or not raw_bound.startswith("[") and int(raw_bound)>31:
+            raise ValueError("Invalid or out-of-range trace bound")
     parsed_B = (int(raw_bound[1:-1]) if raw_bound.startswith("[")
                 else (2 ** int(raw_bound) - 1)) + ap
     if parsed_B != B:
         raise ValueError(f"Recorded B={B} differs from parsed B={parsed_B}")
     custom = parts[5].strip() if len(parts) > 5 else ""
-    if category in TINY_CUSTOM_TEXT:
+    if category == 'extensions':
+        # The extension parser consumes the complete program after trace normalization.
+        pass
+    elif category in TINY_CUSTOM_TEXT:
         if custom != TINY_CUSTOM_TEXT[category]:
             raise ValueError('Tiny RQ1 constraint differs from its frozen profile')
     elif category == 'named':
@@ -349,6 +358,8 @@ class ExactEncoding:
         return desc
 
     def _custom(self):
+        if self.task.category == 'extensions':
+            raise ValueError("Use extensions.Encoding for compositional constraints")
         t, n, s = self.task, self.size, self.solver
         text = _active_constraints(t.custom)
         if t.category == "named":
@@ -504,6 +515,10 @@ class ExactEncoding:
         consequent=t.category=='weakening_b3'
         if consequent != ('one sig And0' in text) or 'root = G0' not in text or 'l = Imply0' not in text:
             raise ValueError('Unknown weakening template')
+        self._encode_weakening(consequent)
+
+    def _encode_weakening(self, consequent: bool):
+        t,n,s=self.task,self.size,self.solver
         s.add(self.kind_is(n-1,'G'))
         s.add(self.child_kind(n-1,'left','->'))
         desc=self._descendants()

@@ -45,7 +45,9 @@ class MacroConstraintPlan<Q : Any>(
     val objective: MacroObjective = MacroObjective.MinExpandedSize,
     val uniqueLiteralIdentities: Boolean = false,
     requiredProtectedIdentities: Collection<NodeId> = protectedIdentities.map { it.id },
-    val requiredRootUnary: UnaryOperator? = null
+    val requiredRootUnary: UnaryOperator? = null,
+    val observation: cmu.s3d.ltl.macro.fiber.CountObservation = cmu.s3d.ltl.macro.fiber.CountObservation(),
+    val extension: cmu.s3d.ltl.extensions.Problem? = null
 ) {
     val propositions = immutableList(propositions.distinct().sorted())
     val allowedUnaryOperators = immutableList(allowedUnaryOperators.distinct().sortedBy { it.lexicalRank })
@@ -59,7 +61,7 @@ class MacroConstraintPlan<Q : Any>(
     val anchorSlotBudget: Int = minOf(
         nodeBudget.toLong() + this.protectedIdentities.size - this.requiredProtectedIdentities.size,
         this.protectedIdentities.size + 3L * binaryBudget + 2
-    ).toInt()
+    ).coerceAtLeast(this.protectedIdentities.size.toLong()).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
     val labels: List<MacroLabel> = immutableList(this.propositions.map { MacroLabel.Literal(it) } +
         this.allowedUnaryOperators.map { MacroLabel.Unary(it) } + this.allowedBinaryOperators.map { MacroLabel.Binary(it) })
     init {

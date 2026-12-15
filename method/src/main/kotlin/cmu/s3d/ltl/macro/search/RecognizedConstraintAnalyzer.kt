@@ -1,13 +1,14 @@
 package cmu.s3d.ltl.macro.search
 
 import cmu.s3d.ltl.samples2ltl.Task
+import cmu.s3d.ltl.extensions.ProblemCompiler
 import cmu.s3d.ltl.macro.constraint.*
 import cmu.s3d.ltl.macro.dag.NodeId
 import cmu.s3d.ltl.macro.kernel.PortKind
 import cmu.s3d.ltl.macro.unary.UnaryOperator
 
-/** Whole-block canonical recognition. Unknown characters, declarations and leftover clauses fail closed.
- * TaskParser exposes raw text, not an Alloy AST. We intentionally do not implement general Alloy.
+/** Compile v1 independently of b. The fixed-budget compatibility path retains legacy
+ * profile optimizations after validating the complete program with ProblemCompiler.
  */
 object RecognizedConstraintAnalyzer {
     private val RQ4_NEUTRAL_PROFILE = Regex("// RQ4_NEUTRAL_PROFILE_STATES=(1|2|4|8|16)")
@@ -85,8 +86,29 @@ object RecognizedConstraintAnalyzer {
         }
     """.trimIndent())
 
+    /** Budget-independent front end. The nullable fixed-only overload below is kept for old clients. */
+    fun compile(task: Task, nodeBudget: Int = task.maxNumOfOP + task.literals.size) =
+        ProblemCompiler(task, nodeBudget).compile()
+
     fun analyze(task: Task, binaryBudget: Int?, nodeBudget: Int = task.maxNumOfOP + task.literals.size,
                 minimumSize: Boolean = true): MacroTaskAnalysis {
+        if (binaryBudget == null || nodeBudget < 1 || binaryBudget < 0 || !minimumSize ||
+            task.customConstraints?.contains("RQ4_NEUTRAL_PROFILE_STATES")==true ||
+            (task.positiveExamples + task.negativeExamples).any { it.length()==0 })
+            return fixedLegacy(task,binaryBudget,nodeBudget,minimumSize)
+        val old = fixedLegacy(task,binaryBudget,nodeBudget,minimumSize)
+        val problem = try { compile(task,nodeBudget) } catch (e: IllegalArgumentException) {
+            return if (old is MacroTaskAnalysis.Unsupported) old else
+                MacroTaskAnalysis.Unsupported(listOf(MacroUnsupportedReason.UNKNOWN_CUSTOM_ALLOY_CONSTRAINT),
+                    e.message ?: "Invalid signature or reference")
+        }
+        if (old is MacroTaskAnalysis.Supported) return old
+        return MacroTaskAnalysis.Supported(problem.instantiate(minOf(binaryBudget,problem.hi)),
+            problem.clauses.map { it.rule.name }+problem.goals.map { it.kind })
+    }
+
+    private fun fixedLegacy(task: Task, binaryBudget: Int?, nodeBudget: Int,
+                            minimumSize: Boolean): MacroTaskAnalysis {
         fun unsupported(reason: MacroUnsupportedReason, detail: String) = MacroTaskAnalysis.Unsupported(listOf(reason), detail)
         if (binaryBudget == null) return unsupported(MacroUnsupportedReason.BINARY_BUDGET_MISSING, "Specify --macro-max-binary")
         if (nodeBudget < 1 || binaryBudget < 0) return unsupported(MacroUnsupportedReason.INVALID_BUDGET, "Require B >= 1 and b >= 0")

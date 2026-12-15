@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "trace": "C02.trace",
+  "B": 3,
+  "objectives": [
+    {
+      "kind": "retain-pairs",
+      "items": [
+        [
+          "Until0",
+          "x1"
+        ],
+        [
+          "Until0",
+          "x0"
+        ]
+      ]
+    },
+    {
+      "kind": "retain-ports",
+      "items": [
+        [
+          "Until0",
+          "L",
+          "x1"
+        ],
+        [
+          "Until0",
+          "R",
+          "x0"
+        ]
+      ]
+    },
+    {
+      "kind": "min-size"
+    }
+  ]
+}

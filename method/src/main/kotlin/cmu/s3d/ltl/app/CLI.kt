@@ -32,7 +32,9 @@ class CLI : CliktCommand(
     private val expected by option("--expected", "-e", help = "Enumerate until the expected formula found.").flag(default = false)
     private val macroMode by option("--macro", help = "Opt-in macro search: off, auto (safe fallback), force (unsupported is an error).")
         .choice("off", "auto", "force").default("off")
-    private val macroBinaryBudget by option("--macro-max-binary", help = "Required binary-node bound for macro search.").int()
+    private val macroBinaryBudget by option("--macro-max-binary", help = "Optional upper bound on binary nodes. Without it search is complete for B.").int()
+    private val macroSearch by option("--macro-search", help = "Default adaptive without b, fixed with b.")
+        .choice("adaptive","full","fixed")
     private val macroNodeBudget by option("--macro-max-nodes", help = "Expanded node bound; default maxNumOfOP + number of propositions.").int()
     private val macroDebug by option("--macro-debug", help = "Directory for macro model, domains, assignment and verification artifacts.")
 
@@ -56,6 +58,16 @@ class CLI : CliktCommand(
                 val task = TaskParser.parseTask(f.readText())
                 try {
                     if (macroMode != "off") {
+                        if (macroBinaryBudget==null || macroSearch!=null) {
+                            require(!findAny && !expected) { "Complete search requires an optimization task" }
+                            val strategy = macroSearch ?: "adaptive"
+                            val p = RecognizedConstraintAnalyzer.compile(task,macroNodeBudget ?: task.maxNumOfOP + task.literals.size)
+                            val result = cmu.s3d.ltl.extensions.LegacyBridge.solve(p,"macro",macroBinaryBudget,
+                                strategy,macroDebug?.let(::File),true,model)
+                            System.err.println(metadataJson(result.metadata))
+                            println("$_run,${task.toCSVString()},${result.metadata["solverSec"]},\"${result.formula}\"")
+                            return
+                        }
                         val analysis = if (options.solver in listOf(A4Options.SatSolver.SAT4J, A4Options.SatSolver.MiniSatJNI))
                             MacroTaskAnalysis.Unsupported(listOf(MacroUnsupportedReason.UNSUPPORTED_BACKEND), "Macro optimization requires an AlloyMax backend")
                         else RecognizedConstraintAnalyzer.analyze(task, macroBinaryBudget,
@@ -79,7 +91,7 @@ class CLI : CliktCommand(
                                 val startTime = System.currentTimeMillis()
                                 val result = solveMacro(supported.plan, task, options)
                                 val seconds = (System.currentTimeMillis() - startTime).toDouble() / 1000
-                                if(macroMode=="auto" && result.dag==null) {
+                                if(macroMode=="auto" && result.metadata["solverStatus"]=="UNSAT" && supported.plan.extension==null) {
                                     reportFallback(AutoDomainSafety.BOUNDED_UNSAT,
                                         "The b-bounded macro domain is UNSAT; Original determines the unrestricted result",
                                         result.metadata)
@@ -175,6 +187,7 @@ class CLI : CliktCommand(
         if (expected) cmd.add("-e")
         if (macroMode != "off") {
             cmd.addAll(listOf("--macro", macroMode))
+            macroSearch?.let { cmd.addAll(listOf("--macro-search",it)) }
             macroBinaryBudget?.let { cmd.addAll(listOf("--macro-max-binary", it.toString())) }
             macroNodeBudget?.let { cmd.addAll(listOf("--macro-max-nodes", it.toString())) }
             macroDebug?.let { directory ->

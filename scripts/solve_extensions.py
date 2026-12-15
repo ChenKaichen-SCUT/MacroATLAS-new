@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Transport for one real extension solver invocation. All problem decisions live in the backends."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+COMPLETE = {"OPTIMAL", "UNSAT", "INVALID_INPUT", "UNSUPPORTED"}
+
+
+def main():
+    start = time.monotonic()
+    p = argparse.ArgumentParser(description="Solve a bounded rooted LTL DAG problem. Omit b for complete adaptive search.")
+    p.add_argument("--request", type=Path, required=True, help="v1 JSON with trace relative to the JSON file")
+    p.add_argument("--engine", choices=["macro", "atlas-b", "tiny", "smt"], default="macro")
+    p.add_argument("--search", choices=["adaptive", "full", "fixed"])
+    p.add_argument("--b", type=int, help="optional upper bound on reachable binary nodes, implies fixed")
+    p.add_argument("--sample-quotient", choices=["on", "off"], help="second macro quotient only (default on)")
+    p.add_argument("--timeout-ms", type=int, default=120000, help="one wall-clock deadline, including process start")
+    p.add_argument("--output", type=Path, required=True, help="new directory for a single run")
+    a = p.parse_args()
+    search = a.search or ("adaptive" if a.b is None else "fixed")
+    sample = a.sample_quotient or ("on" if a.engine == "macro" else "off")
+    out = a.output.resolve()
+    if any(ROOT / d in (out, *out.parents) for d in ("datasets", "results")):
+        p.error("output cannot be under frozen datasets or results")
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        p.error("refusing to overwrite existing output")
+    out.mkdir(parents=True, exist_ok=True)
+    request = a.request.resolve()
+    result = dict(engine=a.engine, search=search, sampleQuotient=sample, fallback=False,
+                  status="ERROR", objective=None, dag=None, bindings={}, verified=False)
+    deadline = start + a.timeout_ms / 1000
+    try:
+        raw = request.read_bytes()
+        result["requestSha256"] = hashlib.sha256(raw).hexdigest()
+        (out / "request.json").write_bytes(raw)
+        # Only locate the trace and envelope here. Each solver reads and validates the original JSON.
+        data = json.loads(raw)
+        if not isinstance(data, dict) or not isinstance(data.get("trace"), str):
+            raise ValueError("need a trace path")
+        result["B"] = data.get("B")
+        trace = request.parent / data["trace"]
+        payload = trace.read_bytes()
+        result["traceSha256"] = hashlib.sha256(payload).hexdigest()
+        (out / "input.trace").write_bytes(payload)
+        if (search == "fixed") != (a.b is not None) or (a.b is not None and not 0 <= a.b <= 2147483647):
+            raise ValueError("use --b with fixed only, in 0..2147483647")
+        if a.engine != "macro" and sample != "off":
+            raise ValueError("sample quotient only applies to macro")
+        if a.timeout_ms < 1:
+            raise ValueError("positive timeout required")
+        if a.engine == "smt":
+            cmd = [sys.executable, "-B", str(ROOT / "baselines/oracle/extensions.py")]
+        else:
+            cp = os.pathsep.join(["target/classes", "lib/AlloyMax-1.0.3.jar",
+                                  (ROOT / "target/runtime-classpath.txt").read_text().strip()])
+            cmd = ["java", "-Djava.library.path=./lib", "-cp", cp, "cmu.s3d.ltl.extensions.ExtensionMain"]
+        cmd += [str(request), a.engine, search, str(a.b) if a.b is not None else "-", sample,
+                str(max(1, int((deadline-time.monotonic())*1000))), str(out)]
+        (out / "command.json").write_text(json.dumps(cmd, indent=2))
+        with (out / "backend.log").open("wb") as log:
+            proc = subprocess.run(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+                                  timeout=max(0, deadline-time.monotonic()))
+        if not (out / "engine.json").exists():
+            raise RuntimeError(f"engine exited {proc.returncode} without a result, inspect backend.log")
+        try:
+            record = json.loads((out / "engine.json").read_bytes())
+        except ValueError as exc:
+            raise RuntimeError("invalid backend result") from exc
+        if proc.returncode != 0 and record["status"] in COMPLETE:
+            raise RuntimeError(f"inconsistent backend exit {proc.returncode}")
+        result.update(record)
+        if time.monotonic() >= deadline:
+            raise subprocess.TimeoutExpired(cmd, a.timeout_ms / 1000)
+    except subprocess.TimeoutExpired:
+        result.update(status="TIMEOUT", diagnostic="total request deadline expired", objective=None,
+                      bindings={}, dag=None, verified=False, certificate=None)
+    except (ValueError, UnicodeError) as exc:
+        result.update(status="INVALID_INPUT", diagnostic=str(exc))
+    except Exception as exc:
+        result.update(status="ERROR", diagnostic=str(exc))
+    result["totalMs"] = int((time.monotonic() - start)*1000)
+    (out / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
+    print(json.dumps({k: result.get(k) for k in ("engine","search","status","objective","certificate","diagnostic")}))
+    return 0 if result["status"] in COMPLETE else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

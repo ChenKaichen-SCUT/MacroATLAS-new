@@ -10,7 +10,15 @@ import cmu.s3d.ltl.macro.kernel.WitnessLassoOracle
  * Every rooted DAG has a topological numbering with its root last. No macro/fiber code is used.
  */
 internal object TinyReferenceEnumerator {
-    data class Optimum(val kept: Int, val size: Int)
+    data class Optimum(val kept: Int, val size: Int, val vector: List<Int> = listOf(kept,size), val dag: FormulaDag? = null)
+    fun optimum(problem: cmu.s3d.ltl.extensions.Problem, k: Int, evidence: java.io.File): Optimum? {
+        val r = cmu.s3d.ltl.extensions.Round(problem,k,evidence,cmu.s3d.ltl.extensions.Deadline(Long.MAX_VALUE))
+        val answer = cmu.s3d.ltl.extensions.OrderedEnumeration(r).solve()
+        if (answer.status==cmu.s3d.ltl.extensions.Status.UNSAT) return null
+        val w = checkNotNull(answer.witness)
+        return Optimum(if (problem.goals.first().kind=="retain-pairs") w.vector.first() else 0,
+            w.dag.size(),w.vector,w.dag)
+    }
     private val cache = hashMapOf<String, List<FormulaDag>>()
     fun candidates(plan: MacroConstraintPlan<*>): List<FormulaDag> {
         val key = "${plan.labels}/${plan.nodeBudget}/${plan.binaryBudget}"
@@ -41,6 +49,7 @@ internal object TinyReferenceEnumerator {
     }
 
     fun <Q : Any> optimum(plan: MacroConstraintPlan<Q>, positives: List<LassoTrace>, negatives: List<LassoTrace>): Optimum? {
+        plan.extension?.let { return optimum(it,plan.binaryBudget,java.nio.file.Files.createTempDirectory("tiny").toFile()) }
         var best: Optimum? = null
         val repair = plan.objective as? MacroObjective.Repair
         for (dag in candidates(plan)) {

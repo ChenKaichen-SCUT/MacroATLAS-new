@@ -75,7 +75,7 @@ object MacroRoundTripVerifier {
                     fail(MacroViolation.Code.ACCEPTANCE, "Root accept/reject status changed")
             }
         }
-        val replay = FiberTable(automaton, emptyList(), 0, macro.allowedUnaryOperators)
+        val replay = FiberTable(automaton, emptyList(), 0, macro.allowedUnaryOperators, macro.observation)
         for ((port, edge) in macro.edgesByPort) {
             try {
                 if (edge.port != port || replay.replay(edge.fiberKey.qIn, edge.originalWord) != edge.fiberKey ||
@@ -105,7 +105,7 @@ object MacroRoundTripVerifier {
             if (canonical != null) {
                 val again = FiberMacroCanonicalizer.canonicalize(AnchorExtractor.extract(MacroEligibilityAnalyzer(automaton).analyze(
                     canonical!!, macro.protectedNodeIds, macro.allowedUnaryOperators
-                )))
+                )), macro.observation)
                 if (again.actualAnchors.keys != macro.actualAnchors.keys ||
                     again.edgesByPort.mapValues { it.value.target to it.value.fiberKey } !=
                     macro.edgesByPort.mapValues { it.value.target to it.value.fiberKey })

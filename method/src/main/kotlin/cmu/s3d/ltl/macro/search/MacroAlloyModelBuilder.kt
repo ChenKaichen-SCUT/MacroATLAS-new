@@ -53,7 +53,14 @@ class MacroAlloyModelBuilder<Q : Any>(val context: MacroCompilationContext<Q>, v
 
     /** Monotone hard repair bound plus exact expanded-size optimization, on the existing backend. */
     fun build(minimumKept: Int = 0, maximumCost: Int? = null,
-              optimizeCost: Boolean = maximumCost == null, optimizeKept: Boolean = false): String = buildString {
+              optimizeCost: Boolean = maximumCost == null, optimizeKept: Boolean = false,
+              minimumIntegerRange: Int = 0): String {
+        require(p.extension == null) { "Use MacroDecisions for compiled constraints and objectives" }
+        return buildCore(minimumKept, maximumCost, optimizeCost, optimizeKept, minimumIntegerRange)
+    }
+
+    internal fun buildCore(minimumKept: Int = 0, maximumCost: Int? = null, optimizeCost: Boolean = false,
+                           optimizeKept: Boolean = false, minimumIntegerRange: Int = 0): String = buildString {
         fun line(s: String) { append(s).append('\n') }
         fun atoms(base: String, names: List<String>) {
             if (names.isEmpty()) line("fact { no $base }") else line("one sig ${names.joinToString(", ")} extends $base {}")
@@ -252,8 +259,9 @@ class MacroAlloyModelBuilder<Q : Any>(val context: MacroCompilationContext<Q>, v
         if (optimizeKept) line("fact RepairObjective { maxsome[2] kept }")
         if (optimizeCost) line("fact Objective { minsome Carrier.cost }")
         // All counted domains have at most max(B,K,oldEdges) elements; no signed cardinality overflow.
-        val maxCount = maxOf(costScope, portNames.size, repair?.oldEdges?.size ?: 0)
+        val maxCount = maxOf(costScope, portNames.size, repair?.oldEdges?.size ?: 0, minimumIntegerRange)
         val bits = 2 + (31 - Integer.numberOfLeadingZeros(maxCount.coerceAtLeast(1)))
+        if (bits > 30) throw cmu.s3d.ltl.extensions.Unsupported("cardinality exceeds the Alloy integer range")
         line("run {} for $bits Int")
     }
 }

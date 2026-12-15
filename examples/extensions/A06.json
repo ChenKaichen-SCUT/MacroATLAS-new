@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "trace": "A06.trace",
+  "B": 3,
+  "optional": {
+    "And1": "And"
+  },
+  "objectives": [
+    {
+      "kind": "retain-ports",
+      "items": [
+        [
+          "And0",
+          "L",
+          "And1"
+        ],
+        [
+          "And0",
+          "R",
+          "x0"
+        ],
+        [
+          "And1",
+          "L",
+          "x0"
+        ],
+        [
+          "And1",
+          "R",
+          "x0"
+        ]
+      ]
+    },
+    {
+      "kind": "min-size"
+    }
+  ]
+}

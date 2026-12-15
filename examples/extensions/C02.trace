@@ -1,0 +1,12 @@
+1,1::0
+---
+1,0::0
+---
+U
+---
+[1]
+---
+
+---
+one sig Until0 extends Until {}
+fact { root = Until0 Until0.l = x0 Until0.r = x1 }

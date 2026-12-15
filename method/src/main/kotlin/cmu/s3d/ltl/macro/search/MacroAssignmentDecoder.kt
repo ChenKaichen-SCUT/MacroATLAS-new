@@ -59,7 +59,7 @@ object MacroAssignmentDecoder {
         val activeProtected = (ids.filterKeys { it < plan.protectedIdentities.size }.values +
             listOfNotNull(if (plan.requiredRootUnary != null) ids.getValue(assignment.ports.getValue("R").target) else null)).distinct()
         val macro = MacroDag(anchors, edges, activeProtected, assignment.expandedSize,
-            rootState, plan.allowedUnaryOperators, plan.automaton)
+            rootState, plan.allowedUnaryOperators, plan.automaton, plan.observation)
         return DecodedMacro(macro, MacroDagExpander.expandOriginal(macro), ids)
     }
 }

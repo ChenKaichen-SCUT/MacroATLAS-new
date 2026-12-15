@@ -1,0 +1,11 @@
+1,1::0
+---
+0,0::0
+---
+U
+---
+[3]
+---
+
+---
+fact { root in Until x0 in childrenAndSelfOf[root] x1 in childrenAndSelfOf[root] }

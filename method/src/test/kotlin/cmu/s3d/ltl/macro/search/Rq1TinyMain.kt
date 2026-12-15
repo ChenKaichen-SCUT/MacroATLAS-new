@@ -17,6 +17,14 @@ object Rq1TinyMain {
     @JvmStatic fun main(args: Array<String>) {
         require(args.size % 2 == 0)
         val a = args.toList().chunked(2).associate { it[0].removePrefix("--") to it[1] }
+        if ("request" in a) {
+            val engine=when (val s=a.getValue("mode")) { "oracle" -> "tiny"; else -> s }
+            cmu.s3d.ltl.extensions.ExtensionMain.main(arrayOf(a.getValue("request"),engine,
+                a["search"] ?: if("b" in a) "fixed" else "adaptive",a["b"] ?: "-",
+                a["sample-quotient"] ?: if(engine=="macro") "on" else "off",a["timeout-ms"] ?: "120000",
+                a.getValue("output")))
+            return
+        }
         val output = File(a.getValue("output")).apply { mkdirs() }
         val mode = a.getValue("mode")
         require(mode in setOf("oracle", "atlas-b", "macro"))
@@ -25,10 +33,23 @@ object Rq1TinyMain {
         try {
             val task = TaskParser.parseTask(File(a.getValue("file")).readText())
             val B = a.getValue("B").toInt()
+            if ("b" !in a || "search" in a ||
+                (RecognizedConstraintAnalyzer.analyze(task,a["b"]?.toInt(),B) as? MacroTaskAnalysis.Supported)?.plan?.extension!=null) {
+                val p=RecognizedConstraintAnalyzer.compile(task,B)
+                val engine=if(mode=="oracle") "tiny" else mode
+                val answer=cmu.s3d.ltl.extensions.ExtensionSolver.solve(p,engine,
+                    a["search"] ?: if ("b" in a) "fixed" else "adaptive",a["b"]?.toInt(),engine=="macro",output,
+                    cmu.s3d.ltl.extensions.Deadline(a["timeout-ms"]?.toLong() ?: 120000))
+                data.putAll(answer.filterValues { it!=null }.mapValues { it.value!! })
+                data["solverStatus"]=answer.getValue("status")!!
+                if(data["solverStatus"] !in listOf("OPTIMAL","UNSAT")) error("incomplete solve")
+                return
+            }
             val b = a.getValue("b").toInt()
             val analysis = RecognizedConstraintAnalyzer.analyze(task, b, B) as? MacroTaskAnalysis.Supported
                 ?: error("Generated case is not in the matched domain")
             data["B"] = B; data["b"] = b
+            data["domain"]="FIXED"
             data["numAP"] = task.literals.size
             data["positiveTraceCount"] = task.positiveExamples.size
             data["negativeTraceCount"] = task.negativeExamples.size
@@ -41,6 +62,7 @@ object Rq1TinyMain {
                 if (mode == "oracle") {
                     val optimum = TinyReferenceEnumerator.optimum(plan, task.positiveExamples, task.negativeExamples)
                     data["status"] = if (optimum == null) "UNSAT" else "SAT"
+                    data["solverStatus"] = if (optimum == null) "UNSAT" else "OPTIMAL"
                     data["objectivePrimary"] = optimum?.kept ?: 0
                     data["objectiveSecondary"] = optimum?.size ?: 0
                     data["candidateDags"] = TinyReferenceEnumerator.candidates(plan).size
@@ -55,7 +77,7 @@ object Rq1TinyMain {
                 data.putAll(result.metadata)
                 data.putAll(reporter.metadata())
                 val dag = result.dag
-                data["status"] = if (dag == null) "UNSAT" else "SAT"
+                data["status"] = if (data["solverStatus"] == "OPTIMAL") "SAT" else data.getValue("solverStatus")
                 data["objectivePrimary"] = if (mode == "atlas-b") result.metadata.getValue("objectivePrimary")
                                            else result.assignment?.keptEdges ?: 0
                 data["objectiveSecondary"] = if (mode == "atlas-b") result.metadata.getValue("objectiveSecondary")
@@ -80,14 +102,15 @@ object Rq1TinyMain {
             }
             execute(analysis.plan)
         } catch (e: Exception) {
-            data["status"] = if (data["status"] == "VERIFICATION_FAILED") "VERIFICATION_FAILED" else "ERROR"
+            data["status"] = data["solverStatus"]?.takeIf { it in listOf("UNKNOWN","TIMEOUT","VERIFICATION_FAILED","ERROR") }
+                ?: if (data["status"] == "VERIFICATION_FAILED") "VERIFICATION_FAILED" else "ERROR"
             data["error"] = "${e.javaClass.simpleName}: ${e.message}"
             e.printStackTrace(System.err)
         } finally {
             data["totalSec"] = (System.nanoTime() - start) / 1e9
-            output.resolve("result.json").writeText(metadataJson(data) + "\n")
+            cmu.s3d.ltl.extensions.json.writeValue(output.resolve("result.json"),data)
         }
-        if (data["status"] in setOf("ERROR", "VERIFICATION_FAILED")) exitProcess(1)
+        if (data["status"] in setOf("ERROR", "VERIFICATION_FAILED","TIMEOUT","UNKNOWN")) exitProcess(1)
     }
 
     private fun structure(dag: FormulaDag): Map<String, Any> {
