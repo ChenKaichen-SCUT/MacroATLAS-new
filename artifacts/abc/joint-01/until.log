@@ -1,0 +1,13 @@
+now B= 3 b= 1 (0, 3)
+never B= 3 b= 1 UNSAT
+gap B= 3 b= 1 UNSAT
+future B= 3 b= 1 (0, 3)
+small-size B= 2 b= 1 UNSAT
+small-binary B= 3 b= 0 UNSAT
+wrap B= 4 b= 1 (0, 4)
+shared B= 4 b= 2 (0, 4)
+shared-bound B= 4 b= 1 UNSAT
+partial B= 4 b= 1 (1, 4)
+zero B= 4 b= 1 (0, 4)
+priority B= 5 b= 1 (1, 5)
+PASS 12 cases with Z3, ordered DAG enumeration, ATLAS-B and MacroATLAS

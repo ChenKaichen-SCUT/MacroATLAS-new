@@ -1,0 +1,10 @@
+{
+  "command": [
+    "python3",
+    "scripts/check_until.py"
+  ],
+  "cwd": "/mnt/e/MacroATLAS/implementation",
+  "log": "until.log",
+  "exit": 0,
+  "seconds": 60.158
+}

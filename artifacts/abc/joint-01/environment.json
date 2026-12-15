@@ -1,0 +1,5 @@
+{
+  "BUILD_THEORY": "1",
+  "PDFLATEX": "pdflatex.exe",
+  "PYTHONDONTWRITEBYTECODE": "1"
+}

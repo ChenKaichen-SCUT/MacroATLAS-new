@@ -1,0 +1,721 @@
+\documentclass[acmsmall,screen,review,anonymous]{acmart}
+% Based on the supplied acmart-primary/samples/acmsmall-conf.tex.
+% Source-block markers refer to the supplied Chinese manuscript.
+\usepackage{float}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\algtext*{EndIf}
+\newtheorem{paperlemma}{Lemma}
+\newtheorem{papertheorem}[paperlemma]{Theorem}
+\setcopyright{acmlicensed}
+
+\begin{CCSXML}
+	<ccs2012>
+	<concept>
+	<concept_id>10011007.10011006.10011060.10011690</concept_id>
+	<concept_desc>Software and its engineering~Specification languages</concept_desc>
+	<concept_significance>500</concept_significance>
+	</concept>
+	<concept>
+	<concept_id>10003752.10003790.10003793</concept_id>
+	<concept_desc>Theory of computation~Modal and temporal logics</concept_desc>
+	<concept_significance>500</concept_significance>
+	</concept>
+	<concept>
+	<concept_id>10011007.10010940.10010992.10010998</concept_id>
+	<concept_desc>Software and its engineering~Formal methods</concept_desc>
+	<concept_significance>500</concept_significance>
+	</concept>
+
+	</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Specification languages}
+\ccsdesc[500]{Theory of computation~Modal and temporal logics}
+\ccsdesc[300]{Software and its engineering~Formal methods}
+
+\renewcommand{\shortauthors}{Anonymous Author(s)}
+
+\begin{document}
+\title{MacroATLAS: Constraint-Preserving Semantic Quotient Compilation for Constrained LTL Learning}
+
+\begin{abstract}
+% SOURCE 003
+Learning Linear Temporal Logic (LTL) specifications from positive and negative execution examples can support behavioral analysis and specification maintenance for software systems. In constrained LTL learning, candidate formulas must also satisfy structural requirements and be optimized according to specified objectives. Encodings that retain all syntactic details repeatedly encode behaviorally equivalent unary-operator chains, whereas merging candidates solely by behavioral semantics may discard structurally valid candidates or change the optimal value. We propose MacroATLAS, a method for constraint-preserving semantic quotient compilation. It retains the structure required by structural constraints and optimization objectives while grouping unary chains that are behaviorally equivalent and indistinguishable with respect to those constraints and objectives, allowing direct search over a compressed candidate space. We prove that a guarded encoding of strong Until ($U$) on lasso traces preserves bounded feasibility and optimal values within the supported constraint domain. We also prove complete search under a size bound alone, with compositional count constraints and lexicographic optimization of ordered repair and operator counts. In the original evaluation of 623 $U$-free instances, the learner and an independent oracle agree on feasibility and optimal values wherever both return definitive results. Compared with a syntax-based baseline that retains all syntactic details, MacroATLAS increases the number of instances solved exactly within the time limit from 346 to 393 and reduces PAR-2 from 173.99 to 150.21 seconds. The experiments further show that the macro representation handles greater unary depth under the same resource budget. Overall, MacroATLAS reduces semantic redundancy while retaining the structural information required by constraints and optimization objectives, providing a practical path toward more scalable exact constrained LTL learning.
+\end{abstract}
+% SOURCE 004
+\keywords{Linear Temporal Logic, specification learning, structural constraints, search-space compression}
+\maketitle
+
+% SOURCE 006
+\section{Introduction}
+\label{sec:introduction}
+% SOURCE 007
+Software verification and maintenance require identifying which behaviors are expected and which should be excluded. Specifications expressed in Linear Temporal Logic (LTL) capture temporal relationships between events and provide a formal basis for software engineering tasks such as model checking~\cite{Piterman2018,Osama2024}, runtime monitoring~\cite{BauerEtAl2011Runtime}, and system behavioral analysis~\cite{NeiderGavran2018LTL}. Specification construction translates developers' intentions into precise temporal specifications, making it a key step in applying formal methods~\cite{Rozier2016Specification}. Learning LTL formulas from positive and negative execution examples provides an automated approach to specification construction. A learner generates formulas that accept positive examples and reject negative examples, helping developers extract formal specifications from system executions for analysis, verification, and maintenance~\cite{NeiderGavran2018LTL,ZhangEtAl2025ATLAS}.
+
+% SOURCE 008
+In practical specification mining and maintenance tasks, constrained LTL learning requires the learned specification not only to distinguish positive from negative examples but also to satisfy structural requirements and optimization objectives, such as preserving designated substructures or minimizing changes to an existing specification~\cite{ZhangEtAl2025ATLAS}. These requirements concern behavioral semantics and structural features and are difficult to express solely through additional examples.
+
+% SOURCE 009
+Existing approaches restrict candidate specifications through templates, structural constraints, or optimization objectives and employ different candidate representations and search strategies~\cite{LemieuxEtAl2015Texada,LutzEtAl2023LTLSketcher,ZhangEtAl2025ATLAS}. On the one hand, syntax-based exact approaches retain the concrete syntactic structure of candidate formulas and encode learning as a constraint-solving problem~\cite{NeiderGavran2018LTL,ZhangEtAl2025ATLAS}. On the other hand, semantic approaches  organize formula enumeration or search semantically, grouping behaviorally equivalent candidates to reduce redundant exploration~\cite{ValizadehEtAl2024GPU,BordaisNeider2026Bounds}. However, both classes of approaches have limitations in constrained learning. Exact syntax-based encodings still treat syntactically different but behaviorally equivalent unary-operator chains as distinct candidates, retaining semantic redundancy in both the encoding and the search space. Simplifying formulas after solving cannot eliminate the solving overhead already incurred. Conversely, directly merging candidates into semantic equivalence classes, or retaining only one canonical representative for each class, may erase structural distinctions that constraints or optimization objectives still need to observe, thereby omitting valid solutions or changing the optimal value of the original task.
+
+% SOURCE 011
+To address this problem, we propose MacroATLAS, a method for constraint-preserving semantic quotient compilation. It decomposes candidate specifications into a macro skeleton and unary chains. The macro skeleton preserves structural information required by constraints and optimization objectives, while unary chains are grouped when they are behaviorally equivalent and agree on the information relevant to those constraints and objectives. MacroATLAS then searches over the resulting compressed candidate space and reconstructs a concrete specification satisfying the original requirements. We treat strong Until as an ordered binary anchor. A lasso-specific witness condition rules out solutions in which a cycle sustains its own truth indefinitely. The resulting compilation preserves bounded feasibility and optimal objective values under the conditions of Theorem~\ref{thm:exactness}.
+
+% SOURCE 012
+We report the original evaluation on 623 $U$-free benchmark instances spanning unconstrained learning and several constrained learning tasks. The results show that MacroATLAS agrees with an independent oracle on feasibility and optimal objective values on every instance for which both return definitive results. Compared with search over the original syntax DAGs, MacroATLAS reduces solver encoding size for constrained tasks and solves more instances exactly under the same resource budget. Furthermore, it remains effective as unary depth increases, showing improved scalability under unary structural growth.
+
+% SOURCE 013
+Our contributions are as follows:
+\begin{itemize}
+\item We propose the MacroATLAS representation, which compresses unary structures that are indistinguishable for the current learning task while preserving the structural information required by constraints and optimization objectives.
+% SOURCE 014
+\item We establish bounded exactness of the compilation: within the supported bounded domain, MacroATLAS preserves feasibility and optimal objective values. We further give a compositional extension based on two-endpoint path types for more general first-order structural constraints of low quantifier rank.
+% SOURCE 015
+\item We implement MacroATLAS and distinguish the original evaluation on 623 $U$-free instances from the new checks of strong Until. The results show reduced encoding size on constrained tasks, more instances solved within the time limit, and support for greater unary depth, demonstrating a practical route toward more scalable exact constrained LTL learning.
+\end{itemize}
+
+% SOURCE 016
+The subsequent sections of this paper are organized as follows: Section~\ref{sec:preliminaries} presents the relevant background for this work. Section~\ref{sec:compilation} presents MacroATLAS in detail. Section~\ref{sec:design} describes the experimental design, and Section~\ref{sec:results} reports the results. Section~\ref{sec:discussion} discusses applicability and performance boundaries. Section~\ref{sec:related} discusses related work, and Section~\ref{sec:conclusion} concludes the paper.
+
+% SOURCE 017
+\section{Preliminaries and Problem Definition}
+\label{sec:preliminaries}
+% SOURCE 018
+\subsection{Linear Temporal Logic and Lasso Traces}
+\label{sec:ltl}
+% SOURCE 019
+Linear Temporal Logic (LTL) extends propositional logic with temporal operators to describe how the truth values of propositions evolve over time during system execution~\cite{NeiderGavran2018LTL}. Let $AP$ be a finite set of atomic propositions. LTL formulas are generated by the following grammar:
+\begin{equation*}
+\varphi ::= a \mid \neg\varphi \mid \varphi \land \varphi \mid \varphi \lor \varphi \mid \varphi \to \varphi \mid X\varphi \mid F\varphi \mid G\varphi \mid \varphi U\psi,\qquad a\in AP,
+\end{equation*}
+where $\varphi$ and $\psi$ range over LTL formulas. $X\varphi$ states that $\varphi$ holds at the next position; $F\varphi$ states that $\varphi$ holds at the current position or some future position; $G\varphi$ states that $\varphi$ holds at every position from the current position onward; and $\varphi U\psi$ states that there exists a current or future position at which $\psi$ holds, with $\varphi$ holding at every preceding position~\cite{NeiderGavran2018LTL}. Boolean connectives have their usual propositional semantics. These formulas are interpreted under standard infinite-trace semantics, with traces denoted by $\rho\in(2^{AP})^\omega$.
+
+% SOURCE 022
+All traces in this work are lasso traces (ultimately periodic traces), written as $\rho=uv^\omega$, where $u\in(2^{AP})^*$ is a finite prefix and $v\in(2^{AP})^+$ is a nonempty loop. Given disjoint sets of positive and negative traces $S^+$ and $S^-$, respectively, $S=(S^+,S^-)$ is a learning sample. If a formula $\varphi$ accepts every trace in $S^+$ and rejects every trace in $S^-$, then $\varphi$ is said to be consistent with the sample $S$~\cite{NeiderGavran2018LTL}. We write $\varphi\models S$ when $\varphi$ is consistent with $S$.
+
+% SOURCE 023
+\subsection{Constrained LTL Learning}
+\label{sec:learning}
+% SOURCE 024
+Following the definition in \cite{ZhangEtAl2025ATLAS}, a constrained LTL learning task is defined as $I=\langle AP,S,\Phi,\Psi\rangle$. Here, $\Phi$ specifies the hard structural constraints that a candidate formula must satisfy, and $\Psi$ specifies prioritized optimization objectives over valid candidates. We additionally fix the allowed operators, a total node bound $B$, a binary-node bound $b$, and other candidate-domain restrictions. Let $\mathcal{C}$ denote the set of candidate syntax DAGs satisfying these restrictions. For $H\in\mathcal{C}$ with node set $V$, we define $\operatorname{size}(H)=|V|$, i.e., the number of distinct root-reachable syntax-DAG nodes, with each shared node counted once. The node bound $B$ bounds this quantity: $\operatorname{size}(H)\le B$. For $H\in\mathcal{C}$, let $\varphi_H$ denote its corresponding LTL formula, and call $\varphi_H$ a candidate formula. The goal of constrained learning is to find a candidate representation
+$H\in\mathcal{C}$ such that $H\models\Phi$ and $\varphi_H\models S$.
+We call such an $H$ feasible, and the task $I$ is feasible if at least
+one feasible candidate exists. Among feasible candidates, the goal is
+to find one that is optimal under the priorities specified by $\Psi$.
+
+% SOURCE 028
+\subsection{Syntax DAGs and Structural Constraints}
+\label{sec:syntax}
+% SOURCE 029
+A candidate formula is represented as a rooted syntax DAG, denoted by $H=(V,L,R,\lambda,\mathrm{root})$. Here, $V$ is the node set; $L,R\subseteq V\times V$ are the left- and right-child relations, respectively; $\lambda$ records atomic-proposition or operator labels; and $\mathrm{root}$ is the root node. All nodes are reachable from $\mathrm{root}$. Atomic-proposition nodes have no children, unary-operator nodes have one left child, and binary-operator nodes have a left child and a right child. A node may be a child of multiple nodes, allowing a DAG to represent sharing of repeated subformulas explicitly~\cite{NeiderGavran2018LTL,ZhangEtAl2025ATLAS}.
+
+% SOURCE 030
+Structural constraints $\Phi$ may refer to syntactic information in the candidate DAG, including node labels, left- and right-child relations, node sharing, and named nodes. For example, they may restrict the label or substructure of a particular node, constrain subformula sharing, or refer to designated nodes in an existing specification~\cite{ZhangEtAl2025ATLAS}. For constraints involving entire subformulas (sub-DAGs), let the strict descendant relation be $D=(L\cup R)^+$.
+
+% SOURCE 031
+\section{Constraint-Preserving Semantic Quotient Compilation}
+\label{sec:compilation}
+% SOURCE 032
+\subsection{Overall Framework of MacroATLAS}
+\label{sec:overview}
+% SOURCE 033
+MacroATLAS compresses candidate syntax DAGs by retaining structurally important nodes explicitly and representing the consecutive unary chains between them compactly. The method proceeds in three stages. First, the compiler identifies the structures that must remain explicit, including branching, sharing, and node relationships observable by structural constraints, thereby forming a macro skeleton. The unary chains connecting skeleton nodes are then grouped according to their logical actions on traces and the information observable by structural constraints, with a shortest representative retained for each group. Together, the skeleton and these compactly represented unary connections form the macro representation. Second, an exact optimization solver searches over this compressed representation, selecting the formula structure and the representative for each connection while enforcing the samples, structural constraints, size budget, and optimization objectives. Finally, the selected macro representation is expanded into an LTL syntax DAG and verified against the semantics, constraints, budgets, and objective values. Section~\ref{sec:fibers} describes the construction of the macro representation, Section~\ref{sec:preservation} explains why this compression preserves feasibility and optimal values, and Section~\ref{sec:reconstruction} presents solving and reconstruction.
+
+% SOURCE 035
+\subsection{Macro Skeletons and Constraint-Aware Grouping of Unary Chains}
+\label{sec:fibers}
+% SOURCE 036
+To preserve the necessary structure when compressing unary chains, the compiler retains the root, binary-operator nodes, atomic-proposition leaves, protected nodes, and nodes referenced by multiple child ports as \emph{anchors}. \emph{Protected nodes} are named nodes whose identities must be preserved during compression and reconstruction because they are explicitly referenced by structural constraints or identity-dependent optimization objectives. Let $P$ be the set of these nodes, and let $n_P=|P|$. Denote the sets of binary-operator nodes and leaves by $\mathrm{Bin}$ and $\mathrm{Leaf}$, respectively. A \emph{port} is a parent's left- or right-child position: even if both children of a binary node point to the same node, they constitute two references. Let $\iota(v)$ be the number of ports incoming to node $v$. The anchor set is $$A=\{\mathrm{root}\}\cup \mathrm{Bin}\cup \mathrm{Leaf}\cup P\cup\{v:\iota(v)\ge 2\}.$$
+
+Between these anchors, all remaining internal nodes are unary nodes with exactly one incoming port. Contracting each consecutive internal chain yields a DAG $M$ with ports, called the \emph{macro skeleton}. Each contracted connection is a \emph{macro edge}, denoted by $e=(u,\pi,v)$, where $u,v\in A$ and $\pi\in\{C,L,R\}$ specifies a child port of the source node. Let $E_M$ denote the macro-edge set of $M$; for $e=(u,\pi,v)$, write $\operatorname{src}(e)=u$ and $\operatorname{dst}(e)=v$. The edge records a unary word $w_e\in\Gamma^*$, where $\Gamma=\{\neg,X,F,G\}$. For $w=\gamma_1\cdots\gamma_m$, written from outermost to innermost, define $w[\theta]=\gamma_1(\cdots\gamma_m(\theta)\cdots)$. For example, $FXG$ denotes $F(X(G(\theta)))$. The empty word $\varepsilon$ denotes a direct connection from the source node to the target node. Let the expanded graph be $H=M[\{w_e\}]$. Fig.~\ref{fig:macro-skeleton} illustrates contraction from an ordinary syntax DAG to a macro skeleton and the subsequent grouping of unary chains on macro edges into fibers.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.65\linewidth]{figures/macro-skeleton.pdf}
+\caption{Illustration of a macro skeleton and unary-chain grouping. The two chains are assumed to have the same constraint-state summary.}
+\label{fig:macro-skeleton}
+\Description{A syntax DAG and its macro representation, with branching, sharing, protected anchors, and two unary chains grouped into the same fiber.}
+\end{figure}
+
+% SOURCE 041
+\begin{paperlemma}[Macro-skeleton size bound]
+If a candidate DAG has $b_0\le b$ binary nodes, then the number of anchors in the above decomposition satisfies $|A|\le n_P+2b_0+2\le n_P+2b+2$, and the internal nodes of distinct macro edges are disjoint.
+\label{lem:macro-size}
+\end{paperlemma}
+% SOURCE 042
+\begin{proof}
+Let the numbers of unary nodes and leaves be $u_0$ and $\ell$, respectively. The graph has $u_0+2b_0$ child ports and $u_0+b_0+\ell$ nodes. The root has indegree zero, and every other node receives at least one port. Thus, the number of incoming ports beyond those required is
+$$\sum_{v\ne\mathrm{root}}(\iota(v)-1)=(u_0+2b_0)-(u_0+b_0+\ell-1)=b_0-\ell+1.$$
+
+% SOURCE 044
+Let $m$ be the number of nodes with multiple incoming ports. Since each such node contributes at least one to the excess indegree,
+$$m\le b_0-\ell+1.$$
+Hence,
+$$\ell+m\le b_0+1.$$
+Bounding the cardinality of the union defining the anchor set therefore gives
+$$|A|\le 1+b_0+n_P+\ell+m\le n_P+2b_0+2.$$
+Every remaining node has one incoming port and one child port, and the graph is acyclic. They therefore decompose uniquely into internally disjoint paths.
+\end{proof}
+
+For unary words on macro edges, the compiler first constructs behavioral summaries according to their logical actions. Different unary words may have the same logical action, as in $FF\theta\equiv F\theta$ and $GG\theta\equiv G\theta$. To obtain a uniform normal form, first push all negations inward using $\neg\neg\theta\equiv\theta$, $\neg X\theta\equiv X\neg\theta$, $\neg F\theta\equiv G\neg\theta$, and $\neg G\theta\equiv F\neg\theta$, so that at most one negation remains immediately before the child formula. Next, use $XF\theta\equiv FX\theta$ and $XG\theta\equiv GX\theta$ to move all occurrences of $X$ outward. Finally, use $FF\theta\equiv F\theta$, $GG\theta\equiv G\theta$, $FGF\theta\equiv GF\theta$, and $GFG\theta\equiv FG\theta$ to reduce the remaining $F/G$ word to one of $\mathrm{Id},F,G,FG,GF$~\cite{BordaisEtAl2025Complexity}. Consequently, the semantic action of any unary word can be normalized to
+$$w[\theta]\equiv X^k h(\neg^\nu\theta),\qquad h\in\{\mathrm{Id},F,G,FG,GF\},\quad k\ge0,\quad \nu\in\{0,1\}.$$
+Here, $\mathrm{Id}$ denotes the identity action, and $\nu$ denotes negation polarity. Since $FG\theta$ and $GF\theta$ are prefix-invariant over infinite traces, we can further set $k=0$ when $h=FG$ or $h=GF$. These transformations therefore preserve semantics and yield the above normal form for every unary word. Denote this \emph{behavioral summary} by $\sigma(w)$. It satisfies $\sigma(w)=\sigma(w')\Rightarrow w[\theta]\equiv w'[\theta]$ for any child formula $\theta$. Words of length at most $B$ yield only $O(B)$ such behavioral summaries in total.
+
+% SOURCE 048
+Grouping solely by logical action is insufficient to preserve syntactic requirements and direct connections, so an edge summary must also record these two types of information. For syntactic requirements, the compiler uses finite states to describe the relevant categories of subformulas and computes states from child to parent according to the operator. Each supported finite-state check is compositional, with deterministic transitions determined by the operator and the child state(s). For example, a negation-placement check records the categories ``atomic proposition,'' ``valid compound formula,'' and ``invalid formula''; a template check records the outermost form required by the task. Let $Q$ be the state set, and let $n_Q=|Q|$ denote the number of constraint-profile states. For each $\gamma\in\Gamma$, let $\delta_\gamma:Q\to Q$ be its deterministic transition. For $w=\gamma_1\cdots\gamma_m$, define $\delta_w=\delta_{\gamma_1}\circ\cdots\circ\delta_{\gamma_m}$, with $\delta_\varepsilon=\mathrm{id}$. The input state $q_{\mathrm{in}}$ comes from the target anchor, and the state after applying the unary word is $q_{\mathrm{out}}=\delta_w(q_{\mathrm{in}})$. To distinguish direct connections from paths containing internal nodes, we additionally set $\eta(w)=0$ if and only if $w=\varepsilon$, and $\eta(w)=1$ otherwise. Unary words are then grouped by the following \emph{full key}:
+$$\kappa(w;q_{\mathrm{in}})=(\sigma(w),\ q_{\mathrm{in}},\ q_{\mathrm{out}},\ \eta(w)).$$
+
+% SOURCE 050
+For fixed $q_{\mathrm{in}}$, define the quotient relation $w\sim_{q_{\mathrm{in}}}w'$ if and only if $\kappa(w;q_{\mathrm{in}})=\kappa(w';q_{\mathrm{in}})$. Each equivalence class is called a \emph{fiber}. Its representative $C(\kappa)$ is a shortest word in the class, with ties resolved by a fixed order. To construct these groups, the compiler starts with the empty word for each input state and adds allowed operators outward in increasing order of length, updating the full key at each step. For every $\gamma\in\Gamma$, the full key of the extended word $\gamma w$ is a deterministic function of $\kappa(w;q_{\mathrm{in}})$: the behavioral summary is updated by composing with $\gamma$, the output state is updated by the deterministic transition for $\gamma$, and the empty-word flag becomes nonempty. Hence equal full keys have equal successors under every outward extension. Identical keys have identical subsequent transitions, so the representative stored at the first visit is already shortest, and subsequent exploration from the same key can be shared. We call a fiber reachable within the budget if it contains a word of length at most $B$. For any word $w$ of length at most $B$, the increasing-length construction must reach its full key by depth $|w|$. Thus, the fiber table covers all fibers reachable within the budget, and the first stored representative has length at most $|w|$.
+
+\subsubsection{Ordered temporal anchors and strong Until}
+\label{sec:strong-until}
+
+Let the task select a subset of the binary alphabet
+$\{\land,\lor,\to,U\}$. Every occurrence of $U$ in the syntax DAG is
+a binary anchor. Its left and right ports carry the invariant and the
+witness condition, respectively. Each port may select its own unary
+word over the permitted subset of $\Gamma=\{\neg,X,F,G\}$. An anchor
+used at several ports consumes one node of the total budget $B$ and,
+if binary, one unit of the binary budget $b$. The operator at a binary
+anchor never becomes a letter of a unary word. In particular, negation
+normalization on an edge stops at the target subformula, even when its
+root is $U$. No dual temporal operator is required.
+
+For one stored lasso with $n$ positions and loop entry $h$, let
+$P_\rho=\{0,\ldots,n-1\}$ and define $s(i)=i+1$ for $i<n-1$ and
+$s(n-1)=h$. Write $D_i=\{s^k(i): k\geq 0\}$, including $i$.
+Let $L_a,R_a\subseteq P_\rho$ be the two port valuations of a selected
+$U$ anchor $a$, \emph{after} applying the edge words to their targets.
+The order of visits starting at $i$ is $s^0(i),s^1(i),\ldots$.
+Define the witness set
+\begin{equation}
+ W_a=\{i\in P_\rho:\ \exists k<|D_i|,\quad
+ s^k(i)\in R_a\ \land\ \forall j<k,\ s^j(i)\in L_a\}.
+ \label{eq:until-witness}
+\end{equation}
+Here $j,k$ range over nonnegative integers. A witness at distance zero
+imposes no condition on the left operand. Set
+$E_a=\{i\in P_\rho:D_i\cap R_a\ne\varnothing\}$ and let
+$s^{-1}(V)=\{i:s(i)\in V\}$ denote preimage. The macro model constrains
+the anchor valuation $V_a$ by
+\begin{equation}
+ V_a=R_a\ \cup\ \bigl(L_a\cap s^{-1}(V_a)\cap E_a\bigr).
+ \label{eq:until-guard}
+\end{equation}
+The relations for $s$ and its reflexive transitive closure are local to
+the trace shape $(n,h)$. The Alloy joins of these relations with $V_a$
+and $R_a$ compute $s^{-1}(V_a)$ and $E_a$, respectively. The construction
+uses the existing anchor and port valuations. It requires no additional
+syntax nodes or unrolling budget.
+
+\begin{paperlemma}[Unique strong-Until valuation]
+\label{lem:until}
+For any two port valuations, Eq.~\eqref{eq:until-guard} has exactly one
+solution. It is $W_a$, the standard infinite-trace strong-Until valuation
+and the least fixed point of $T(V)=R_a\cup(L_a\cap s^{-1}(V))$.
+\end{paperlemma}
+\begin{proof}
+The first $|D_i|$ visits from $i$ are distinct. Every later visit repeats
+one of these positions with the same infinite suffix. A first right
+witness must therefore occur during those visits, and a left failure
+before it rules out every later witness. This proves Eq.~\eqref{eq:until-witness}
+for the infinite trace. Iterating $T$ from the empty set yields after $m$
+steps exactly the positions with witness distance less than $m$, by
+induction on $m$. The sequence stabilizes by $n$ steps at $W_a$. Since
+$W_a\subseteq E_a$, this solution also satisfies Eq.~\eqref{eq:until-guard}.
+
+For uniqueness, every position outside $E_a$ is forced false and each
+position in $R_a$ is forced true. At each remaining position let $d>0$
+be the distance to the first right witness. Its successor has distance
+$d-1$. The equation fixes membership by the left operand and the already
+determined successor value. Induction on $d$ leaves no freedom. In
+particular, a loop with the left operand always true and the right
+operand always false has the unique value false at every position.
+The unguarded equation $V=T(V)$ would also allow the entire loop to be true.
+\end{proof}
+
+\begin{papertheorem}[Extension of the unary quotient to ordered Until]
+\label{thm:until-extension}
+Fix an acyclic skeleton with ordered ports and fixed protected identities.
+Suppose each edge replacement preserves the two constraint states, the
+empty-word flag, and the action of the word on every position of every
+relevant trace for every target valuation. Then each anchor retains its
+valuation and constraint state, including in DAGs with arbitrarily nested
+or shared $U$ nodes. Under closure of the candidate domain under these
+replacements, complete skeleton and fiber coverage, and hard constraints
+determined by these states and skeleton observations, shortest such
+representatives preserve bounded feasibility and optimal values for
+minimum size and for direct-pair retention followed by minimum size.
+\end{papertheorem}
+\begin{proof}
+Process the syntax DAG in child-before-parent order. At a $U$ anchor,
+the induction hypothesis and edge actions give the same ordered pair
+$(L_a,R_a)$ on both sides, at \emph{every} position. Lemma~\ref{lem:until}
+therefore fixes the same valuation on both sides. The state transition
+$\delta_U(q_L,q_R)$ receives the same two output states in the same order.
+The other operators act compositionally on their child valuations and
+states. A shared subformula is evaluated once and the argument applies
+to every use. Temporal recursion along $s$ introduces no cycle in the
+syntax DAG.
+
+Every original feasible DAG thus supplies a satisfying macro assignment
+by contracting private unary paths and choosing shortest representatives.
+Conversely, expansion with fresh path interiors realizes the selected
+states and the unique valuations of every satisfying assignment.
+The two ports remain distinct even when their targets coincide. An old
+direct pair survives exactly when some corresponding port is empty and
+points at the named target. Counting the pair once preserves retention.
+Each $U$ contributes two ports and one binary node in both directions.
+Only the number of private unary nodes can decrease on contraction and
+replacement. Expansion realizes exactly the encoded cost. These two maps
+give both inequalities for the optimum, including lexicographic priority
+of retention over cost.
+\end{proof}
+
+For the full fiber key, equality of normalized unary actions holds on
+all infinite traces. The implementation can additionally group keys
+with the same input and output states and emptiness flag when their
+Boolean functions agree for all target vectors on every sampled lasso
+shape. In that case the theorem concerns the given sample. Agreement
+only at position zero would be insufficient. For example, with an
+always-true left operand, changing a future right value from false to
+true can change the initial value of $U$ even when the current right
+value stays false.
+
+% SOURCE 052
+\subsection{Preservation of Constraints, Objectives, and Exact Optimality}
+\label{sec:preservation}
+% SOURCE 053
+Using one fiber to represent multiple unary chains requires that these chains be indistinguishable for the current learning task when embedded in the same macro skeleton. Specifically, replacing an original unary chain with a representative of the same fiber must preserve the formula's semantics on the samples, the node relationships observable by structural constraints, and the retention score, while not increasing formula size. Once the macro skeleton, anchor labels, and protected identities are fixed, this requirement reduces to local replaceability of unary chains.
+
+% SOURCE 054
+\begin{paperlemma}[Same-fiber replacement]
+\label{lem:same-fiber}
+Fix the macro skeleton, anchor labels, and protected identities. Replacing the word on each macro edge with a representative having the same full key preserves formula semantics, compositional constraint states, and identity relationships determined by the skeleton and empty-word flags.
+\end{paperlemma}
+% SOURCE 055
+\begin{proof}
+Process anchors from leaves to the root. Assuming that the semantics of the target subformula is unchanged, identical $\sigma$ values ensure that the semantic effect of the edge is unchanged. The source anchor receives unchanged inputs at every position. For $U$, Lemma~\ref{lem:until} gives equal truth sets from the same ordered pair of port valuations. Every other operator is likewise determined by its inputs. Induction up to the root establishes semantic equivalence of the entire formula. The same argument applies to constraint states: the target anchor determines $q_{\mathrm{in}}$, equal keys ensure that $q_{\mathrm{out}}$ is unchanged, and the source anchor performs the same state transition. Thus, all checked states are preserved.
+
+% SOURCE 056
+For direct connections, the child on an empty edge is the target anchor, whereas the child on a nonempty edge is the first internal node exclusive to that edge. Thus, the left and right children of a binary anchor are equal if and only if both macro edges are empty and have the same target. For any anchor $v$, the number of distinct parents equals the number of nonempty macro edges targeting $v$ plus the number of distinct source anchors targeting $v$ through empty macro edges. Every internal node has exactly one parent. Because these quantities are fully determined by the skeleton and $\eta$, same-fiber replacement preserves child equality, restrictions on parent identities, and named direct edges. The descendant relation between anchors coincides with directed reachability in the macro skeleton and is therefore preserved as well.
+\end{proof}
+
+% SOURCE 057
+The above argument relies on finite-state composition and identity relationships in the skeleton. For first-order constraints that simultaneously observe internal nodes of different chains, an edge summary can include a structural type, together with a composition argument showing that these local types compose over the same macro skeleton. Intuitively, equal types mean that these constraints cannot distinguish the two chain fragments. Formally, let $\mathcal{P}(w)$ be the \emph{two-endpoint path} $s\to v_1\to\cdots\to v_m\to t$, recording adjacency $E$, the strict order $<$ along the chain, operator labels, and endpoint constants $s,t$; the empty word corresponds to $E(s,t)$. Let $\tau_r(w)$ be its first-order type of quantifier rank $r$, namely the information observable by all formulas whose quantifier nesting depth is at most $r$. For a fixed vocabulary and $r$, there are finitely many types~\cite{Libkin2004FiniteModelTheory}.
+
+% SOURCE 058
+\begin{papertheorem}[Global composition]
+\label{thm:composition}
+Let $H=M[\{w_e\}]$ and $H'=M[\{w'_e\}]$ have the same macro skeleton with ports, anchor labels, and protected identities. If $\tau_r(w_e)=\tau_r(w'_e)$ for every edge, then $H$ and $H'$ assign the same truth value to every first-order constraint of quantifier rank at most $r$ over the vocabulary consisting of $L,R,D$, node labels, and protected constants, where $D=(L\cup R)^+$.
+\end{papertheorem}
+% SOURCE 059
+\begin{proof}
+We use the $r$-round Ehrenfeucht--Fra\"iss\'e game to characterize first-order indistinguishability~\cite{Libkin2004FiniteModelTheory}. Each anchor always corresponds to the same anchor. When an internal node of an edge is selected, we use the local response strategy on the corresponding path guaranteed by equality of $\tau_r$. There are at most $r$ selections in total, so the local strategy for each path has sufficiently many rounds. The strategies fix the endpoint constants and are therefore compatible at shared anchors.
+
+% SOURCE 060
+The resulting correspondence preserves node equality and labels: the local strategy ensures this within the same path, and the interiors of different paths are disjoint and distinct from anchors. Immediate child edges are jointly determined by path adjacency and the source port. Immediate child edges between anchors are determined by empty words, and $E(s,t)$ is atomic information preserved by the type. Thus, both $L,R$ are preserved. For the descendant relation, two points internal to the same edge are ordered by the local order $<$. If $x,y$ are internal to different edges $e,f$, respectively, then
+$$D_H(x,y)\Longleftrightarrow \operatorname{dst}(e)\leadsto_M^*\operatorname{src}(f).$$
+
+Here, $\leadsto_M^*$ denotes directed reachability in the macro skeleton, allowing zero steps. If the starting point is an anchor $a$ and the endpoint is internal to edge $f$, the condition is $a\leadsto_M^*\operatorname{src}(f)$. If the starting point is internal to edge $e$ and the endpoint is an anchor $a$, the condition is $\operatorname{dst}(e)\leadsto_M^* a$. For two anchors, strict reachability is used. The skeletons on both sides are identical, so all these relations are preserved. The correspondence after each round is a partial isomorphism; hence the structures satisfy the same first-order constraints of rank at most $r$.
+\end{proof}
+
+% SOURCE 063
+Theorem~\ref{thm:composition} thus provides a theoretical interface for extending structural summaries: the joint key $\kappa_r=(\sigma,q_{\mathrm{in}},q_{\mathrm{out}},\eta,\tau_r)$ can combine rank-$r$ path observations over the same skeleton. The specialized compilation in this work uses the smaller summaries in Lemma~\ref{lem:same-fiber} that suffice for the corresponding constraints; these tasks do not require complete path types.
+
+% SOURCE 064
+Constraint preservation ensures that representative replacement is valid. Exact optimization additionally requires that the retention score and formula size can be computed directly from the macro representation. For repair tasks, let
+$$E_{\mathrm{old}}\subseteq P\times P$$
+denote the set of scored direct parent-child pairs in the original specification. For a candidate DAG $H=(V,L,R,\lambda,\mathrm{root})$, let
+$$E_{\mathrm{dir}}(H)=L\cup R$$
+denote its direct child relation, viewed as a set of node pairs. The retention score is
+$$\operatorname{retain}(H)=|E_{\mathrm{old}}\cap E_{\mathrm{dir}}(H)|.$$
+Left and right ports distinguish child positions in the syntax DAG but are not distinguished by the repair objective. In particular, if both ports of a binary node refer to the same child, the corresponding parent-child pair is counted only once.
+
+% SOURCE 065
+In the macro representation, an old pair $(a,c)\in E_{\mathrm{old}}$ is retained exactly when at least one child port of $a$ is connected directly to $c$, that is, when the corresponding macro edge selects the empty word $\varepsilon$. Same-fiber replacement preserves whether a macro edge is empty and therefore preserves the retention score exactly. For repair tasks, the optimization objective first maximizes $\operatorname{retain}(H)$ and then minimizes the DAG-node size among candidates attaining the maximum retention score.
+
+% SOURCE 066
+Accordingly, for a macro representation,
+$$\operatorname{size}(H)=|A|+\sum_{e\in E_M}|w_e|.$$
+Choosing a shortest representative of the same fiber therefore preserves the retention score exactly and does not increase the node count. Together with the coverage conditions for valid skeletons and fibers in macro search, this yields the following preservation result for feasibility and optimal values.
+
+% SOURCE 069
+\begin{paperlemma}[Macro-model soundness]
+\label{lem:macro-soundness}
+Consider the macro model of Section~\ref{sec:reconstruction}, with the restrictions defining $\mathcal{C}$ enforced directly and every hard constraint represented by the finite-state, identity, or connectivity mechanisms of Lemma~\ref{lem:same-fiber}. Every satisfying macro assignment expands to a DAG $H\in\mathcal{C}$ such that $\varphi_H\models S$ and $H\models\Phi$, and the encoded DAG-node size equals $\operatorname{size}(H)$; when applicable, the encoded direct-pair retention score equals $\operatorname{retain}(H)$.
+\end{paperlemma}
+\begin{proof}
+Expand each selected representative using internal nodes exclusive to its macro edge, preserving the anchor labels, protected identities, and child ports. The macro model enforces acyclicity, root reachability, operator arities, budgets, and the other restrictions defining $\mathcal{C}$, so the resulting graph belongs to $\mathcal{C}$. Induction from leaves to the root identifies the encoded truth values with the semantics of the expanded subformulas: each representative realizes its behavioral summary, and each anchor applies its selected operator. In particular, Eq.~\eqref{eq:until-guard} admits only the strong-Until valuation by Lemma~\ref{lem:until}. The encoded root requirements therefore imply $\varphi_H\models S$.
+
+The same induction identifies the encoded finite states with those computed on the expanded DAG, because target states match the selected fibers' input states and every transition is deterministic. The required state checks therefore hold. Identity and connectivity checks agree with the expanded graph because anchors, ports, and empty-word flags determine the corresponding relations as in Lemma~\ref{lem:same-fiber}. Hence $H\models\Phi$. Finally, the direct-pair retention accounting and the node-count formula above give exactly $\operatorname{retain}(H)$ and $\operatorname{size}(H)$, including both components of the repair objective when applicable.
+\end{proof}
+
+\begin{papertheorem}[Preservation of bounded feasibility and optimal values]
+\label{thm:exactness}
+Fix the bounded candidate domain $\mathcal{C}$ of Section~\ref{sec:learning}. Assume that (i) $\mathcal{C}$ is closed under replacing each unary chain by a shortest representative of the same fiber; (ii) the macro model enforces all candidate-domain restrictions defining $\mathcal{C}$; and (iii) every hard constraint in $\Phi$ is captured either by a deterministic compositional finite-state summary as in Lemma~\ref{lem:same-fiber}, or by an identity or connectivity relation determined by the macro skeleton, protected identities, and the empty-word flags. By Lemma~\ref{lem:same-fiber}, these constraints are preserved under same-fiber replacement. Allocate a sufficient number $K$ of anchor slots; by Lemma~\ref{lem:macro-size}, $K_0=\min\{B,n_P+2b+2\}$ suffices. Construct all fibers reachable within the budget as in Section~\ref{sec:fibers}. Then the original and macro representations are equifeasible within the bounded domain. They also have the same optimal objective value for the minimum DAG-node-size objective or the lexicographic objective that first maximizes the number of retained direct parent-child pairs and then minimizes size.
+\end{papertheorem}
+% SOURCE 070
+\begin{proof}
+Take any feasible DAG $H$ in $\mathcal{C}$. Decompose it into a macro skeleton and internal chains by Lemma~\ref{lem:macro-size}, and replace each chain with a shortest representative of the same fiber to obtain $H^*$. Lemma~\ref{lem:same-fiber} ensures that the hard constraints described in condition~(iii) are preserved. Behavioral summaries ensure preservation of semantics on all traces, and anchor identities together with $\eta$ ensure preservation of the retention score. Each representative is no longer than the original chain, so $\operatorname{size}(H^*)\le \operatorname{size}(H)\le B$, while the number of binary nodes remains unchanged. By the closure assumption, $H^*\in\mathcal{C}$, so it also satisfies all other candidate-domain restrictions. By slot coverage and completeness of fiber construction, the skeleton and edge choices of $H^*$ occur in macro search. Assigning the true subformula valuations satisfies every guarded equation by Lemma~\ref{lem:until}, so $H^*$ yields a feasible assignment.
+
+% SOURCE 071
+Conversely, by macro-model soundness (Lemma~\ref{lem:macro-soundness}), every valid macro assignment expands to a DAG $H\in\mathcal{C}$ satisfying the samples and hard constraints with the same encoded objective value. Thus, either representation has a feasible solution if and only if the other does.
+
+% SOURCE 072
+For optimal values, write the specification repair objective as minimization of the lexicographic vector $J(H)=(-\operatorname{retain}(H),\operatorname{size}(H))$; ordinary learning retains only the size component. Constructing $H^*$ from an original optimal solution gives $\operatorname{OPT}_{\mathrm{macro}}\preccurlyeq\operatorname{OPT}_{\mathrm{original}}$, where $\preccurlyeq$ denotes lexicographic order. Expanding a macro optimal solution into a candidate in the original domain gives the reverse inequality. Hence the two optimal objectives are identical.
+\end{proof}
+
+% SOURCE 073
+\subsection{Solving Macro Search and Reconstructing Ordinary LTL Formulas}
+\label{sec:reconstruction}
+% SOURCE 074
+To implement the bounded macro search above, the solver simultaneously selects active anchors, node labels, port targets, and fibers in the macro-skeleton candidate space. Well-formedness constraints enforce acyclicity, reachability from the root, correct arity, and at most $b$ binary nodes. State connections require that the $q_{\mathrm{in}}$ of the fiber selected for each edge equals the target anchor's state, while its $q_{\mathrm{out}}$ is passed to the corresponding child port of the source anchor. The root state and states at designated positions satisfy the task requirements. The node count is included in the budget and optimization objective according to the formula in the preceding section.
+
+% SOURCE 075
+Sample requirements are also enforced in this model. Variables represent the truth value of each anchor at each position of every lasso trace, and $\sigma(w_e)$ determines the output truth values of an edge. $X^k$ reads the $k$th successor position; $F$ and $G$ check whether the child holds at least once or at every reachable future position, respectively; $FG$ checks all positions in the loop, and $GF$ checks at least one position in the loop; negation inverts the child's truth value. Each source anchor then combines child-port truth values according to its own operator, using Eq.~\eqref{eq:until-guard} at every $U$ anchor, and the root is constrained to accept all positive samples and reject all negative samples. Macro-skeleton selection, sample semantics, structural validity, and optimization objectives are thus encoded jointly in a single exact optimization problem. Algorithm~\ref{alg:macro-search} gives the complete procedure.
+
+\input{manuscript-extension}
+
+Here $\Gamma$ and $\Omega$ denote the permitted unary and binary alphabets. The implementation can absorb a private unary root chain into a virtual root port. This removes no branching or protected identity, and its word contributes to the cost like every other edge. A required explicit root stays anchored. For repair, an optional declaration outside the reachable DAG can reserve an inactive slot. Such slots consume no units of $B$. The active-anchor bound applies to the reachable DAG.
+
+The verifier recomputes each concrete $U$ row in two backward scans. Starting with false just beyond the stored loop, it scans the loop once to obtain the exact value at its entry by Eq.~\eqref{eq:until-witness}. Using this entry value as the successor of the last position, it scans all stored positions backwards. The independent SMT oracle instead cuts the last successor link and substitutes a disjunction of right witnesses from the loop entry, with a shared conjunction of the preceding left values. The resulting equations depend only on later stored positions and smaller subformulas.
+
+The constraint summary in Algorithm~\ref{alg:macro-search} is a parameterized interface. The implemented specialization combines compositional finite-state summaries for syntax- and template-dependent requirements with identity and connectivity information represented by the macro skeleton. Repair objectives are handled separately through the direct-pair retention accounting described in Section~\ref{sec:preservation}. The two-endpoint path types in Section~\ref{sec:preservation} provide a more general theoretical extension to first-order constraints of low quantifier rank.
+
+% SOURCE 081
+
+The extended ATLAS-B baseline applies the same lexicographic decisions to
+the reachable explicit DAG. It computes counts and ordered relations
+directly from its vertices and child fields, with partial bindings for
+optional identities. Restoring the original operator alphabets changes
+the input suite. The solver remains the matched bounded baseline.
+
+\section{Experimental Design}
+\label{sec:design}
+% SOURCE 082
+\subsection{Comparison Method}
+\label{sec:comparison}
+% SOURCE 083
+We use ATLAS~\cite{ZhangEtAl2025ATLAS} as the comparison method. ATLAS is a constrained LTL learning method based on syntax DAGs and constraint solving. It represents candidate LTL formulas as syntax DAGs and jointly encodes sample consistency, structural constraints, and optimization objectives to search for an optimal formula. To ensure the same candidate domain as MacroATLAS, we construct an adapted version of ATLAS, denoted ATLAS-B: we retain its original DAG search and solving procedure, use the same task-specific operator set, and impose the same root-reachable node bound $B$, binary-node bound $b$, and objective. Both methods count each shared $U$ node once. The original comparison below used a $U$-free operator set.
+
+\subsection{Benchmarks}
+\label{sec:benchmarks}
+% SOURCE 085
+We use the benchmark introduced in~\cite{ZhangEtAl2025ATLAS}, which contains 623 instances: 485 unconstrained and 138 constrained. The unconstrained portion is based on the LTL-learning benchmark of Neider and Gavran~\cite{NeiderGavran2018LTL} and is generated from common LTL specification patterns~\cite{DwyerEtAl1998Patterns,NeiderGavran2018LTL}. The constrained portion comprises instances from several application scenarios: Peterson instances generated from a TLA+ model, Voting instances generated from an abstract voting-machine model, specification repair instances generated by a robotic-arm simulator, and randomly generated invariant weakening instances~\cite{ZhangEtAl2025ATLAS}. These instances use binary-node budgets $b\in\{2,3\}$.
+
+% SOURCE 086
+The original experiment removed $U$ from the candidate alphabet while retaining the traces and structural constraints. The RQ1--RQ4 tables and figures report this historical evaluation. We keep those inputs separate from a replay mode that reads the original task bytes, checks their digests, and uses the same per-task bounds. Of 623 original inputs, 525 permit $U$ (485 unconstrained, 30 Peterson, and 10 Voting). The 20 Robot and 78 Weakening inputs keep their original alphabets without $U$.
+
+% SOURCE 087
+\subsection{Experimental Setup}
+\label{sec:questions}
+% SOURCE 088
+We investigate the following research questions:
+
+% SOURCE 089
+\phantomsection\label{rq:1}
+\noindent\textbf{RQ1:} Does MacroATLAS agree with an independent oracle on feasibility and optimal objective values?
+
+% SOURCE 090
+\phantomsection\label{rq:2}
+\noindent\textbf{RQ2:} How does the semantic quotient representation affect solver encoding size?
+
+% SOURCE 091
+\phantomsection\label{rq:3}
+\noindent\textbf{RQ3:} How does MacroATLAS compare with ATLAS-B in solving performance?
+
+% SOURCE 092
+\phantomsection\label{rq:4}
+\noindent\textbf{RQ4:} Can MacroATLAS scale to greater required unary depth under the same resource budget?
+
+% SOURCE 093
+To answer RQ1, we compare MacroATLAS with an independent SMT oracle on two groups of instances. The first group contains 1,000 small-scale $U$-free instances spanning eight categories: ordinary learning, NNF, CNF, DNF, required propositions, no DAG reuse, global propositional templates, and repair, with 125 instances per category. Instances in the seven non-repair categories minimize formula size subject to the corresponding constraints. Instances in the repair category use a lexicographic objective that first maximizes the number of retained direct parent-child pairs from the old specification and then minimizes DAG-node size. For the second group, we use the benchmark in Section~\ref{sec:benchmarks} to further examine agreement on larger instances. MacroATLAS is given 180 seconds per instance, while the SMT oracle is given 1500 seconds per instance to obtain as many definitive results as possible. The SMT oracle independently searches the same adapted $U$-free candidate domain over syntax DAGs, without using MacroATLAS's macro representation or fiber construction. We compare SAT/UNSAT statuses when both return definitive results and, when both return SAT, compare their optimal objective values.
+
+% SOURCE 094
+To answer RQ2, we compare the encoding sizes of ATLAS-B and MacroATLAS using the same per-instance translation bound $s$, which limits the number of nodes in the fully expanded syntax DAG. For each instance, $s$ is selected from $\{3,5,7,9,11,15\}$ subject to $s\le B$; the per-instance values and selection script are included in the artifact. We measure encoding size after AlloyMax generates the weighted MaxSAT instance but before Open-WBO starts solving it. We terminate the run once the Boolean-variable and clause counts are available, thereby excluding MaxSAT solving from the measurement. For repair instances, both methods retain only the hard constraints and size objective. For each method, a translation is counted as successful only if it completes within 180 seconds and passes output validation; otherwise, it is treated as a translation failure. For successful translations, we record the numbers of Boolean variables and clauses generated.
+
+% SOURCE 095
+To answer RQ3, we run ATLAS-B and MacroATLAS on each instance using the same candidate domain and optimization objectives, with a time limit of 180 seconds per run. We record runtime and execution status (SAT, UNSAT, TIMEOUT, or ERROR) for both methods. An instance is counted as solved only when the method returns an optimal solution or definitive UNSAT result within the time limit. PAR-2 assigns the measured runtime to solved instances and a 360-second penalty to TIMEOUT or ERROR cases, and averages over all instances. ERROR denotes abnormal termination before producing a definitive result.
+
+% SOURCE 096
+To answer RQ4, we construct a series of instances with increasing required unary depth. Formulas are restricted to $X$ and a single atomic proposition $p$, unary depth $d$ takes preset values in the range 4--40, and $b=0$ is fixed. The samples are constructed so that distinguishing them requires observing the $d$th successor position. Thus, $X^d p$ satisfies the samples, whereas no shorter unary chain does, giving an optimal formula size of $\operatorname{OPT}=d+1$. We set $B=\operatorname{OPT}$ so that the search bound grows with the formula size actually required. ATLAS-B and MacroATLAS run on the same instances with a time limit of 180 seconds per run.
+
+% SOURCE 097
+The original experiments ran on Ubuntu 22.04 on a machine equipped with a 13th Gen Intel(R) Core(TM) i7-13700F CPU and 96 GB of memory. Both MacroATLAS and ATLAS-B use AlloyMax 1.0.3 and Open-WBO 2.1. The independent SMT oracle uses Z3 version 4.14.1. The original MacroATLAS implementation conservatively allocated $K=\min\{B,n_P+3b+2\}$ anchor slots, while Lemma~\ref{lem:macro-size} shows that $n_P+2b+2$ anchor slots suffice theoretically.
+
+% SOURCE 098
+\section{Experimental Results}
+\label{sec:results}
+% SOURCE 099
+\subsection{RQ1: Feasibility and Optimality}
+\label{sec:rq1}
+% SOURCE 100
+Table~\ref{tab:oracle} reports agreement between MacroATLAS and the independent SMT oracle on SAT/UNSAT status and optimal objective values as the number of agreeing instances divided by the number of comparable instances. Among the 1,000 small-scale instances, the independent SMT oracle determines 819 to be SAT and 181 to be UNSAT. MacroATLAS agrees with the oracle on status for every instance and obtains exactly the same optimal objective values on all 819 SAT instances.
+
+% SOURCE 101--102
+\begin{table}[!htbp]
+\caption{Verification of MacroATLAS feasibility and optimality against the independent SMT oracle}
+\label{tab:oracle}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Setting & Status agreements & Optimum agreements \\
+\midrule
+Small-scale instances & 1,000/1,000 & 819/819 \\
+Benchmark instances & 393/393 & 384/384 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% SOURCE 104
+Among the 623 benchmark instances, the independent SMT oracle returns definitive results for 489 instances: it obtains optimal solutions for 457 and determines 32 to be UNSAT within the fixed search bound $B$. MacroATLAS solves 393 of these instances and agrees with the oracle on status for all of them. The optimal objective values also agree for all 384 SAT instances. The remaining 134 instances on which the oracle times out are excluded from correctness assessment. Together, the two groups show that MacroATLAS agrees with the independent oracle on every instance for which both return definitive results.
+
+
+\begin{center}\fbox{\begin{minipage}{0.98\linewidth}
+\textbf{Answer (RQ1):} Yes. MacroATLAS agrees with the independent SMT oracle on all instances for which both return definitive results: SAT/UNSAT statuses agree on all comparable instances, and the optimal objective values agree on all instances where both return SAT.
+\end{minipage}}\end{center}
+
+% SOURCE 107
+\subsection{RQ2: Encoding Compactness}
+\label{sec:rq2}
+% SOURCE 108
+Table~\ref{tab:encoding} shows translation success and encoding size for MacroATLAS and ATLAS-B. For instances successfully translated by both methods, the variable ratio $C_V$ and clause ratio $C_C$ are defined as the ratios of the respective numbers of Boolean variables and clauses in ATLAS-B to those in MacroATLAS. A ratio greater than 1 therefore indicates a smaller encoding for MacroATLAS. It also reports the number of paired instances in each group, the translation-success count for each method, the number of instances with a smaller MacroATLAS encoding, and the median variable and clause ratios over paired instances. Bold values indicate the better result in each method comparison.
+
+% SOURCE 109--110
+\begin{table}[!htbp]
+\caption{Translation success and encoding size of MacroATLAS and ATLAS-B}
+\label{tab:encoding}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\raisebox{-1.6ex}[0pt][0pt]{Group} & \raisebox{-1.6ex}[0pt][0pt]{Paired/$N$} & \multicolumn{2}{c}{Translation success} & \multicolumn{2}{c}{Macro smaller} & \multicolumn{2}{c}{Median ratio} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+& & ATLAS-B & MacroATLAS & Variables & Clauses & $C_V$ & $C_C$ \\
+\midrule
+Unconstrained & 459/485 & 459 & \textbf{480} & 213 & 458 & 0.98 & 1.53 \\
+Constrained & 114/138 & 114 & \textbf{138} & 98 & 105 & 4.92 & 6.88 \\
+\addlinespace[3pt]
+\quad Peterson & 30/30 & \textbf{30} & \textbf{30} & 30 & 30 & 11.30 & 12.86 \\
+\quad Robot & 20/20 & \textbf{20} & \textbf{20} & 20 & 20 & 9.52 & 13.52 \\
+\quad Voting & 10/10 & \textbf{10} & \textbf{10} & 10 & 10 & 2.82 & 3.76 \\
+\quad Weakening & 54/78 & 54 & \textbf{78} & 38 & 45 & 1.15 & 1.63 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% SOURCE 111
+Translation succeeds for 618 of the 623 instances with MacroATLAS and 573 with ATLAS-B. Among the 573 instances successfully translated by both methods, MacroATLAS produces fewer Boolean variables on 311 instances and fewer clauses on 563 instances.
+
+% SOURCE 112
+Fig.~\ref{fig:encoding-ratios} shows the distributions of $\log_2 C_V$ and $\log_2 C_C$ across benchmark categories for instances successfully translated by both methods. Positive values indicate smaller encodings for MacroATLAS, and negative values indicate smaller encodings for ATLAS-B.
+
+% SOURCE 113--114
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/rq2-encoding-ratios.pdf}
+\caption{Distributions of variable and clause ratios across benchmark categories}
+\label{fig:encoding-ratios}
+\Description{Boxplots of the log base two variable and clause ratios for unconstrained and constrained groups and the Peterson, Robot, Voting, and Weakening families. Both panels have labeled vertical axes. Outlier markers are shown; box, median, and whisker statistics are unchanged.}
+\end{figure}
+
+% SOURCE 115
+In the unconstrained group, the median variable ratio is 0.98, indicating broadly similar variable counts between the two methods, whereas the median clause ratio is 1.53, indicating fewer clauses for MacroATLAS. The constrained group has median variable and clause ratios of 4.92 and 6.88, respectively, indicating that MacroATLAS achieves substantially greater encoding compression. Across all four constrained families, the median variable and clause ratios are greater than 1, indicating that the encoding reduction is not limited to a single constraint family. Overall, MacroATLAS reduces clause counts on 563 of the 573 complete pairs, and the reduction is more pronounced on constrained instances.
+
+
+\begin{center}\fbox{\begin{minipage}{0.98\linewidth}
+\textbf{Answer (RQ2):} The MacroATLAS representation generally reduces encoding size, particularly on constrained instances, and increases the number of instances successfully translated.
+\end{minipage}}\end{center}
+
+% SOURCE 118
+\subsection{RQ3: Solving Performance}
+\label{sec:rq3}
+% SOURCE 119
+Table~\ref{tab:performance} presents solving performance for the $b=2$ and $b=3$ subsets and overall. Specifically, all 14 errors observed for ATLAS-B were translation-capacity failures: the model's atom universe was too large to represent the required ternary relations during translation. The independent SMT oracle confirms the status of every instance solved by at least one method and, for SAT instances, their optimal objective values. Bold values indicate better results.
+
+% SOURCE 120--121
+\begin{table}[!htbp]
+\caption{Solving performance of MacroATLAS and ATLAS-B on the 623 benchmark instances. Higher Total Solved is better; lower TIMEOUT, ERROR, and PAR-2 are better.}
+\label{tab:performance}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\raisebox{-1.6ex}[0pt][0pt]{Subset} & \raisebox{-1.6ex}[0pt][0pt]{Method} & \multicolumn{3}{c}{Solved} & \raisebox{-1.6ex}[0pt][0pt]{Timeout} & \raisebox{-1.6ex}[0pt][0pt]{Error} & \raisebox{-1.6ex}[0pt][0pt]{PAR-2 (s)} \\
+\cmidrule(lr){3-5}
+& & SAT & UNSAT & Total & & & \\
+\midrule
+\raisebox{-1.2ex}[0pt][0pt]{$b=2$} & ATLAS-B & 316 & 3 & 319 & 251 & 14 & 177.59 \\
+& MacroATLAS & 345 & 9 & \textbf{354} & \textbf{230} & \textbf{0} & \textbf{158.64} \\
+\midrule
+\raisebox{-1.2ex}[0pt][0pt]{$b=3$} & ATLAS-B & 27 & 0 & 27 & 12 & \textbf{0} & 120.10 \\
+& MacroATLAS & 39 & 0 & \textbf{39} & \textbf{0} & \textbf{0} & \textbf{23.97} \\
+\midrule
+\raisebox{-1.2ex}[0pt][0pt]{Overall} & ATLAS-B & 343 & 3 & 346 & 263 & 14 & 173.99 \\
+& MacroATLAS & 384 & 9 & \textbf{393} & \textbf{230} & \textbf{0} & \textbf{150.21} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The results show that MacroATLAS solves more instances and obtains a lower PAR-2 on both the $b=2$ and $b=3$ subsets. In particular, MacroATLAS solves all 39 instances in the $b=3$ subset, whereas ATLAS-B reaches the time limit on 12 instances. Of the 623 instances, 331 are solved by both methods, 62 only by MacroATLAS, 15 only by ATLAS-B, and 215 by neither. On the 331 instances solved by both methods, the per-instance runtime ratio of ATLAS-B to MacroATLAS has a median of 1.25 and a mean of 1.22. MacroATLAS solves 47 more instances overall and has lower typical runtime on instances solved by both methods.
+
+% SOURCE 123
+
+\begin{center}\fbox{\begin{minipage}{0.95\linewidth}
+\textbf{Answer (RQ3):} Compared with ATLAS-B, MacroATLAS solves more instances, achieves a lower PAR-2, and has lower typical runtime on instances solved by both methods.
+\end{minipage}}\end{center}
+
+% SOURCE 125
+\subsection{RQ4: Scalability under Unary Structural Growth}
+\label{sec:rq4}
+% SOURCE 126--127
+Fig.~\ref{fig:scalability} shows the runtimes of ATLAS-B and MacroATLAS as unary depth increases. ATLAS-B solves the five instances with the smallest tested depths, reaching a maximum unary depth of 12 and a corresponding optimal formula size of $\operatorname{OPT}=13$, but reaches the time limit on all tested instances starting from depth $d=14$. By comparison, MacroATLAS solves all tested instances and still obtains a formula of optimal size 41 at the maximum tested depth $d=40$. On the five instances solved by both methods, the median per-instance runtime ratio of ATLAS-B to MacroATLAS is 4.38. PAR-2 over the entire series is 220.00 seconds for ATLAS-B and 3.52 seconds for MacroATLAS. These results show that MacroATLAS scales to substantially greater unary depth on this controlled family, consistent with the macro-edge representation mitigating the growth associated with explicit unary chains.
+
+% SOURCE 128
+% Author-requested numbering: reserve Figure 3 for the Discussion controls.
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figures/rq4-scalability.pdf}
+	\caption{Scalability of ATLAS-B and MacroATLAS under unary structural growth}
+\label{fig:scalability}
+	\Description{Runtime versus unary depth, with ATLAS-B timeouts marked at 180 seconds and MacroATLAS results extending to depth 40.}
+\end{figure}
+
+% SOURCE 130
+\begin{center}\fbox{\begin{minipage}{0.98\linewidth}
+\textbf{Answer (RQ4):} Yes. MacroATLAS handles greater unary depth than ATLAS-B within the same time limit on the tested instances.
+\end{minipage}}\end{center}
+
+% SOURCE 132
+\subsection{Separate validation of strong Until}
+\label{sec:until-validation}
+We checked the extension separately from the historical evaluation.
+For the two propositions $p,q$, there are $\sum_{n=1}^3 n4^n=228$
+stored lassos of length at most three when all loop entries are included.
+We fixed $p\,U\,q$ and checked the complete truth vectors against a direct
+witness search. Z3 found the expected assignment satisfiable and the
+disjunction of all possible single-position disagreements unsatisfiable.
+On 63 bounded tasks, macro search, ATLAS-B, and exhaustive ordered DAG
+enumeration agreed on 23 SAT and 40 UNSAT outcomes and on every SAT
+objective. The three methods shared the task alphabet, both bounds and
+the objective. Cases included nested and shared $U$ anchors, nonempty
+unary words on both ports, and repair with full, partial, and zero
+retention. A separate check on 12 partly overlapping cases also included
+Z3. All four methods agreed on seven SAT and five UNSAT outcomes.
+In one repair pair with $b=1$, increasing $B$ from four to five changed
+the optimum $(\operatorname{retain},\operatorname{size})$ from $(0,4)$
+to $(1,5)$. The larger formula wins because retention has priority.
+
+As a concrete example, the benchmark task
+\texttt{5to10Traces/0154.trace} has $B=6$ and $b=2$.
+MacroATLAS, ATLAS-B, and the independent SMT oracle all obtained minimum
+size five on the adapted input and size three on its original version.
+The latter admits $x_0\,U\,x_1$. The SMT queries excluded every smaller
+size separately. This paired check demonstrates why an optimal value
+from the adapted domain cannot serve as a reference for a restored
+alphabet. It supplies no estimate of overall solving performance.
+
+\subsection{Threats to Validity}
+\label{sec:threats}
+% SOURCE 133
+\noindent\textbf{Internal Validity.} Independent oracle results are unavailable for some larger benchmark instances within the verification budget. We therefore restrict independent correctness and optimality claims to the instances for which the oracle returns a definitive result.
+
+% SOURCE 134
+\noindent\textbf{Construct Validity.} Fewer nodes in the macro representation do not directly imply a proportional reduction in the actual encoding, nor do they directly imply faster solving. We therefore measure the numbers of Boolean variables and clauses in the generated encoding and actual solving performance directly, instead of using macro-skeleton size as a proxy for implementation effectiveness.
+
+% SOURCE 135
+\noindent\textbf{External Validity.} The historical performance study concerns bounded $U$-free LTL learning with given node and binary-node bounds. The observed performance and scalability results therefore do not directly generalize to candidate domains containing $U$ or to other distributions of structural constraints. The adapted ATLAS benchmark broadens the evaluation within the bounded $U$-free setting but does not remove this limitation. We therefore restrict our conclusions to the candidate domain and constraint types studied in the experiments.
+
+% SOURCE 136
+\noindent\textbf{Conclusion Validity.} The experiments count definitive solves, TIMEOUT, and ERROR separately; failure to finish within 180 seconds is not interpreted as UNSAT. Performance conclusions are based primarily on per-instance pairing, solved-instance counts, PAR-2, and performance differences observed across multiple instances, rather than small wall-clock time differences. Furthermore, the maximum instance size reached in the experiments represents only the tractable range observed under the current implementation and experimental budget. It is not interpreted as the algorithm's actual scalability frontier, nor does it imply general asymptotic complexity conclusions.
+
+% AUTHOR ADDITION: Discussion
+\section{Discussion}
+\label{sec:discussion}
+\subsection{Applicability of the Exactness Guarantee}
+\label{sec:discussion-exactness}
+Theorem~\ref{thm:exactness} establishes exactness under explicit candidate-domain conditions, the finite-state, identity, and connectivity mechanisms of Lemma~\ref{lem:same-fiber}, and the supported optimization objectives. We next characterize how the adapted $U$-free benchmark tasks evaluated in Section~\ref{sec:results} fall within this exactness regime. As established by the per-instance audit in Section~\ref{sec:benchmarks}, all benchmark constraints are captured by the implemented specialization considered here. Their hard structural requirements are handled by the specialized mechanisms described in Section~\ref{sec:reconstruction}: syntax- and template-dependent properties are checked using compositional finite-state summaries, while sharing, protected identities, and connectivity requirements are represented in the macro skeleton. Repair differs in that retaining direct parent-child pairs from the original specification is an optimization objective rather than a hard constraint; the retention score is computed by the direct-pair retention accounting of Section~\ref{sec:preservation} and independently recomputed on the reconstructed DAG.
+
+Consequently, the adapted $U$-free benchmark tasks in Sections~\ref{sec:rq1}--\ref{sec:rq3} lie within the implemented specialization covered by Theorem~\ref{thm:exactness}. Theorem~\ref{thm:until-extension} also covers the corresponding domains with $U$ when the task permits it. The ATLAS negation-normal-form predicate checks only the children of negations, so $U$ is admissible with valid operands. Propositional, CNF and DNF subtrees exclude $U$ syntactically. The same restriction applies to the propositional arguments of fixed templates and to the Boolean bodies of the weakening templates. An outer-shape restriction alone imposes no such condition on its holes. Beyond this implemented specialization, Theorem~\ref{thm:composition} provides two-endpoint path types as a theoretical route for extending the same compilation principle to more general structural constraints of low quantifier rank; these path types are not required by the benchmark constraints and are not exercised in our experiments.
+
+\subsection{Structural Conditions for Performance Gains}
+\label{sec:discussion-structure}
+To better understand the sources of MacroATLAS's performance gains, we further analyze how they change under different forms of structural growth. RQ4 considers an $X$-only family in which formula size grows through increasingly long unary chains. Because distinct $X^k$ words have distinct behavioral summaries and are not semantically merged, the observed advantage in this setting reflects the benefit of representing unary growth compactly rather than semantic quotienting alone. To complement this case, we consider conjunction instances whose optimal formula sizes grow through additional binary branching and therefore offer little opportunity for unary-chain compression. As shown in Fig.~\ref{fig:discussion-controls}(a), ATLAS-B solves all six instances whereas MacroATLAS solves five; at the largest tested branching point, MacroATLAS reaches the time limit while ATLAS-B still completes. Together, these observations indicate that MacroATLAS benefits when formula growth can be absorbed into compressed unary structure, whereas growth that remains explicit in the macro skeleton can expose the overhead of the macro representation.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/discussion-controls.pdf}
+\caption{Controlled analysis of structural compression and constraint-profile overhead.}
+\label{fig:discussion-controls}
+\Description{The first panel varies binary branching. The second varies a neutral constraint profile at fixed formula size.}
+\end{figure}
+
+\subsection{Overhead of Constraint Profiles}
+\label{sec:discussion-profiles}
+Constraint awareness also introduces representation overhead because the fiber key records con\-straint-profile states (i.e., states in $Q$) in addition to behavioral information. To isolate this overhead, we use a controlled setting in which the learning task and optimal formula remain fixed while $n_Q$ increases from 1 to 16. We vary $n_Q$ with a neutral auxiliary automaton whose states impose no additional restriction on feasible formulas. As shown in Fig.~\ref{fig:discussion-controls}(b), the fiber catalog grows by $72\times$, and the generated encoding grows markedly, while runtime increases by only $1.91\times$. Thus, richer constraint profiles can substantially enlarge MacroATLAS's internal representation and encoding, although this growth does not result in a proportional increase in runtime over the tested range. The number of profile states is therefore an important source of overhead that should be considered as constraint profiles grow.
+% SOURCE 138
+\section{Related Work}
+\label{sec:related}
+% SOURCE 139
+\subsection{Exact and Constrained LTL Learning}
+\label{sec:related-constraints}
+% SOURCE 140
+Neider and Gavran encode LTL learning as a sequence of SAT problems to generate formulas that are consistent with positive and negative examples and minimize the number of distinct subformulas~\cite{NeiderGavran2018LTL}. Gaglione et al. use MaxSAT to learn concise LTL formulas over finite traces from noisy examples, seeking a smallest formula whose classification loss is within a given threshold~\cite{GaglioneEtAl2021MaxSAT}. SCARLET combines fragment-specific enumeration with Boolean combination in an anytime learner for $U$-free LTL over finite traces, refining separating formulas without guaranteeing minimality~\cite{RahaEtAl2026SCARLET}. Template- and sketch-based methods guide learning through user-supplied syntax: Texada mines temporal specifications through templates~\cite{LemieuxEtAl2015Texada}, while LTLSketcher completes partial formulas with placeholders~\cite{LutzEtAl2023LTLSketcher}.
+
+% SOURCE 141
+ATLAS expresses structural requirements as relational logic constraints and supports prioritized optimization over candidate syntax DAGs for specification mining, repair, and weakening~\cite{ZhangEtAl2025ATLAS}. Its candidate language includes $U$, and its constraint language permits relational requirements over candidate syntax~\cite{ZhangEtAl2025ATLAS}. ATLAS also identifies eliminating redundant, equivalent LTL expressions as a direction for reducing its search space~\cite{ZhangEtAl2025ATLAS}. ATLAS supports a broader constraint and objective language, whereas MacroATLAS targets a bounded specialization with ordered $U$ anchors in which semantic redundancy in unary chains can be quotient-compressed while preserving the structural information required by the supported constraints and objectives.
+
+Related software engineering applications include mining and specification adaptation. PURLTL uses positive and unlabeled learning to mine LTL specifications from imperfect traces~\cite{PengEtAl2023PURLTL}. Buckworth et al. adapt reactive-controller specifications through assumption weakening and goal degradation in response to runtime assumption violations~\cite{BuckworthEtAl2023Adapting}. These works address mining and adaptation tasks; MacroATLAS contributes an exact representation and compilation technique for its supported constrained-learning domain.
+
+% SOURCE 142
+\subsection{Semantic Enumeration and Unary-Structure Reduction}
+\label{sec:related-semantic}
+% SOURCE 143
+Valizadeh et al. represent candidate formulas by their behavior on the nonempty suffix closure of the finite sample, merging candidates that are indistinguishable on those suffixes and exploiting GPU parallelism~\cite{ValizadehEtAl2024GPU}. Bordais and Neider establish formula-size bounds and enumeration stopping conditions through compositional semantic values, and give a general algorithm that enumerates such values, including applications to LTL over finite and lasso traces~\cite{BordaisNeider2026Bounds}. Bordais et al. use unary temporal equivalence reductions in their complexity analysis of learning formulas with restricted binary structure~\cite{BordaisEtAl2025Complexity}.
+
+% SOURCE 144
+MacroATLAS uses a different equivalence granularity. Its behavioral summary $\sigma(w)$ groups unary words using equivalences that hold over all infinite traces, rather than equality of behavior on a finite sample. For fixed constraint summaries, the fiber key refines this sample-independent behavioral grouping with input and output constraint states and the empty/nonempty flag. The macro skeleton retains node identities and sharing. The unary equivalences themselves are not our contribution; we combine them with constraint-aware fibers, the identity-preserving skeleton, and direct-pair retention accounting in an exact bounded optimization encoding.
+
+% SOURCE 145
+\subsection{Redundancy Elimination and Constraint Preservation}
+\label{sec:related-equivalence}
+% SOURCE 146
+Redundancy can also be reduced within syntax-based search. CVC4SY uses theory rewriting to detect equivalent candidate terms and structural generalization to block classes of redundant terms during syntax-guided enumeration~\cite{ReynoldsEtAl2019CVC4Sy}. SYSLITE learns past-time LTL formulas from finite traces through a bit-vector synthesis encoding, using an enhanced CVC4SY engine with rewriting and equivalence checks on examples~\cite{ArifEtAl2020SysLite}. More generally, e-graphs and equality saturation compactly represent equivalent expressions~\cite{TateEtAl2009EqualitySaturation,WillseyEtAl2021Egg}, and egg supports domain analyses and cost-based expression extraction~\cite{WillseyEtAl2021Egg}.
+
+MacroATLAS compiles task-indistinguishable unary chains into explicit macro-edge choices while retaining an identity-sensitive skeleton. Its preservation argument connects local replacement to global DAG feasibility and objective values under the conditions of Theorem~\ref{thm:exactness}. The focus is therefore on eliminating unary redundancy inside a bounded constrained-learning encoding while preserving structural information that hard constraints and repair objectives still observe.
+
+
+% SOURCE 149
+\section{Conclusion}
+\label{sec:conclusion}
+% SOURCE 150
+We present MacroATLAS, a method for constraint-preserving semantic quotient compilation for constrained LTL learning. MacroATLAS explicitly preserves branching, sharing, and protected-node relationships in a macro skeleton, groups unary chains that are indistinguishable for the current learning task into fibers, performs exact optimization over the macro representation, and reconstructs ordinary LTL formulas. We prove same-fiber replacement and preservation of bounded feasibility and optimal values. The experimental results are consistent with these theoretical guarantees and show that MacroATLAS reduces encoding size for constrained tasks, increases the number of instances solved exactly within a given time budget, and expands the observed tractable range as unary depth increases.
+
+% SOURCE 151
+The ordered-anchor construction extends bounded exactness to strong Until while retaining the original unary alphabet. The historical speed and encoding-size measurements concern the $U$-free benchmark. Measuring performance across the restored alphabets and developing summaries for stronger cross-chain structural constraints remain open.
+
+
+Theorem~\ref{thm:complete-lex} also covers adaptive complete search,
+count-aware fibers and ordered multi-level repair. This extension has
+separate small-domain correctness checks. Its performance on the full
+benchmark remains unmeasured.
+
+\section{Data Availability}
+The original artifact is available at \url{https://anonymous.4open.science/r/MacroATLAS-BDE3}.
+The strong-Until supplement includes the formal argument, source audit,
+and executable differential checks. Its validation record distinguishes
+the restored inputs from the historical suite.
+
+
+\clearpage
+% Citations audited against primary sources; see ../citation-audit/PASS-A-audit.md.
+% Bibliographic entries are maintained separately in acmart.bib.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{acmart}
+\end{document}

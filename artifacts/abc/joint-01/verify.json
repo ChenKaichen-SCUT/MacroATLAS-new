@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "/mnt/e/MacroATLAS/extension-evidence/kit/checks/accept.py",
+    "verify",
+    "--out",
+    "/mnt/e/MacroATLAS/extension-evidence/joint-01/blackbox"
+  ],
+  "cwd": "/mnt/e/MacroATLAS/implementation",
+  "log": "verify.log",
+  "exit": 0,
+  "seconds": 1.93
+}

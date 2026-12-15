@@ -1,0 +1,286 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for cmu.s3d:LTL-Learning:jar:1.0-SNAPSHOT
+[WARNING] 'dependencies.dependency.systemPath' for com.github.cmu-soda:AlloyMax:jar should not point at files within the project directory, ${project.basedir}/lib/AlloyMax-1.0.3.jar will be unresolvable by dependent projects @ line 86, column 25
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] ------------------------< cmu.s3d:LTL-Learning >------------------------
+[INFO] Building LTL-Learning 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ LTL-Learning ---
+[INFO] skip non existing resourceDirectory /mnt/e/MacroATLAS/implementation/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ LTL-Learning ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- kotlin:1.7.0:compile (compile) @ LTL-Learning ---
+[WARNING] /mnt/e/MacroATLAS/implementation/baselines/atlas_b/src/main/kotlin/cmu/s3d/ltl/experiment/MatchedAtlasLearner.kt: (116, 40) Variable 'best' initializer is redundant
+[WARNING] /mnt/e/MacroATLAS/implementation/method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroLearner.kt: (124, 13) The value '""' assigned to 'var finalSource: String defined in cmu.s3d.ltl.macro.search.MacroLearner.solve' is never used
+[WARNING] /mnt/e/MacroATLAS/implementation/method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroLearner.kt: (125, 13) The value 'null' assigned to 'var assignment: MacroAssignment? defined in cmu.s3d.ltl.macro.search.MacroLearner.solve' is never used
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ LTL-Learning ---
+[INFO] Copying 20 resources from method/src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ LTL-Learning ---
+[INFO] Changes detected - recompiling the module!
+[INFO] 
+[INFO] --- kotlin:1.7.0:test-compile (test-compile) @ LTL-Learning ---
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ LTL-Learning ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cmu.s3d.ltl.experiment.ArtifactInputTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.677 s - in cmu.s3d.ltl.experiment.ArtifactInputTests
+[INFO] Running cmu.s3d.ltl.learning.SimpleLTLLearnerTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.213 s - in cmu.s3d.ltl.learning.SimpleLTLLearnerTests
+[INFO] Running cmu.s3d.ltl.macro.analysis.DagAnalysisTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.156 s - in cmu.s3d.ltl.macro.analysis.DagAnalysisTests
+[INFO] Running cmu.s3d.ltl.macro.ConstraintAutomataTests
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s - in cmu.s3d.ltl.macro.ConstraintAutomataTests
+[INFO] Running cmu.s3d.ltl.macro.dag.AlloySolutionDagExtractorTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.627 s - in cmu.s3d.ltl.macro.dag.AlloySolutionDagExtractorTests
+[INFO] Running cmu.s3d.ltl.macro.dag.FormulaDagTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s - in cmu.s3d.ltl.macro.dag.FormulaDagTests
+[INFO] Running cmu.s3d.ltl.macro.FiberTableTests
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.664 s - in cmu.s3d.ltl.macro.FiberTableTests
+[INFO] Running cmu.s3d.ltl.macro.kernel.MacroKernelTests
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s - in cmu.s3d.ltl.macro.kernel.MacroKernelTests
+[INFO] Running cmu.s3d.ltl.macro.kernel.MacroSemanticsTests
+Phase 2 random: seed=20260921, 1200 cases; sharing=643 protected=817 reductions=76
+Phase 2 exhaustive: 60 DAGs, 36 lassos, 2616 round trips, 94176 root-vector comparisons
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.735 s - in cmu.s3d.ltl.macro.kernel.MacroSemanticsTests
+[INFO] Running cmu.s3d.ltl.macro.search.AutoDomainSafetyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.671 s - in cmu.s3d.ltl.macro.search.AutoDomainSafetyTest
+[INFO] Running cmu.s3d.ltl.macro.search.CompactEncodingTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.473 s - in cmu.s3d.ltl.macro.search.CompactEncodingTest
+[INFO] Running cmu.s3d.ltl.macro.search.ConstraintSemanticAuditTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s - in cmu.s3d.ltl.macro.search.ConstraintSemanticAuditTest
+[INFO] Running cmu.s3d.ltl.macro.search.ExtensionContractsTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.323 s - in cmu.s3d.ltl.macro.search.ExtensionContractsTest
+[INFO] Running cmu.s3d.ltl.macro.search.MacroCliTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.895 s - in cmu.s3d.ltl.macro.search.MacroCliTest
+[INFO] Running cmu.s3d.ltl.macro.search.MacroDifferentialTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.101 s - in cmu.s3d.ltl.macro.search.MacroDifferentialTest
+[INFO] Running cmu.s3d.ltl.macro.search.MacroDomainsTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.785 s - in cmu.s3d.ltl.macro.search.MacroDomainsTest
+[INFO] Running cmu.s3d.ltl.macro.search.MacroSearchTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.399 s - in cmu.s3d.ltl.macro.search.MacroSearchTest
+[INFO] Running cmu.s3d.ltl.macro.search.MatchedAtlasTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.096 s - in cmu.s3d.ltl.macro.search.MatchedAtlasTest
+[INFO] Running cmu.s3d.ltl.macro.search.NeutralProfileExperimentTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s - in cmu.s3d.ltl.macro.search.NeutralProfileExperimentTest
+[INFO] Running cmu.s3d.ltl.macro.search.StrongUntilTest
+Strong Until seed=21267 tasks=36 SAT=9 UNSAT=27
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.942 s - in cmu.s3d.ltl.macro.search.StrongUntilTest
+[INFO] Running cmu.s3d.ltl.macro.UnaryNormalizerTests
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.146 s - in cmu.s3d.ltl.macro.UnaryNormalizerTests
+[INFO] Running cmu.s3d.ltl.samples2ltl.TaskParserTests
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.642 s - in cmu.s3d.ltl.samples2ltl.TaskParserTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 129, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- dependency:3.6.1:build-classpath (default-cli) @ LTL-Learning ---
+[INFO] Skipped writing classpath file '/mnt/e/MacroATLAS/implementation/target/runtime-classpath.txt'.  No changes found.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:26 min
+[INFO] Finished at: 2026-12-16T02:28:13+08:00
+[INFO] ------------------------------------------------------------------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./extensions.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(d:/texlive/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(d:/texlive/2026/texmf-dist/tex/latex/base/size12.clo))
+(d:/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/lm/lmodern.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(d:/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
+(d:/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(d:/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(d:/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(d:/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(d:/texlive/2026/texmf-dist/tex/latex/amscls/amsthm.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/microtype/microtype.sty
+(d:/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(d:/texlive/2026/texmf-dist/tex/latex/microtype/microtype.cfg))
+(d:/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
+(d:/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(d:/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(d:/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(d:/texlive/2026/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
+(d:/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
+(d:/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty)))
+(d:/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
+(d:/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(d:/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(d:/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(d:/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(d:/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(d:/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(d:/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
+(d:/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty)
+(d:/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(d:/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(d:/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(d:/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def)
+(d:/texlive/2026/texmf-dist/tex/latex/url/url.sty)
+(d:/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
+(d:/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(d:/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
+(d:/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(d:/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(d:/texlive/2026/texmf-dist/tex/latex/lm/t1lmr.fd)
+(d:/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(../target/theory/extensions.aux)
+(d:/texlive/2026/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(d:/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(../target/theory/extensions.out) (../target/theory/extensions.out)
+(d:/texlive/2026/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(d:/texlive/2026/texmf-dist/tex/latex/lm/omllmm.fd)
+(d:/texlive/2026/texmf-dist/tex/latex/lm/omslmsy.fd)
+(d:/texlive/2026/texmf-dist/tex/latex/lm/omxlmex.fd)
+(d:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(d:/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(d:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(d:/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(d:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd) [1{d:/texlive/2026/texmf-va
+r/fonts/map/pdftex/updmap/pdftex.map}{d:/texlive/2026/texmf-dist/fonts/enc/dvip
+s/lm/lm-ec.enc}{d:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{d:
+/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{d:/texlive/2026/texm
+f-dist/fonts/enc/dvips/lm/lm-rm.enc}] [2{d:/texlive/2026/texmf-dist/fonts/enc/d
+vips/lm/lm-mathex.enc}] [3] [4] [5] [6] [7] (../target/theory/extensions.aux) )
+<d:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><d:/texlive/2026/t
+exmf-dist/fonts/type1/public/lm/lmbx12.pfb><d:/texlive/2026/texmf-dist/fonts/ty
+pe1/public/lm/lmex10.pfb><d:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi
+12.pfb><d:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi6.pfb><d:/texlive/
+2026/texmf-dist/fonts/type1/public/lm/lmmi8.pfb><d:/texlive/2026/texmf-dist/fon
+ts/type1/public/lm/lmr10.pfb><d:/texlive/2026/texmf-dist/fonts/type1/public/lm/
+lmr12.pfb><d:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr8.pfb><d:/texliv
+e/2026/texmf-dist/fonts/type1/public/lm/lmri12.pfb><d:/texlive/2026/texmf-dist/
+fonts/type1/public/lm/lmsy10.pfb><d:/texlive/2026/texmf-dist/fonts/type1/public
+/lm/lmsy8.pfb><d:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><d:/
+texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt12.pfb>
+Output written on ../target/theory/extensions.pdf (7 pages, 277304 bytes).
+Transcript written on ../target/theory/extensions.log.
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./extensions.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(d:/texlive/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(d:/texlive/2026/texmf-dist/tex/latex/base/size12.clo))
+(d:/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/lm/lmodern.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(d:/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
+(d:/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(d:/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(d:/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(d:/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(d:/texlive/2026/texmf-dist/tex/latex/amscls/amsthm.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/microtype/microtype.sty
+(d:/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(d:/texlive/2026/texmf-dist/tex/latex/microtype/microtype.cfg))
+(d:/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
+(d:/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(d:/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(d:/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(d:/texlive/2026/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
+(d:/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
+(d:/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty)))
+(d:/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
+(d:/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(d:/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(d:/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(d:/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(d:/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(d:/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(d:/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
+(d:/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty)
+(d:/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(d:/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(d:/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(d:/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(d:/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def)
+(d:/texlive/2026/texmf-dist/tex/latex/url/url.sty)
+(d:/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
+(d:/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(d:/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
+(d:/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(d:/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(d:/texlive/2026/texmf-dist/tex/latex/lm/t1lmr.fd)
+(d:/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(../target/theory/extensions.aux)
+(d:/texlive/2026/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(d:/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(../target/theory/extensions.out) (../target/theory/extensions.out)
+(d:/texlive/2026/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(d:/texlive/2026/texmf-dist/tex/latex/lm/omllmm.fd)
+(d:/texlive/2026/texmf-dist/tex/latex/lm/omslmsy.fd)
+(d:/texlive/2026/texmf-dist/tex/latex/lm/omxlmex.fd)
+(d:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(d:/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(d:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(d:/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(d:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd) [1{d:/texlive/2026/texmf-va
+r/fonts/map/pdftex/updmap/pdftex.map}{d:/texlive/2026/texmf-dist/fonts/enc/dvip
+s/lm/lm-ec.enc}{d:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{d:
+/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{d:/texlive/2026/texm
+f-dist/fonts/enc/dvips/lm/lm-rm.enc}] [2{d:/texlive/2026/texmf-dist/fonts/enc/d
+vips/lm/lm-mathex.enc}] [3] [4] [5] [6] [7] (../target/theory/extensions.aux) )
+<d:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><d:/texlive/2026/t
+exmf-dist/fonts/type1/public/lm/lmbx12.pfb><d:/texlive/2026/texmf-dist/fonts/ty
+pe1/public/lm/lmex10.pfb><d:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi
+12.pfb><d:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi6.pfb><d:/texlive/
+2026/texmf-dist/fonts/type1/public/lm/lmmi8.pfb><d:/texlive/2026/texmf-dist/fon
+ts/type1/public/lm/lmr10.pfb><d:/texlive/2026/texmf-dist/fonts/type1/public/lm/
+lmr12.pfb><d:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr8.pfb><d:/texliv
+e/2026/texmf-dist/fonts/type1/public/lm/lmri12.pfb><d:/texlive/2026/texmf-dist/
+fonts/type1/public/lm/lmsy10.pfb><d:/texlive/2026/texmf-dist/fonts/type1/public
+/lm/lmsy8.pfb><d:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><d:/
+texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt12.pfb>
+Output written on ../target/theory/extensions.pdf (7 pages, 277304 bytes).
+Transcript written on ../target/theory/extensions.log.

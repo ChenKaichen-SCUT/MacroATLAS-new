@@ -1,0 +1,11 @@
+test_arbitrary_decimal_thresholds_and_all_signatures (test_extensions.Extensions.test_arbitrary_decimal_thresholds_and_all_signatures) ... ok
+test_frozen_manifest_both_alphabets (test_extensions.Extensions.test_frozen_manifest_both_alphabets) ... ok
+test_missing_optional_ap_and_duplicate_ports (test_extensions.Extensions.test_missing_optional_ap_and_duplicate_ports) ... ok
+test_permutation_and_ordered_roles (test_extensions.Extensions.test_permutation_and_ordered_roles) ... ok
+test_strict_protocol_and_all_references (test_extensions.Extensions.test_strict_protocol_and_all_references) ... ok
+test_unknown_during_high_priority_exclusion_and_decode_failure (test_extensions.Extensions.test_unknown_during_high_priority_exclusion_and_decode_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.545s
+
+OK

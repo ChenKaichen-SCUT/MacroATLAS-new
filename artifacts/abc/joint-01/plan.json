@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "/mnt/e/MacroATLAS/extension-evidence/kit/checks/accept.py",
+    "plan"
+  ],
+  "cwd": "/mnt/e/MacroATLAS/implementation",
+  "log": "plan.log",
+  "exit": 0,
+  "seconds": 0.291
+}

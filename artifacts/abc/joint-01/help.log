@@ -1,0 +1,20 @@
+usage: solve_extensions.py [-h] --request REQUEST
+                           [--engine {macro,atlas-b,tiny,smt}]
+                           [--search {adaptive,full,fixed}] [--b B]
+                           [--sample-quotient {on,off}]
+                           [--timeout-ms TIMEOUT_MS] --output OUTPUT
+
+Solve a bounded rooted LTL DAG problem. Omit b for complete adaptive search.
+
+options:
+  -h, --help            show this help message and exit
+  --request REQUEST     v1 JSON with trace relative to the JSON file
+  --engine {macro,atlas-b,tiny,smt}
+  --search {adaptive,full,fixed}
+  --b B                 optional upper bound on reachable binary nodes,
+                        implies fixed
+  --sample-quotient {on,off}
+                        second macro quotient only (default on)
+  --timeout-ms TIMEOUT_MS
+                        one wall-clock deadline, including process start
+  --output OUTPUT       new directory for a single run

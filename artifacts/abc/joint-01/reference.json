@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "/mnt/e/MacroATLAS/extension-evidence/kit/checks/reference.py"
+  ],
+  "cwd": "/mnt/e/MacroATLAS/implementation",
+  "log": "reference.log",
+  "exit": 0,
+  "seconds": 0.259
+}

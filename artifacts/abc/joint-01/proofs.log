@@ -1,0 +1,21 @@
+{
+  "semanticCalls": 418,
+  "atlas-b": 83,
+  "rounds": 643,
+  "decisionQueries": 2354,
+  "alloyModels": 1284,
+  "verifiedProbeWitnesses": 546,
+  "verifiedRoundWitnesses": 387,
+  "rangeLevels": 74,
+  "macro": 169,
+  "smt": 83,
+  "smtModels": 1070,
+  "tiny": 83,
+  "tinyDags": 48114,
+  "tinyBindings": 111620,
+  "exhaustiveLevels": 128,
+  "strictExclusionLevels": 627,
+  "unsatRounds": 256,
+  "strictlyReducedRounds": 58,
+  "expectedRejections": 12
+}

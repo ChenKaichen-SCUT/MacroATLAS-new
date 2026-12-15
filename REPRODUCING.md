@@ -5,6 +5,11 @@ analysis. Fresh solver runs go to a new directory and never update `results/raw/
 
 ## Compositional constraints, complete search and repair
 
+The [archived run](artifacts/abc/README.md) includes the external kit, the
+recorded models, all solver replies, and instructions for verifying the
+archive or extracting the kit for a fresh run. The [ACM draft](paper-extensions-draft/)
+also builds directly with `latexmk -xelatex main.tex` in its directory.
+
 Use the environment below from the repository root. The Java build expects
 Maven on PATH, the included AlloyMax jar and the bundled Linux Open-WBO.
 The historical Python regressions check a hash-pinned upstream reference in

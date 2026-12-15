@@ -1,0 +1,13 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "core.filemode=false",
+    "rev-parse",
+    "HEAD"
+  ],
+  "cwd": "/mnt/e/MacroATLAS/implementation",
+  "log": "head.log",
+  "exit": 0,
+  "seconds": 0.028
+}

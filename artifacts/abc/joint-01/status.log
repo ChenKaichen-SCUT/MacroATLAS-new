@@ -1,0 +1,65 @@
+ M baselines/atlas_b/src/main/kotlin/cmu/s3d/ltl/experiment/MatchedAtlasLearner.kt
+ M baselines/oracle/rq1_exact_smt.py
+ M method/src/main/kotlin/cmu/s3d/ltl/app/CLI.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/experiment/ExperimentMain.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/macro/fiber/FiberKey.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/macro/fiber/FiberTable.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/FiberMacroCanonicalizer.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/MacroDag.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/MacroRoundTripVerifier.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/macro/search/FinalSolutionVerifier.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroAlloyModelBuilder.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroAssignmentDecoder.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroCompilationContext.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroConstraintPlan.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroLearner.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/macro/search/RecognizedConstraintAnalyzer.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/macro/search/SmallFormulaBound.kt
+ M method/src/main/kotlin/cmu/s3d/ltl/samples2ltl/TaskParser.kt
+ M method/src/test/kotlin/cmu/s3d/ltl/macro/search/Rq1TinyMain.kt
+ M method/src/test/kotlin/cmu/s3d/ltl/macro/search/TinyReferenceEnumerator.kt
+ M pom.xml
+ M scripts/build.sh
+?? baselines/atlas_b/src/main/kotlin/cmu/s3d/ltl/experiment/MatchedDecisions.kt
+?? baselines/oracle/extension_encoding.py
+?? baselines/oracle/extension_spec.py
+?? baselines/oracle/extension_verify.py
+?? baselines/oracle/extensions.py
+?? baselines/oracle/test_extensions.py
+?? docs/extension-progress.md
+?? docs/strong-until-progress.md
+?? examples/extensions/A02.json
+?? examples/extensions/A02.trace
+?? examples/extensions/A03.json
+?? examples/extensions/A03.trace
+?? examples/extensions/A04.json
+?? examples/extensions/A04.trace
+?? examples/extensions/A05.json
+?? examples/extensions/A05.trace
+?? examples/extensions/A06.json
+?? examples/extensions/A06.trace
+?? examples/extensions/B02.json
+?? examples/extensions/B02.trace
+?? examples/extensions/C02.json
+?? examples/extensions/C02.trace
+?? examples/extensions/C15.json
+?? examples/extensions/C15.trace
+?? method/src/main/kotlin/cmu/s3d/ltl/extensions/AlloyDecisions.kt
+?? method/src/main/kotlin/cmu/s3d/ltl/extensions/Expanded.kt
+?? method/src/main/kotlin/cmu/s3d/ltl/extensions/ExtensionMain.kt
+?? method/src/main/kotlin/cmu/s3d/ltl/extensions/LegacyBridge.kt
+?? method/src/main/kotlin/cmu/s3d/ltl/extensions/OrderedEnumeration.kt
+?? method/src/main/kotlin/cmu/s3d/ltl/extensions/Problem.kt
+?? method/src/main/kotlin/cmu/s3d/ltl/extensions/ProblemCompiler.kt
+?? method/src/main/kotlin/cmu/s3d/ltl/extensions/Search.kt
+?? method/src/main/kotlin/cmu/s3d/ltl/macro/fiber/CountObservation.kt
+?? method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroDecisions.kt
+?? method/src/test/kotlin/cmu/s3d/ltl/macro/search/ExtensionContractsTest.kt
+?? scripts/build_theory.sh
+?? scripts/check_extensions.py
+?? scripts/solve_extensions.py
+?? scripts/validate_extensions.py
+?? theory/extensions.pdf
+?? theory/extensions.tex
+?? theory/manuscript-extension.tex
+?? theory/prepare_draft.py

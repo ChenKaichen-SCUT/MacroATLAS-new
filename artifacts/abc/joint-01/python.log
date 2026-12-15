@@ -1,0 +1,24 @@
+test_arbitrary_decimal_thresholds_and_all_signatures (test_extensions.Extensions.test_arbitrary_decimal_thresholds_and_all_signatures) ... ok
+test_frozen_manifest_both_alphabets (test_extensions.Extensions.test_frozen_manifest_both_alphabets) ... ok
+test_missing_optional_ap_and_duplicate_ports (test_extensions.Extensions.test_missing_optional_ap_and_duplicate_ports) ... ok
+test_permutation_and_ordered_roles (test_extensions.Extensions.test_permutation_and_ordered_roles) ... ok
+test_strict_protocol_and_all_references (test_extensions.Extensions.test_strict_protocol_and_all_references) ... ok
+test_unknown_during_high_priority_exclusion_and_decode_failure (test_extensions.Extensions.test_unknown_during_high_priority_exclusion_and_decode_failure) ... ok
+test_125_plain_cases_match_frozen_reference (test_rq1_exact_smt.ExactSmtIntegration.test_125_plain_cases_match_frozen_reference) ... ok
+test_all_623_inputs_are_frozen_and_parsed (test_rq1_exact_smt.ExactSmtIntegration.test_all_623_inputs_are_frozen_and_parsed) ... ok
+test_concrete_verifier_ignores_commented_constraints (test_rq1_exact_smt.ExactSmtIntegration.test_concrete_verifier_ignores_commented_constraints) ... ok
+test_one_certified_case_per_official_profile (test_rq1_exact_smt.ExactSmtIntegration.test_one_certified_case_per_official_profile) ... ok
+test_weakening_checks_transitive_children_of_implication (test_rq1_exact_smt.ExactSmtIntegration.test_weakening_checks_transitive_children_of_implication) ... ok
+test_weakening_smt_rejects_temporal_strict_descendant_in_frozen_text (test_rq1_exact_smt.ExactSmtIntegration.test_weakening_smt_rejects_temporal_strict_descendant_in_frozen_text) ... ok
+test_exact_minimum_both_budgets_and_template_restrictions (test_strong_until.StrongUntil.test_exact_minimum_both_budgets_and_template_restrictions) ... ok
+test_named_until_facts_fail_closed (test_strong_until.StrongUntil.test_named_until_facts_fail_closed) ... ok
+test_nested_shared_until_and_wraparound (test_strong_until.StrongUntil.test_nested_shared_until_and_wraparound) ... ok
+test_one_loop_cut_is_exact_at_every_position (test_strong_until.StrongUntil.test_one_loop_cut_is_exact_at_every_position) ... ok
+test_optional_robot_names_are_outside_the_reachable_cost (test_strong_until.StrongUntil.test_optional_robot_names_are_outside_the_reachable_cost) ... ok
+test_original_alphabets_and_real_optimum (test_strong_until.StrongUntil.test_original_alphabets_and_real_optimum) ... ok
+test_repair_must_descend_when_all_kept_is_infeasible (test_strong_until.StrongUntil.test_repair_must_descend_when_all_kept_is_infeasible) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 46.935s
+
+OK

@@ -1,0 +1,3 @@
+Independent fixture optima checked for 36 valid cases. Planned invocations: 241
+DRY RUN. No project solver executed. Example command:
+/home/REDACTED/.cache/macro-until-OUDHmP/env/bin/python3 REPO/scripts/solve_extensions.py --request /mnt/e/MacroATLAS/extension-evidence/kit/cases/A01.json --engine macro --search adaptive --sample-quotient on --timeout-ms 120000 --output NEW_DIR

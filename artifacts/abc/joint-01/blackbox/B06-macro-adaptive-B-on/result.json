@@ -1,0 +1,112 @@
+{
+  "engine": "macro",
+  "search": "adaptive",
+  "sampleQuotient": "on",
+  "fallback": false,
+  "status": "OPTIMAL",
+  "objective": [
+    4
+  ],
+  "dag": [
+    {
+      "op": "x0",
+      "args": []
+    },
+    {
+      "op": "F",
+      "args": [
+        0
+      ]
+    },
+    {
+      "op": "F",
+      "args": [
+        1
+      ]
+    },
+    {
+      "op": "F",
+      "args": [
+        2
+      ]
+    }
+  ],
+  "bindings": {},
+  "verified": true,
+  "requestSha256": "38d4900a78d7aa5a3d0d30bb50294b19e6ea82595ea185559f298b44e06ed85c",
+  "B": 4,
+  "traceSha256": "d4f896e287273e79c3a3f37e511272d729aecbf1065518cfb464ea99ee9a6790",
+  "b": 0,
+  "costScope": 4,
+  "slotCount": 2,
+  "backend": "AlloyMax-1.0.3/SAT4J",
+  "strategy": "EXACT_LEX_DECISIONS",
+  "globalFibers": 5,
+  "sampleFibers": 5,
+  "encodedFibers": 4,
+  "shapes": 1,
+  "constraintStates": 1,
+  "representation": "MACRO",
+  "certificate": "EXHAUSTED",
+  "elapsedMs": 1001,
+  "solverCalls": 3,
+  "binaryUsed": 0,
+  "diagnostic": null,
+  "evidence": "round-0/result.json",
+  "counts": {
+    "F": 3,
+    "x0": 1
+  },
+  "hits": [
+    []
+  ],
+  "rounds": [
+    {
+      "B": 4,
+      "b": 0,
+      "costScope": 4,
+      "slotCount": 2,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 5,
+      "sampleFibers": 5,
+      "encodedFibers": 4,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "OPTIMAL",
+      "objective": [
+        4
+      ],
+      "certificate": "EXHAUSTED",
+      "elapsedMs": 1001,
+      "solverCalls": 3,
+      "binaryUsed": 0,
+      "diagnostic": null,
+      "evidence": "round-0/result.json"
+    }
+  ],
+  "domain": "FULL_B",
+  "requestedBinaries": null,
+  "levels": [
+    {
+      "level": 0,
+      "goal": {
+        "kind": "min-size",
+        "op": "",
+        "items": [],
+        "maximize": false
+      },
+      "direction": "MIN",
+      "range": [
+        1,
+        4
+      ],
+      "locked": 4,
+      "previous": [],
+      "exclusion": "UNSAT <= 3"
+    }
+  ],
+  "totalMs": 1592
+}

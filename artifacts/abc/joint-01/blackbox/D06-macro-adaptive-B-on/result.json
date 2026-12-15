@@ -1,0 +1,16 @@
+{
+  "engine": "macro",
+  "search": "adaptive",
+  "sampleQuotient": "on",
+  "fallback": false,
+  "status": "INVALID_INPUT",
+  "objective": null,
+  "dag": null,
+  "bindings": {},
+  "verified": false,
+  "requestSha256": "b9b6728087696735725609c4d00fa12c453f58e0842615c83705175cda186776",
+  "B": 3,
+  "traceSha256": "0bb9c800f0be6a176b4f1e4e5a3a814f857e36a03b13765a89f1d70fbb168598",
+  "diagnostic": "offset 193: mixed legacy and JSON objectives",
+  "totalMs": 642
+}

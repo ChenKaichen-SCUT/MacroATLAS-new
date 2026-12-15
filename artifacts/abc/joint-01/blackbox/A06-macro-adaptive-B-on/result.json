@@ -1,0 +1,236 @@
+{
+  "engine": "macro",
+  "search": "adaptive",
+  "sampleQuotient": "on",
+  "fallback": false,
+  "status": "OPTIMAL",
+  "objective": [
+    4,
+    3
+  ],
+  "dag": [
+    {
+      "op": "x0",
+      "args": []
+    },
+    {
+      "op": "And",
+      "args": [
+        0,
+        0
+      ]
+    },
+    {
+      "op": "And",
+      "args": [
+        1,
+        0
+      ]
+    }
+  ],
+  "bindings": {
+    "And0": 2,
+    "And1": 1
+  },
+  "verified": true,
+  "requestSha256": "636674ad75cf38c9d3bfd1fc34ef74ac5c7540a3cd5d80457a51bfd17a5bb0b2",
+  "B": 4,
+  "traceSha256": "112314f28f1d93b5753c8d168ff5c64bde2679e391317967ef0795caf2974755",
+  "b": 2,
+  "costScope": 4,
+  "slotCount": 6,
+  "backend": "AlloyMax-1.0.3/SAT4J",
+  "strategy": "EXACT_LEX_DECISIONS",
+  "globalFibers": 1,
+  "sampleFibers": 1,
+  "encodedFibers": 1,
+  "shapes": 1,
+  "constraintStates": 1,
+  "representation": "MACRO",
+  "certificate": "PREFIX_BOUND",
+  "elapsedMs": 183,
+  "solverCalls": 4,
+  "binaryUsed": 2,
+  "diagnostic": null,
+  "evidence": "round-2/result.json",
+  "counts": {
+    "And": 2,
+    "x0": 1
+  },
+  "hits": [
+    [
+      {
+        "item": {
+          "source": "And0",
+          "target": "And1",
+          "port": "L"
+        },
+        "hit": true
+      },
+      {
+        "item": {
+          "source": "And0",
+          "target": "x0",
+          "port": "R"
+        },
+        "hit": true
+      },
+      {
+        "item": {
+          "source": "And1",
+          "target": "x0",
+          "port": "L"
+        },
+        "hit": true
+      },
+      {
+        "item": {
+          "source": "And1",
+          "target": "x0",
+          "port": "R"
+        },
+        "hit": true
+      }
+    ],
+    []
+  ],
+  "rounds": [
+    {
+      "B": 4,
+      "b": 0,
+      "costScope": 4,
+      "slotCount": 5,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 1,
+      "sampleFibers": 1,
+      "encodedFibers": 1,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "UNSAT",
+      "objective": null,
+      "certificate": "CONTINUE",
+      "elapsedMs": 732,
+      "solverCalls": 1,
+      "binaryUsed": null,
+      "diagnostic": null,
+      "evidence": "round-0/result.json"
+    },
+    {
+      "B": 4,
+      "b": 1,
+      "costScope": 4,
+      "slotCount": 6,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 1,
+      "sampleFibers": 1,
+      "encodedFibers": 1,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "OPTIMAL",
+      "objective": [
+        1,
+        2
+      ],
+      "certificate": "CONTINUE",
+      "elapsedMs": 462,
+      "solverCalls": 4,
+      "binaryUsed": 1,
+      "diagnostic": null,
+      "evidence": "round-1/result.json"
+    },
+    {
+      "B": 4,
+      "b": 2,
+      "costScope": 4,
+      "slotCount": 6,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 1,
+      "sampleFibers": 1,
+      "encodedFibers": 1,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "OPTIMAL",
+      "objective": [
+        4,
+        3
+      ],
+      "certificate": "PREFIX_BOUND",
+      "elapsedMs": 183,
+      "solverCalls": 4,
+      "binaryUsed": 2,
+      "diagnostic": null,
+      "evidence": "round-2/result.json"
+    }
+  ],
+  "domain": "FULL_B",
+  "requestedBinaries": null,
+  "levels": [
+    {
+      "level": 0,
+      "goal": {
+        "kind": "retain-ports",
+        "op": "",
+        "items": [
+          {
+            "source": "And0",
+            "target": "And1",
+            "port": "L"
+          },
+          {
+            "source": "And0",
+            "target": "x0",
+            "port": "R"
+          },
+          {
+            "source": "And1",
+            "target": "x0",
+            "port": "L"
+          },
+          {
+            "source": "And1",
+            "target": "x0",
+            "port": "R"
+          }
+        ],
+        "maximize": true
+      },
+      "direction": "MAX",
+      "range": [
+        0,
+        4
+      ],
+      "locked": 4,
+      "previous": [],
+      "exclusion": "RANGE"
+    },
+    {
+      "level": 1,
+      "goal": {
+        "kind": "min-size",
+        "op": "",
+        "items": [],
+        "maximize": false
+      },
+      "direction": "MIN",
+      "range": [
+        1,
+        4
+      ],
+      "locked": 3,
+      "previous": [
+        4
+      ],
+      "exclusion": "UNSAT <= 2"
+    }
+  ],
+  "totalMs": 2048
+}

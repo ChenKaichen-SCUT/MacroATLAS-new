@@ -1,0 +1,100 @@
+{
+  "engine": "macro",
+  "search": "adaptive",
+  "sampleQuotient": "on",
+  "fallback": false,
+  "status": "OPTIMAL",
+  "objective": [
+    2
+  ],
+  "dag": [
+    {
+      "op": "x0",
+      "args": []
+    },
+    {
+      "op": "F",
+      "args": [
+        0
+      ]
+    }
+  ],
+  "bindings": {},
+  "verified": true,
+  "requestSha256": "e2c59d7b19bee9191c2fd4b4558194065e535c92231068418fe7b49992b952e2",
+  "B": 3,
+  "traceSha256": "614b0d8ea654c101f26b2afa7d6f4c414d31d8d92d661019909b2c02939e6829",
+  "b": 0,
+  "costScope": 3,
+  "slotCount": 2,
+  "backend": "AlloyMax-1.0.3/SAT4J",
+  "strategy": "EXACT_LEX_DECISIONS",
+  "globalFibers": 8,
+  "sampleFibers": 4,
+  "encodedFibers": 4,
+  "shapes": 1,
+  "constraintStates": 1,
+  "representation": "MACRO",
+  "certificate": "EXHAUSTED",
+  "elapsedMs": 1121,
+  "solverCalls": 3,
+  "binaryUsed": 0,
+  "diagnostic": null,
+  "evidence": "round-0/result.json",
+  "counts": {
+    "F": 1,
+    "x0": 1
+  },
+  "hits": [
+    []
+  ],
+  "rounds": [
+    {
+      "B": 3,
+      "b": 0,
+      "costScope": 3,
+      "slotCount": 2,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 8,
+      "sampleFibers": 4,
+      "encodedFibers": 4,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "OPTIMAL",
+      "objective": [
+        2
+      ],
+      "certificate": "EXHAUSTED",
+      "elapsedMs": 1121,
+      "solverCalls": 3,
+      "binaryUsed": 0,
+      "diagnostic": null,
+      "evidence": "round-0/result.json"
+    }
+  ],
+  "domain": "FULL_B",
+  "requestedBinaries": null,
+  "levels": [
+    {
+      "level": 0,
+      "goal": {
+        "kind": "min-size",
+        "op": "",
+        "items": [],
+        "maximize": false
+      },
+      "direction": "MIN",
+      "range": [
+        1,
+        3
+      ],
+      "locked": 2,
+      "previous": [],
+      "exclusion": "UNSAT <= 1"
+    }
+  ],
+  "totalMs": 1949
+}

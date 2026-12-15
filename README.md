@@ -25,6 +25,13 @@ size is always the last priority.
 
 [Input language and examples](docs/extensions.md) · [Proof](theory/extensions.pdf) · [Validation](VALIDATION-EXTENSIONS.md) · [Reproduction](REPRODUCING.md)
 
+### Research artifacts
+
+- [Full manuscript preview](paper-extensions-draft/main.pdf) and [editable TeX](paper-extensions-draft/main.tex)
+- [Acceptance matrix](acceptance-summary.json) and [archived evidence and verification instructions](artifacts/abc/README.md)
+- [Source changes](artifacts/abc/MacroATLAS-ABC-changes.zip) and [full evidence archive](artifacts/abc/MacroATLAS-ABC-evidence.zip)
+- [Extension progress](docs/extension-progress.md) and [strong Until development notes](docs/strong-until-progress.md)
+
 ## Strong Until and restored alphabets
 
 MacroATLAS learns size-optimal, structurally constrained LTL syntax DAGs from

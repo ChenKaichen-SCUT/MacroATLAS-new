@@ -37,4 +37,10 @@
 - JVM 129/129，Python 19/19，旧 U 四路 12/12。项目差分 36/36，合成模板组合 11/11，额外拒绝 24/24，入口与边界 12/12。两个真正的 1 ms 超时正确以失败状态退出。没有意外超时或未知。
 - 外部参考枚举核对 36 个任务下的 113 个局部域，原始 run 与同目录 verify 均为 241/241。195 个最优、34 个无解、10 个非法和 2 个超出语法。无回退，无缺失，无差异。前后 90 项包指纹一致。单独省略 b 和策略运行原包 A04 也得到第 3 轮 [4]。
 - python3 -B ../extension-evidence/inspect_proofs.py ../extension-evidence/joint-01 核对了 418 次语义调用的 643 轮，627 级严格更优排除、74 级极界、128 级穷举覆盖。python3 -B ../extension-evidence/collect_summary.py ../extension-evidence/joint-01 汇总命令、版本和实际计数。G1–G7 全部 PASS。以 [联合报告](../VALIDATION-EXTENSIONS.md)和[机器摘要](../acceptance-summary.json)为准。
-- 本轮仅本地修改和验证。未提交、推送或运行全量性能实验。原稿未覆盖，合稿预览独立保存。
+- 验收阶段仅在本地修改和验证，未运行全量性能实验。原稿未覆盖，合稿预览独立保存。
+
+## 仓库交付
+
+- 验收后将 70 个变更文件提交为 [d394f96](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/commit/d394f9670f5c1b9954943740b321d53e688d2010)。逐一核对 173 个源码和依赖文件，内容与验收指纹一致。
+- [公开归档](../artifacts/abc/README.md)含代码变更包和完整证据包。证据中的本机用户名已隐去。重新解压后，90 个验收包文件校验通过，241 次调用的独立复验全部通过，643 轮证据的复核输出与原始记录一致。
+- [论文合稿预览](../paper-extensions-draft/main.pdf)和可编辑源码随仓库单独提供。

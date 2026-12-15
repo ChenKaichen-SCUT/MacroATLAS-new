@@ -1,0 +1,1 @@
+{"command":["latexmk.exe","-g","-xelatex","-interaction=nonstopmode","-halt-on-error","main.tex"],"cwd":"../../paper-extensions-draft","exit":0,"log":"manuscript.log"}

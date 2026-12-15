@@ -1,0 +1,18 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "core.filemode=false",
+    "diff",
+    "--exit-code",
+    "HEAD",
+    "--",
+    "datasets",
+    "baselines/atlas",
+    "results"
+  ],
+  "cwd": "/mnt/e/MacroATLAS/implementation",
+  "log": "frozen-before.log",
+  "exit": 0,
+  "seconds": 0.532
+}

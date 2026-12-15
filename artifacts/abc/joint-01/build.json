@@ -1,0 +1,10 @@
+{
+  "command": [
+    "sh",
+    "scripts/build.sh"
+  ],
+  "cwd": "/mnt/e/MacroATLAS/implementation",
+  "log": "build.log",
+  "exit": 0,
+  "seconds": 89.491
+}

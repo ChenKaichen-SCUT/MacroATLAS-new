@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "baselines/oracle",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/mnt/e/MacroATLAS/implementation",
+  "log": "python.log",
+  "exit": 0,
+  "seconds": 47.143
+}

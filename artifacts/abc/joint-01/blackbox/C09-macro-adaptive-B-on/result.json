@@ -1,0 +1,122 @@
+{
+  "engine": "macro",
+  "search": "adaptive",
+  "sampleQuotient": "on",
+  "fallback": false,
+  "status": "OPTIMAL",
+  "objective": [
+    1,
+    2
+  ],
+  "dag": [
+    {
+      "op": "x0",
+      "args": []
+    },
+    {
+      "op": "F",
+      "args": [
+        0
+      ]
+    }
+  ],
+  "bindings": {},
+  "verified": true,
+  "requestSha256": "7bf327e9b4be713d0573f35aa5811a7f6f93c9407e08a0bf0947487fda826a1f",
+  "B": 4,
+  "traceSha256": "4a0edfac397a45e7482512d640894dcbeead06ff5825f663822fd8bf790c99f4",
+  "b": 0,
+  "costScope": 4,
+  "slotCount": 2,
+  "backend": "AlloyMax-1.0.3/SAT4J",
+  "strategy": "EXACT_LEX_DECISIONS",
+  "globalFibers": 5,
+  "sampleFibers": 5,
+  "encodedFibers": 4,
+  "shapes": 1,
+  "constraintStates": 1,
+  "representation": "MACRO",
+  "certificate": "EXHAUSTED",
+  "elapsedMs": 1137,
+  "solverCalls": 4,
+  "binaryUsed": 0,
+  "diagnostic": null,
+  "evidence": "round-0/result.json",
+  "counts": {
+    "F": 1,
+    "x0": 1
+  },
+  "hits": [
+    [],
+    []
+  ],
+  "rounds": [
+    {
+      "B": 4,
+      "b": 0,
+      "costScope": 4,
+      "slotCount": 2,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 5,
+      "sampleFibers": 5,
+      "encodedFibers": 4,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "OPTIMAL",
+      "objective": [
+        1,
+        2
+      ],
+      "certificate": "EXHAUSTED",
+      "elapsedMs": 1137,
+      "solverCalls": 4,
+      "binaryUsed": 0,
+      "diagnostic": null,
+      "evidence": "round-0/result.json"
+    }
+  ],
+  "domain": "FULL_B",
+  "requestedBinaries": null,
+  "levels": [
+    {
+      "level": 0,
+      "goal": {
+        "kind": "min-count",
+        "op": "F",
+        "items": [],
+        "maximize": false
+      },
+      "direction": "MIN",
+      "range": [
+        0,
+        4
+      ],
+      "locked": 1,
+      "previous": [],
+      "exclusion": "UNSAT <= 0"
+    },
+    {
+      "level": 1,
+      "goal": {
+        "kind": "min-size",
+        "op": "",
+        "items": [],
+        "maximize": false
+      },
+      "direction": "MIN",
+      "range": [
+        1,
+        4
+      ],
+      "locked": 2,
+      "previous": [
+        1
+      ],
+      "exclusion": "UNSAT <= 1"
+    }
+  ],
+  "totalMs": 1845
+}

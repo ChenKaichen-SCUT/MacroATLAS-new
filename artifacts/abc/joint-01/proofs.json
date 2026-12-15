@@ -1,0 +1,1 @@
+{"command":["python3","-B","../extension-evidence/inspect_proofs.py","../extension-evidence/joint-01"],"exit":0,"log":"proofs.log"}

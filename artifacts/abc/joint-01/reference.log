@@ -1,0 +1,37 @@
+A01 b=0 [1]
+A02 b=0 [2]  b=1 [2]  b=2 [2]  b=3 [2]  b=4 [2]
+A03 b=0 UNSAT  b=1 [3]  b=2 [3]  b=3 [3]  b=4 [3]
+A04 b=0 UNSAT  b=1 UNSAT  b=2 UNSAT  b=3 [4]
+A05 b=0 UNSAT  b=1 UNSAT  b=2 UNSAT  b=3 UNSAT
+A06 b=0 UNSAT  b=1 [1, 2]  b=2 [4, 3]  b=3 [4, 3]
+B01 b=0 UNSAT  b=1 UNSAT  b=2 UNSAT  b=3 UNSAT
+B02 b=0 UNSAT  b=1 [5]  b=2 [5]  b=3 [5]  b=4 [5]
+B03 b=0 UNSAT  b=1 [3]  b=2 [3]
+B04 b=0 UNSAT  b=1 UNSAT  b=2 UNSAT  b=3 UNSAT
+B05 b=0 UNSAT  b=1 [4]  b=2 [4]  b=3 [4]
+B06 b=0 [4]
+B07 b=0 UNSAT  b=1 [5]  b=2 [5]  b=3 [5]  b=4 [5]
+B08 b=0 [3]
+B09 b=0 UNSAT  b=1 [4]  b=2 [4]  b=3 [4]
+B10 b=0 UNSAT  b=1 UNSAT  b=2 UNSAT  b=3 UNSAT
+B11 b=0 UNSAT  b=1 [4]  b=2 [4]  b=3 [4]
+B12 b=0 UNSAT  b=1 UNSAT  b=2 UNSAT
+B13 b=0 UNSAT  b=1 [3]  b=2 [3]  b=3 [3]
+B14 b=0 [2]
+B15 b=0 [2]
+C01 b=0 UNSAT  b=1 [2, 3]  b=2 [2, 3]
+C02 b=0 UNSAT  b=1 [0, 3]  b=2 [0, 3]
+C03 b=0 UNSAT  b=1 [2, 3]  b=2 [2, 3]
+C04 b=0 UNSAT  b=1 [1, 2, 2]
+C05 b=0 UNSAT  b=1 [1, 1, 4]  b=2 [1, 1, 4]  b=3 [1, 1, 4]
+C06 b=0 [1, 2]
+C07 b=0 UNSAT  b=1 [0, 3]  b=2 [0, 3]
+C08 b=0 [3, 4]
+C09 b=0 [1, 2]
+C10 b=0 UNSAT  b=1 [2, 1, 4]  b=2 [2, 1, 4]  b=3 [2, 1, 4]
+C11 b=0 UNSAT  b=1 [2, 0, 2]  b=2 [2, 0, 2]  b=3 [2, 0, 2]
+C12 b=0 UNSAT  b=1 [1, 2, 5]  b=2 [1, 2, 5]  b=3 [1, 2, 5]  b=4 [1, 2, 5]
+C13 b=0 UNSAT  b=1 [2, 0, 3]  b=2 [2, 0, 3]
+C14 b=0 [0, 1]
+C15 b=0 UNSAT  b=1 [1, 1, 3]  b=2 [3, 1, 4]  b=3 [3, 1, 4]
+Reference only. Valid fixtures: 36 Local optima/UNSAT: 113

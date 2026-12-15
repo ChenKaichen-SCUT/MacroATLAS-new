@@ -1,0 +1,16 @@
+{
+  "engine": "macro",
+  "search": "adaptive",
+  "sampleQuotient": "on",
+  "fallback": false,
+  "status": "UNSUPPORTED",
+  "objective": null,
+  "dag": null,
+  "bindings": {},
+  "verified": false,
+  "requestSha256": "4120e813dffd2b4d2360add87ab36fd8b3b5eaf0ca3c6c605bfcbe9edfe11a73",
+  "B": 4,
+  "traceSha256": "74a262b1886ff1de6885821a146197f1d25b018e1ac1683c6cacddd0c65b6e0e",
+  "diagnostic": "offset 30: unrecognized relation starting at 'all'",
+  "totalMs": 642
+}

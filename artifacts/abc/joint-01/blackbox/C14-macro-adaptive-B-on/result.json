@@ -1,0 +1,130 @@
+{
+  "engine": "macro",
+  "search": "adaptive",
+  "sampleQuotient": "on",
+  "fallback": false,
+  "status": "OPTIMAL",
+  "objective": [
+    0,
+    1
+  ],
+  "dag": [
+    {
+      "op": "x0",
+      "args": []
+    }
+  ],
+  "bindings": {},
+  "verified": true,
+  "requestSha256": "21880c8e0af7cb42385c178e2cb0b483396ad7e014a9644805ef2a7f5ec6bfdc",
+  "B": 3,
+  "traceSha256": "5296f7f1854f352726b8e1d2a784b26e06237d793d01d0f773dec6073667c403",
+  "b": 0,
+  "costScope": 3,
+  "slotCount": 4,
+  "backend": "AlloyMax-1.0.3/SAT4J",
+  "strategy": "EXACT_LEX_DECISIONS",
+  "globalFibers": 2,
+  "sampleFibers": 2,
+  "encodedFibers": 2,
+  "shapes": 1,
+  "constraintStates": 1,
+  "representation": "MACRO",
+  "certificate": "EXHAUSTED",
+  "elapsedMs": 1016,
+  "solverCalls": 2,
+  "binaryUsed": 0,
+  "diagnostic": null,
+  "evidence": "round-0/result.json",
+  "counts": {
+    "x0": 1
+  },
+  "hits": [
+    [
+      {
+        "item": {
+          "source": "F0",
+          "target": "x0",
+          "port": "C"
+        },
+        "hit": false
+      }
+    ],
+    []
+  ],
+  "rounds": [
+    {
+      "B": 3,
+      "b": 0,
+      "costScope": 3,
+      "slotCount": 4,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 2,
+      "sampleFibers": 2,
+      "encodedFibers": 2,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "OPTIMAL",
+      "objective": [
+        0,
+        1
+      ],
+      "certificate": "EXHAUSTED",
+      "elapsedMs": 1016,
+      "solverCalls": 2,
+      "binaryUsed": 0,
+      "diagnostic": null,
+      "evidence": "round-0/result.json"
+    }
+  ],
+  "domain": "FULL_B",
+  "requestedBinaries": null,
+  "levels": [
+    {
+      "level": 0,
+      "goal": {
+        "kind": "retain-ports",
+        "op": "",
+        "items": [
+          {
+            "source": "F0",
+            "target": "x0",
+            "port": "C"
+          }
+        ],
+        "maximize": true
+      },
+      "direction": "MAX",
+      "range": [
+        0,
+        1
+      ],
+      "locked": 0,
+      "previous": [],
+      "exclusion": "UNSAT >= 1"
+    },
+    {
+      "level": 1,
+      "goal": {
+        "kind": "min-size",
+        "op": "",
+        "items": [],
+        "maximize": false
+      },
+      "direction": "MIN",
+      "range": [
+        1,
+        3
+      ],
+      "locked": 1,
+      "previous": [
+        0
+      ],
+      "exclusion": "RANGE"
+    }
+  ],
+  "totalMs": 1694
+}

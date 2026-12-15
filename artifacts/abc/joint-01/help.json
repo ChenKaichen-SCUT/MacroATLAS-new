@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python3",
+    "scripts/solve_extensions.py",
+    "--help"
+  ],
+  "cwd": "/mnt/e/MacroATLAS/implementation",
+  "log": "help.log",
+  "exit": 0,
+  "seconds": 0.058
+}

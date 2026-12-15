@@ -1,0 +1,16 @@
+{
+  "seed": 21267,
+  "status": "PASS",
+  "comparisons": 36,
+  "optimal": 20,
+  "unsat": 16,
+  "combinedProfiles": 11,
+  "boundaries": 12,
+  "invalidOrUnsupported": 24,
+  "contracts": {
+    "jvm": 8,
+    "python": 6
+  },
+  "differentialCalls": 144,
+  "discrepancies": 0
+}

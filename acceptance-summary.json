@@ -35,11 +35,11 @@
       ],
       "versionRef": "versions",
       "logs": [
-        "../extension-evidence/joint-01/omitted.log",
-        "../extension-evidence/joint-01/project.log",
-        "../extension-evidence/joint-01/run.log",
-        "../extension-evidence/joint-01/verify.log",
-        "../extension-evidence/joint-01/proofs.log"
+        "artifacts/abc/joint-01/omitted.log",
+        "artifacts/abc/joint-01/project.log",
+        "artifacts/abc/joint-01/run.log",
+        "artifacts/abc/joint-01/verify.log",
+        "artifacts/abc/joint-01/proofs.log"
       ],
       "code": [
         "method/src/main/kotlin/cmu/s3d/ltl/app/CLI.kt",
@@ -79,11 +79,11 @@
       ],
       "versionRef": "versions",
       "logs": [
-        "../extension-evidence/joint-01/build.log",
-        "../extension-evidence/joint-01/project.log",
-        "../extension-evidence/joint-01/run.log",
-        "../extension-evidence/joint-01/verify.log",
-        "../extension-evidence/joint-01/proofs.log"
+        "artifacts/abc/joint-01/build.log",
+        "artifacts/abc/joint-01/project.log",
+        "artifacts/abc/joint-01/run.log",
+        "artifacts/abc/joint-01/verify.log",
+        "artifacts/abc/joint-01/proofs.log"
       ],
       "code": [
         "method/src/main/kotlin/cmu/s3d/ltl/extensions/ProblemCompiler.kt",
@@ -122,10 +122,10 @@
       ],
       "versionRef": "versions",
       "logs": [
-        "../extension-evidence/joint-01/project.log",
-        "../extension-evidence/joint-01/run.log",
-        "../extension-evidence/joint-01/verify.log",
-        "../extension-evidence/joint-01/proofs.log"
+        "artifacts/abc/joint-01/project.log",
+        "artifacts/abc/joint-01/run.log",
+        "artifacts/abc/joint-01/verify.log",
+        "artifacts/abc/joint-01/proofs.log"
       ],
       "code": [
         "method/src/main/kotlin/cmu/s3d/ltl/extensions/AlloyDecisions.kt",
@@ -169,11 +169,11 @@
       ],
       "versionRef": "versions",
       "logs": [
-        "../extension-evidence/joint-01/build.log",
-        "../extension-evidence/joint-01/python.log",
-        "../extension-evidence/joint-01/until.log",
-        "../extension-evidence/joint-01/project.log",
-        "../extension-evidence/joint-01/proofs.log"
+        "artifacts/abc/joint-01/build.log",
+        "artifacts/abc/joint-01/python.log",
+        "artifacts/abc/joint-01/until.log",
+        "artifacts/abc/joint-01/project.log",
+        "artifacts/abc/joint-01/proofs.log"
       ],
       "code": [
         "method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroDecisions.kt",
@@ -219,11 +219,11 @@
       ],
       "versionRef": "versions",
       "logs": [
-        "../extension-evidence/joint-01/build.log",
-        "../extension-evidence/joint-01/python.log",
-        "../extension-evidence/joint-01/project.log",
-        "../extension-evidence/joint-01/run.log",
-        "../extension-evidence/joint-01/verify.log"
+        "artifacts/abc/joint-01/build.log",
+        "artifacts/abc/joint-01/python.log",
+        "artifacts/abc/joint-01/project.log",
+        "artifacts/abc/joint-01/run.log",
+        "artifacts/abc/joint-01/verify.log"
       ],
       "code": [
         "method/src/test/kotlin/cmu/s3d/ltl/macro/search/ExtensionContractsTest.kt",
@@ -288,11 +288,11 @@
       ],
       "versionRef": "versions",
       "logs": [
-        "../extension-evidence/joint-01/reference.log",
-        "../extension-evidence/joint-01/plan.log",
-        "../extension-evidence/joint-01/run.log",
-        "../extension-evidence/joint-01/verify.log",
-        "../extension-evidence/joint-01/proofs.log"
+        "artifacts/abc/joint-01/reference.log",
+        "artifacts/abc/joint-01/plan.log",
+        "artifacts/abc/joint-01/run.log",
+        "artifacts/abc/joint-01/verify.log",
+        "artifacts/abc/joint-01/proofs.log"
       ],
       "code": [
         "scripts/solve_extensions.py",
@@ -353,18 +353,18 @@
       ],
       "versionRef": "versions",
       "logs": [
-        "../extension-evidence/joint-01/versions.log",
-        "../extension-evidence/joint-01/status.log",
-        "../extension-evidence/joint-01/whitespace.log",
-        "../extension-evidence/joint-01/kit-before.log",
-        "../extension-evidence/joint-01/frozen-before.log",
-        "../extension-evidence/joint-01/untracked-before.log",
-        "../extension-evidence/joint-01/build.log",
-        "../extension-evidence/joint-01/help.log",
-        "../extension-evidence/joint-01/manuscript.log",
-        "../extension-evidence/joint-01/kit-after.log",
-        "../extension-evidence/joint-01/frozen-after.log",
-        "../extension-evidence/joint-01/untracked-after.log"
+        "artifacts/abc/joint-01/versions.log",
+        "artifacts/abc/joint-01/status.log",
+        "artifacts/abc/joint-01/whitespace.log",
+        "artifacts/abc/joint-01/kit-before.log",
+        "artifacts/abc/joint-01/frozen-before.log",
+        "artifacts/abc/joint-01/untracked-before.log",
+        "artifacts/abc/joint-01/build.log",
+        "artifacts/abc/joint-01/help.log",
+        "artifacts/abc/joint-01/manuscript.log",
+        "artifacts/abc/joint-01/kit-after.log",
+        "artifacts/abc/joint-01/frozen-after.log",
+        "artifacts/abc/joint-01/untracked-after.log"
       ],
       "code": [
         "README.md",
@@ -377,16 +377,25 @@
     }
   },
   "baseHead": "31dbf65ebd05297874daab4df5cd779067d04fd8",
-  "committed": false,
-  "published": false,
+  "committed": true,
+  "published": true,
+  "implementationCommit": "d394f9670f5c1b9954943740b321d53e688d2010",
+  "archive": {
+    "scope": "The changeList describes the implementation snapshot. Build logs and baseHead reflect validation before publication.",
+    "instructions": "artifacts/abc/README.md",
+    "changes": "artifacts/abc/MacroATLAS-ABC-changes.zip",
+    "evidence": "artifacts/abc/MacroATLAS-ABC-evidence.zip",
+    "checksums": "artifacts/abc/SHA256SUMS",
+    "redaction": "Local username in diagnostic logs, command records and test environment metadata only."
+  },
   "build": {
     "dirty": true,
-    "statusAtBuild": "../extension-evidence/joint-01/status.log",
+    "statusAtBuild": "artifacts/abc/joint-01/status.log",
     "statusLinesAtBuild": 65,
     "sourceHash": "a7f24b387cc3915534dfaeac47f4971fc23150667137d0f91f49bd4f6a2993ce",
     "files": 173,
-    "sourceBefore": "../extension-evidence/joint-01/source-before.json",
-    "sourceAfter": "../extension-evidence/joint-01/source-after.json",
+    "sourceBefore": "artifacts/abc/joint-01/source-before.json",
+    "sourceAfter": "artifacts/abc/joint-01/source-after.json",
     "sameSources": true,
     "environment": {
       "BUILD_THEORY": "1",
@@ -405,7 +414,7 @@
     "alloyDecisions": "SAT4J",
     "tex": "TeX Live 2026",
     "openWboSha256": "857c3ef8b626b439ac6f07d497f028de3f29683f9e7777f19afd90bcca461eb1",
-    "log": "../extension-evidence/joint-01/versions.log"
+    "log": "artifacts/abc/joint-01/versions.log"
   },
   "kit": {
     "sha256": "61e95b8a8e90c4f4c4f8406caaab1c14beaf0aeb2144022b7da64dbc5a8454a5",
@@ -421,7 +430,7 @@
         "sh",
         "scripts/build.sh"
       ],
-      "log": "../extension-evidence/joint-01/build.log"
+      "log": "artifacts/abc/joint-01/build.log"
     },
     "frozen-after": {
       "exit": 0,
@@ -437,7 +446,7 @@
         "baselines/atlas",
         "results"
       ],
-      "log": "../extension-evidence/joint-01/frozen-after.log"
+      "log": "artifacts/abc/joint-01/frozen-after.log"
     },
     "frozen-before": {
       "exit": 0,
@@ -453,7 +462,7 @@
         "baselines/atlas",
         "results"
       ],
-      "log": "../extension-evidence/joint-01/frozen-before.log"
+      "log": "artifacts/abc/joint-01/frozen-before.log"
     },
     "head": {
       "exit": 0,
@@ -464,7 +473,7 @@
         "rev-parse",
         "HEAD"
       ],
-      "log": "../extension-evidence/joint-01/head.log"
+      "log": "artifacts/abc/joint-01/head.log"
     },
     "help": {
       "exit": 0,
@@ -473,7 +482,7 @@
         "scripts/solve_extensions.py",
         "--help"
       ],
-      "log": "../extension-evidence/joint-01/help.log"
+      "log": "artifacts/abc/joint-01/help.log"
     },
     "kit-after": {
       "exit": 0,
@@ -482,7 +491,7 @@
         "-c",
         "SHA256SUMS"
       ],
-      "log": "../extension-evidence/joint-01/kit-after.log"
+      "log": "artifacts/abc/joint-01/kit-after.log"
     },
     "kit-before": {
       "exit": 0,
@@ -491,7 +500,7 @@
         "-c",
         "SHA256SUMS"
       ],
-      "log": "../extension-evidence/joint-01/kit-before.log"
+      "log": "artifacts/abc/joint-01/kit-before.log"
     },
     "manuscript": {
       "exit": 0,
@@ -503,7 +512,7 @@
         "-halt-on-error",
         "main.tex"
       ],
-      "log": "../extension-evidence/joint-01/manuscript.log"
+      "log": "artifacts/abc/joint-01/manuscript.log"
     },
     "omitted": {
       "exit": 0,
@@ -517,7 +526,7 @@
         "--output",
         "/mnt/e/MacroATLAS/extension-evidence/joint-01/omitted"
       ],
-      "log": "../extension-evidence/joint-01/omitted.log"
+      "log": "artifacts/abc/joint-01/omitted.log"
     },
     "plan": {
       "exit": 0,
@@ -527,7 +536,7 @@
         "/mnt/e/MacroATLAS/extension-evidence/kit/checks/accept.py",
         "plan"
       ],
-      "log": "../extension-evidence/joint-01/plan.log"
+      "log": "artifacts/abc/joint-01/plan.log"
     },
     "project": {
       "exit": 0,
@@ -539,7 +548,7 @@
         "--output",
         "/mnt/e/MacroATLAS/extension-evidence/joint-01/project"
       ],
-      "log": "../extension-evidence/joint-01/project.log"
+      "log": "artifacts/abc/joint-01/project.log"
     },
     "proofs": {
       "exit": 0,
@@ -549,7 +558,7 @@
         "../extension-evidence/inspect_proofs.py",
         "../extension-evidence/joint-01"
       ],
-      "log": "../extension-evidence/joint-01/proofs.log"
+      "log": "artifacts/abc/joint-01/proofs.log"
     },
     "python": {
       "exit": 0,
@@ -564,7 +573,7 @@
         "test_*.py",
         "-v"
       ],
-      "log": "../extension-evidence/joint-01/python.log"
+      "log": "artifacts/abc/joint-01/python.log"
     },
     "reference": {
       "exit": 0,
@@ -573,7 +582,7 @@
         "-B",
         "/mnt/e/MacroATLAS/extension-evidence/kit/checks/reference.py"
       ],
-      "log": "../extension-evidence/joint-01/reference.log"
+      "log": "artifacts/abc/joint-01/reference.log"
     },
     "run": {
       "exit": 0,
@@ -587,7 +596,7 @@
         "--out",
         "/mnt/e/MacroATLAS/extension-evidence/joint-01/blackbox"
       ],
-      "log": "../extension-evidence/joint-01/run.log"
+      "log": "artifacts/abc/joint-01/run.log"
     },
     "status": {
       "exit": 0,
@@ -599,7 +608,7 @@
         "--short",
         "-uall"
       ],
-      "log": "../extension-evidence/joint-01/status.log"
+      "log": "artifacts/abc/joint-01/status.log"
     },
     "until": {
       "exit": 0,
@@ -607,7 +616,7 @@
         "python3",
         "scripts/check_until.py"
       ],
-      "log": "../extension-evidence/joint-01/until.log"
+      "log": "artifacts/abc/joint-01/until.log"
     },
     "untracked-after": {
       "exit": 0,
@@ -623,7 +632,7 @@
         "baselines/atlas",
         "results"
       ],
-      "log": "../extension-evidence/joint-01/untracked-after.log"
+      "log": "artifacts/abc/joint-01/untracked-after.log"
     },
     "untracked-before": {
       "exit": 0,
@@ -639,7 +648,7 @@
         "baselines/atlas",
         "results"
       ],
-      "log": "../extension-evidence/joint-01/untracked-before.log"
+      "log": "artifacts/abc/joint-01/untracked-before.log"
     },
     "verify": {
       "exit": 0,
@@ -651,7 +660,7 @@
         "--out",
         "/mnt/e/MacroATLAS/extension-evidence/joint-01/blackbox"
       ],
-      "log": "../extension-evidence/joint-01/verify.log"
+      "log": "artifacts/abc/joint-01/verify.log"
     },
     "versions": {
       "exit": 0,
@@ -660,7 +669,7 @@
         "-ec",
         "\n        uname -srmo\n        cat /etc/os-release\n        java -version\n        mvn -version\n        python3 --version\n        python3 -c 'import z3;print(\"Z3\",z3.get_version_string())'\n        grep -A1 'kotlin-maven-plugin' pom.xml\n        sha256sum lib/AlloyMax-1.0.3.jar lib/open-wbo\n        \"${PDFLATEX:-pdflatex}\" --version\n    "
       ],
-      "log": "../extension-evidence/joint-01/versions.log"
+      "log": "artifacts/abc/joint-01/versions.log"
     },
     "whitespace": {
       "exit": 0,
@@ -672,7 +681,7 @@
         "--check",
         "HEAD"
       ],
-      "log": "../extension-evidence/joint-01/whitespace.log"
+      "log": "artifacts/abc/joint-01/whitespace.log"
     }
   },
   "examples": {
@@ -701,7 +710,7 @@
           "status": "OPTIMAL"
         }
       ],
-      "path": "../extension-evidence/joint-01/blackbox/A01-macro-adaptive-B-on/result.json"
+      "path": "artifacts/abc/joint-01/blackbox/A01-macro-adaptive-B-on/result.json"
     },
     "A02": {
       "status": "OPTIMAL",
@@ -734,7 +743,7 @@
           "status": "OPTIMAL"
         }
       ],
-      "path": "../extension-evidence/joint-01/blackbox/A02-macro-adaptive-B-on/result.json"
+      "path": "artifacts/abc/joint-01/blackbox/A02-macro-adaptive-B-on/result.json"
     },
     "A03": {
       "status": "OPTIMAL",
@@ -779,7 +788,7 @@
           "status": "OPTIMAL"
         }
       ],
-      "path": "../extension-evidence/joint-01/blackbox/A03-macro-adaptive-B-on/result.json"
+      "path": "artifacts/abc/joint-01/blackbox/A03-macro-adaptive-B-on/result.json"
     },
     "A04": {
       "status": "OPTIMAL",
@@ -842,7 +851,7 @@
           "status": "OPTIMAL"
         }
       ],
-      "path": "../extension-evidence/joint-01/blackbox/A04-macro-adaptive-B-on/result.json"
+      "path": "artifacts/abc/joint-01/blackbox/A04-macro-adaptive-B-on/result.json"
     },
     "A05": {
       "status": "UNSAT",
@@ -875,7 +884,7 @@
           "status": "UNSAT"
         }
       ],
-      "path": "../extension-evidence/joint-01/blackbox/A05-macro-adaptive-B-on/result.json"
+      "path": "artifacts/abc/joint-01/blackbox/A05-macro-adaptive-B-on/result.json"
     },
     "A06": {
       "status": "OPTIMAL",
@@ -934,7 +943,7 @@
           "status": "OPTIMAL"
         }
       ],
-      "path": "../extension-evidence/joint-01/blackbox/A06-macro-adaptive-B-on/result.json"
+      "path": "artifacts/abc/joint-01/blackbox/A06-macro-adaptive-B-on/result.json"
     },
     "B02": {
       "status": "OPTIMAL",
@@ -1005,7 +1014,7 @@
           "status": "OPTIMAL"
         }
       ],
-      "path": "../extension-evidence/joint-01/blackbox/B02-macro-adaptive-B-on/result.json"
+      "path": "artifacts/abc/joint-01/blackbox/B02-macro-adaptive-B-on/result.json"
     },
     "C02": {
       "status": "OPTIMAL",
@@ -1060,7 +1069,7 @@
           "status": "OPTIMAL"
         }
       ],
-      "path": "../extension-evidence/joint-01/blackbox/C02-macro-adaptive-B-on/result.json"
+      "path": "artifacts/abc/joint-01/blackbox/C02-macro-adaptive-B-on/result.json"
     },
     "C10": {
       "status": "OPTIMAL",
@@ -1135,7 +1144,7 @@
           "status": "OPTIMAL"
         }
       ],
-      "path": "../extension-evidence/joint-01/blackbox/C10-macro-adaptive-B-on/result.json"
+      "path": "artifacts/abc/joint-01/blackbox/C10-macro-adaptive-B-on/result.json"
     },
     "C11": {
       "status": "OPTIMAL",
@@ -1198,7 +1207,7 @@
           "status": "OPTIMAL"
         }
       ],
-      "path": "../extension-evidence/joint-01/blackbox/C11-macro-adaptive-B-on/result.json"
+      "path": "artifacts/abc/joint-01/blackbox/C11-macro-adaptive-B-on/result.json"
     },
     "C15": {
       "status": "OPTIMAL",
@@ -1275,7 +1284,7 @@
           "status": "OPTIMAL"
         }
       ],
-      "path": "../extension-evidence/joint-01/blackbox/C15-macro-adaptive-B-on/result.json"
+      "path": "artifacts/abc/joint-01/blackbox/C15-macro-adaptive-B-on/result.json"
     }
   },
   "project": {
@@ -1316,7 +1325,7 @@
     "expectedRejections": 12
   },
   "note": "Gates share evidence. Counts must not be added. Timeout and unknown fields denote unexpected outcomes.",
-  "runRoot": "../extension-evidence/joint-01/",
+  "runRoot": "artifacts/abc/joint-01/",
   "report": "VALIDATION-EXTENSIONS.md",
   "changeList": {
     "modified": [

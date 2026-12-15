@@ -3,6 +3,9 @@
 *.pdf binary
 *.png binary
 *.gz binary
+*.zip binary
+artifacts/abc/joint-01/** -text -whitespace
+paper-extensions-draft/** -text -whitespace
 lib/open-wbo binary
 # Frozen inputs and evidence retain exact bytes, including line endings.
 *.trace -text -whitespace

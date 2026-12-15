@@ -1,0 +1,166 @@
+{
+  "engine": "macro",
+  "search": "adaptive",
+  "sampleQuotient": "on",
+  "fallback": false,
+  "status": "OPTIMAL",
+  "objective": [
+    4
+  ],
+  "dag": [
+    {
+      "op": "x0",
+      "args": []
+    },
+    {
+      "op": "F",
+      "args": [
+        0
+      ]
+    },
+    {
+      "op": "F",
+      "args": [
+        0
+      ]
+    },
+    {
+      "op": "Until",
+      "args": [
+        1,
+        2
+      ]
+    }
+  ],
+  "bindings": {
+    "Until0": 3,
+    "F0": 1,
+    "F1": 2
+  },
+  "verified": true,
+  "requestSha256": "e0c33f5b2362f86c232f5a211574a47039e943550f76c1f458c7a9a5ce7945c6",
+  "B": 4,
+  "traceSha256": "e245f78c2447f5d2a77b0b5022598b3b3866008d61bb51445b40c0fdeb9fc523",
+  "b": 2,
+  "costScope": 4,
+  "slotCount": 4,
+  "backend": "AlloyMax-1.0.3/SAT4J",
+  "strategy": "EXACT_LEX_DECISIONS",
+  "globalFibers": 4,
+  "sampleFibers": 4,
+  "encodedFibers": 4,
+  "shapes": 1,
+  "constraintStates": 1,
+  "representation": "MACRO",
+  "certificate": "SIZE_BOUND",
+  "elapsedMs": 130,
+  "solverCalls": 3,
+  "binaryUsed": 1,
+  "diagnostic": null,
+  "evidence": "round-2/result.json",
+  "counts": {
+    "F": 2,
+    "Until": 1,
+    "x0": 1
+  },
+  "hits": [
+    []
+  ],
+  "rounds": [
+    {
+      "B": 4,
+      "b": 0,
+      "costScope": 4,
+      "slotCount": 4,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 4,
+      "sampleFibers": 4,
+      "encodedFibers": 4,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "UNSAT",
+      "objective": null,
+      "certificate": "CONTINUE",
+      "elapsedMs": 701,
+      "solverCalls": 1,
+      "binaryUsed": null,
+      "diagnostic": null,
+      "evidence": "round-0/result.json"
+    },
+    {
+      "B": 4,
+      "b": 1,
+      "costScope": 4,
+      "slotCount": 4,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 4,
+      "sampleFibers": 4,
+      "encodedFibers": 4,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "OPTIMAL",
+      "objective": [
+        4
+      ],
+      "certificate": "CONTINUE",
+      "elapsedMs": 430,
+      "solverCalls": 3,
+      "binaryUsed": 1,
+      "diagnostic": null,
+      "evidence": "round-1/result.json"
+    },
+    {
+      "B": 4,
+      "b": 2,
+      "costScope": 4,
+      "slotCount": 4,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 4,
+      "sampleFibers": 4,
+      "encodedFibers": 4,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "OPTIMAL",
+      "objective": [
+        4
+      ],
+      "certificate": "SIZE_BOUND",
+      "elapsedMs": 130,
+      "solverCalls": 3,
+      "binaryUsed": 1,
+      "diagnostic": null,
+      "evidence": "round-2/result.json"
+    }
+  ],
+  "domain": "FULL_B",
+  "requestedBinaries": null,
+  "levels": [
+    {
+      "level": 0,
+      "goal": {
+        "kind": "min-size",
+        "op": "",
+        "items": [],
+        "maximize": false
+      },
+      "direction": "MIN",
+      "range": [
+        1,
+        4
+      ],
+      "locked": 4,
+      "previous": [],
+      "exclusion": "UNSAT <= 3"
+    }
+  ],
+  "totalMs": 1846
+}

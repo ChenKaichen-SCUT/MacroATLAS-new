@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "scripts/solve_extensions.py",
+    "--request",
+    "/mnt/e/MacroATLAS/extension-evidence/kit/cases/A04.json",
+    "--engine",
+    "macro",
+    "--output",
+    "/mnt/e/MacroATLAS/extension-evidence/joint-01/omitted"
+  ],
+  "cwd": "/mnt/e/MacroATLAS/implementation",
+  "log": "omitted.log",
+  "exit": 0,
+  "seconds": 1.84
+}

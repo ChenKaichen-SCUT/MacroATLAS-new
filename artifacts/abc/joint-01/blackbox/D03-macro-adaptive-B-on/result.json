@@ -1,0 +1,16 @@
+{
+  "engine": "macro",
+  "search": "adaptive",
+  "sampleQuotient": "on",
+  "fallback": false,
+  "status": "INVALID_INPUT",
+  "objective": null,
+  "dag": null,
+  "bindings": {},
+  "verified": false,
+  "requestSha256": "6560e0ed4a9084faacd10656a52433ae08776564d9269ad6d6b2e2499cd8021b",
+  "B": 3,
+  "traceSha256": "b224db293e1999c2fb6e41e2215b28191aa3f40099452acc77f00dbbcbf42279",
+  "diagnostic": "offset 7: out of range AP x9",
+  "totalMs": 592
+}

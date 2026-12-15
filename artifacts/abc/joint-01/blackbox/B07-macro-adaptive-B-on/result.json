@@ -1,0 +1,194 @@
+{
+  "engine": "macro",
+  "search": "adaptive",
+  "sampleQuotient": "on",
+  "fallback": false,
+  "status": "OPTIMAL",
+  "objective": [
+    5
+  ],
+  "dag": [
+    {
+      "op": "x0",
+      "args": []
+    },
+    {
+      "op": "x1",
+      "args": []
+    },
+    {
+      "op": "F",
+      "args": [
+        1
+      ]
+    },
+    {
+      "op": "F",
+      "args": [
+        2
+      ]
+    },
+    {
+      "op": "Until",
+      "args": [
+        0,
+        3
+      ]
+    }
+  ],
+  "bindings": {
+    "Until9": 4
+  },
+  "verified": true,
+  "requestSha256": "c2fcdffc030eea5154ba7dd26c04a76ebe5c9ecefc6f9483b865204acdb14a6b",
+  "B": 5,
+  "traceSha256": "01b0b72055f5157460b65fd70991c00ece2c8839fb6cfb6bb8540dd397bb417e",
+  "b": 3,
+  "costScope": 5,
+  "slotCount": 5,
+  "backend": "AlloyMax-1.0.3/SAT4J",
+  "strategy": "EXACT_LEX_DECISIONS",
+  "globalFibers": 4,
+  "sampleFibers": 4,
+  "encodedFibers": 4,
+  "shapes": 1,
+  "constraintStates": 1,
+  "representation": "MACRO",
+  "certificate": "SIZE_BOUND",
+  "elapsedMs": 148,
+  "solverCalls": 3,
+  "binaryUsed": 1,
+  "diagnostic": null,
+  "evidence": "round-3/result.json",
+  "counts": {
+    "Until": 1,
+    "F": 2,
+    "x0": 1,
+    "x1": 1
+  },
+  "hits": [
+    []
+  ],
+  "rounds": [
+    {
+      "B": 5,
+      "b": 0,
+      "costScope": 5,
+      "slotCount": 5,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 4,
+      "sampleFibers": 4,
+      "encodedFibers": 4,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "UNSAT",
+      "objective": null,
+      "certificate": "CONTINUE",
+      "elapsedMs": 1026,
+      "solverCalls": 1,
+      "binaryUsed": null,
+      "diagnostic": null,
+      "evidence": "round-0/result.json"
+    },
+    {
+      "B": 5,
+      "b": 1,
+      "costScope": 5,
+      "slotCount": 5,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 4,
+      "sampleFibers": 4,
+      "encodedFibers": 4,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "OPTIMAL",
+      "objective": [
+        5
+      ],
+      "certificate": "CONTINUE",
+      "elapsedMs": 421,
+      "solverCalls": 3,
+      "binaryUsed": 1,
+      "diagnostic": null,
+      "evidence": "round-1/result.json"
+    },
+    {
+      "B": 5,
+      "b": 2,
+      "costScope": 5,
+      "slotCount": 5,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 4,
+      "sampleFibers": 4,
+      "encodedFibers": 4,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "OPTIMAL",
+      "objective": [
+        5
+      ],
+      "certificate": "CONTINUE",
+      "elapsedMs": 161,
+      "solverCalls": 3,
+      "binaryUsed": 1,
+      "diagnostic": null,
+      "evidence": "round-2/result.json"
+    },
+    {
+      "B": 5,
+      "b": 3,
+      "costScope": 5,
+      "slotCount": 5,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 4,
+      "sampleFibers": 4,
+      "encodedFibers": 4,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "OPTIMAL",
+      "objective": [
+        5
+      ],
+      "certificate": "SIZE_BOUND",
+      "elapsedMs": 148,
+      "solverCalls": 3,
+      "binaryUsed": 1,
+      "diagnostic": null,
+      "evidence": "round-3/result.json"
+    }
+  ],
+  "domain": "FULL_B",
+  "requestedBinaries": null,
+  "levels": [
+    {
+      "level": 0,
+      "goal": {
+        "kind": "min-size",
+        "op": "",
+        "items": [],
+        "maximize": false
+      },
+      "direction": "MIN",
+      "range": [
+        1,
+        5
+      ],
+      "locked": 5,
+      "previous": [],
+      "exclusion": "UNSAT <= 4"
+    }
+  ],
+  "totalMs": 2355
+}

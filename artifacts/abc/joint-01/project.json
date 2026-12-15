@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "scripts/check_extensions.py",
+    "--seed",
+    "21267",
+    "--output",
+    "/mnt/e/MacroATLAS/extension-evidence/joint-01/project"
+  ],
+  "cwd": "/mnt/e/MacroATLAS/implementation",
+  "log": "project.log",
+  "exit": 0,
+  "seconds": 143.202
+}

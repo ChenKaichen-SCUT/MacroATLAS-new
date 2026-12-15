@@ -1,0 +1,11 @@
+{
+  "command": [
+    "sha256sum",
+    "-c",
+    "SHA256SUMS"
+  ],
+  "cwd": "/mnt/e/MacroATLAS/extension-evidence/kit",
+  "log": "kit-after.log",
+  "exit": 0,
+  "seconds": 0.083
+}

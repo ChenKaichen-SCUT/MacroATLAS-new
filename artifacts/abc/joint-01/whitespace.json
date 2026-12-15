@@ -1,0 +1,14 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "core.filemode=false",
+    "diff",
+    "--check",
+    "HEAD"
+  ],
+  "cwd": "/mnt/e/MacroATLAS/implementation",
+  "log": "whitespace.log",
+  "exit": 0,
+  "seconds": 0.89
+}

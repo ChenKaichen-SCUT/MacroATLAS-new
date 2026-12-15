@@ -1,0 +1,134 @@
+{
+  "engine": "macro",
+  "search": "adaptive",
+  "sampleQuotient": "on",
+  "fallback": false,
+  "status": "OPTIMAL",
+  "objective": [
+    3
+  ],
+  "dag": [
+    {
+      "op": "x0",
+      "args": []
+    },
+    {
+      "op": "F",
+      "args": [
+        0
+      ]
+    },
+    {
+      "op": "Until",
+      "args": [
+        1,
+        1
+      ]
+    }
+  ],
+  "bindings": {
+    "Until0": 2,
+    "F0": 1
+  },
+  "verified": true,
+  "requestSha256": "04a5cb2c181b85f697f9d89ff1b1bd6fc142ec65438421fec7352232fd8b0db7",
+  "B": 4,
+  "traceSha256": "01196ddbe17dea3ad2bd4fee80f9cefc4af93c790300fc188c7193f465b7ad49",
+  "b": 1,
+  "costScope": 4,
+  "slotCount": 4,
+  "backend": "AlloyMax-1.0.3/SAT4J",
+  "strategy": "EXACT_LEX_DECISIONS",
+  "globalFibers": 2,
+  "sampleFibers": 2,
+  "encodedFibers": 2,
+  "shapes": 1,
+  "constraintStates": 1,
+  "representation": "MACRO",
+  "certificate": "SIZE_BOUND",
+  "elapsedMs": 300,
+  "solverCalls": 2,
+  "binaryUsed": 1,
+  "diagnostic": null,
+  "evidence": "round-1/result.json",
+  "counts": {
+    "F": 1,
+    "Until": 1,
+    "x0": 1
+  },
+  "hits": [
+    []
+  ],
+  "rounds": [
+    {
+      "B": 4,
+      "b": 0,
+      "costScope": 4,
+      "slotCount": 4,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 2,
+      "sampleFibers": 2,
+      "encodedFibers": 2,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "UNSAT",
+      "objective": null,
+      "certificate": "CONTINUE",
+      "elapsedMs": 954,
+      "solverCalls": 1,
+      "binaryUsed": null,
+      "diagnostic": null,
+      "evidence": "round-0/result.json"
+    },
+    {
+      "B": 4,
+      "b": 1,
+      "costScope": 4,
+      "slotCount": 4,
+      "backend": "AlloyMax-1.0.3/SAT4J",
+      "strategy": "EXACT_LEX_DECISIONS",
+      "globalFibers": 2,
+      "sampleFibers": 2,
+      "encodedFibers": 2,
+      "shapes": 1,
+      "sampleQuotient": "on",
+      "constraintStates": 1,
+      "representation": "MACRO",
+      "status": "OPTIMAL",
+      "objective": [
+        3
+      ],
+      "certificate": "SIZE_BOUND",
+      "elapsedMs": 300,
+      "solverCalls": 2,
+      "binaryUsed": 1,
+      "diagnostic": null,
+      "evidence": "round-1/result.json"
+    }
+  ],
+  "domain": "FULL_B",
+  "requestedBinaries": null,
+  "levels": [
+    {
+      "level": 0,
+      "goal": {
+        "kind": "min-size",
+        "op": "",
+        "items": [],
+        "maximize": false
+      },
+      "direction": "MIN",
+      "range": [
+        1,
+        4
+      ],
+      "locked": 3,
+      "previous": [],
+      "exclusion": "UNSAT <= 2"
+    }
+  ],
+  "totalMs": 2003
+}

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "sh",
+    "-ec",
+    "\n        uname -srmo\n        cat /etc/os-release\n        java -version\n        mvn -version\n        python3 --version\n        python3 -c 'import z3;print(\"Z3\",z3.get_version_string())'\n        grep -A1 'kotlin-maven-plugin' pom.xml\n        sha256sum lib/AlloyMax-1.0.3.jar lib/open-wbo\n        \"${PDFLATEX:-pdflatex}\" --version\n    "
+  ],
+  "cwd": "/mnt/e/MacroATLAS/implementation",
+  "log": "versions.log",
+  "exit": 0,
+  "seconds": 0.765
+}

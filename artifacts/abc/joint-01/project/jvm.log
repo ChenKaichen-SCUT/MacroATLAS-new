@@ -1,0 +1,33 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for cmu.s3d:LTL-Learning:jar:1.0-SNAPSHOT
+[WARNING] 'dependencies.dependency.systemPath' for com.github.cmu-soda:AlloyMax:jar should not point at files within the project directory, ${project.basedir}/lib/AlloyMax-1.0.3.jar will be unresolvable by dependent projects @ line 86, column 25
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] ------------------------< cmu.s3d:LTL-Learning >------------------------
+[INFO] Building LTL-Learning 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-cli) @ LTL-Learning ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cmu.s3d.ltl.macro.search.ExtensionContractsTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.153 s - in cmu.s3d.ltl.macro.search.ExtensionContractsTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.611 s
+[INFO] Finished at: 2026-12-16T02:32:22+08:00
+[INFO] ------------------------------------------------------------------------
