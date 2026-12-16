@@ -59,3 +59,7 @@ Trace fidelity, exact decisions, concrete witness and exhaustive optimality are 
 Fixed prefix scope distinguished. Finite capacity, correct runtime refinement and decision exactness are explicit assumptions.
 
 The first PDF pass exposed an unavailable bracket command. Mathematical double brackets now use ordinary paired delimiters. Two clean passes and page rendering followed. The 132 review entries identify the corresponding mathematical argument. Implementation coverage remains a separate S4 obligation.
+
+## Input migration discovered in S4
+
+Read-only manifest validation exposed ten voting inputs with variable widths. The strict rectangular transport in S1 was too narrow. Restore first-state projection on every input. T01 now proves the normalization. T02 through T14 continue to operate on the resulting total valuation vectors. The legacy inventory check failed before this repair, without any dataset solver dispatch. The same failed run found zero graph discrepancies across all 145 templates and exercised both path atoms plus the original 19 rules.
