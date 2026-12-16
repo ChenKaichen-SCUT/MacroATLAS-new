@@ -1,0 +1,76 @@
+{
+  "utc": "2026-12-16T07:47:49.243374+00:00",
+  "base": "ac419cdb22cf4af0c3d5db052b1310523f545285",
+  "open": [
+    "Build isolated verifier and refute historical records first",
+    "Implement guarded lowering, domain observers, native backends and proof consumers",
+    "Validate contracts against artifacts and adversarial cases"
+  ],
+  "parent": "bc0e44a2f633b890abd41c7c706e16418368e609",
+  "completed": "2026-12-16T08:56:14.131163+00:00",
+  "checks": {
+    "history": 10,
+    "mutations": 56,
+    "oldProject": {
+      "seed": 21267,
+      "status": "PASS",
+      "comparisons": 36,
+      "optimal": 20,
+      "unsat": 16,
+      "combinedProfiles": 11,
+      "boundaries": 12,
+      "invalidOrUnsupported": 24,
+      "contracts": {
+        "jvm": 8,
+        "python": 6
+      },
+      "differentialCalls": 144,
+      "discrepancies": 0
+    },
+    "verification": {
+      "guidedCLI": 6,
+      "registryCases": 105,
+      "study": 516,
+      "studyDecisions": 1922,
+      "generatedGraphBindings": 1958,
+      "maps": 134
+    },
+    "recovery": "See S4-incident, context, legacy-finite. Response four prefixes and 10 replayable decisions. ExperimentMain preserves typed analysis.",
+    "logSHA": {
+      "dev6.log": "a99165591c64de4a4e570a286940e849611f8d28b777917dcfdd51c8cf65eeed",
+      "dev7.log": "6e76819419be86e3a204ba049d5358d97181947b7a52f071809f7afa9e5e159e",
+      "context-test.log": "4d17ceb8bf9dbbd16f433487341f39011a81bde34d1fe269e91914855cfa52eb",
+      "attack3/attacks.json": "38db084f8dc591d8b2e28b8791ef3b16cb6e35ce5d552b0ff8810473056c2e50"
+    }
+  },
+  "files": {
+    "spec/round4/certificate.md": "d657c5c12ccbe3666d6e384fc149dc8153bf910df10f54d1c46c58efa8f01f00",
+    "spec/round4/coverage.csv": "443556a8ad973e07b4f7e5b05e1c7df13f48e07682acdcff866cd3a3a4177b5f",
+    "spec/round4/implementation.csv": "89afea66d892c7a3c61469b425b21ee6b96aa2c17364fd77386b759358aa9c23",
+    "spec/round4/language.md": "cbf9e9f93c9abcb38c7f35816eb62fe775c3c492c620c3d52734bf63ce0ea3c5",
+    "spec/round4/obligations.csv": "b11a04626602b627ad0d7a11def689b8d317f9cb4b84684ea9dd4014010654bf",
+    "spec/round4/reviewed-files.json": "9d5df276190134e42d29623fa320b9e25266ab3433c58f7d59539fb446edc580",
+    "spec/round4/rules.md": "491d93cbea8637258a627866d2e48cd5765bf5e73d5e28e1085b3b7676769cbd",
+    "spec/round4/semantics.md": "99ad4bd0c16396c0ac9f64624ba7e24dd7736a2427a66c3d2707c9bf54c8f670",
+    "spec/round4/stages/context.json": "5d69fa884d1040e6b1e77ca17c311534418e4e7ded86af959080ca85a9808388",
+    "spec/round4/stages/legacy-finite.json": "0d8196954c43dddd7bab4f2798cb1b7bbabc26f4bc29fc42ca79efa400341a87",
+    "spec/round4/stages/S0.json": "ad8c809e17571b2b107f30b76463e6a3badeee7edfd4bef9c570c6204f048d5c",
+    "spec/round4/stages/S1.json": "22322ca5634336b2d28f1cdf8ee96f058646e30f6668851e57d2069f81c40ab8",
+    "spec/round4/stages/S2.json": "6ebb558e8f203e6c0ba205f35057bf0037ec58b59cc4d03c95dc0fa8678872c6",
+    "spec/round4/stages/S3.json": "41ba174fcc779ba360ed5067a555bfec01c52c155e1450baa7be5c0e5d426b0c",
+    "spec/round4/stages/S4-incident.json": "ee36a110ee112a90a88a6b658a0a9c6ac1971eebfef159b811912a0ecad46376",
+    "spec/round4/stages/S4-independent.json": "9eddbd9b515c3279fe91053c0cd06a37490fefc14a0dde23ebd6f0266b9db1c0",
+    "theory/round4/dependencies.dot": "5138618af0569fa572ef53d08a227ef60328d8e8594b409670fb894801cfe082",
+    "theory/round4/extensions.pdf": "79a953bb98869c6eb0e87bd2809abb5c69919ab327bed3bcd7884a6d987f0a4a",
+    "theory/round4/extensions.tex": "f765d374e2ba06315c8719404f22016111344ea424bd137964e88ab3c27bbc17",
+    "theory/round4/proof-review.md": "4b1f0ae5eb4efc13ff3d4056aa887f70ad01b2e84f79332fcfd3da7da45f729b",
+    "theory/round4/review.json": "5723f94e6407889de1b2c97bd6ce734673a6d1a0e70873b55e78413cae3374ab"
+  },
+  "freeze": {
+    "method": "b02b007607c52ebf7f1d69566c2fb920cdd9242a",
+    "baselines": "f33867aaff0e74c823db358f7acbcc41136188db",
+    "scripts": "5508d9be9385abab4f65c8e7129db05ca8eb019d",
+    "pom.xml": "d2748ec212e3504b996b6b37b54462bd596b6dab",
+    "lib": "c8de9bd84dd29a789d191d437af986196b77ddba"
+  }
+}

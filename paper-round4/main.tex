@@ -1,0 +1,118 @@
+\documentclass[acmsmall,screen,review,anonymous,nonacm]{acmart}
+% Based on the supplied acmart-primary/samples/acmsmall-conf.tex.
+% Source-block markers refer to the supplied Chinese manuscript.
+\usepackage{float}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\algtext*{EndIf}
+\newtheorem{paperlemma}{Lemma}
+\newtheorem{papertheorem}[paperlemma]{Theorem}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\setlength{\emergencystretch}{1em}
+
+\begin{CCSXML}
+	<ccs2012>
+	<concept>
+	<concept_id>10011007.10011006.10011060.10011690</concept_id>
+	<concept_desc>Software and its engineering~Specification languages</concept_desc>
+	<concept_significance>500</concept_significance>
+	</concept>
+	<concept>
+	<concept_id>10003752.10003790.10003793</concept_id>
+	<concept_desc>Theory of computation~Modal and temporal logics</concept_desc>
+	<concept_significance>500</concept_significance>
+	</concept>
+	<concept>
+	<concept_id>10011007.10010940.10010992.10010998</concept_id>
+	<concept_desc>Software and its engineering~Formal methods</concept_desc>
+	<concept_significance>500</concept_significance>
+	</concept>
+
+	</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Specification languages}
+\ccsdesc[500]{Theory of computation~Modal and temporal logics}
+\ccsdesc[300]{Software and its engineering~Formal methods}
+
+\renewcommand{\shortauthors}{Anonymous Author(s)}
+
+\begin{document}
+
+\title[MacroATLAS: Scope and Semantic Quotients]{MacroATLAS: Preserving Quantified Subtree Constraints in Exact Temporal Specification Learning}
+\begin{abstract}
+A bounded learner of linear temporal logic can replace many unary chains by shorter equivalents. A structural requirement over a subtree can invalidate this step even when the chain computes exactly the same temporal function. We study ordered syntax graphs with sharing, strong Until, explicit identities and mixed repair objectives. We show how to separate a quantified obligation from a proof of its activation. An inductive system justifies unconditional facts, while a finite tree observer retains the effects of the remaining conditions through two semantic quotients. We prove that the resulting bounded search preserves feasibility and optimal vectors, including when it excludes whole binary prefixes or reuses an earlier optimum. We give a source-level verification procedure and explain how fixed graphs, exhaustive ordered enumeration and independent decision replays test distinct parts of the implementation.
+\end{abstract}
+\keywords{Linear temporal logic, specification learning, semantic quotients, ordered repair, bounded synthesis}
+\maketitle
+
+\section{Introduction}
+A specification engineer may need a classifier for positive and negative executions that also preserves an existing specification's structure. For example, replacing $FFp$ by $Fp$ preserves every infinite trace. It violates a requirement for exactly two occurrences of $F$. Reversing the ports of $p\,U\,q$ leaves the operator multiset intact, yet if $p$ is always false and $q$ always true, the first formula holds immediately and the reversal fails. A repair score that counts only unordered adjacency misses this distinction.
+
+Exact LTL learning by bounded satisfiability search~\cite{NeiderGavran2018LTL} and relational constraints on syntax DAGs in ATLAS~\cite{ZhangEtAl2025ATLAS} motivate a joint question. \emph{Which syntax must a learner remember to merge equivalent unary chains, and which parts of the resulting search can the same constraints prove unnecessary?} Consider a requirement for two distinct APs, two $F$ objects and one Until. The $F$ count refines the equivalence classes of chains. The five required objects simultaneously exclude every solution of size at most four. At size five exactly one binary object is possible.
+
+A second difficulty arises even for a constraint with no free variable in its consequent. Suppose every node in the root's left subtree must satisfy the assertion that the root is labelled $G$. At a one-node formula there is no such node. Treating the assertion as a root requirement invents a constraint, while dropping the assertion loses its force at every nonliteral root. An analogous test two levels below the root can distinguish $Fp$ and $FFp$.
+
+Our contribution is to connect three arguments. A proof calculus derives which obligations are necessary independently of search. An observer records exactly the designated structural outputs across substitutions, including tests on the assembled root. A coverage argument justifies the regions excluded by a single-bound search. The accompanying supplement states the full premises of these arguments as T01--T14. We distinguish source truth, evidence for individual decisions and coverage of the objective space throughout.
+
+\input{manuscript-extension}
+
+\section{Related Work}
+\label{sec:related}
+% SOURCE 139
+\subsection{Exact and Constrained LTL Learning}
+\label{sec:related-constraints}
+% SOURCE 140
+Neider and Gavran encode LTL learning as a sequence of SAT problems to generate formulas that are consistent with positive and negative examples and minimize the number of distinct subformulas~\cite{NeiderGavran2018LTL}. Gaglione et al. use MaxSAT to learn concise LTL formulas over finite traces from noisy examples, seeking a smallest formula whose classification loss is within a given threshold~\cite{GaglioneEtAl2021MaxSAT}. SCARLET combines fragment-specific enumeration with Boolean combination in an anytime learner for $U$-free LTL over finite traces, refining separating formulas without guaranteeing minimality~\cite{RahaEtAl2026SCARLET}. Template- and sketch-based methods guide learning through user-supplied syntax: Texada mines temporal specifications through templates~\cite{LemieuxEtAl2015Texada}, while LTLSketcher completes partial formulas with placeholders~\cite{LutzEtAl2023LTLSketcher}.
+
+% SOURCE 141
+ATLAS expresses structural requirements as relational logic constraints and supports prioritized optimization over candidate syntax DAGs for specification mining, repair, and weakening~\cite{ZhangEtAl2025ATLAS}. Its candidate language includes $U$, and its constraint language permits relational requirements over candidate syntax~\cite{ZhangEtAl2025ATLAS}. ATLAS also identifies eliminating redundant, equivalent LTL expressions as a direction for reducing its search space~\cite{ZhangEtAl2025ATLAS}. ATLAS supports a broader constraint and objective language, whereas MacroATLAS targets a bounded specialization with ordered $U$ anchors in which semantic redundancy in unary chains can be quotient-compressed while preserving the structural information required by the supported constraints and objectives.
+
+Related software engineering applications include mining and specification adaptation. PURLTL uses positive and unlabeled learning to mine LTL specifications from imperfect traces~\cite{PengEtAl2023PURLTL}. Buckworth et al. adapt reactive-controller specifications through assumption weakening and goal degradation in response to runtime assumption violations~\cite{BuckworthEtAl2023Adapting}. These works address mining and adaptation tasks. MacroATLAS contributes an exact representation and compilation technique for its supported constrained-learning domain.
+
+% SOURCE 142
+\subsection{Semantic Enumeration and Unary-Structure Reduction}
+\label{sec:related-semantic}
+% SOURCE 143
+Valizadeh et al. represent candidate formulas by their behavior on the nonempty suffix closure of the finite sample, merging candidates that are indistinguishable on those suffixes and exploiting GPU parallelism~\cite{ValizadehEtAl2024GPU}. Bordais and Neider establish formula-size bounds and enumeration stopping conditions through compositional semantic values, and give a general algorithm that enumerates such values, including applications to LTL over finite and lasso traces~\cite{BordaisNeider2026Bounds}. Bordais et al. use unary temporal equivalence reductions in their complexity analysis of learning formulas with restricted binary structure~\cite{BordaisEtAl2025Complexity}.
+
+Our first grouping acts on arbitrary infinite words. A second grouping compares actions on arbitrary child vectors on the normalized lassos in the sample. Both preserve state endpoints, emptiness, required root information and saturated counts. This permits substitution deep inside an identity-sensitive DAG.
+
+% SOURCE 145
+\subsection{Redundancy Elimination and Constraint Preservation}
+\label{sec:related-equivalence}
+% SOURCE 146
+Redundancy can also be reduced within syntax-based search. CVC4SY uses theory rewriting to detect equivalent candidate terms and structural generalization to block classes of redundant terms during syntax-guided enumeration~\cite{ReynoldsEtAl2019CVC4Sy}. SYSLITE learns past-time LTL formulas from finite traces through a bit-vector synthesis encoding, using an enhanced CVC4SY engine with rewriting and equivalence checks on examples~\cite{ArifEtAl2020SysLite}. More generally, e-graphs and equality saturation compactly represent equivalent expressions~\cite{TateEtAl2009EqualitySaturation,WillseyEtAl2021Egg}, and egg supports domain analyses and cost-based expression extraction~\cite{WillseyEtAl2021Egg}.
+
+MacroATLAS compiles task-indistinguishable unary chains into explicit macro-edge choices while retaining an identity-sensitive skeleton. Its preservation argument connects local replacement to global DAG feasibility and objective values under the conditions of Theorem~\ref{thm:exactness}. The focus is therefore on eliminating unary redundancy inside a bounded constrained-learning encoding while preserving structural information that hard constraints and repair objectives still observe.
+
+
+% SOURCE 149
+
+\section{Validation and limits}
+\label{sec:validation}
+\paragraph{Source semantics.}
+We fix the reachable universe, labels, root, identities and both child relations of a small graph. We submit the original hard formulas to Alloy. Independent lasso evaluation and direct scoring give two further columns per graph. Checking these columns separately exposes lost feasible structures even when a negative sample hides the change in the optimum. For example, the singleton in M01 satisfies the structure but fails the sample. Checking only the final infeasibility cannot reveal an erroneous structural rejection of this graph. The optional-identity adapter is checked on its declared interpretation, with inactive names omitted. An isolated structural decision entails no optimization claim.
+
+\paragraph{Bounded decisions.}
+A second check enumerates ordered graphs in child-first order. Prefixes may be disconnected and two identical operators may be distinct. Only completed graphs must be reachable. For each binary prefix, we compare the best feasible vector and the returned graph with this table. We also check that every feasible binary count lies within the derived interval. The two quotient settings are exercised independently. Removing a trigger, the outer letter or a count threshold in isolated tests can merge chains with opposing structural truth.
+
+\paragraph{Certificates and failures.}
+A replay solves the recorded threshold model again. It can reproduce a wrong encoding faithfully. We therefore check source truth, interval coverage, lock directions, inherited proofs and dispatch counts separately. An isolated checker reads the original bytes, reconstructs binders and types, checks each proof edge and actual consumer, and recomputes model observations and arithmetic. At small bounds it also enumerates all objects and bindings to check each query. Tests inject failed decodes, timeouts, unknown decisions and corrupted certificates with recomputed hashes. We keep the four external configuration matrices distinct from fixed-graph comparisons, repeated model decisions and generated instances. Bounded checks can falsify an implementation claim. The general argument instead depends on the source, substitution and coverage theorems.
+
+\paragraph{Scope of evaluation.}
+The proof assumes exact finite decisions, sufficient integer widths and the supported grammar. An arbitrary relational predicate may inspect an unobserved part of a chain. A future evaluation should measure exact learning on tasks with substantive structural or repair requirements, ablate the two quotients and each search rule, and assess tractable downstream mining and repair tasks using independently checked outputs. We make no new performance claim.
+
+\section{Conclusion}
+A structural assertion inside a universal can constrain substitutions even when it cannot justify pruning. A proof of activation permits stronger counting bounds. Before that proof exists, a condition on the virtual root keeps its original semantics. Combining these two mechanisms yields an exact single-bound learner for the stated fragment. Its correctness argument requires complete decisions, the declared observation interface and a checked witness for each positive claim. These conditions give concrete obligations for extending the language further.
+
+\clearpage
+
+\bibliographystyle{ACM-Reference-Format}
+
+\bibliography{acmart}
+
+\end{document}

@@ -1,0 +1,243 @@
+% L4 constrained method. Full derivations are in theory/round4.
+\section{Learning over reachable objects}
+\label{sec:preliminaries}
+Let $AP$ be a finite set. A trace $xy^\omega$ repeats a nonempty finite loop $y$ after a possibly empty prefix $x$. A terminal $p$ reads the current valuation. We use Boolean negation, conjunction, disjunction and implication, next $X$, eventually $F$, always $G$ and strong Until $U$. The formula $\varphi\,U\,\psi$ requires a position at or after the current one satisfying $\psi$ and requires $\varphi$ at each intervening earlier position. Thus a current right witness suffices. We evaluate positive and negative examples at position zero. The input index equal to the sample length denotes a finite trace with last-state stuttering. Omitting the index selects loop entry zero.
+
+A candidate is a nonempty rooted ordered acyclic graph $H$ together with a binding $\eta$. Every object must be reachable from the root. Each AP occurs as at most one object. Equal operator labels and arguments may describe distinct objects. Sharing is permitted, including the same child on two ports. A partial injective binding maps declared names to objects of their declared labels. Hard names are present. An optional name can be absent. Write $l,u,k$ for the numbers of AP, unary and binary objects. Size $m=l+u+k$ counts each shared object once.
+
+The input supplies the permitted alphabet, sample, hard conditions, objectives and a single total bound $B$. For trace files, $B$ is the operator budget plus the number of AP columns. A candidate can use fewer columns. Let $K_0=B-1$ if the alphabet contains a binary label and zero otherwise. Every candidate contains a terminal. Define
+\[
+ D_b=\{(H,\eta): m\le B,\ k\le b,\ H\text{ separates the sample and satisfies all hard conditions under }\eta\}.
+\]
+Our default mathematical task is exact optimization on $D_{K_0}$. A user-selected $b$ instead specifies a restricted problem. We call $D_b$ a prefix because the domains are nested by their inclusive upper limits.
+
+\subsection{Hard conditions and repair scores}
+\label{sec:preservation}
+The fragment includes label and identity tests at the root, ordered direct children, strict descendants, reachability, distinct children, parent sharing, literal disjointness between branches, and cardinality comparisons on reachable labels. It supports negation normal form (NNF), Boolean, clausal and specific temporal and weakening profiles. NNF restricts the child of Neg and permits Until. A propositional or clausal subtree excludes temporal operators. A fixed outer shape can leave its holes unconstrained. The historical Robot repair patterns allow inactive identities. Hard reachability must be established for other mandatory names. Unsupported expressions receive a diagnostic.
+
+For a pair $(a,c)$ the contribution is one if both endpoints are present and some direct child of $\eta(a)$ equals $\eta(c)$. A port item $(a,\pi,c)$ also requires that specific port $\pi\in\{C,L,R\}$. Deduplicate whole items within each priority. When two ports point to one AP, both port items may score but the pair scores once. Missing identities contribute zero. Each priority maximizes retained items, minimizes or maximizes an operator count, or minimizes size. Exactly one final priority minimizes size. Compare vectors by the direction of their first different coordinate.
+
+\section{Compiling a constraint into two kinds of information}
+The compiler retains source ranges, lexical bindings, groups and fact blocks. It parses explicit conjunction inside the current quantifier until a syntactic boundary. Adjacent block formulas can start independently. Neither a line break nor a comment ends a quantifier. The compiler checks types and references before simplifying. Its first output specifies the observations needed by the unary quotient. Its second supplies necessary facts about every feasible graph.
+
+\subsection{From source scope to typed obligations}
+\label{sec:domain}
+Interpret every signature on the reachable objects. Write $L,R$ for the child relations, $E=L\cup R$ for their union, and $E^+$ and $E^*$ for strict and inclusive descent. A subgraph restricts the source of $E$ to an inclusive subtree. A missing AP denotes the empty set. Counts use natural numbers. An environment assigns types and lexical binder identities. Each fact block conjoins adjacent expressions. Parentheses delimit groups. A universal consumes the explicit conjunction in its body up to its group boundary or the next adjacent expression. In particular a newline alone never ends its scope. The following two programs make different demands.
+\begin{quote}\small\ttfamily
+all v: DAGNode - Literal | lone v.\textasciitilde(l+r) and root in F\\[3pt]
+(all v: DAGNode - Literal | lone v.\textasciitilde(l+r)) and root in F
+\end{quote}
+At $B=1$ the only candidate in P1 and P2 is $x_0$. Its operator domain is empty. P1 accepts $x_0$. P2 requires an F root unconditionally and is infeasible. Using P1's root condition as a global lower bound would eliminate its optimum.
+
+\begin{paperlemma}[Scoped lowering]\label{lem:closed}
+Let $S$ be any supported domain, including the two subtree sets defined below. Let $A(v)$ be a supported dependent test, possibly true everywhere, and $C$ a conjunction of root-label and count tests without free $v$. Then
+\[
+ \forall v\in S\, (A(v)\land C)
+ \ \Longleftrightarrow\
+ (\forall v\in S\, A(v))\land (S=\varnothing\lor C).
+\]
+\end{paperlemma}
+\begin{proof}
+Both sides hold for an empty domain. Otherwise extract $C$ at any member and $A$ at each member. In reverse, closedness permits conjoining $C$ at every member. This argument fixes all enclosing bindings. The graph is nonempty and has a leaf. A nonliteral exists exactly when the root is an operator. A label trigger tests membership of its label in the graph. Subtree triggers require a separate argument. A false consequent excludes exactly its activating graphs.
+\end{proof}
+
+\subsection{Activation is a theorem about a graph}
+Define $S(v)=vE^*$ with $S(\varnothing)=\varnothing$, extending relations by union. Write $r$ for the root. Our two additional domains are
+\[
+ D_G=S(rL),\qquad D_R=S(rLL)\cup S(rLRL).
+\]
+Their names describe positions in a familiar response template. They impose no labels. Each path is a partial function, so $D_G$ is inhabited exactly when $rL$ exists. If $rLRL$ exists then $rL$ is binary and $rLL$ exists. Therefore $D_R$ is inhabited exactly when $rLL$ exists. The possible activation pairs are $00,10,11$. Testing that all members are propositional still requires both branches of $D_R$. The subset constraints on $rL$ and $rLR$ are vacuous on absent endpoints.
+
+In GB1 the sole hard condition puts the closed assertion $r\in G$ under a universal on $D_G$. The feasible singleton $x_0$ shows why the same assertion cannot establish its own premise. In OK1 a separate fact requires $r\in G$. This forces a left child, activates the universal including its propositional test and leaves $G(x_0)$ as a minimum witness. The lexical position of the independent premise is immaterial.
+
+\paragraph{Deriving facts.}
+Start with typed declarations, unconditional source conjuncts and graph axioms. In each layer derive new facts using only earlier facts. A required named parent with a direct edge requires its endpoint. A positive operator count entails the presence of that label, hence a nonliteral root. A typed endpoint implies its mandatory ports. A path subset gives a label only after existence of that path is established. A proof of domain nonemptiness licenses the corresponding closed consequent. Retain the original implication and record each added fact with its premises and source occurrences. The finite set of names, paths, labels and occurrences bounds the number of strict insertions.
+
+\begin{paperlemma}[Rooted consequences]
+Every derived fact holds in every graph of the premise scope.
+\end{paperlemma}
+\begin{proof}
+The initial assertions hold by interpretation. The preceding rules preserve truth by arity, reachability, set inclusion and Lemma~\ref{lem:closed}. Induction over layers proves the result. A premise chain strictly decreases in layer, so an unseeded cycle cannot supply evidence. This argument permits conservative omissions and makes no claim that failure to derive a fact implies its negation.
+\end{proof}
+
+\begin{papertheorem}[Source preservation]\label{thm:compile}
+On a legal graph and binding, the compiled obligations and profiles accept exactly the source programs that hold under the stated interpretation, with identical goal vectors.
+\end{papertheorem}
+\begin{proof}
+Induct over consumed token intervals. Each group or quantified body consumes a shorter delimited expression. A fresh binder is visible only in its body. Comments act as whitespace. A whole fixed profile must match, including any identity links and required alphabet. Dangling connectives, unsupported predicates, capture and partial shapes are rejected. Thus explicit and adjacent conjunctions retain their operands. Lemma~\ref{lem:closed} handles their closed terms under a universal.
+
+For the remaining atoms compare the same singleton, port or closure. Inverse $E$ counts distinct parents. Repeated ports from one parent count once. A left-right inequality separately excludes such repetition. For each subtree propagate its AP set, label set and violation flags from its children. Induction gives the exact unions, including for shared children. Checking the AP intersection tests branch disjointness. A Neg violation is a nonliteral child. Propositional subtrees allow APs, Neg, And, Or and Imply. Clausal subtrees drop Imply and require NNF. An Or with an And descendant violates CNF, and the reverse violates DNF. Membership in the union of child label sets decides each strict descendant test. An outer $G(a\to F b)$ pattern examines just three labels. Requiring propositional holes adds both subtree flags. For the single-body variant evaluate the actual left subtree. For both variants an empty domain satisfies its universal. Use a full template only after establishing its label and port assumptions. Rooted consequences are redundant in the presence of their supporting obligations.
+
+In the two fixed weakening forms, the named G points to the implication. Its descendant alphabet excludes further implications. The dependent tests therefore apply to the antecedent and consequent of this object, checking CNF and DNF respectively. Direct disjunctions test the retained boundary objects. The named conjunction variant also tests both specified children in the right subgraph. Only the two documented Robot profiles reinterpret their repair sources as optional. They score present requested pairs under that convention. All remaining retention priorities intersect the requested set with the same typed bound edges, and label counts and final size count identical objects. These local equivalences give both directions by conjunction.
+\end{proof}
+
+\subsection{Necessary counts}
+For each allowed label $o$, initialize $[\ell_o,h_o]=[0,B]$. Intersect with unconditional comparisons on its count, including any proved lift used at this scope. Strict lower and upper comparisons use $t+1$ and $t-1$, respectively. Thresholds beyond $B$ may be represented by $B+1$ because all realizable counts are smaller. Preserve a negative upper bound. Raise each lower endpoint to the maximum of that endpoint, the number of distinct required names of this label, and one if the root must have the label. These sources can refer to the same object.
+
+Propagate unconditional reachability through hard child and descendant edges. Let $P$ be the distinct APs thereby required, including explicit AP roots or reachability tests. Neither soft endpoints nor unused declarations imply presence. Define
+\[
+ L=\max(1,|P|),\qquad U_*=\sum_{o\in\Sigma_1}\ell_o,\qquad
+ D_*=\sum_{o\in\Sigma_2}\ell_o ,
+\]
+where $\Sigma_1$ and $\Sigma_2$ are the allowed unary and binary alphabets. Until belongs to $\Sigma_2$.
+
+\begin{paperlemma}[Binary interval]\label{lem:interval}
+Every feasible graph obeys
+\[
+ k_{\min}=\max(D_*,L-1)\le k\le
+ \min\bigl(K_0,B-L-U_*,\sum_{o\in\Sigma_2}h_o\bigr)=k_{\max}.
+\]
+\end{paperlemma}
+\begin{proof}
+Every nonroot has an incoming port, so $u+2k\ge l+u+k-1$ and $k\ge l-1$. Sharing can make this inequality strict. Each required AP is reachable and some terminal exists, hence $l\ge L$. Distinct labels are disjoint, giving the sums of label bounds. Finally $l+u+k\le B$ gives the remaining upper bound. Empty binary sums are zero. An empty label interval or a reversed binary interval proves infeasibility without search.
+\end{proof}
+
+\section{Representation and substitution}
+\label{sec:reconstruction}
+\subsection{Anchors, paths and costs}
+Keep all terminals, binary nodes, protected objects and unary nodes with multiple incoming ports as anchors. A virtual port starts at the root. Each anchor port or virtual port follows a path of private unary nodes to the next anchor. The ordered word $w_e$ on port $e$ runs from outermost to innermost. For example $FX$ applies $X$ first. An empty word gives a direct connection.
+
+\begin{paperlemma}[Port accounting]\label{lem:macro-size}
+With $A$ active anchors and $E$ used ports including the virtual one,
+$m=|A|+\sum_{e\in E}|w_e|$. With $p$ protected slots, at most $p+2b+2$ slots suffice.
+\end{paperlemma}
+\begin{proof}
+Every interior node has exactly one incoming port including the virtual one. Acyclicity makes the port paths finite and their interiors disjoint. The total excess of incoming ports over one per object is $k+1-l$. At most this many unary nodes can be shared. The anonymous anchors consequently number at most $l+k+(k+1-l)=2k+1$, which gives the claimed conservative bound.
+\end{proof}
+
+The implementation reserves protected slots before allocating anonymous ones. With $r$ required slots its capacity is $\max(p,\min(B+p-r,p+3b+2))$. At most $B-r$ active nodes can be anonymous. Inactive optional slots cost nothing. A model orders anonymous anchors topologically. Each active anchor receives one size unit and each used port receives as many disjoint units as its representative's length. Tags on these units count each selected label exactly. Selecting the same word on two ports creates two private chains. A shared anchor incurs a single cost.
+
+\subsection{Global keys}
+Bottom-up state $q$ summarizes structural profiles. For a node $v$ define $P(v)$ to mean all nodes below and including $v$ are propositional. Set $P(\varnothing)$ true. Compute $P(v)$ by conjoining the local label check with $P$ at both children. Keep $A(v)=[vL\ne\varnothing]$ and $A(\varnothing)=0$. At the virtual root the activation outputs are $A(r)$ and $A(rL)$. The dependent outputs are
+\[
+ P(rL),\qquad P(rLL)\land P(rLRL).
+\]
+To compute the latter, a node $v$ passes $P(vL)\land P(vRL)$ to its parent, using true at a missing node. Propagate a matching label or absent-path flag for each required path subset. Induction on height proves these equations, since the conjunction distributes over union even when the child sets overlap. Repeated ports thus need no special case.
+
+Consider a conditional assertion requiring a $G$ root on $D_R$. The chains $Fp$ and $FFp$ agree on all infinite inputs. Only the second activates the assertion and it violates it. The same problem occurs inside a longer expression. A parent can observe a child's left subtree. Therefore we form the reachable product of the required deterministic automata and refine classes of equal acceptance and equal demanded outputs by unary contexts and by binary contexts with every sibling on either side until stable. The resulting equivalence respects transitions by construction. For each permitted unary word $w$ and input state $q$ enumerate
+\[
+ \bigl(q,\sigma(w),[w\ne\varepsilon],\delta_w(q),h(w),C(w)\bigr).
+\]
+Here $\sigma(w)=(d,T,s)$ represents $X^d T(\neg^s\,\cdot)$ with $T\in\{I,F,G,FG,GF\}$. On infinite words next commutes with the other unary operations. Negation dualizes $F$ and $G$. Both are idempotent, and the $FG$ and $GF$ properties are invariant under finite shifts. These identities give a deterministic prefix transition.
+
+For a conditional root test retain the first letter $h(aw)=a$, with an empty sentinel. The actual root is this letter on a nonempty virtual word and the target label otherwise. For each observed unary label $o$, $C_o(w)$ saturates its occurrence count at $c_o$. Take the maximum of one for each activation label when needed, $\min(B,t+1)$ for each relevant nonconstant threshold, and $B$ when a priority counts $o$. Include conditional thresholds. With no requirement the cap is zero. For $x,y\ge 0$,
+\[
+ \min(c,x+y)=\min(c,\min(c,x)+\min(c,y)).
+\]
+If either count saturates both sides equal $c$. Otherwise both inner minima are identities. This proves closure under prefix and aggregation. Every observed predicate is decided below saturation or has a constant truth value above it. Breadth-first enumeration from the empty key for each $q$ prefixes every permitted letter through depth $B$. Keys have deterministic successors. A later, longer path to the same key cannot improve a continuation. Resolve equal-length ties in lexical order before advancing a layer.
+
+An F occurring only on the virtual chain of $GFFx_0$ still fires the F condition of T08. At $B=4$, maximizing the F count requires two F objects, one G and one AP. Semantic idempotence alone loses the optimum $[2,4]$. An F on the private right edge of $p\,U\,Fq$ triggers the same condition. A binary trigger instead reads the active anchors directly.
+
+\subsection{The sample quotient}
+Normalize each sample by reducing the period and rotating matching trailing stem states into the loop. These operations preserve the infinite sequence. On every distinct normalized lasso shape, compute the action of $\sigma$ at every position on an arbitrary vector of child truth values. Shift $d$ steps and apply the sign to each bit. Read a singleton for $I$, an existential or universal aggregate over the reachable suffix for $F$ or $G$, and a universal or existential aggregate over the loop for $FG$ or $GF$. A sorted support, polarity and aggregate kind specify the action, with singleton aggregates collapsed to a read. Replace only $\sigma$ in the key by these actions and take the shortest word of each resulting group. This second grouping is valid for the current shapes. It uses no assumption about the actual child vector.
+
+\begin{paperlemma}[Substitution]\label{lem:same-fiber}
+Replacing private words by either set of representatives preserves sample values, hard tests, all scores above size and the exact binary count. Size cannot increase.
+\end{paperlemma}
+\begin{proof}
+Work upwards from the leaves. Each replacement has the same output state for the specified input, and the same truth action on every relevant shape. Thus the ordered parent sees unchanged inputs. Counts combine by saturation. Head and emptiness recover the root tests. A direct named edge requires the same endpoint and an empty word. Contraction preserves reachability between anchors. Equal children require the same target and two empty words. For distinct-parent tests, empty ports from one source count as one parent and every nonempty incoming word creates a distinct final parent. The empty virtual port contributes none. Private nodes cannot have multiple parents. Hence identities, literal intersections and all retention tests agree. Only unary interiors are replaced. Lemma~\ref{lem:macro-size} proves the cost claim.
+\end{proof}
+
+\subsection{Compiling the decision table}
+Keep both dictionaries. A model can omit unrealizable entries using two lower bounds. Let $h(q)$ be the least tree height reaching $q$, computed from leaves by iterative transitions. Let $\delta(u)$ be the shortest distance from any accepting class satisfying the unconditional outputs to $u$ in the graph of reversed transitions, counting one step to either child. A used word $w$ with input $q$ and output $u$ satisfies
+\[
+ h(q)+|w|+\delta(u)\le B.
+\]
+Indeed, follow an occurrence in the unfolding from the root down to the port, through its private word and along a longest target path. This path in the original DAG has no repeated object. Its three parts have at least the indicated lengths. Restrict transition antecedents to possible operand outputs. The virtual edge reads the output after applying its entire word. Each anchor costs one disjoint unit and each used word its length. Per-label tags partition the observed costs, so charging a shared anchor twice is impossible.
+
+\subsection{Ordered strong Until}
+\begin{papertheorem}[Lasso valuation]\label{thm:until-extension}
+For left and right port bits $a_i$ and $b_i$, successor $s$ and distinct future positions $J_i$ including $i$, the following equations have the unique strong Until solution.
+\[
+ z_i=b_i\lor\left(a_i\land z_{s(i)}\land\bigvee_{j\in J_i}b_j\right).
+\]
+\end{papertheorem}
+\begin{proof}
+If no right witness exists, the final conjunct forces false. Otherwise use induction on the distance to the first witness. Distance zero forces true. Each positive distance decreases by one at the successor and requires the current left bit. A failed earlier left bit also rules out every later witness. This proves existence and uniqueness, including a single-state loop. Induction over the DAG handles nested and shared Until. With the guard omitted, an all-left, never-right loop could sustain a spurious true solution.
+\end{proof}
+
+\section{Certified search with a single size bound}
+\subsection{Local optimization}
+For each $b$, instantiate fresh slots, cost bounds and bit widths. Translate feasibility and scores into Alloy decisions. At each priority use binary search on an integer threshold, holding previously proved priorities equal to their optima. Use $\ge t$ for maximization and $\le t$ for minimization. Retain a checked witness and a proof that the next better integer is out of range or infeasible. The size domain remains $[1,B]$ until the final priority. A feasible incumbent cannot justify tightening size while an earlier coordinate can improve.
+
+\subsection{A residual bound}
+For a local optimum $v=(v_1,\ldots,v_{s-1},m)$, set each optimistic extreme $\alpha_i$ to the deduplicated number of retention items, the hard lower endpoint of a minimized count or the hard upper endpoint of a maximized count. An unseen graph has $k\ge b+1$, hence
+\[
+ R(b)=b+1+L+U_* \ \le\ m_{\mathrm{unseen}} .
+\]
+If $v_i=\alpha_i$ for every $i<s$ and $m\le R(b)$, there is no strict improvement. Equality may leave alternative optima outside the visited prefix. The classic rule uses zero and $B$ for counts and $b+2$ for size. For comparison, \texttt{adaptive} starts at zero with that rule, \texttt{full} solves $D_{K_0}$ once, and \texttt{fixed} solves one specified prefix. Only \texttt{guided} uses the static interval.
+
+\begin{table}[tb]
+\caption{How hard requirements and priorities alter search. Each arrow denotes a new inclusive binary bound.}
+\label{tab:guided}
+\small\centering
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Input & $B$ & $(L,U_*,D_*)$ & $[k_{\min},k_{\max}]$ & Decision or optimal vectors\\
+\midrule
+B01 & 4 & $(2,2,1)$ & $[1,0]$ & Static conflict\\
+B02 & 5 & $(2,2,1)$ & $[1,1]$ & $(5)$ at $b=1$\\
+K02 & 5 & $(2,1,1)$ & $[1,2]$ & $(1,4)$ at $b=1$, early stop\\
+C15 & 4 & $(1,1,1)$ & $[1,2]$ & $(1,1,3)\to(3,1,4)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:guided} illustrates the difference. In B01 and B02 the hard root is Until, its left port is $x_0$, $x_1$ must occur, and exactly two F objects are required. Sharing cannot reduce the object count below five. In K02 a single F suffices. The minimizing count attains its lower bound of one, and $4\le R(1)=5$. The classic count extreme of zero prevents this stop. In C15 retaining an additional pair of ordered items outweighs one extra object. A size-only rule could discard the winning graph.
+
+In T26, maximizing Until precedes minimizing size. Any Until requires an F root. The singleton at $b=0$ yields $[0,1]$. At $b=1$ the formula $F(x_0\,U\,x_0)$ attains $[1,3]$ and separates the two constant examples. Its two ports share the same AP. The smaller prefix cannot certify the first priority.
+
+\subsection{Reusing only justified information}
+We prepare the sample, positions, reachable state registry and catalogs once per request when catalog reuse is enabled. Each round uses its own model and decoder. Suppose $v^*$ is optimal at $a<b$. The first query at $b$ may ask for a graph in $D_b$ with $k>a$ and
+\[
+ \operatorname{better}(v,v^*)=
+ \bigvee_{i=1}^s\bigl((\bigwedge_{j<i}v_j=v_j^*)\land(v_i\triangleright_i v_i^*)\bigr),
+\]
+where $\triangleright_i$ uses the strict direction of priority $i$. Include final size. A negative answer proves inheritance. A positive answer provides a seed. Reoptimize in all of $D_b$ with an empty lock list. Discard the temporary query even if the first priority improves.
+
+\begin{algorithm}[tb]
+\caption{Guided search with catalog reuse and strict improvement probes}
+\label{alg:guided}
+\begin{algorithmic}[1]
+\Require Sample, alphabet, hard program, priorities, size bound $B$
+\State Parse scopes and type-check all references
+\State Split universal obligations and saturate rooted facts
+\State Compile observations, bounds, provenance and optimistic prefix $\alpha$
+\If{an interval is empty} \State \Return static infeasibility with its derivation \EndIf
+\State Normalize traces and enumerate reachable states and global fibers
+\State Optionally group by sample actions \Comment{once per request}
+\State $H^*\gets\bot$
+\For{$b=k_{\min},\ldots,k_{\max}$}
+  \State Instantiate model $M_b$ for $D_b$ with full cost bound $B$
+  \State $w\gets\bot$, $\mathit{inherit}\gets\mathrm{false}$
+  \If{$H^*\ne\bot$}
+    \State $w\gets\Call{Decide}{M_b\land k>b-1\land\operatorname{better}(v,v^*)}$
+    \State $\mathit{inherit}\gets(w=\mathrm{UNSAT})$
+  \EndIf
+  \If{$\mathit{inherit}$}
+    \State Recheck $H^*$ and link the previous proof and this exclusion
+  \Else
+    \State $H^*\gets\Call{ExactLex}{M_b,w,\emptyset}$ \Comment{fresh locks, optional seed}
+    \State Record infeasibility or expand and verify $H^*$ and recompute $v^*$
+  \EndIf
+  \If{$b=k_{\max}$} \State \Return local decision with coverage proof \EndIf
+  \If{$H^*\ne\bot$ and prefix equals $\alpha$ and $|H^*|\le R(b)$}
+    \State \Return $H^*$ with stopping certificate
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+In Algorithm~\ref{alg:guided}, a locally infeasible round sets $H^*=\bot$. Each call records its model, raw status and decoded evidence. Any inconclusive call, deadline failure or failed verification terminates the algorithm without a certificate.
+
+\begin{papertheorem}[Exact bounded learning]\label{thm:exactness}
+For the supported fragment, sufficient scopes, complete catalogs and conclusive exact decisions, guided search is sound, complete and lexicographically optimal on $D_{K_0}$.
+\end{papertheorem}
+\begin{proof}
+Theorem~\ref{thm:compile} transfers the source predicates and scores. Expanding any model gives a feasible graph by port accounting and the state and valuation equations. Conversely contract a feasible graph, use Lemma~\ref{lem:same-fiber}, allocate the slots and costs and assign the computed valuations. Every prefix comparison and final size upper test remains attainable. Thus threshold decisions are exact. Induction on locks gives the local optimum. By induction on rounds a strict improvement over the previous optimum must use a new binary count. Substitution preserves that count and cannot destroy an improvement. A negative probe therefore justifies inheritance and a positive probe seeds an exact new optimization. By Lemma~\ref{lem:interval}, the final endpoint covers every feasible candidate. Earlier termination excludes improvements by all higher extremes and the residual bound. An empty local prefix alone cannot justify a global negative answer. A strict shortening of a source optimum would expand to a better legal graph, a contradiction. Consequently at least one optimum survives even though arbitrary exact sizes need not survive.
+\end{proof}
+
+\subsection{Validation solvers and complexity}
+ATLAS-B explicitly represents DAG nodes and child relations over the matched reachable domain. An ordered enumerator visits each admissible size and binding. An independent Python implementation parses the source and builds SMT formulas for exact sizes $n=1,\ldots,B$. In incremental mode each size has a persistent solver with permanent bound $K_0$. A round pushes $k\le b$ even for a newly created instance. A second scope holds the probe's locks and threshold. Popping both restores the permanent base, so the active formula equals the fresh encoding at each query. A negative probe requires exclusion at every size. MacroATLAS rebuilds the Alloy decision per query. Its reuse is at the level of compilation and logical evidence.
+
+There are zero solver rounds for a static contradiction and at most $k_{\max}-k_{\min}+1$ otherwise. If priority $i$ ranges over $d_i$ integers, each round needs at most $1+\sum_i\lceil\log_2 d_i\rceil$ decisions. The improvement probe substitutes for the first decision or ends the round alone. For $q$ profile states the global catalog has a coarse bound proportional to $(B+1)q^2(1+|\Sigma_1|)\prod_o(c_o+1)$. Sample actions can require quadratic space in each shape length per key. The worst case retains exponential search and may incur more compilation work than the explicit representation.
