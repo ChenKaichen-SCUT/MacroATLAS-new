@@ -1,0 +1,15 @@
+{
+  "phase": "S1",
+  "parent": "367af8972431889101fc8c7bdd631e9798c3d337",
+  "utc": "2026-12-16T14:03:14.259324+00:00",
+  "priorTrees": {
+    "method": "b02b007607c52ebf7f1d69566c2fb920cdd9242a",
+    "baselines": "f33867aaff0e74c823db358f7acbcc41136188db",
+    "scripts": "5508d9be9385abab4f65c8e7129db05ca8eb019d",
+    "datasets": "b97690206f5040e61f8be27542090dd13a688c00",
+    "lib": "c8de9bd84dd29a789d191d437af986196b77ddba",
+    "theory": "cd9899f96579e30b3cb359d906d89b42fd91c4ed",
+    "spec": "a6797d4a976c009e4489c2ff1388fa02ae43050d"
+  },
+  "record": "R5.1 definitions, language and relational denotation independent of solver encodings."
+}
