@@ -1,0 +1,45 @@
+{
+  "parent": "444d634ea1bc9c6ff93f84e270b016fe62986eba",
+  "input": "9a1632ffdabc0aa3b61735c602ec6b96ababa4b744f922022ee9786f03a6b5a8",
+  "failure": {
+    "engine": "macro",
+    "search": "adaptive",
+    "sampleQuotient": "on",
+    "fallback": false,
+    "status": "TIMEOUT",
+    "objective": null,
+    "dag": null,
+    "bindings": {},
+    "verified": false,
+    "metricsVersion": 2,
+    "rounds": [],
+    "metricsComplete": false,
+    "callUnit": "ALLOY_DECISION",
+    "requestSha256": "e34b33b26d7a8388fc256930971e24aca5a70cc94e563fd7f1b8c85f50b691a8",
+    "B": 5,
+    "traceSha256": "9a1632ffdabc0aa3b61735c602ec6b96ababa4b744f922022ee9786f03a6b5a8",
+    "progress": [
+      {
+        "b": 0,
+        "known": 0,
+        "dispatched": 1
+      }
+    ],
+    "knownSolverCalls": 0,
+    "solverCalls": null,
+    "totalSolverCalls": null,
+    "sumRoundElapsedMs": null,
+    "elapsedMs": null,
+    "lastRoundSolverCalls": null,
+    "lastRoundElapsedMs": null,
+    "compileMs": null,
+    "solverMs": null,
+    "verifyMs": null,
+    "diagnostic": "total request deadline expired",
+    "certificate": null,
+    "levels": [],
+    "totalMs": 120074
+  },
+  "machine": "a71516ef9624d0500b8b5d44187bfeb2a70cc34ecd8a4232cb7d39e15e5e62d8",
+  "previous": "check_extensions seed 21267 through all 36 generated tasks then TIMEOUT in response, B=5. Projecting requires T10 CONTEXT before implementation."
+}
