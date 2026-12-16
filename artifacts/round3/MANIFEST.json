@@ -1,0 +1,34 @@
+{
+  "implementation": "40229f5dca64a65f87b1a854df8d902d6b4d54f2",
+  "baseline": "a7836fffa4faf03c9a60f772e8f21927ed624927",
+  "patchSha256": "a107c618a5c90ec675e1eb595281a01b9cbfd2e2073c11ed0def6b6c2b5921a7",
+  "sourceManifestSha256": "1a09241c0e990acb52530945dd2312c21dc8056f4e01c85917bfabbbc80e2e3a",
+  "changedFiles": 90,
+  "archives": {
+    "MacroATLAS-round3-changes.zip": {
+      "bytes": 2135369,
+      "files": 94,
+      "sha256": "1345c5c3c6c2b771438d39a796bf90a4861f4059611020228eccfef49126f065",
+      "portableMetadata": {}
+    },
+    "MacroATLAS-round3-source.zip": {
+      "bytes": 22194606,
+      "files": 2538,
+      "sha256": "3a489549c58323dd800354d5be13b3b36013ca96ca49a89b916928031a936efa",
+      "portableMetadata": {}
+    },
+    "MacroATLAS-round3-evidence.zip": {
+      "bytes": 33154022,
+      "files": 34789,
+      "sha256": "f8b765468f9e9f4be396472bfbd28db9d89986dd452a9890d022dc435a046283",
+      "portableMetadata": {
+        ".json": 1628,
+        ".log": 1169,
+        ".sha256": 1,
+        ".xml": 49,
+        ".command": 12
+      }
+    }
+  },
+  "publication": "Account and workspace locations in diagnostic text use portable prefixes. External kits, trace inputs, models, result vectors and certificates are preserved. Source omits the historical artifacts directory and earlier acceptance JSON releases, which remain in Git."
+}

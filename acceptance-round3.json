@@ -1,0 +1,983 @@
+{
+  "outstanding": [],
+  "implementation": "40229f5dca64a65f87b1a854df8d902d6b4d54f2",
+  "base": "a7836fffa4faf03c9a60f772e8f21927ed624927",
+  "snapshot": "1a09241c0e990acb52530945dd2312c21dc8056f4e01c85917bfabbbc80e2e3a",
+  "evidenceRoot": "round3-evidence/joint-02",
+  "gates": {
+    "R0": {
+      "status": "PASS",
+      "evidence": [
+        "planning/plan.json",
+        "planning/constrained-original.csv",
+        "before-frozen.json",
+        "after-frozen.json"
+      ],
+      "commandExit": {
+        "head": 0,
+        "planning": 0,
+        "protected-before": 0,
+        "protected-after": 0,
+        "v1-sha-after": 0,
+        "r2-sha-after": 0,
+        "kit-sha-after": 0
+      }
+    },
+    "R1": {
+      "status": "PASS",
+      "evidence": [
+        "new/P/summary.json",
+        "new/P/P6-macro-guided-on/result.json",
+        "new/P/P2-macro-guided-on/bound-proof.json",
+        "rejected.json"
+      ],
+      "commandExit": {
+        "new-run": 0,
+        "source-audit": 0
+      }
+    },
+    "R2": {
+      "status": "PASS",
+      "evidence": [
+        "v1/kit-summary.json",
+        "r2/summary.json",
+        "templates/summary.json",
+        "templates/comparison.json",
+        "templates/negative-profiles.json",
+        "graphs/comparison.json",
+        "entry.log",
+        "entry3/summary.json",
+        "tested.json"
+      ],
+      "commandExit": {
+        "build": 0,
+        "python": 0,
+        "v1-run": 0,
+        "v1-verify": 0,
+        "r2-run": 0,
+        "r2-verify": 0,
+        "native": 0,
+        "comparison": 0,
+        "templates": 0,
+        "entry": 0,
+        "entry3": 0,
+        "project": 0,
+        "until": 0
+      }
+    },
+    "R3": {
+      "status": "PASS",
+      "evidence": [
+        "new/G/summary.json",
+        "new/TZ/summary.json",
+        "new/TZ/details.json"
+      ],
+      "commandExit": {
+        "new-run": 0
+      }
+    },
+    "R4": {
+      "status": "PASS",
+      "evidence": [
+        "new/graphs/summary.json",
+        "independent-records.json",
+        "random/results.json",
+        "random3/results.json",
+        "rejected.json"
+      ],
+      "commandExit": {
+        "templates": 0,
+        "new-run": 0,
+        "random": 0,
+        "random3": 0,
+        "source-audit": 0
+      }
+    },
+    "R5": {
+      "status": "PASS",
+      "evidence": [
+        "audit.log",
+        "study/summary.json",
+        "source-checks.json",
+        "entry.log",
+        "faults",
+        "new/certs.log",
+        "aux-replay/summary.json",
+        "unit-replay/decisions.json"
+      ],
+      "commandExit": {
+        "audit": 0,
+        "study": 0,
+        "v1-replay": 0,
+        "r2-replay": 0,
+        "new-run": 0,
+        "aux-replay": 0,
+        "source-audit": 0
+      }
+    },
+    "R6": {
+      "status": "PASS",
+      "evidence": [
+        "pdf/extensions.log",
+        "pdf/main.log",
+        "pdf/main.pdf",
+        "pdf/extensions.pdf"
+      ],
+      "commandExit": {
+        "theory": 0,
+        "manuscript": 0,
+        "paper-old": 0,
+        "paper-source": 0,
+        "paper-after": 0
+      },
+      "renderChecks": "../pages.json"
+    },
+    "R7": {
+      "status": "PASS",
+      "evidence": [
+        "joint.json",
+        "before-source.json",
+        "after-source.json",
+        "runtime-before.json",
+        "runtime-after.json"
+      ],
+      "commandExit": {
+        "status-before": 0,
+        "status-after": 0,
+        "whitespace-before": 0,
+        "whitespace-after": 0,
+        "protected-after": 0
+      },
+      "distribution": "artifacts/round3/MANIFEST.json",
+      "unpackedVerification": "artifacts/round3/archive-check.txt",
+      "unpackedVerificationSha256": "2029816e6e4db03c2e7b9f0796edba6eeb0491e3637e5d83eb39dd5bf31241be",
+      "cleanBuild": "../final/proof/run.log",
+      "cleanApplication": "../final/application.json",
+      "cleanTargeted": {
+        "planned": 42,
+        "byEngine": {
+          "macro": 24,
+          "smt": 6,
+          "tiny": 6,
+          "atlas-b": 6
+        },
+        "complete": false,
+        "passed": 42,
+        "failed": 0,
+        "errorsByCase": {}
+      },
+      "deliveryRef": "refs/heads/main",
+      "publication": "Confirm the final delivery commit against the remote ref. Publication is outside the verified executable tree."
+    }
+  },
+  "actualDispatch": {
+    "benchmarkSolves": 0,
+    "plainDatasetSolves": 0,
+    "formalExperiments": 0,
+    "manifest": {
+      "mode": "plan",
+      "included": 138,
+      "rejected": [],
+      "dispatched": 0
+    }
+  },
+  "matrix": {
+    "v1": {
+      "total": 241,
+      "status": {
+        "OPTIMAL": 195,
+        "UNSAT": 34,
+        "UNSUPPORTED": 2,
+        "INVALID_INPUT": 10
+      },
+      "actualCallsByEngine": {
+        "macro": 612,
+        "tiny": 36,
+        "atlas-b": 105,
+        "smt": 417
+      }
+    },
+    "r2": {
+      "total": 327,
+      "status": {
+        "OPTIMAL": 234,
+        "UNSAT": 81,
+        "INVALID_INPUT": 8,
+        "UNSUPPORTED": 4
+      },
+      "actualCallsByEngine": {
+        "macro": 777,
+        "tiny": 30,
+        "atlas-b": 67,
+        "smt": 1342
+      }
+    },
+    "new/G": {
+      "total": 42,
+      "status": {
+        "OPTIMAL": 42
+      },
+      "actualCallsByEngine": {
+        "macro": 60,
+        "tiny": 6,
+        "atlas-b": 15,
+        "smt": 58
+      }
+    },
+    "new/P": {
+      "total": 72,
+      "status": {
+        "OPTIMAL": 42,
+        "UNSAT": 30
+      },
+      "actualCallsByEngine": {
+        "macro": 37,
+        "tiny": 12,
+        "atlas-b": 15,
+        "smt": 20
+      }
+    },
+    "new/TZ": {
+      "total": 256,
+      "status": {
+        "OPTIMAL": 154,
+        "UNSAT": 70,
+        "INVALID_INPUT": 20,
+        "UNSUPPORTED": 12
+      },
+      "actualCallsByEngine": {
+        "macro": 220,
+        "tiny": 32,
+        "atlas-b": 54,
+        "smt": 131
+      }
+    }
+  },
+  "externalInvocations": 938,
+  "byGroup": {
+    "G": 42,
+    "P": 72,
+    "T": 224,
+    "Z": 32
+  },
+  "localPrefixes": 338,
+  "finalMatches": 238,
+  "guided": {
+    "new": 88,
+    "previous": 167,
+    "faultRejections": [
+      "P1",
+      "P6",
+      "T19",
+      "T20",
+      "domain",
+      "lift",
+      "trigger",
+      "direction",
+      "interval"
+    ]
+  },
+  "suites": {
+    "jvm": 135,
+    "python": 25,
+    "graphs": {
+      "checked": 145,
+      "rules": [
+        "BELOW",
+        "CNF",
+        "COUNT",
+        "DIRECT",
+        "DISJOINT_AP",
+        "DISTINCT",
+        "DNF",
+        "GLOBAL_PROP",
+        "NNF",
+        "NO_REUSE",
+        "NO_REUSE_OP",
+        "OUTER",
+        "PROP",
+        "REACH",
+        "RESPONSE",
+        "ROOT",
+        "ROOT_LABEL",
+        "WEAK_A",
+        "WEAK_C"
+      ],
+      "differences": [],
+      "adapted": 8
+    },
+    "generated": {
+      "seed": 19873123,
+      "graphs": 1080,
+      "prefixes": 42,
+      "feasible": 206
+    },
+    "otherGeneration": {
+      "seeds": [
+        715393,
+        130783,
+        991819
+      ],
+      "problems": 60,
+      "status": {
+        "OPTIMAL": 36,
+        "UNSAT": 24
+      },
+      "feasible": 78,
+      "prefixes": 180,
+      "executed": 69
+    },
+    "contracts": {
+      "seed": 21267,
+      "status": "PASS",
+      "comparisons": 36,
+      "optimal": 20,
+      "unsat": 16,
+      "combinedProfiles": 11,
+      "boundaries": 12,
+      "invalidOrUnsupported": 24,
+      "contracts": {
+        "jvm": 8,
+        "python": 6
+      },
+      "differentialCalls": 144,
+      "discrepancies": 0
+    }
+  },
+  "replays": {
+    "v1-replay": {
+      "total": 1134,
+      "errors": [],
+      "engines": {
+        "atlas-b": 105,
+        "macro": 612,
+        "smt": 417
+      },
+      "z3": "4.14.1.0",
+      "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22",
+      "exit": 0
+    },
+    "r2-replay": {
+      "total": 2186,
+      "errors": [],
+      "engines": {
+        "macro": 777,
+        "smt": 1342,
+        "atlas-b": 67
+      },
+      "z3": "4.14.1.0",
+      "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22",
+      "exit": 0
+    },
+    "new/replay-G": {
+      "total": 133,
+      "errors": [],
+      "engines": {
+        "atlas-b": 15,
+        "macro": 60,
+        "smt": 58
+      },
+      "z3": "4.14.1.0",
+      "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22",
+      "exit": 0
+    },
+    "new/replay-P": {
+      "total": 72,
+      "errors": [],
+      "engines": {
+        "atlas-b": 15,
+        "macro": 37,
+        "smt": 20
+      },
+      "z3": "4.14.1.0",
+      "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22",
+      "exit": 0
+    },
+    "new/replay-TZ": {
+      "total": 405,
+      "errors": [],
+      "engines": {
+        "atlas-b": 54,
+        "macro": 220,
+        "smt": 131
+      },
+      "z3": "4.14.1.0",
+      "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22",
+      "exit": 0
+    },
+    "aux-replay": {
+      "total": 2226,
+      "status": {
+        "decision": 2186,
+        "diagnostic export": 1,
+        "injected failure": 1,
+        "emission": 8,
+        "legacy scope": 30
+      },
+      "errors": [],
+      "exit": 0
+    }
+  },
+  "junitExports": {
+    "total": 187,
+    "aliases": 6,
+    "errors": 0
+  },
+  "comparison": {
+    "P1": {
+      "before": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "STATIC_UNSAT",
+        "diagnostic": null,
+        "b": [],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) and root in F }",
+        "evidence": "baseline/before-P1/result.json"
+      },
+      "after": {
+        "status": "OPTIMAL",
+        "objective": [
+          1
+        ],
+        "witness": "x0",
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            [
+              1
+            ]
+          ]
+        ],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) and root in F }",
+        "evidence": "joint-02/new/P/P1-macro-guided-on/result.json"
+      }
+    },
+    "P10": {
+      "before": {
+        "status": "OPTIMAL",
+        "objective": [
+          2
+        ],
+        "witness": "F(x0)",
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            [
+              2
+            ]
+          ]
+        ],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) and #(F & childrenAndSelfOf[root]) = 1 }",
+        "evidence": "baseline/before-P10/result.json"
+      },
+      "after": {
+        "status": "OPTIMAL",
+        "objective": [
+          1
+        ],
+        "witness": "x0",
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            [
+              1
+            ]
+          ]
+        ],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) and #(F & childrenAndSelfOf[root]) = 1 }",
+        "evidence": "joint-02/new/P/P10-macro-guided-on/result.json"
+      }
+    },
+    "P11": {
+      "before": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            null
+          ]
+        ],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) and #(F & childrenAndSelfOf[root]) = 1 }",
+        "evidence": "baseline/before-P11/result.json"
+      },
+      "after": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            null
+          ]
+        ],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) and #(F & childrenAndSelfOf[root]) = 1 }",
+        "evidence": "joint-02/new/P/P11-macro-guided-on/result.json"
+      }
+    },
+    "P12": {
+      "before": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "STATIC_UNSAT",
+        "diagnostic": null,
+        "b": [],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) and #(F & childrenAndSelfOf[root]) = 0 }\nfact { root in F }",
+        "evidence": "baseline/before-P12/result.json"
+      },
+      "after": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            null
+          ]
+        ],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) and #(F & childrenAndSelfOf[root]) = 0 }\nfact { root in F }",
+        "evidence": "joint-02/new/P/P12-macro-guided-on/result.json"
+      }
+    },
+    "P2": {
+      "before": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "STATIC_UNSAT",
+        "diagnostic": null,
+        "b": [],
+        "source": "fact { (all n: DAGNode - Literal | lone n.~(l+r)) and root in F }",
+        "evidence": "baseline/before-P2/result.json"
+      },
+      "after": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "STATIC_UNSAT",
+        "diagnostic": null,
+        "b": [],
+        "source": "fact { (all n: DAGNode - Literal | lone n.~(l+r)) and root in F }",
+        "evidence": "joint-02/new/P/P2-macro-guided-on/result.json"
+      }
+    },
+    "P4": {
+      "before": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "STATIC_UNSAT",
+        "diagnostic": null,
+        "b": [],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) && root in F }",
+        "evidence": "baseline/before-P4/result.json"
+      },
+      "after": {
+        "status": "OPTIMAL",
+        "objective": [
+          1
+        ],
+        "witness": "x0",
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            [
+              1
+            ]
+          ]
+        ],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) && root in F }",
+        "evidence": "joint-02/new/P/P4-macro-guided-on/result.json"
+      }
+    },
+    "P6": {
+      "before": {
+        "status": "OPTIMAL",
+        "objective": [
+          2
+        ],
+        "witness": "F(x0)",
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            [
+              2
+            ]
+          ]
+        ],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) and root in F }",
+        "evidence": "baseline/before-P6/result.json"
+      },
+      "after": {
+        "status": "OPTIMAL",
+        "objective": [
+          1
+        ],
+        "witness": "x0",
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            [
+              1
+            ]
+          ]
+        ],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) and root in F }",
+        "evidence": "joint-02/new/P/P6-macro-guided-on/result.json"
+      }
+    },
+    "P7": {
+      "before": {
+        "status": "OPTIMAL",
+        "objective": [
+          2
+        ],
+        "witness": "F(x0)",
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            [
+              2
+            ]
+          ]
+        ],
+        "source": "fact { (all n: DAGNode - Literal | lone n.~(l+r)) and root in F }",
+        "evidence": "baseline/before-P7/result.json"
+      },
+      "after": {
+        "status": "OPTIMAL",
+        "objective": [
+          2
+        ],
+        "witness": "F(x0)",
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            [
+              2
+            ]
+          ]
+        ],
+        "source": "fact { (all n: DAGNode - Literal | lone n.~(l+r)) and root in F }",
+        "evidence": "joint-02/new/P/P7-macro-guided-on/result.json"
+      }
+    },
+    "P8": {
+      "before": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            null
+          ]
+        ],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) and root in F }",
+        "evidence": "baseline/before-P8/result.json"
+      },
+      "after": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            null
+          ]
+        ],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) and root in F }",
+        "evidence": "joint-02/new/P/P8-macro-guided-on/result.json"
+      }
+    },
+    "P9": {
+      "before": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "STATIC_UNSAT",
+        "diagnostic": null,
+        "b": [],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) and #(F & childrenAndSelfOf[root]) = 1 }",
+        "evidence": "baseline/before-P9/result.json"
+      },
+      "after": {
+        "status": "OPTIMAL",
+        "objective": [
+          1
+        ],
+        "witness": "x0",
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            [
+              1
+            ]
+          ]
+        ],
+        "source": "fact { all n: DAGNode - Literal | lone n.~(l+r) and #(F & childrenAndSelfOf[root]) = 1 }",
+        "evidence": "joint-02/new/P/P9-macro-guided-on/result.json"
+      }
+    },
+    "T08": {
+      "before": {
+        "status": "UNSUPPORTED",
+        "objective": null,
+        "witness": null,
+        "certificate": null,
+        "diagnostic": "offset 7: unrecognized relation starting at 'all'",
+        "b": [],
+        "source": "fact { all n: F | root in G }",
+        "evidence": "baseline/before-T08/result.json"
+      },
+      "after": {
+        "status": "OPTIMAL",
+        "objective": [
+          2,
+          4
+        ],
+        "witness": "G(F(F(x0)))",
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            [
+              2,
+              4
+            ]
+          ]
+        ],
+        "source": "fact { all n: F | root in G }",
+        "evidence": "joint-02/new/TZ/T08-macro-guided-on/result.json"
+      }
+    },
+    "T13": {
+      "before": {
+        "status": "UNSUPPORTED",
+        "objective": null,
+        "witness": null,
+        "certificate": null,
+        "diagnostic": "offset 7: missing bound Literal restriction",
+        "b": [],
+        "source": "fact { all z: Neg | root in Neg }\nfact { #(F & childrenAndSelfOf[root]) = 1 }",
+        "evidence": "baseline/before-T13/result.json"
+      },
+      "after": {
+        "status": "OPTIMAL",
+        "objective": [
+          3
+        ],
+        "witness": "Neg(F(x0))",
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "source": "fact { all z: Neg | root in Neg }\nfact { #(F & childrenAndSelfOf[root]) = 1 }",
+        "evidence": "joint-02/new/TZ/T13-macro-guided-on/result.json"
+      }
+    },
+    "T19": {
+      "before": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "STATIC_UNSAT",
+        "diagnostic": null,
+        "b": [],
+        "source": "fact { all n: DAGNode | n in (Literal + Neg + And + Or)\nall n: Neg | n.l in Literal\nall n: Or | no childrenOf[n] & And and root in Or }",
+        "evidence": "baseline/before-T19/result.json"
+      },
+      "after": {
+        "status": "OPTIMAL",
+        "objective": [
+          1
+        ],
+        "witness": "x0",
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            [
+              1
+            ]
+          ]
+        ],
+        "source": "fact { all n: DAGNode | n in (Literal + Neg + And + Or)\nall n: Neg | n.l in Literal\nall n: Or | no childrenOf[n] & And and root in Or }",
+        "evidence": "joint-02/new/TZ/T19-macro-guided-on/result.json"
+      }
+    },
+    "T20": {
+      "before": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "STATIC_UNSAT",
+        "diagnostic": null,
+        "b": [],
+        "source": "fact { all n: DAGNode | n in (Literal + Neg + And + Or)\nall n: Neg | n.l in Literal\nall n: And | no childrenOf[n] & Or && root in And }",
+        "evidence": "baseline/before-T20/result.json"
+      },
+      "after": {
+        "status": "OPTIMAL",
+        "objective": [
+          1
+        ],
+        "witness": "x0",
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            [
+              1
+            ]
+          ]
+        ],
+        "source": "fact { all n: DAGNode | n in (Literal + Neg + And + Or)\nall n: Neg | n.l in Literal\nall n: And | no childrenOf[n] & Or && root in And }",
+        "evidence": "joint-02/new/TZ/T20-macro-guided-on/result.json"
+      }
+    },
+    "T21": {
+      "before": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "STATIC_UNSAT",
+        "diagnostic": null,
+        "b": [],
+        "source": "fact { all n: DAGNode | n in (Literal + Neg + And + Or)\nall n: Neg | n.l in Literal\nall n: Or | no childrenOf[n] & And and root in And }\nfact { root in Or }",
+        "evidence": "baseline/before-T21/result.json"
+      },
+      "after": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            1,
+            null
+          ]
+        ],
+        "source": "fact { all n: DAGNode | n in (Literal + Neg + And + Or)\nall n: Neg | n.l in Literal\nall n: Or | no childrenOf[n] & And and root in And }\nfact { root in Or }",
+        "evidence": "joint-02/new/TZ/T21-macro-guided-on/result.json"
+      }
+    },
+    "T22": {
+      "before": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "STATIC_UNSAT",
+        "diagnostic": null,
+        "b": [],
+        "source": "fact { all n: DAGNode | n in (Literal + Neg + And + Or)\nall n: Neg | n.l in Literal\nall n: And | no childrenOf[n] & Or and root in Or }\nfact { root in And }",
+        "evidence": "baseline/before-T22/result.json"
+      },
+      "after": {
+        "status": "UNSAT",
+        "objective": null,
+        "witness": null,
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            1,
+            null
+          ]
+        ],
+        "source": "fact { all n: DAGNode | n in (Literal + Neg + And + Or)\nall n: Neg | n.l in Literal\nall n: And | no childrenOf[n] & Or and root in Or }\nfact { root in And }",
+        "evidence": "joint-02/new/TZ/T22-macro-guided-on/result.json"
+      }
+    },
+    "T26": {
+      "before": {
+        "status": "UNSUPPORTED",
+        "objective": null,
+        "witness": null,
+        "certificate": null,
+        "diagnostic": "offset 7: unrecognized relation starting at 'all'",
+        "b": [],
+        "source": "fact { all n: Until | root in F }",
+        "evidence": "baseline/before-T26/result.json"
+      },
+      "after": {
+        "status": "OPTIMAL",
+        "objective": [
+          1,
+          3
+        ],
+        "witness": "F(Until(x0,x0))",
+        "certificate": "GUIDED_EXHAUSTED",
+        "diagnostic": null,
+        "b": [
+          [
+            0,
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            1,
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            2,
+            [
+              1,
+              3
+            ]
+          ]
+        ],
+        "source": "fact { all n: Until | root in F }",
+        "evidence": "joint-02/new/TZ/T26-macro-guided-on/result.json"
+      }
+    }
+  },
+  "environment": "versions.log",
+  "scope": "Exact reachable ordered DAGs in the accepted source fragment, with sufficient scopes and conclusive decisions. Fixed certifies its subdomain only."
+}

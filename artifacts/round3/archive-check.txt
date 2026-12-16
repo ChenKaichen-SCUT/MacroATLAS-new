@@ -1,0 +1,98 @@
++ bash artifacts/round3/verify-archives.sh
+MacroATLAS-round3-changes.zip: OK
+MacroATLAS-round3-source.zip: OK
+MacroATLAS-round3-evidence.zip: OK
+MANIFEST.json: OK
+verify-archives.sh: OK
+Checking extracted copies in /tmp/round3-check
+Verified round3-changes
+Verified MacroATLAS-new
+Verified round3-evidence
+main.tex
+manuscript-extension.tex
+acmart.cls
+acmart.bib
+main.tex
+manuscript-extension.tex
+acmart.cls
+acmart.bib
+figures/rq4-scalability.pdf
+figures/rq2-encoding-ratios.pdf
+figures/discussion-controls.pdf
+Source, binaries, application and exported model hashes verified
+Independent fixture optima checked for 36 valid cases. Planned invocations: 241
+{
+  "action": "verify",
+  "total": 241,
+  "passed": 241,
+  "failures": []
+}
+Cases 66 + 6 planned calls 327 {'macro': 213, 'smt': 54, 'atlas-b': 30, 'tiny': 30}
+{"action": "verify", "total": 327, "passed": 327, "failures": []}
+{
+  "current": {
+    "jobs": 327,
+    "calls_macro": 777,
+    "OPTIMAL": 234,
+    "certificates": 167,
+    "UNSAT": 81,
+    "calls_smt": 1342,
+    "calls_atlas-b": 67,
+    "calls_tiny": 30,
+    "INVALID_INPUT": 8,
+    "UNSUPPORTED": 4
+  },
+  "tamperingRejected": {
+    "missing AP": "('requiredAP', ['x0'], ['x0', 'x1'])",
+    "duplicate endpoint": "('requiredAP', ['x0', 'x0'], ['x0'])",
+    "upper": "('upper', {'F': 3, 'And': 5}, {'And': 5, 'F': 2})",
+    "priority": "(PosixPath('/tmp/round3-check/round3-evidence/joint-02/r2/C15_macro_guided_on_both_enhanced'), 'objective')",
+    "last b": "(PosixPath('/tmp/round3-check/round3-evidence/joint-02/r2/K02_macro_guided_on_both_enhanced'), 'coverage')"
+  },
+  "historical": {
+    "adaptive": {
+      "tasks": 36,
+      "oldTop": 102,
+      "recovered": 234
+    },
+    "full": {
+      "tasks": 36,
+      "oldTop": 104,
+      "recovered": 104
+    },
+    "C15": {
+      "rounds": [
+        [
+          1,
+          797
+        ],
+        [
+          5,
+          505
+        ],
+        [
+          7,
+          291
+        ],
+        [
+          7,
+          208
+        ]
+      ],
+      "totalMs": 2547,
+      "calls": 20,
+      "elapsed": 1801
+    },
+    "missingRounds": null
+  }
+}
+{"planned": 256, "byEngine": {"macro": 136, "smt": 40, "tiny": 40, "atlas-b": 40}, "complete": true, "passed": 256, "failed": 0, "errorsByCase": {}}
+{'G': 42, 'P': 72, 'T': 224, 'Z': 32} matches 238 prefixes 338
+{"checked": 88, "counterexamples": ["P1", "P6", "T19", "T20", "domain", "lift", "trigger", "direction", "interval"]}
+{"total": 133, "errors": [], "engines": {"atlas-b": 15, "macro": 60, "smt": 58}, "z3": "4.14.1.0", "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22", "exit": 0}
+{"total": 72, "errors": [], "engines": {"atlas-b": 15, "macro": 37, "smt": 20}, "z3": "4.14.1.0", "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22", "exit": 0}
+{"total": 405, "errors": [], "engines": {"atlas-b": 54, "macro": 220, "smt": 131}, "z3": "4.14.1.0", "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22", "exit": 0}
+{"total": 1134, "errors": [], "engines": {"atlas-b": 105, "macro": 612, "smt": 417}, "z3": "4.14.1.0", "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22", "exit": 0}
+{"total": 2186, "errors": [], "engines": {"macro": 777, "smt": 1342, "atlas-b": 67}, "z3": "4.14.1.0", "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22", "exit": 0}
+{"total": 2226, "status": {"decision": 2186, "diagnostic export": 1, "injected failure": 1, "emission": 8, "legacy scope": 30}, "errors": [], "exit": 0}
+Round 3 archive verification and real model replays PASS
