@@ -391,6 +391,35 @@ literal alternative is the identity map. A compiler may use this rule
 on a smaller syntactically proved fragment without excluding any graph
 of the supported language.
 
+For precision, the root denotes the singleton $\{r\}$. Let $T$ be a
+unary operator signature and $b=[\lambda(r)=T]$. The unshadowed
+comparison $\{r\}\subseteq T$ has value $b$. The comparison
+$\{r\}=T$ has value $b\land[|T|=1]$, since inclusion supplies an
+element and cardinality excludes every other element. Complement these
+bits for negative tests. Thus the latter comparison demands both the
+head and the exact global frequency, including occurrences outside $A$.
+A wrapped comparison with one is insufficient. On a one-position ring
+$FG$ and $FF$ agree on both inputs and at the head. They differ on
+$\{r\}=F$ and witness the necessity of this rule. The calculation
+also applies inside a guard, function, soft preference or condition.
+
+The concrete local checks exhaust the label occurrences as follows.
+A reference resolved to a lexical variable uses its bound set, so
+inspect the domain and actual arguments separately. A test on the
+unshadowed root uses the previous calculation. Direct multiplicity,
+cardinality or set scores on a label or its intersection with the
+root cone use exact frequencies, since each private block is wholly
+inside the cone and all other labels stay fixed. Inspect every branch
+before considering reachability. Keep literal incidence for any
+remaining label use. In the residual syntax only topology, constants,
+exposed identities and the preserved values occur. Induction as in
+P03 transfers the environments as well as the values, including all
+tuple overlaps. A private replacement also respects enabled signature
+capacities. With one operator type no label can change. With several
+types and no scope increase, each type has upper bound at least the
+requested total. With a scope increase every available vertex is a
+mandatory AP or binding target, so there is no private replacement.
+
 For a finite bottom-up observer, initially partition by the entire
 demanded output vector. Refine a class whenever a unary transition or
 either argument position of an ordered binary transition, at a possible
@@ -757,7 +786,20 @@ the carry equals the sum of its inputs. Induction over bit positions
 preserves the total. A first differing most significant bit gives unsigned
 order, and complementing the sign bit gives signed order. For a finite
 choice the at-least-one clause and every pair exclusion are equivalent
-to a unique selected index. These arguments also justify constant folding
+to a unique selected index. For the incremental at-least-$j$ test over a list, initialise
+$D_0=1$ and $D_{j>0}=0$. On input $x$, replace $D_j$ by
+$D_j\lor(x\land D_{j-1})$ in descending order for $j>0$.
+Induction on the list shows that these are precisely the threshold
+tests. Complementing every input gives the dual threshold by
+subtracting the count from the fixed list length. Claiming a fresh
+choice after a previous true input is forbidden by the running
+disjunction of earlier inputs. This is equivalent to all pair
+exclusions by induction on the index. Omitting unused definitions is
+existential projection, since any retained assignment extends uniquely
+through the omitted equations. On a single atom, existence of a self
+edge gives exactly one unconstrained Boolean input and a biconditional
+fixes a dependent gate.
+These arguments also justify constant folding
 and sharing identical subexpressions. Any common schema or serialiser is
 in the trusted base and must be distinguished from an independent source
 interpreter. A round-to-round comparison, a matched suffix or a solver
