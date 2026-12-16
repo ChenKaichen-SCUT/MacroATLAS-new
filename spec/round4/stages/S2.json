@@ -1,0 +1,34 @@
+{
+  "utc": "2026-12-16T07:33:33.396943+00:00",
+  "base": "79dd5d7686b6caad4c30087bcef7696ebdbd5075",
+  "open": [
+    "Separate runtime conditions and source evidence from bounded implications",
+    "Give exact finite rules and checkable lifetime of every consumed fact",
+    "Assign all proof obligations, consumers and attack checks"
+  ],
+  "parent": "e1589ef61e9201466964b25b4bc985d38bbfa88e",
+  "completed": "2026-12-16T07:38:15.488279+00:00",
+  "checks": {
+    "command": "csv.DictReader original and expanded obligations, unique ruleId, no empty required field and git diff f92135b -- method baselines scripts lib pom.xml",
+    "baseRows": 48,
+    "rows": 132,
+    "review": "All 14 theorem families mapped to prospective interfaces. Runtime binding and executable checks reserved for S4. Seeded and unseeded cycles reviewed."
+  },
+  "files": {
+    "spec/round4/certificate.md": "d657c5c12ccbe3666d6e384fc149dc8153bf910df10f54d1c46c58efa8f01f00",
+    "spec/round4/coverage.csv": "443556a8ad973e07b4f7e5b05e1c7df13f48e07682acdcff866cd3a3a4177b5f",
+    "spec/round4/language.md": "34b7d8f2b0f48b984d5ce4a4247c1ee6df90ad36c31620e0fa4834dff42fdeac",
+    "spec/round4/obligations.csv": "672f92008553818c1609207d3cd005d56855840c8f778dfcf54fef880afb01c8",
+    "spec/round4/rules.md": "153fefc9abeeb8aa2814c3cad3ffb112141fd2fd03b22d802d3d5508c65c2e98",
+    "spec/round4/semantics.md": "99ad4bd0c16396c0ac9f64624ba7e24dd7736a2427a66c3d2707c9bf54c8f670",
+    "spec/round4/stages/S0.json": "ad8c809e17571b2b107f30b76463e6a3badeee7edfd4bef9c570c6204f048d5c",
+    "spec/round4/stages/S1.json": "22322ca5634336b2d28f1cdf8ee96f058646e30f6668851e57d2069f81c40ab8"
+  },
+  "freeze": {
+    "method": "07d0a74cad850312f42f2e24faf1c4b2593a2c6f",
+    "baselines": "6d194b30c663b1b9a3732689666257b6c9b56913",
+    "scripts": "84566d9b1f74ba212b97f0f5323898df0ff584e1",
+    "pom.xml": "d2748ec212e3504b996b6b37b54462bd596b6dab",
+    "lib": "c8de9bd84dd29a789d191d437af986196b77ddba"
+  }
+}
