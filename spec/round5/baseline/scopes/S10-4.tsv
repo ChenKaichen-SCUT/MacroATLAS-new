@@ -1,0 +1,37 @@
+Sig this/DAGNode scope <= 4
+Sig this/x0 scope <= 1
+Sig this/T0 scope <= 1
+Sig this/T1 scope <= 1
+Sig this/PT0 scope <= 1
+Sig this/NT0 scope <= 1
+Sig this/LearnedLTL scope <= 1
+Sig this/F0 scope <= 1
+Sig this/F1 scope <= 1
+Sig ordering/Ord scope <= 1
+Sig this/Literal scope <= 1
+Sig this/SeqIdx scope <= 2
+Sig this/PositiveTrace scope <= 1
+Sig this/NegativeTrace scope <= 1
+Sig this/Trace scope <= 2
+Sig this/And scope <= 4
+Sig this/F scope <= 4
+Sig this/SeqIdx forced to have exactly 2 atoms.
+bits=4 maxseq=4
+name	scope	exact	lower	upper
+this/DAGNode	4	false	3	4
+this/And	4	false	0	1
+this/F	4	false	2	3
+this/Literal	1	false	1	1
+this/SeqIdx	2	true	2	2
+this/Trace	2	false	2	2
+this/PositiveTrace	1	false	1	1
+this/NegativeTrace	1	false	1	1
+this/x0	1	true	1	1
+this/T0	1	true	1	1
+this/T1	1	true	1	1
+this/PT0	1	true	1	1
+this/NT0	1	true	1	1
+this/LearnedLTL	1	true	1	1
+this/F0	1	true	1	1
+this/F1	1	true	1	1
+ordering/Ord	1	true	1	1

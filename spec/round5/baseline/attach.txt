@@ -1,0 +1,22 @@
++ python3 -V
+Python 3.12.16
++ python3 -B replay.py --static
+Pack digests agree.
+29 pinned cases verified, including one syntax rejection. Check the README for scope limits.
+This verifies inputs and references only. No R5 production or performance claims.
++ python3 -B replay.py --r4 $E/r4 --original $E/r4/datasets/original
+Pack digests agree.
+29 pinned cases verified, including one syntax rejection. Check the README for scope limits.
+Native AlloyMax and enumerated fixed-scope references agree on the 29 input statuses and applicable objective values.
+constraint=[no l no r] goal=[minsome l + r] => UNSAT
+constraint=[no l no r] goal=[softno l + r] => ERROR Fatal error:
+Unknown exception occurred: java.lang.IllegalStateException: SAT4J-MAXSAT does not support non-unit soft clauses
+constraint=[no l no r] goal=[maxsome[2] (l+r)] => UNSAT
+constraint=[] goal=[minsome l + r] => SAT |l+r|=1
+constraint=[] goal=[softno l + r] => ERROR Fatal error:
+Unknown exception occurred: java.lang.IllegalStateException: SAT4J-MAXSAT does not support non-unit soft clauses
+constraint=[] goal=[maxsome[2] (l+r)] => SAT |l+r|=4
+Reproduced frozen R4 source comparison, 13 cases.
+PASS 138 inputs, 2921 positive, 2735 negative. Witnesses and proof premises checked.
+No learner invoked. See README.md for the mathematical arguments.
+This verifies inputs and references only. No R5 production or performance claims.

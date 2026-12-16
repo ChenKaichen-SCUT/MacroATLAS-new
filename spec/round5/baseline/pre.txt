@@ -1,0 +1,10 @@
+macro {'sourceTransformation': True, 'witness': True, 'decisions': 2, 'modelReplay': 'separate', 'conditionalOptimum': True, 'exhaustiveOptimum': True, 'enumerated': 6, 'prefixes': 1, 'steps': 10}
+macro False 2 {'sourceTransformation': True, 'witness': True, 'decisions': 2, 'modelReplay': 'separate', 'conditionalOptimum': True, 'exhaustiveOptimum': True, 'enumerated': 6, 'prefixes': 1, 'steps': 10}
+macro True 2 {'sourceTransformation': True, 'witness': True, 'decisions': 2, 'modelReplay': 'separate', 'conditionalOptimum': True, 'exhaustiveOptimum': True, 'enumerated': 6, 'prefixes': 1, 'steps': 10}
+atlas-b {'sourceTransformation': True, 'witness': True, 'decisions': 2, 'modelReplay': 'separate', 'conditionalOptimum': True, 'exhaustiveOptimum': True, 'enumerated': 6, 'prefixes': 1, 'steps': 10}
+atlas-b False 2 {'sourceTransformation': True, 'witness': True, 'decisions': 2, 'modelReplay': 'separate', 'conditionalOptimum': True, 'exhaustiveOptimum': True, 'enumerated': 6, 'prefixes': 1, 'steps': 10}
+atlas-b True 2 {'sourceTransformation': True, 'witness': True, 'decisions': 2, 'modelReplay': 'separate', 'conditionalOptimum': True, 'exhaustiveOptimum': True, 'enumerated': 6, 'prefixes': 1, 'steps': 10}
+smt {'sourceTransformation': True, 'witness': True, 'decisions': 4, 'modelReplay': 'separate', 'conditionalOptimum': True, 'exhaustiveOptimum': True, 'enumerated': 6, 'prefixes': 1, 'steps': 10}
+smt False 4 {'sourceTransformation': True, 'witness': True, 'decisions': 4, 'modelReplay': 'separate', 'conditionalOptimum': True, 'exhaustiveOptimum': True, 'enumerated': 6, 'prefixes': 1, 'steps': 10}
+smt True 4 {'sourceTransformation': True, 'witness': True, 'decisions': 4, 'modelReplay': 'separate', 'conditionalOptimum': True, 'exhaustiveOptimum': True, 'enumerated': 6, 'prefixes': 1, 'steps': 10}
+read only 623 Counter({'plain': 485, 'weakening_b2': 39, 'weakening_b3': 39, 'required': 30, 'repair': 20, 'nnf_template': 10})

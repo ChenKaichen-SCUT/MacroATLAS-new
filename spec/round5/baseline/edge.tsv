@@ -1,0 +1,12 @@
+name	request	phase	effective	result	V	A	E	EA
+$E/edge/annotation.trace	java.lang.NumberFormatException: For input string: "0 "
+single	2	cli	-	ErrorSyntax
+$E/edge/space.trace	java.lang.NumberFormatException: For input string: " 0"
+varF0	2	cli	2	SAT	2	2	1	1
+varand	2	cli	-	ErrorSyntax
+varn	2	cli	2	SAT	2	2	1	1
+varor	2	cli	-	ErrorSyntax
+varroot	2	cli	2	SAT	2	2	1	1
+varsome	2	cli	-	ErrorSyntax
+varx0	2	cli	2	SAT	2	2	1	1
+vary	2	cli	2	SAT	2	2	1	1

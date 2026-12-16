@@ -1,0 +1,38 @@
+name	request	phase	effective	result	V	A	E	EA
+B0	3	cli	4	SAT	4	3	2	2
+B1	3	cli	3	UNSAT
+B2	3	cli	3	UNSAT
+B2	4	cli	4	SAT	4	3	2	2
+E0	1	cli	1	UNSAT
+E1	2	cli	2	SAT	2	1	1	0
+G0	3	cli	3	UNSAT
+G0	5	cli	5	SAT	5	5	4	4
+G1	3	cli	3	UNSAT
+G1	5	cli	5	SAT	5	5	4	4
+K0	3	cli	-	ErrorSyntax
+K1	3	cli	3	SAT	3	2	1	1
+M0	3	cli	3	UNSAT
+M1	3	cli	3	SAT	3	2	1	1
+R0	3	cli	5	SAT	5	4	4	3
+R0	4	after-stop	5	SAT	5	4	4	3
+R1	3	cli	5	SAT	5	4	4	3
+R1	5	after-stop	5	SAT	5	4	4	3
+S01	3	cli	3	SAT	2	2	1	1
+S02	3	cli	3	SAT	3	3	2	2
+S03	3	cli	3	SAT	3	3	2	2
+S04	3	cli	3	SAT	3	3	2	2
+S04	4	after-stop	4	SAT	4	4	3	3
+S05	3	cli	3	SAT	3	3	2	2
+S06	3	cli	3	SAT	3	3	2	2
+S07	3	cli	3	UNSAT
+S07	4	cli	4	SAT	4	3	3	2
+S08	2	cli	2	SAT	2	2	1	1
+S09	3	cli	3	SAT	3	3	2	2
+S10	3	cli	3	UNSAT
+S10	4	cli	4	SAT	4	4	4	4
+S11	3	cli	3	UNSAT
+S12	3	cli	3	SAT	3	2	2	1
+S13	2	cli	2	SAT	2	2	1	1
+S14	2	cli	2	UNSAT
+S15	3	cli	3	SAT	3	3	2	2
+S16	3	cli	3	SAT	3	3	2	2

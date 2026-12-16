@@ -1,0 +1,15 @@
+{
+  "phase": "S0",
+  "parent": "137287101a9e0a77581067509cf84cad17229735",
+  "utc": "2026-12-16T13:57:24.297670+00:00",
+  "priorTrees": {
+    "method": "b02b007607c52ebf7f1d69566c2fb920cdd9242a",
+    "baselines": "f33867aaff0e74c823db358f7acbcc41136188db",
+    "scripts": "5508d9be9385abab4f65c8e7129db05ca8eb019d",
+    "datasets": "b97690206f5040e61f8be27542090dd13a688c00",
+    "lib": "c8de9bd84dd29a789d191d437af986196b77ddba",
+    "theory": "cd9899f96579e30b3cb359d906d89b42fd91c4ed",
+    "spec": "c9822736545024eeb0c09ee93af9b5aaaf6ac1c9"
+  },
+  "record": "Read-only pin, inventory, upstream scope and CLI, duplicate objective, mixed-length trace and six hidden-model reproductions."
+}

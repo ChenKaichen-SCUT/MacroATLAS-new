@@ -1,0 +1,12 @@
+1;1::0
+---
+0;0::0
+---
+F
+---
+[1]
+---
+
+---
+one sig F0 extends F {}
+fact { root in F all or: F | or.l in Literal }
