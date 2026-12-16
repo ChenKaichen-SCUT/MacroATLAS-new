@@ -1,0 +1,331 @@
+{
+  "parent": "ac419cdb22cf4af0c3d5db052b1310523f545285",
+  "command": "copy verify_source_certificate.py alone, python -I -B audit.py --history --run DIR --request DIR/request.json --archived-trace DIR/input.trace --out NEW",
+  "results": {
+    "GB1": {
+      "refuted": true,
+      "original": "UNSAT",
+      "reported": null,
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          12,
+          "root_kind",
+          "GlobalBody",
+          "G"
+        ]
+      ],
+      "assignments": 1
+    },
+    "GB2": {
+      "refuted": true,
+      "original": "OPTIMAL",
+      "reported": [
+        2
+      ],
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          12,
+          "root_kind",
+          "GlobalBody",
+          "G"
+        ]
+      ],
+      "assignments": 2
+    },
+    "GB3": {
+      "refuted": true,
+      "original": "OPTIMAL",
+      "reported": [
+        2
+      ],
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          26,
+          "root_kind",
+          "GlobalBody",
+          "G"
+        ]
+      ],
+      "assignments": 6
+    },
+    "MIX": {
+      "refuted": true,
+      "original": "UNSAT",
+      "reported": null,
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          37,
+          "root_kind",
+          "ResponseHoles",
+          "G"
+        ],
+        [
+          50,
+          "count",
+          "GlobalBody",
+          "F",
+          ">",
+          0
+        ]
+      ],
+      "assignments": 1
+    },
+    "P1": {
+      "refuted": true,
+      "original": "UNSAT",
+      "reported": null,
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          19,
+          "root_kind",
+          "NonLiteral",
+          "F"
+        ]
+      ],
+      "assignments": 1
+    },
+    "P6": {
+      "refuted": true,
+      "original": "OPTIMAL",
+      "reported": [
+        2
+      ],
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          19,
+          "root_kind",
+          "NonLiteral",
+          "F"
+        ]
+      ],
+      "assignments": 3
+    },
+    "RH1": {
+      "refuted": true,
+      "original": "UNSAT",
+      "reported": null,
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          37,
+          "root_kind",
+          "ResponseHoles",
+          "G"
+        ]
+      ],
+      "assignments": 1
+    },
+    "RH2": {
+      "refuted": true,
+      "original": "UNSAT",
+      "reported": null,
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          51,
+          "root_kind",
+          "ResponseHoles",
+          "G"
+        ]
+      ],
+      "assignments": 7
+    },
+    "T19": {
+      "refuted": true,
+      "original": "UNSAT",
+      "reported": null,
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          41,
+          "root_kind",
+          "Or",
+          "Or"
+        ]
+      ],
+      "assignments": 1
+    },
+    "T20": {
+      "refuted": true,
+      "original": "UNSAT",
+      "reported": null,
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          41,
+          "root_kind",
+          "And",
+          "And"
+        ]
+      ],
+      "assignments": 1
+    }
+  },
+  "fixedRows": 220
+}
