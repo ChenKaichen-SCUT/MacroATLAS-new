@@ -1,0 +1,15 @@
+{
+  "phase": "S2",
+  "parent": "8598cea1d0226f7655c3f844ed373c0613990573",
+  "utc": "2026-12-16T14:05:06.026741+00:00",
+  "priorTrees": {
+    "method": "b02b007607c52ebf7f1d69566c2fb920cdd9242a",
+    "baselines": "f33867aaff0e74c823db358f7acbcc41136188db",
+    "scripts": "5508d9be9385abab4f65c8e7129db05ca8eb019d",
+    "datasets": "b97690206f5040e61f8be27542090dd13a688c00",
+    "lib": "c8de9bd84dd29a789d191d437af986196b77ddba",
+    "theory": "cd9899f96579e30b3cb359d906d89b42fd91c4ed",
+    "spec": "b659b984f47c00011eb1d44ffdd0240053ff0dce"
+  },
+  "record": "Dependency-ordered obligations with premises, decisions, falsifiers and T01–T14 migration."
+}

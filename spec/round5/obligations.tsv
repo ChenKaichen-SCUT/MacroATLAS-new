@@ -1,0 +1,65 @@
+rule	proof	dependencies	premise	conclusion	consumer	positive	falsifier or illegal	uncertain
+BYTES	P01	-	one object and strict UTF-8	raw identity and unique intervals	diagnostics proof	CRLF astral	duplicate trailing surrogate	reject
+TRACE	P01	BYTES	five delimiters first	first width and finite adapter exact	sample reader	short column	loop past end	reject
+BUDGET	P01	TRACE	exact naturals	unique n q B	scope generation	[2] depth 2	negative	reject or capacity
+LEX	P01	BYTES	frozen tokens and comments	maximal scan	binder indices	K1	K0 or some	reject
+GROUP	P01	LEX	stratified precedence	one parse per supported program	compiler	S13	S14 trailing free name	reject
+BIND	P01	GROUP	disjoint local ids	lexical occurrence lookup	grounding	shadow x0	duplicate simultaneous id	reject
+TYPES	P01	BIND	typed calls and operators	sort and arity preserved	output and expansion	inverse of l	^F	reject
+FUNCTION	P01	TYPES	acyclic typed call graph	finite substitution and no capture	compiler	S15	recursive predicate	unsupported
+SCOPE	P02	BUDGET TYPES	primitive hierarchy and exact flags	sound request and raised bounds	activation	B0	B1 undercount	diagnose
+OBJECT	P02	SCOPE	typed DAG	arbitrary root and extra objects	decoders	E1	E0	full allocation
+NAMES	P02	OBJECT	inclusion and disjoint siblings	injective distinct bindings	counting	R0	collapsed F0 F1	keep identity
+REACH	P02	OBJECT	successor closure	partition and legal crossings	macro	S07	A to Z	full graph
+PORTS	P02	OBJECT	partial functions by type	two roles one pair	edge charge	S08	duplicate pair	withhold
+CLOCK	P02	TRACE OBJECT	raw lasso	successor and normal form agree	temporal	single finite	vary	raw orbit
+BOOL	P03	TYPES NAMES	bound formulas	pointwise connective truth	guards	implication	else changed	use exact AST
+REL	P03	REACH TYPES	typed sets	inclusion equality union intersection difference	hard and scores	S16	wrong arity	full tuples
+JOIN	P03	REL	typed domains	product join converse restrictions	hard and scores	S15	unary scalar join	full tuples
+PATH	P03	JOIN	graph carrier	TC RTC helpers with empty seed	paths	Holes	omitted right hole	full closure
+NUM	P03	REL	signed residue	signed comparison	counts	eight wraps	math count used in hard condition	exact bits
+QNT	P03	BOOL PATH	earlier groups bound	all some one no lone disj	conditions	empty all	adjacent conjunct lifted	enumerate
+SET	P03	QNT	typed variables	set comprehension and projection	goal	S16	bag semantics	enumerate
+CALL	P03	SET FUNCTION	free environment	inlined function and predicate	value	kids[c]	caller captures callee	formals
+PROFILE	P03	CALL	variant selected	source template equal to conjuncts	legacy	GB1 WEAK_C	forced Prop on closed-only	evaluate source
+ROOT	P04	NAMES REACH	unconditional singleton identity	root type proof	recognition	G0	unseeded G0	keep guard
+INFER	P04	ROOT PROFILE	earlier facts same domain	least closure without cycles	planner	root in F	self cycle	skip strengthening
+ACTIVE	P04	INFER QNT	domain nonempty independently	guarded activation	optimiser	T19	GB1 RH2	keep conditional
+CONFLICT	P04	ACTIVE	disjoint required root labels	static exclusion	static stop	OK2	conditioned conflict	decide
+HARD	P05	ACTIVE SET	enabled occurrence	local nonempty for minsome maxsome	hard	M1	M0	guard explicitly
+SOFT	P05	HARD BOOL	top-level conjunction flatten	indicator scoring	level measures	separate conjuncts	splitting under or	keep group
+RANK	P05	SOFT NUM	distinct occurrences	same-level sum signed	order	mixed directions	serialising ties	exact range
+HIT	P05	PORTS NAMES	missing optional allowed	distinct pairs and roles	repair	R1	shared port overcount	actual membership
+COST	P05	HIT REACH	source distinct	e=u+2k-d	account	S09	S10 sharing by text	count actual pairs
+POINT	P05	COST RANK PROFILE	functional auxiliaries	per-graph truth and vector	plan	M1	bit wrap in gain	diagnose
+DEMAND	P06	POINT	all consumers inventoried	exact coordinates or protection	kernel	S02	S03 hidden adjacency	explicit region
+MOORE	P06	DEMAND	full output vector	congruence on both ordered child slots	state	root test	accepted bit only	identity
+PRIVATE	P06	DEMAND REACH	port-unique anonymous interiors	protected interface	split	S07	two ports from same parent	anchor
+WORDS	P07	MOORE PRIVATE	full unary alphabet and length	all admissible blocks represented	catalog	empty connector	unobserved nonempty identity	enumerate
+GLOBAL	P07	WORDS	sound temporal rewrite	equal action after each common prefix	layer one	FFG FGG	FF F count	refine key
+MULTI	P07	GLOBAL COST	non-temporal demands equal	length and observed frequencies kept	queries	S04	S06	all costs
+SAMPLE	P08	MULTI CLOCK	all vectors and positions per shape	finite action equality	layer two	singleton	two-position ring	no merge
+CONTEXTS	P08	SAMPLE PRIVATE	one replacement at a time	union and joint preservation	expansion	independent ports	FFGF FGFF	full graph
+SLOTS	P09	CONTEXTS SCOPE	bounded all objects	enough disjoint slots	skeleton	unnamed Z	legacy root bound	full budget
+CONTRACT	P09	SLOTS PRIVATE	unique cuts	canonical blocks and ordering	coverage	shared S09	hidden cross target	anchor
+EXPAND	P09	CONTRACT COST	fresh interiors	real DAG and cost	decoder	S10	coalescing copies	withhold
+DISTANCE	P09	EXPAND	scope and path witness	eligible height and context only	filter	unreachable G	root acceptance on Z	disable
+UNTIL	P10	CLOCK EXPAND	finite orbit	unique least solution	time encoding	immediate right	no eventual right	explicit orbit
+EXPLICIT	P10	UNTIL NAMES POINT	topological numbering	full assigned correspondence	Tiny and SMT	root before Z	last root fixed	withhold
+QUERY	P10	EXPLICIT CONTEXTS	each legal prefix locks and threshold	existential decision equivalence	search	all locks	shorter fails equality	withhold
+BOUNDS	P11	INFER QUERY	deduplicated evidence	min and max binary coverage	plan	required leaves	all AP as required	zero to ceiling
+RESIDUAL	P11	BOUNDS COST	connected A	lower bound on unseen E	stop	E1	isolated AP in V	weaker bound
+EXTREME	P11	RESIDUAL RANK	component envelopes	safe lex stop	search	high level attained	last size only	continue
+POLICY	P11	EXTREME	nested k within one request	coverage and certificate extent	top level	full adaptive guided	fixed as global	continue
+UNCERTAIN	P11	QUERY	resource and status separation	no false terminal status	error handler	exact decision	timeout unknown decode	withhold
+LOCK	P12	POLICY RANK	inclusive mathematical ranges	per-level exact thresholds	optimizer	zero permitted	last size assumed	withhold
+DELTA	P12	LOCK	proven old optimum and same task	new slice strict improvement	reuse	L08	S05 to S04	restart
+CACHE	P12	DELTA SAMPLE	identical context keys and balanced frames	conservative reuse	catalog SMT	identical request	polarity flip	destroy
+SEQUENCE	P12	CACHE BUDGET	fresh proof per requested scope	step-local optimum	CLI	S04	early SAT global	independent rounds
+SOURCE	P13	POINT BYTES	parser independent of guest	origin and span equality	checker	binder map	stale source	reject
+WITNESS	P13	SOURCE QUERY	actual full assignment	all judgments recomputed	checker	S07	missing external name	reject
+MODEL	P13	WITNESS DISTANCE	complete equation and context manifest	no hidden clause	checker	unchanged run	all copies injected	reject
+EVENT	P13	MODEL CACHE	paired persisted starts	query attribution	account	stop intact	lost return	withhold
+CERT	P13	EVENT SEQUENCE	verified model and exact decisions or enumeration	levelled certification	release	micro enum	solver replay alone	downgrade
+ENTRY	P13	CERT	one version per invocation	no fallback or implicit b	CLI	implicit L4	relabelled engine	reject
+TOTAL	P14	ENTRY UNCERTAIN POLICY DELTA	adequate resources and trusted exactness	optimal iff nonempty in stated domain	result	final-scope	full claim from first step	no certification
