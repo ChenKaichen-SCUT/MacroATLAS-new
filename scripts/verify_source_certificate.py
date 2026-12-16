@@ -101,8 +101,8 @@ def trace(payload):
                 n = n or len(values)
                 need(set(values) <= {"0", "1"}, "bit row")
                 rows.append(tuple(v == "1" for v in values[:n]) + (False,)*max(0,n-len(values)))
-            need(j < len(rows), "empty loop")
-            samples.append((positive, j, rows))
+            need(j <= len(rows), "loop out of range")
+            samples.append((positive, min(j,len(rows)-1), rows))
     alphabet = [w.strip() for w in fields[2].split(",")]
     need(n and len(set(alphabet)) == len(alphabet) and set(alphabet) <= set(OPS)|{"prop"}, "alphabet")
     raw = fields[3].strip()
@@ -681,6 +681,75 @@ RULES = dict(root_kind="ROOT_LABEL",root="ROOT",direct="DIRECT",below="BELOW",re
 RULES["global"] = RULES.pop("global_")
 
 
+def check_syntax(s,a,py):
+    # Match the actual producer tree against the independent token parse.
+    # Node offsets are scalar indices in Python and UTF-16 offsets on the JVM.
+    axis=2 if py else 4
+    intervals={(s.spans[i][axis],s.spans[j-1][axis+1],kind):(i,b,d)
+               for i,j,kind,b,d in s.forest}
+    same(a["declarations"],{name:s.spans[i][axis] for name,i in s.decl.items()},"declarations")
+    found=set()
+    ids={}
+    def walk(node,parent,lo,hi):
+        start,stop=node["start"],node["end"]
+        k=node["kind"]
+        if k=="signature link":
+            need(any(z[1]=="link" for z in s.atoms),"unlicensed link")
+            return
+        branch=k in ("block","and","group","forall")
+        if not branch:
+            k="body" if (start,stop,"body") in intervals else "atom"
+        key=start,stop,k
+        need(lo<=start<stop<=hi and key in intervals and key not in found,"syntax span",key)
+        found.add(key)
+        i,b,d=intervals[key]
+        if k=="forall":
+            num=node["binderId"]
+            domain=node["domain"].replace(" ","")
+            same([DOM.get(domain,domain),node.get("name",node.get("binder"))],[d,s.words[i+1]],"binder")
+            need(integer(num) and num not in ids.values(),"binder collision")
+            ids[i]=num
+            parent=i
+        if not branch:
+            same(b,parent,"lexical owner")
+            if not py:
+                same(node["binderId"],ids.get(b),"scope id")
+            elif "bound" in node:
+                same(node["bound"],ids.get(b),"referenced id")
+            return
+        last=start
+        for child in node["children" if py else "parts"]:
+            walk(child,parent,last,stop)
+            last=child["end"]
+    for top in a["syntax"]:
+        walk(top,None,0,len(s.text.encode("utf-16-le")))
+    need(found=={k for k in intervals if k[2] not in ("decl","dependent")},"execution syntax coverage")
+    if not py:
+        leaves={k[0]:b for k,(i,b,d) in intervals.items() if k[2] in ("decl","atom","body")}
+        guards=[]
+        for entry in a["clauses"]:
+            c=entry["clause"]
+            need(c["offset"] in leaves,"consumer span")
+            b=leaves[c["offset"]]
+            same(c["binderId"],ids.get(b),"consumer binding")
+            if c["trigger"]!="ALWAYS":
+                guards.append([c["domain"],c])
+        same([[g["when"],g["then"]] for g in a["guards"]],guards,"guard references")
+
+
+def command(run,r):
+    argv=read(run/"command.json")
+    eng,mode=r["engine"],r["search"]
+    marker=3 if eng=="smt" else 5
+    need(argv[marker-1].endswith("/extensions.py" if eng=="smt" else ".extensions.ExtensionMain"),"executable")
+    b=r.get("requestedBinaries")
+    same(argv[marker+1:marker+5],[eng,mode,"-" if b is None else str(b),r["sampleQuotient"]],"invocation")
+    same(argv[marker+7:],[r["smtSession"]] if eng=="smt" else
+         [r["reuse"],r["stopRule"]] if mode=="guided" else [],"strategy switches")
+    need(eng=="macro" or r["sampleQuotient"]=="off","illegal quotient switch")
+    need(mode!="fixed" or integer(b) and 0<=b<2**31,"fixed domain")
+
+
 def translation(s, a, py):
     """Compare both target dialects with an independent compilation relation."""
     same([a["B"],a["hard"],a["optional"]],[s.B,s.hard,s.optional],"signature")
@@ -933,7 +1002,32 @@ def machine(s, folder, r, text):
                 height.setdefault(q,depth)
         if len(old)==len(height):
             break
-    same(data["fibers"],[x for x in data["catalog"] if height.get(x[1],s.B+1)+len(x[3])<=s.B],"height projection")
+    eligible=[x for x in data["catalog"] if height.get(x[1],s.B+1)+len(x[3])<=s.B]
+    if required:
+        # Rebuild reverse distances independently by monotone relaxation.
+        need(all(q in states for q in data["accepting"]),"unknown accepting state")
+        accept=set(data["accepting"])
+        header=next((l for l in text.splitlines() if l.startswith("R.fiber.qo in (")),None)
+        need(header and {int(x) for x in re.findall(r"Q(\d+)",header)}==accept,"root acceptance")
+        if not any(z[1] in ("nnf","prop","cnf","dnf","body") for z in s.atoms):
+            roots={a[0] for _,k,d,*a in s.atoms if k=="root_kind" and trigger(d)=="ALWAYS"}
+            for (op,args),v in table.items():
+                # Root label and the redundant complete outer template are
+                # the only other regular profiles in this sublanguage.
+                ok=roots<={op} and ("G" not in roots or "f" not in required or
+                                   {"i","f"}<=set(colors[v]))
+                same(v in accept,ok,"independent root acceptance")
+        above={q:0 for q in accept if required-{"a","d"}<=set(colors[q])}
+        changed=True
+        while changed:
+            changed=False
+            for (_,args),u in table.items():
+                for v in args:
+                    if u in above and (v not in above or above[v]>above[u]+1):
+                        above[v]=above[u]+1
+                        changed=True
+        eligible=[x for x in eligible if height[x[1]]+len(x[3])+above.get(x[2],s.B+1)<=s.B] or eligible[:1]
+    same(data["fibers"],eligible,"height projection")
     same(len(data["catalog"]),r["sampleFibers"],"catalog size")
     def output(o):
         return sorted(k for k,j in dict(a=0,d=1,p=3,h=5,i=9,f=10).items() if k in required and o[j])
@@ -965,6 +1059,19 @@ def machine(s, folder, r, text):
             q = table[op,(q,)]
         same(q,qo,"fiber action")
         need(len(word)<s.B and f"E{eid}.qi = Q{qi}\nE{eid}.qo = Q{qo}\n" in text,"fiber binding",eid)
+    def member_list(pattern):
+        match=re.search(pattern,text)
+        need(match is not None,"missing indicator",pattern)
+        return [int(x) for x in re.findall(r"[EQ](\d+)",match.group(1))]
+    if "fun nonempty:" in text:
+        same(member_list(r"fun nonempty: set Fiber \{ (.*) \}"),[e for e,_,_,w in entries if w],"nonempty words")
+    declared={}
+    for raw,n in re.findall(r"all e: used \| e.fiber in (.*) implies #e.cost = (\d+)",text):
+        for item in re.findall(r"E(\d+)",raw):
+            need(int(item) not in declared,"multiple charges")
+            declared[int(item)]=int(n)
+    same(declared,{e:len(w) for e,_,_,w in entries},"private lengths")
+    need("some a.lab iff one a.cost" in text and "all e: Port - used | no e.cost" in text,"active costs")
     lits = {op:labels.index(op) for op in s.ops}
     needed = {g["op"] for g in s.goals if g["op"]}
     for row in s.atoms:
@@ -1281,7 +1388,9 @@ def verify(request,run,exhaustive=False,payload=None,pool=None):
     a = read(run/"analysis.json")
     same(a["derivations"],proof["derivations"],"executed proofs")
     same(a,proof["consumers"],"execution link")
+    check_syntax(s,a,r["engine"]=="smt")
     translation(s,a,r["engine"]=="smt")
+    command(run,r)
     if pool is None and (exhaustive or r["engine"]=="tiny" or s.B<=3):
         pool = list(s.enumerate())
     models = search(s,run,r,a,facts,pool)

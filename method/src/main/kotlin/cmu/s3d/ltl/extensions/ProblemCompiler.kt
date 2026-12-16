@@ -470,7 +470,7 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
             for (section in parts.take(2)) for (line in section.lines().filter { it.isNotBlank() }) {
                 val states=line.substringBefore("::").split(';')
                 val idx=line.substringAfter("::","").substringBefore('[').trim()
-                require(idx.isEmpty() || (idx.matches(Regex("[0-9]+")) && idx.toInt() in states.indices)) { "invalid loop start" }
+                require(idx.isEmpty() || (idx.matches(Regex("[0-9]+")) && idx.toInt() in 0..states.size)) { "invalid loop start" }
             }
             val alphabet = parts[2].split(",").map { it.trim() }
             require(alphabet.distinct().size==alphabet.size) { "duplicate operator" }

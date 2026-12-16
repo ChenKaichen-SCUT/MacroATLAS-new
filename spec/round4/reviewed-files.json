@@ -1,0 +1,440 @@
+{
+  "baselines/atlas_b/src/main/kotlin/cmu/s3d/ltl/experiment/MatchedDecisions.kt": {
+    "sha256": "d08491b15d2047aded9dbc4d8a77146359200e36fcd1853340f8e7dfbed93b04",
+    "theorems": [
+      "T02",
+      "T04",
+      "T10"
+    ]
+  },
+  "baselines/oracle/extension_encoding.py": {
+    "sha256": "cdf20c32016258bfaa2153efa365bbee94acb9e2ac37d3cc2230f4af983d6adc",
+    "theorems": [
+      "T04",
+      "T10"
+    ]
+  },
+  "baselines/oracle/extension_spec.py": {
+    "sha256": "1a9f8a5b59afad63b1b8fa7723b583f524c74df790ec6b14221378ad78bf6ad2",
+    "theorems": [
+      "T01",
+      "T03",
+      "T05"
+    ]
+  },
+  "baselines/oracle/extension_verify.py": {
+    "sha256": "f3bf4fc12bb834745a37bc64fc245ea8385baafce7f3075def3ea939e558f22f",
+    "theorems": [
+      "T02"
+    ]
+  },
+  "baselines/oracle/extensions.py": {
+    "sha256": "57087a44bf4032dddf9d883e0bff534bda76101de873f749bb1e5273bbce28a6",
+    "theorems": [
+      "T12"
+    ]
+  },
+  "baselines/oracle/rq1_exact_smt.py": {
+    "sha256": "92982f8149a30e1c26456e07efdc916928798965669c4d20097cdccaf877185c",
+    "theorems": [
+      "T01"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/app/CLI.kt": {
+    "sha256": "756b65e7708efb543c4dde7d3da975a2227ba85649dbb12e5dec5d5eb38974b1",
+    "theorems": [
+      "T07"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/experiment/ExperimentMain.kt": {
+    "sha256": "d0ea5ee3522d6ff1fdbfb8b3fe112717987df50545ae9eb07aed6bb87d667e63",
+    "theorems": [
+      "T07"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/extensions/AlloyDecisions.kt": {
+    "sha256": "2d9021b8b9d6936258eae6684d764c7d9884fae45d149658658ba3066d6a571d",
+    "theorems": [
+      "T11"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/extensions/BinaryBoundAnalyzer.kt": {
+    "sha256": "c66d9ac7aa39d98dac83e4adc977dfabbc7a543a1da85da3e262a83ad63f6f65",
+    "theorems": [
+      "T06",
+      "T11"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/extensions/Expanded.kt": {
+    "sha256": "7f8f5dd4131b17a5483b1da96dfef3cc00e79ea05c81477c53f88a03a3e7fec7",
+    "theorems": [
+      "T02"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/extensions/ExtensionMain.kt": {
+    "sha256": "2398e2b78ec099e7f1d2dd525c767d8d7afc983fc162c33b41bc24936d54fcdd",
+    "theorems": [
+      "T07"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/extensions/LegacyBridge.kt": {
+    "sha256": "288fa9f8d9ef9fa9f768ef8747723dbcf85efdac565fcdd211e63190b549450c",
+    "theorems": [
+      "T07"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/extensions/OrderedEnumeration.kt": {
+    "sha256": "9bbcce87a955b3e6f45296fdf905881529463715c704d48791ee4dcb40c2a190",
+    "theorems": [
+      "T06",
+      "T10"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/extensions/Problem.kt": {
+    "sha256": "c6aa9fad9b2e5a36b4b6ad5602673e9a7793f02f3183858e5ee224e1442d797e",
+    "theorems": [
+      "T02",
+      "T03",
+      "T06"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/extensions/ProblemCompiler.kt": {
+    "sha256": "16beb8534fb2be78ac16808fdebfb516b5046a5635128cbf06967ad510e0d64b",
+    "theorems": [
+      "T01",
+      "T03"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/extensions/Proof.kt": {
+    "sha256": "a4125fc8f336431b54bb8536bf071bebcefa3845d8fde9cbc4639eb2a2bc4e52",
+    "theorems": [
+      "T05"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/extensions/Search.kt": {
+    "sha256": "0dfc212794b16f32505ad17ddad9070d7ce46a686d92a2e2c07d514cd65a05cf",
+    "theorems": [
+      "T12"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/constraint/BinaryOperator.kt": {
+    "sha256": "3ee127e328d904d74448709dbb4dd9a2cd816e4bc4ce437fb02bd85af4436ccc",
+    "theorems": [
+      "T08"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/constraint/CnfAutomaton.kt": {
+    "sha256": "00771e79cfe713beb8ef059f7ccf9774de3387ac59993506ebd4177d24125aa0",
+    "theorems": [
+      "T08"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/constraint/ConstraintAutomaton.kt": {
+    "sha256": "18b73ae43296f88f15e17cfb5b0007d419f2992765001279d56d2dcdd7ab2fbf",
+    "theorems": [
+      "T08"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/constraint/DnfAutomaton.kt": {
+    "sha256": "24c0ec226c8908931e8eeedcdcb6a58fdeeb284b23435733d547e93b040fe6a4",
+    "theorems": [
+      "T08"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/constraint/FixedTemplateAutomaton.kt": {
+    "sha256": "b457af01b48d06cab7b93926a8c5d376af38f9979103f91aa1b4bc05a4a92e08",
+    "theorems": [
+      "T08"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/constraint/MinimizedConstraintAutomaton.kt": {
+    "sha256": "515c7f813ad35ebb115dab1b487c62146fd9ad3cda5003d47ffb345bff851d7f",
+    "theorems": [
+      "T08"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/constraint/NeutralProfileAutomaton.kt": {
+    "sha256": "9e34636479d73d427c446a8a028068f5b0f1c5e6aed5da421f43c6d6325c39f5",
+    "theorems": [
+      "T08"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/constraint/NnfAutomaton.kt": {
+    "sha256": "bd14cecc5a1cb9ff83ba85d4f28af0c2f4c5b4d98e30ff94f3b0ad3d7c3f324f",
+    "theorems": [
+      "T08"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/constraint/OfficialArtifactAutomata.kt": {
+    "sha256": "f753b96cb312d6770d77eb97ee9c22750ce80a9de2d1241756c914f69d71d9af",
+    "theorems": [
+      "T08"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/constraint/ProductConstraintAutomaton.kt": {
+    "sha256": "30238b073c8e73e5270857d5f3f36889ca1a0e60c31c2e8425f4b2c6f14a35ad",
+    "theorems": [
+      "T08"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/constraint/ProductState.kt": {
+    "sha256": "76b0c15c7beb07d4a15982a9d4a79f350f8fd14ca75b037657d7d9a30779318a",
+    "theorems": [
+      "T08"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/constraint/PropositionalAutomaton.kt": {
+    "sha256": "6b1c907afc46e85d3d62fa87399d510ab6ac84f276cd894fe37fb456ce9fa5c2",
+    "theorems": [
+      "T08"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/constraint/RequiredPropositionAutomaton.kt": {
+    "sha256": "d6ed3014b15350f91d80ec08d7f15d7c2b51fd665f978a3a0eb96473a2a469e8",
+    "theorems": [
+      "T08"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/constraint/SubtreeObserver.kt": {
+    "sha256": "f066cac10164d634b969b7de11b26a29da5965bf8340caf356642201b2d83941",
+    "theorems": [
+      "T04",
+      "T08"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/fiber/CountObservation.kt": {
+    "sha256": "15201e14c206ca5cfe8c13171bfd9734a2ee2b9c6788ceab27259f7f51f17b5a",
+    "theorems": [
+      "T09"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/fiber/FiberKey.kt": {
+    "sha256": "0f8c0f1a6c3187e1c74e7035643dba3ab40ea92b5db00c9aa1ab10905d8aee2f",
+    "theorems": [
+      "T09"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/fiber/FiberRepresentative.kt": {
+    "sha256": "44b32cd84ee6fd7862cb5f190a93caf347efc1aadebe7583c524e26036dbc12b",
+    "theorems": [
+      "T09"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/fiber/FiberTable.kt": {
+    "sha256": "f4e0cbfa77372564215b7afbfa2b9fdc97ced6ec738340c47dc52bb05303bdf5",
+    "theorems": [
+      "T09"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/AnchorExtractor.kt": {
+    "sha256": "c2d63590d8a4d7f25550687f5a85468ce5ed95d697c82f2da7569ae93433a549",
+    "theorems": [
+      "T10"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/CanonicalMacroEdge.kt": {
+    "sha256": "911b69123315e457b991555223dd8d244553d6bb2ab3e0cc9b47dd7fa62afcbe",
+    "theorems": [
+      "T10"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/FiberMacroCanonicalizer.kt": {
+    "sha256": "8996ce376f90fa51f8e4912254589b7b644f4975dbb87b3a09c529e18b48d26c",
+    "theorems": [
+      "T10"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/KernelStatistics.kt": {
+    "sha256": "7e86a792cdc105914070563ef668a03fd5bd76faf388e45bbc2c34e9dbea7661",
+    "theorems": [
+      "T10"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/MacroDag.kt": {
+    "sha256": "6de48840dbad1c6c7e4106a7b3c364f19a10e4929125c2d2a13365c5e9853688",
+    "theorems": [
+      "T10"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/MacroDagExpander.kt": {
+    "sha256": "7f1d27ce43e004222c780f17ea9c3d6d33f4653427e879443d5b91bbf4c3bbf7",
+    "theorems": [
+      "T10"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/MacroPort.kt": {
+    "sha256": "8cb74dff587fe38343f07fd85c652fb9feeb8dbda8db75e3703ae0dd01db2a35",
+    "theorems": [
+      "T10"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/MacroRoundTripVerifier.kt": {
+    "sha256": "f7ee105ac8dba974bede275386e4cc53998256fad984f0308f938fe9fa4fdab4",
+    "theorems": [
+      "T10"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/RawMacroDag.kt": {
+    "sha256": "933bd52f9690c270b910a817e6d7ad53205492c1702400c96e428791a1f13de6",
+    "theorems": [
+      "T10"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/kernel/RawMacroEdge.kt": {
+    "sha256": "49d0335e612f5b71db1fab484fd6a3e66ab7f43d56fb4885de02066616055d6f",
+    "theorems": [
+      "T10"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/search/FinalSolutionVerifier.kt": {
+    "sha256": "47843086a9136cd9fdd8cbb22ece6d5484eb163b41864242b5cfdcb8d28b8962",
+    "theorems": [
+      "T10"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroAlloyModelBuilder.kt": {
+    "sha256": "3560dc89e9011921a1c8ac0d2db55b4d0d33f53facb60dea163144ab78ab1b54",
+    "theorems": [
+      "T10"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroCompilationContext.kt": {
+    "sha256": "361c6ec8fd077fcdbdc402af87c2f53b5cef7ba61927533574757bf7f830f7fb",
+    "theorems": [
+      "T09"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroDecisions.kt": {
+    "sha256": "3483c9db1a5b7d7e713cc338e40345575851cf522136904a8c2af420ba770ca8",
+    "theorems": [
+      "T10",
+      "T12"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/search/MacroLearner.kt": {
+    "sha256": "89c8ba7f98f79f90b214fe93b8cd7fd4672df968b5273aa0fe548c52f52017af",
+    "theorems": [
+      "T10"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/search/RecognizedConstraintAnalyzer.kt": {
+    "sha256": "6589f51ab83f8effd4f8d92d0904c93aeb6b30e8e53edf8bebc6b5fe9a8a02d6",
+    "theorems": [
+      "T07"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/unary/SemanticType.kt": {
+    "sha256": "0b9ca5a4fa186d3685bcec1d3cf0db982c55d2f1b18446586f1c0d22e3eb8289",
+    "theorems": [
+      "T09"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/unary/TemporalTail.kt": {
+    "sha256": "afba15e186cc65794999d8f35ac71460be993de78d095f553809cb093fe0aa32",
+    "theorems": [
+      "T09"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/unary/UnaryNormalizer.kt": {
+    "sha256": "4feface15a02283409cab3a448164984cee8e0f009c10b5522a568f71171f429",
+    "theorems": [
+      "T09"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/unary/UnaryOperator.kt": {
+    "sha256": "f503cd106d53c706916d14644529fb8a2622345c5968cb7d877c175638751bbe",
+    "theorems": [
+      "T09"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/macro/unary/UnaryWord.kt": {
+    "sha256": "92a98f2f72730838f6783683ac8a7887147cf217ba6ccc14cb5af94f77c5ecd9",
+    "theorems": [
+      "T09"
+    ]
+  },
+  "method/src/main/kotlin/cmu/s3d/ltl/samples2ltl/TaskParser.kt": {
+    "sha256": "8ec3041e199827299c0cfb4e64225fc7232d35bde20e42fa7c8a4c24e38f138b",
+    "theorems": [
+      "T01"
+    ]
+  },
+  "scripts/round2_audit.py": {
+    "sha256": "bf4f154a9ae6ec267bf13854913c87e12bc7f0c38167cc63812e334c8c644318",
+    "theorems": [
+      "T14"
+    ]
+  },
+  "scripts/round3_audit.py": {
+    "sha256": "611dc09965ce15509ba7438bc84c8471192464afcc51604516e7d997fcdd23f8",
+    "theorems": [
+      "T14"
+    ]
+  },
+  "scripts/round3_graphs.py": {
+    "sha256": "85a83901d43b1f8631aad15ba800c8835c0b1e3e6f81bffc6a71bf52b1936c8d",
+    "theorems": [
+      "T14"
+    ]
+  },
+  "scripts/round4_attacks.py": {
+    "sha256": "3a63c4462c5839ae36714289c2f0c7080ef5ddf006aa16c3ce877f4f02d9218e",
+    "theorems": [
+      "T13"
+    ]
+  },
+  "scripts/round4_audit.py": {
+    "sha256": "34b6e079a8ded28a57a896641ff933f9f2c08788fa85f4b771d6fdb9a263bd96",
+    "theorems": [
+      "T13"
+    ]
+  },
+  "scripts/round4_map.py": {
+    "sha256": "75af7abc8fdf7a9130e75d261f7dd54bdfe6d9b495cfa8124cb522668ab2188d",
+    "theorems": [
+      "T14"
+    ]
+  },
+  "scripts/round4_study.py": {
+    "sha256": "d02f8e1344e8236783f0820feebea853685f95bc6600b71bbc8453f38f6bffb5",
+    "theorems": [
+      "T14"
+    ]
+  },
+  "scripts/solve_extensions.py": {
+    "sha256": "2ea2f3c1500117657b0b7f1e219e348e91734e0b61053b15119d88aebd79de09",
+    "theorems": [
+      "T07"
+    ]
+  },
+  "scripts/source_proof.py": {
+    "sha256": "26084f0f3516e6edf3213233d9773ad075a2487b4c6b403ece7337e76c99afd3",
+    "theorems": [
+      "T13"
+    ]
+  },
+  "scripts/test_round4.py": {
+    "sha256": "d07d6d78f246a801c13a7635ec06900cf5ed1b44663874d074fd2aa6a0652945",
+    "theorems": [
+      "T14"
+    ]
+  },
+  "scripts/validate_round3.py": {
+    "sha256": "7f5b3651bcf4e978b4eb6c8beda63e6c1451e6267f48d2b73acec2374fb3b9b3",
+    "theorems": [
+      "T14"
+    ]
+  },
+  "scripts/validate_round4.py": {
+    "sha256": "c5bd8dceae49ea6a857d0db9cb4d207c30fd10da73f7847d033eaf196620ad34",
+    "theorems": [
+      "T14"
+    ]
+  },
+  "scripts/verify_source_certificate.py": {
+    "sha256": "b30c1dd06ddc843fcc9466ffe3efe70dc33fdbb5cbaa6a8a87bcdcf70ff79f96",
+    "theorems": [
+      "T13"
+    ]
+  }
+}

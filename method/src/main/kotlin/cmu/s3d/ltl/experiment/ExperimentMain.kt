@@ -73,6 +73,7 @@ object ExperimentMain {
                 "modelBytes" to model.toByteArray().size)) + "\n")
             return
         }
+        var typedAnalysis=false
         val data=linkedMapOf<String,Any>("variant" to a.getValue("mode"),"status" to "ERROR","solverMode" to "NONE")
         val start=System.nanoTime()
         fun write(name:String,values:Map<String,Any>)=directory.resolve(name).writeText(metadataJson(values)+"\n")
@@ -88,6 +89,7 @@ object ExperimentMain {
             if (mode!="original" && (requested==null || a["search"]!=null || "sample-quotient" in a)) {
                 val parsed=RecognizedConstraintAnalyzer.compile(task,data.getValue("nodeBudget") as Int)
                 val engine=if (mode=="atlas-b") "atlas-b" else "macro"
+                typedAnalysis=true
                 val solved=cmu.s3d.ltl.extensions.LegacyBridge.solve(parsed,engine,requested,search,directory,
                     engine=="macro" && a["sample-quotient"]!="off",false,a["reuse"],a["stop-rule"],
                     cmu.s3d.ltl.extensions.Deadline(a["timeout-ms"]?.toLong() ?: Long.MAX_VALUE))
@@ -149,6 +151,7 @@ object ExperimentMain {
                 runOriginal(unsupported?.reasons?.joinToString(",") ?: structuralFallback, unsupported?.detail)
             } else {
                 val plan=checkNotNull(supported).plan
+                typedAnalysis=plan.extension!=null
                 val reporter=BackendMetrics()
                 data["solverMode"]=if(mode=="atlas-b") "ATLAS_B" else "MACRO"
                 data["nodeBudget"]=plan.nodeBudget;data["binaryBudget"]=plan.binaryBudget
@@ -203,7 +206,9 @@ object ExperimentMain {
             e.printStackTrace(System.err)
         } finally {
             data["totalInternalSec"]=(System.nanoTime()-start)/1e9
-            write("metadata.json",data);write("analysis.json",data)
+            write("metadata.json",data)
+            // The typed engine owns analysis.json, including static exits.
+            if (!typedAnalysis || !directory.resolve("analysis.json").exists()) write("analysis.json",data)
             write("timing.json",data.filterKeys { it.endsWith("Sec") })
         }
         if(data["status"] in listOf("ERROR","VERIFICATION_FAILED","UNKNOWN","TIMEOUT")) exitProcess(1)

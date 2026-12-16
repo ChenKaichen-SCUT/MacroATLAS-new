@@ -1,0 +1,32 @@
+{
+  "profile": "correctness-constrained",
+  "legacySHA256": "48f47d495dbb11785e78009c918498e51b472098227995b7a526a59e53f8bb7c",
+  "jvm": [
+    "cmu.s3d.ltl.macro.search.RoundFourTest#interruptsAndIsolation",
+    "cmu.s3d.ltl.macro.search.RoundFourTest#observationDeletionAndRepresentativeCoverage",
+    "cmu.s3d.ltl.macro.search.RoundFourTest#rightHoleAndOrderedPorts",
+    "cmu.s3d.ltl.macro.search.RoundFourTest#typedRouteAndRootedActivation"
+  ],
+  "python": [
+    "test_round4.IndependentSource.test_bindings",
+    "test_round4.IndependentSource.test_ill_typed",
+    "test_round4.IndependentSource.test_loop",
+    "test_round4.IndependentSource.test_natural",
+    "test_round4.IndependentSource.test_no_proof",
+    "test_round4.IndependentSource.test_repeated_ports",
+    "test_round4.IndependentSource.test_right_hole",
+    "test_round4.IndependentSource.test_unicode"
+  ],
+  "external": {
+    "v1": 241,
+    "r2": 327,
+    "r3": 370,
+    "r4": 385
+  },
+  "seeds": [
+    440117,
+    921449
+  ],
+  "formal": false,
+  "datasetDispatch": false
+}

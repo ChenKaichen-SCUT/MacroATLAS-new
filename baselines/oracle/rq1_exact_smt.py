@@ -100,8 +100,6 @@ def parse_task(path: Path, B: int, b: int, category: str) -> Task:
             if category == "extensions" and index and not re.fullmatch("[0-9]+",index):
                 raise ValueError("Invalid loop index")
             loop = int(index or 0)
-            if category == "extensions" and loop == len(states):
-                raise ValueError("Empty loop")
             if loop == len(states):  # ATLAS stutters at the end of a finite trace.
                 loop -= 1
             if not states or not 0 <= loop < len(states):

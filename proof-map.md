@@ -1,3 +1,97 @@
+# Round four proof and implementation index
+
+The [independent statements and proofs](theory/round4/extensions.tex) use the [source definition](spec/round4/language.md). The [implementation ledger](spec/round4/implementation.csv) instantiates every row of the original [proof obligations](spec/round4/obligations.csv) with the actual functions, invariant, independent procedure and both test directions. The [reverse map](spec/round4/reviewed-files.json) binds reviewed branches and template literals to those theorem groups. scripts/round4_map.py compares both inventories, enums, enabled domains, adapters, theorem identifiers and code digests. A change requires a fresh review. A matching digest is an identity check only. Evidence paths start at the joint run.
+
+Kotlin paths start in method/src/main/kotlin/cmu/s3d/ltl, except MatchedDecisions in baselines/atlas_b. Python paths start in baselines/oracle or scripts. The verifier functions below are local to verify_source_certificate.py. The historical round-three table remains below and refers exclusively to its own snapshot.
+
+## T01
+
+Each interval has a unique lexical environment. JVM UTF-16 and Python scalar coordinates convert to byte positions in the original input.
+
+The rules PARSE, TYPE, LEX, SPANS, GROUP, BINDER, DECLARE, ENVELOPE, ROLES, LASSO run through ProblemCompiler.lex/program/quantified + Spec._parse and ProblemCompiler.read/compile + Spec._references. Check with scan trace check_syntax. The positive controls include alpha2 finite. The distinguishing cases include badCapture badUnicode badLoop. See study/run.
+
+## T02
+
+Hard references are typed, bindings injective and pair items distinct from ordered port items. The two documented Robot adapters alone demote names.
+
+The rules ROOT_LABEL, ROOT, REACH, BELOW, DIRECT, DISTINCT, NO_REUSE, NO_REUSE_OP, DISJOINT_AP, COUNT, NNF, PROP, CNF, DNF, GLOBAL_PROP, OUTER, RESPONSE, WEAK_A, WEAK_C, ROBOT, PAIR, PORT, GOALS, PATH_L, PATH_LR, BOOL, OR_EXCLUDE, AND_EXCLUDE, LINK, W_DESC, W_NEG, W_LEFT, W_RIGHT, W_LHS, W_RHS, W_AND, W_EDGES, RA, RR, OPTIONAL, LEGACY, MIN_COUNT, MAX_COUNT, SIZE run through ProblemCompiler.lower/goals + Spec._parse/_goals and Expanded.accepts/hit + MatchedDecisions.rule/hit + extension_verify.verify. Check with evaluate translation. The positive controls include names protected legacy profiles. The distinguishing cases include D11/D12 swapped ports. See legacy/templates.
+
+## T03
+
+The closed and dependent portions have independent obligations. Empty domains discharge the former by implication and the latter by universal truth.
+
+The rules SCOPE, ALL, LITERAL, ROOT_CLOSURE, NON_LITERAL, LABEL run through ProblemCompiler.lower + Spec._parse and Problem.guards + MacroDecisions.present + Encoding._custom. Check with evidence translation. The positive controls include alpha0 P1. The distinguishing cases include move P2. See study/run.
+
+## T04
+
+Left and LL existence determine activation. The inclusive union still needs LRL. Path subset accepts an absent endpoint.
+
+The rules GLOBAL_PROP, OUTER, RESPONSE, GLOBAL_BODY, RESPONSE_HOLES run through SubtreeObserver.step + Spec._parse and MacroDecisions.member + MatchedDecisions.present + Expanded.subtree + Encoding._custom. Check with obs evaluate explicit. The positive controls include R01 RH1 dependent1. The distinguishing cases include R02 D07/D08 ignore-LRL. See r4/graphs.
+
+## T05
+
+All premises are strictly earlier and have request scope. Reachability propagates only from required endpoints.
+
+The rules BASE, PATH, CLOSURE, SOURCE, SEED, EDGE, EXIST, LEFT, HOLES, ENDPOINT, ROOT_TYPE run through Proof.deriveFacts + Spec._derive and Problem.requiredTest + BinaryBoundAnalyzer.derive. Check with closure. The positive controls include chain path seeded cycle1. The distinguishing cases include unseeded cycle0 foreign-root. See study/run.
+
+## T06
+
+An unproved guard remains dynamic. Arithmetic clipping uses B only for budgeted candidates. Conservative old flat plans can omit lifted bounds.
+
+The rules LIFT, FALSE, CONFLICT, CLIP, FOLD run through Clause.constant + Proof.deriveFacts + Spec._derive and BinaryBoundAnalyzer.derive + OrderedEnumeration.generate + MacroDecisions.model. Check with constant closure bounds. The positive controls include OK1 L07. The distinguishing cases include GB1 L01 cycle-3. See r4/run.
+
+## T07
+
+A typed plan reaches the selected backend. Only a fully recognized outer profile can take the equivalent fixed legacy path. ExperimentMain preserves typed analysis beside metadata.
+
+The rules PAIR, PORT, GOALS, IR, ASSEMBLE, ROUTE, EXPORT run through RecognizedConstraintAnalyzer.compile/analyze/fixedLegacy + LegacyBridge.solve/model and ExtensionMain.solve + CLI + ExperimentMain + solve_extensions.main. Check with command translation. The positive controls include GB2 auto/force and model exports. The distinguishing cases include entry rejects and badProfile. See study/entries.
+
+## T08
+
+Preserve acceptance and each queried output during two-sided refinement. Only the state after the virtual word determines the actual root.
+
+The rules OUTPUT, MINIMIZE, PRODUCT, COLOR, REGISTRY run through SubtreeObserver.step/output + ProductConstraintAutomaton and MinimizedConstraintAutomaton + MacroDecisions.model. Check with obs machine. The positive controls include R03 alpha0. The distinguishing cases include activation and virtual-root. See attacks/attacks.json.
+
+## T09
+
+The full key separates emptiness, endpoint states, requested head and thresholds. Only temporal action changes in the sample key. Both representatives are shortest.
+
+The rules QUOTIENT1, QUOTIENT2, CAP, HEAD, EMPTY, PREFIX, CANONICAL, SHAPE run through UnaryNormalizer + FiberTable + CountObservation and MacroCompilationContext + MacroSession.view + MacroDecisions.model. Check with catalog sample_shapes caps. The positive controls include R01 protected. The distinguishing cases include R02 saturation first-layer second-layer. See attacks/attacks.json.
+
+## T10
+
+Each binary including Until is ordered. Unshared interiors belong to one port. Only proved height and ancestor bounds filter the registry. Unit and tag constraints charge objects once.
+
+The rules DAG, UNTIL, MODEL, PROTECT, SLOTS, CARRIER, TAGS, EXPAND, EXPLICIT, SMT, TINY, HEIGHT, CONTEXT run through Problem.instantiate + MacroAlloyModelBuilder.buildCore and MacroDecisions.decode + MacroDagExpander + OrderedEnumeration.solve + MatchedDecisions + Encoding._custom. Check with machine explicit evaluate witness. The positive controls include names private legacy response. The distinguishing cases include D12 private-length shared-twice. See certificates/records.json.
+
+## T11
+
+Integer scopes cover lock values, carriers and scores. Intersections require their source proofs and exclude no feasible prefix.
+
+The rules MODEL, BOUNDS, LOCKS, LEAVES, LOWER, UPPER, STRICT, STATIC, WIDTH run through BinaryBoundAnalyzer.derive + AlloyDecisions.decisionModel and Search.run + AlloyDecisions.decide. Check with bounds decision. The positive controls include OK1 K02. The distinguishing cases include OK2 B01 false-static. See certificates/records.json.
+
+## T12
+
+Locks fix precisely earlier levels. Full reoptimization follows improvement, inheritance needs a negative delta and the preceding proof. Incremental SMT uses scoped checks.
+
+The rules LOCKS, STOP, DELTA, FIXED, ADAPTIVE, GUIDED, EXTREME, RESIDUAL, INHERIT, CATALOG, STACK run through Search.run/solveFixedLex + extensions.optimize and Round.dispatch + MacroSession.view + extensions.acquire/check/probe. Check with search optimize. The positive controls include M04 L08 inherit. The distinguishing cases include unknown-inherit released-lock ownership. See study/run.
+
+## T13
+
+Each accepted result matches bytes, derived source facts, concrete witnesses and ordered journals. Proof checking, finite enumeration and model replay give separate judgments.
+
+The rules CERT, FAILURE, TRACEABILITY, MODEL_BIND, ACCOUNT, DECODE, REPLAY run through Round.dispatch + solve_extensions.main + source_proof.publish and verify_source_certificate.verify + round4_audit.independent. Check with verify search command witness. The positive controls include GB2 RH2. The distinguishing cases include trace-bytes model missing-round. See certificates/summary.json.
+
+## T14
+
+The end-to-end conclusion assumes finite exact decisions and sufficient resources. Incomplete decisions yield no optimality claim.
+
+The rules TOTAL run through ProblemCompiler.compile + Search.run + extensions.solve and MacroDecisions + MatchedDecisions + OrderedEnumeration + SMT. Check with verify enumerate optimum. The positive controls include R10 M04 OK1. The distinguishing cases include M01 OK2 failure injections. See certificates/summary.json.
+
+## Retained components
+
+The lexical rewrite keeps the entry points of ProblemCompiler and Spec. The former blanket ARG and HOLES cases are split in lower, deriveFacts, SubtreeObserver and _custom. The legacy ScopedTests route is selected by Problem.scopedTests. Full old profile assertions remain in round3_graphs. The original ATLAS baseline stays outside these decisions. Existing AutoDomainSafety, the dispatcher and the concrete final verifier use the typed extension when present. Core kernel, unary temporal normalization, lasso classification, lock optimization and SMT stack operations use unchanged proofs about their interfaces. A changed predicate is checked at the compiled transition or graph boundary. Old round2_audit and round3_audit retain their original limited role. They provide compatibility evidence only. See the direct entry and emitted model records, the extra guided route checks and each journal in the archive.
+
 # 第三轮证明、实现与证据对应
 
 独立补充见 [TeX](theory/extensions.tex) 与 [PDF](theory/extensions.pdf)，英文方法见 [源文件](theory/manuscript-extension.tex) 与 [合稿](paper-round3/main.pdf)。第二轮的 [原映射](theory/round2/proof-map.md) 按该轮版本解释。Kotlin 路径从 [ltl](method/src/main/kotlin/cmu/s3d/ltl/) 开始。独立实现见 [oracle](baselines/oracle/)。证据以第三轮证据包的 joint-02 为根。表中标签是稳定的 LaTeX 引用键。

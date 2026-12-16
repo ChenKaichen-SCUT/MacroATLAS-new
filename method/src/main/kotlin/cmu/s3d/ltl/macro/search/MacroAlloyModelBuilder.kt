@@ -27,10 +27,48 @@ class MacroAlloyModelBuilder<Q : Any>(val context: MacroCompilationContext<Q>, v
             if (known.size==size) break
         }
     }
-    val fibers = context.catalog.entries.filter {
+    // T10 CONTEXT. A parent transition contributes one strict ancestor
+    // whichever child occurs on the path. Siblings need no budget here.
+    private val contextDepth: Map<Int, Int>? = p.extension?.demand?.takeIf { it.isNotEmpty() }?.let { demand ->
+        val registry=context.registry
+        val states=registry.states.indices
+        val edges=List(states.count()) { mutableSetOf<Int>() }
+        for (q in states) {
+            for (op in p.allowedUnaryOperators) edges[registry.unaryTransition(op,q)].add(q)
+            for (op in p.allowedBinaryOperators) for (r in states) {
+                val children=edges[registry.binaryTransition(op,q,r)]
+                children.add(q)
+                children.add(r)
+            }
+        }
+        val required=demand-setOf("a","d")
+        val depth=mutableMapOf<Int,Int>()
+        val work=ArrayDeque<Int>()
+        for ((i,state) in registry.states.withIndex()) {
+            if (p.automaton.isAccepting(state) && p.automaton.output(state).containsAll(required)) {
+                depth[i]=0
+                work.addLast(i)
+            }
+        }
+        while (work.isNotEmpty()) {
+            val u=work.removeFirst()
+            for (v in edges[u]) if (v !in depth) {
+                depth[v]=depth.getValue(u)+1
+                work.addLast(v)
+            }
+        }
+        depth
+    }
+    private val eligible = context.catalog.entries.filter {
         val height=minimumHeight[it.qIn]
         height!=null && it.length<=costScope-height
     }
+    val fibers = contextDepth?.let { distance ->
+        eligible.filter {
+            val above=distance[it.qOut]
+            above!=null && above<=costScope-minimumHeight.getValue(it.qIn)-it.length
+        }.ifEmpty { eligible.take(1) }
+    } ?: eligible
     private val operandStates=fibers.map { it.qOut }.distinct().sorted()
     private val repairEdges = (p.objective as? MacroObjective.Repair)?.oldEdges.orEmpty()
     private val guaranteedActiveProtected = when {
