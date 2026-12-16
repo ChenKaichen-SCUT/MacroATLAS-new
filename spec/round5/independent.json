@@ -1,0 +1,818 @@
+{
+  "S01": {
+    "status": "OPTIMAL",
+    "effective": 3,
+    "prefixes": {
+      "0": [
+        1
+      ],
+      "1": [
+        1
+      ],
+      "2": [
+        1
+      ]
+    },
+    "value": [
+      1
+    ],
+    "histogram": {
+      "01": 4,
+      "11": 5
+    },
+    "counts": [
+      [
+        2,
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "S02": {
+    "status": "OPTIMAL",
+    "effective": 3,
+    "prefixes": {
+      "0": [
+        2
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        2
+      ]
+    },
+    "value": [
+      2
+    ],
+    "histogram": {
+      "01": 8,
+      "11": 1
+    },
+    "counts": [
+      [
+        3,
+        3,
+        2,
+        2
+      ]
+    ]
+  },
+  "S03": {
+    "status": "OPTIMAL",
+    "effective": 3,
+    "prefixes": {
+      "0": [
+        2
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        2
+      ]
+    },
+    "value": [
+      2
+    ],
+    "histogram": {
+      "01": 8,
+      "11": 1
+    },
+    "counts": [
+      [
+        3,
+        3,
+        2,
+        2
+      ]
+    ]
+  },
+  "S04": {
+    "status": "OPTIMAL",
+    "effective": 4,
+    "prefixes": {
+      "0": [
+        3,
+        3
+      ],
+      "1": [
+        3,
+        3
+      ],
+      "2": [
+        3,
+        3
+      ],
+      "3": [
+        3,
+        3
+      ]
+    },
+    "value": [
+      3,
+      3
+    ],
+    "histogram": {
+      "01": 10,
+      "11": 23
+    },
+    "counts": [
+      [
+        4,
+        4,
+        3,
+        3
+      ]
+    ]
+  },
+  "S05": {
+    "status": "OPTIMAL",
+    "effective": 3,
+    "prefixes": {
+      "0": [
+        2,
+        2
+      ],
+      "1": [
+        2,
+        2
+      ],
+      "2": [
+        2,
+        2
+      ]
+    },
+    "value": [
+      2,
+      2
+    ],
+    "histogram": {
+      "01": 4,
+      "11": 5
+    },
+    "counts": [
+      [
+        3,
+        3,
+        2,
+        2
+      ]
+    ]
+  },
+  "S06": {
+    "status": "OPTIMAL",
+    "effective": 3,
+    "prefixes": {
+      "0": [
+        2
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        2
+      ]
+    },
+    "value": [
+      2
+    ],
+    "histogram": {
+      "01": 8,
+      "11": 1
+    },
+    "counts": [
+      [
+        3,
+        3,
+        2,
+        2
+      ]
+    ]
+  },
+  "S07": {
+    "status": "OPTIMAL",
+    "effective": 4,
+    "prefixes": {
+      "0": [
+        3
+      ],
+      "1": [
+        3
+      ],
+      "2": [
+        3
+      ],
+      "3": [
+        3
+      ]
+    },
+    "value": [
+      3
+    ],
+    "histogram": {
+      "01": 312,
+      "11": 2
+    },
+    "counts": [
+      [
+        4,
+        3,
+        3,
+        2
+      ]
+    ]
+  },
+  "S08": {
+    "status": "OPTIMAL",
+    "effective": 2,
+    "prefixes": {
+      "0": null,
+      "1": [
+        1
+      ]
+    },
+    "value": [
+      1
+    ],
+    "histogram": {
+      "01": 2,
+      "11": 1
+    },
+    "counts": [
+      [
+        2,
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "S09": {
+    "status": "OPTIMAL",
+    "effective": 3,
+    "prefixes": {
+      "0": null,
+      "1": [
+        2
+      ],
+      "2": [
+        2
+      ]
+    },
+    "value": [
+      2
+    ],
+    "histogram": {
+      "01": 31,
+      "11": 1
+    },
+    "counts": [
+      [
+        3,
+        3,
+        2,
+        2
+      ]
+    ]
+  },
+  "S10": {
+    "status": "OPTIMAL",
+    "effective": 4,
+    "prefixes": {
+      "0": null,
+      "1": [
+        4
+      ],
+      "2": [
+        4
+      ],
+      "3": [
+        4
+      ]
+    },
+    "value": [
+      4
+    ],
+    "histogram": {
+      "01": 442,
+      "11": 2
+    },
+    "counts": [
+      [
+        4,
+        4,
+        4,
+        4
+      ]
+    ]
+  },
+  "S11": {
+    "status": "UNSAT",
+    "effective": 3,
+    "prefixes": {
+      "0": null,
+      "1": null,
+      "2": null
+    },
+    "value": null,
+    "histogram": {
+      "01": 4,
+      "00": 4
+    },
+    "counts": []
+  },
+  "S12": {
+    "status": "OPTIMAL",
+    "effective": 3,
+    "prefixes": {
+      "0": [
+        2
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        2
+      ]
+    },
+    "value": [
+      2
+    ],
+    "histogram": {
+      "01": 26,
+      "11": 3
+    },
+    "counts": [
+      [
+        3,
+        2,
+        2,
+        1
+      ]
+    ]
+  },
+  "S13": {
+    "status": "OPTIMAL",
+    "effective": 2,
+    "prefixes": {
+      "0": [
+        1
+      ],
+      "1": [
+        1
+      ]
+    },
+    "value": [
+      1
+    ],
+    "histogram": {
+      "01": 4,
+      "11": 1
+    },
+    "counts": [
+      [
+        2,
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "S14": {
+    "status": "UNSAT",
+    "effective": 2,
+    "prefixes": {
+      "0": null,
+      "1": null
+    },
+    "value": null,
+    "histogram": {
+      "01": 5
+    },
+    "counts": []
+  },
+  "S15": {
+    "status": "OPTIMAL",
+    "effective": 3,
+    "prefixes": {
+      "0": [
+        2
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        2
+      ]
+    },
+    "value": [
+      2
+    ],
+    "histogram": {
+      "01": 28,
+      "11": 1
+    },
+    "counts": [
+      [
+        3,
+        3,
+        2,
+        2
+      ]
+    ]
+  },
+  "S16": {
+    "status": "OPTIMAL",
+    "effective": 3,
+    "prefixes": {
+      "0": [
+        2
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        2
+      ]
+    },
+    "value": [
+      2
+    ],
+    "histogram": {
+      "01": 8,
+      "11": 1
+    },
+    "counts": [
+      [
+        3,
+        3,
+        2,
+        2
+      ]
+    ]
+  },
+  "B0": {
+    "status": "OPTIMAL",
+    "effective": 4,
+    "prefixes": {
+      "0": [
+        2
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        2
+      ],
+      "3": [
+        2
+      ]
+    },
+    "value": [
+      2
+    ],
+    "histogram": {
+      "01": 23,
+      "00": 24,
+      "11": 1
+    },
+    "counts": [
+      [
+        4,
+        3,
+        2,
+        2
+      ]
+    ]
+  },
+  "B1": {
+    "status": "UNSAT",
+    "effective": 3,
+    "prefixes": {
+      "0": null,
+      "1": null,
+      "2": null
+    },
+    "value": null,
+    "histogram": {
+      "01": 4,
+      "00": 4
+    },
+    "counts": []
+  },
+  "B2": {
+    "status": "OPTIMAL",
+    "effective": 4,
+    "prefixes": {
+      "0": [
+        2
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        2
+      ],
+      "3": [
+        2
+      ]
+    },
+    "value": [
+      2
+    ],
+    "histogram": {
+      "01": 15,
+      "00": 15,
+      "11": 1,
+      "10": 1
+    },
+    "counts": [
+      [
+        4,
+        3,
+        2,
+        2
+      ]
+    ]
+  },
+  "E0": {
+    "status": "UNSAT",
+    "effective": 1,
+    "prefixes": {
+      "0": null
+    },
+    "value": null,
+    "histogram": {
+      "01": 1
+    },
+    "counts": []
+  },
+  "E1": {
+    "status": "OPTIMAL",
+    "effective": 2,
+    "prefixes": {
+      "0": [
+        1
+      ],
+      "1": [
+        1
+      ]
+    },
+    "value": [
+      1
+    ],
+    "histogram": {
+      "01": 2,
+      "11": 1
+    },
+    "counts": [
+      [
+        2,
+        1,
+        1,
+        0
+      ]
+    ]
+  },
+  "G0": {
+    "status": "OPTIMAL",
+    "effective": 5,
+    "prefixes": {
+      "0": null,
+      "1": [
+        4
+      ],
+      "2": [
+        4
+      ],
+      "3": [
+        4
+      ],
+      "4": [
+        4
+      ]
+    },
+    "value": [
+      4
+    ],
+    "histogram": {
+      "00": 5223,
+      "01": 3873,
+      "10": 5,
+      "11": 1
+    },
+    "counts": [
+      [
+        5,
+        5,
+        4,
+        4
+      ]
+    ]
+  },
+  "G1": {
+    "status": "OPTIMAL",
+    "effective": 5,
+    "prefixes": {
+      "0": null,
+      "1": [
+        4
+      ],
+      "2": [
+        4
+      ],
+      "3": [
+        4
+      ],
+      "4": [
+        4
+      ]
+    },
+    "value": [
+      4
+    ],
+    "histogram": {
+      "00": 5223,
+      "01": 3873,
+      "10": 5,
+      "11": 1
+    },
+    "counts": [
+      [
+        5,
+        5,
+        4,
+        4
+      ]
+    ]
+  },
+  "K0": {
+    "status": "INVALID_INPUT",
+    "reason": "('identifier', 'and')"
+  },
+  "K1": {
+    "status": "OPTIMAL",
+    "effective": 3,
+    "prefixes": {
+      "0": [
+        1
+      ],
+      "1": [
+        1
+      ],
+      "2": [
+        1
+      ]
+    },
+    "value": [
+      1
+    ],
+    "histogram": {
+      "01": 2,
+      "00": 3,
+      "11": 1
+    },
+    "counts": [
+      [
+        3,
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "M0": {
+    "status": "UNSAT",
+    "effective": 3,
+    "prefixes": {
+      "0": null,
+      "1": null,
+      "2": null
+    },
+    "value": null,
+    "histogram": {
+      "01": 3,
+      "00": 3
+    },
+    "counts": []
+  },
+  "M1": {
+    "status": "OPTIMAL",
+    "effective": 3,
+    "prefixes": {
+      "0": [
+        1,
+        1
+      ],
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        1,
+        1
+      ]
+    },
+    "value": [
+      1,
+      1
+    ],
+    "histogram": {
+      "01": 2,
+      "00": 3,
+      "11": 1
+    },
+    "counts": [
+      [
+        3,
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "R0": {
+    "status": "OPTIMAL",
+    "effective": 5,
+    "prefixes": {
+      "0": null,
+      "1": [
+        2,
+        4
+      ],
+      "2": [
+        2,
+        4
+      ],
+      "3": [
+        2,
+        4
+      ],
+      "4": [
+        2,
+        4
+      ]
+    },
+    "value": [
+      2,
+      4
+    ],
+    "histogram": {
+      "01": 1144,
+      "00": 932,
+      "11": 56,
+      "10": 28
+    },
+    "counts": [
+      [
+        5,
+        4,
+        4,
+        3
+      ]
+    ]
+  },
+  "R1": {
+    "status": "OPTIMAL",
+    "effective": 5,
+    "prefixes": {
+      "0": null,
+      "1": [
+        2,
+        4
+      ],
+      "2": [
+        2,
+        4
+      ],
+      "3": [
+        2,
+        4
+      ],
+      "4": [
+        2,
+        4
+      ]
+    },
+    "value": [
+      2,
+      4
+    ],
+    "histogram": {
+      "01": 1144,
+      "00": 932,
+      "11": 56,
+      "10": 28
+    },
+    "counts": [
+      [
+        5,
+        4,
+        4,
+        3
+      ]
+    ]
+  }
+}

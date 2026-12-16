@@ -1,0 +1,15 @@
+{
+  "phase": "S4",
+  "parent": "b75179f6c46878ab8d9447501dce170cba3e65f4",
+  "utc": "2026-12-16T14:21:31.586139+00:00",
+  "priorTrees": {
+    "method": "b02b007607c52ebf7f1d69566c2fb920cdd9242a",
+    "baselines": "f33867aaff0e74c823db358f7acbcc41136188db",
+    "scripts": "5508d9be9385abab4f65c8e7129db05ca8eb019d",
+    "datasets": "b97690206f5040e61f8be27542090dd13a688c00",
+    "lib": "c8de9bd84dd29a789d191d437af986196b77ddba",
+    "theory": "baf5fb4ac90168eb40c0b3454691f51ce6c7dcf5",
+    "spec": "2876501a7bf5ec41b766988f9fb02f9f49894406"
+  },
+  "record": "Independent reader/interpreter and enumeration under CPython 3.12.16. 23,590 ordered graphs, 91 prefixes and 29 judgements compared with S0 and external data. Negative and collision controls executed."
+}
