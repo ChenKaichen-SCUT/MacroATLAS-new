@@ -102,6 +102,7 @@ class MacroDecisions(r: Round, sample: Boolean, session:MacroSession=MacroSessio
         round.dir.resolve("machine.json").record(mapOf(
             "labels" to transitions.keys, "transitions" to transitions, "colors" to colors,
             "accepting" to states.filter { plan.automaton.isAccepting(registry.states[it]) },
+            "catalog" to context.catalog.entries.map { listOf(it.id,it.qIn,it.qOut,it.word.map { o -> o.atlasName }) },
             "fibers" to builder.fibers.map { listOf(it.id,it.qIn,it.qOut,it.word.map { o -> o.atlasName }) }))
         if (observed.isNotEmpty()) {
             appendLine("one sig Tags { ${observed.joinToString { "of$it: set Unit" }} }")

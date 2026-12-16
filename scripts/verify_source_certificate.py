@@ -733,6 +733,8 @@ def translation(s, a, py):
             u, = args
         expected.append([rule,s.spans[i][4],s.spans[spans[i]-1][5],d,
                          trigger(d) if k in CLOSED else "ALWAYS",u,v,h,cmp,limit])
+    if any(t[1]=="root_kind" and t[2] in (None,*BASE) and t[3]=="G" for t in s.atoms):
+        expected.extend([["OUTER",*t[1:]] for t in expected if t[0]=="PATH_LR"])
     for entry in a["clauses"]:
         c = entry["clause"]
         actual.append([c[f] for f in ("rule","offset","end","domain","trigger","a","b","port","comparison","limit")])
@@ -751,6 +753,8 @@ def bounds(s, facts, plan):
         if ns:
             required.append((o,len(ns),s.B,tuple(sorted(s.spans[s.decl[v]][4] for v in ns))))
     for i,k,d,*a in s.atoms:
+        if not s.domains & {GB,RH} and not any(t[1]=="imp" for t in s.atoms) and trigger(d)!="ALWAYS":
+            continue
         if "C:"+str(i) not in facts:
             continue
         x,y = 1,s.B
@@ -823,6 +827,8 @@ def machine(s, folder, r, text):
         if k in ("global","response","imp","future"):
             required.add(dict(global_="p",response="h",imp="i",future="f").get(k,"p"))
     table = {}
+    operands = {row[2] for row in data["fibers"]}
+    equations = set(text.splitlines())
     for op in labels:
         arity = 2 if op in D else int(op in U)
         allargs = list(itertools.product(states,repeat=arity))
@@ -833,9 +839,18 @@ def machine(s, folder, r, text):
             suffix = "".join(f" and {k}[a].fiber.qo = Q{v}" for k,v in zip(
                         ("left","right") if arity==2 else ("child",),args))
             line = f"all a: active | a.lab = T{labels.index(op)}{suffix} implies a.state = Q{q}"
-            need(line in text.splitlines(),"model transition",line)
-    def project(o):
-        return sorted(k for k,v in zip("ad_pb h__ if".replace(" ",""),o) if k in required and v)
+            if set(args)<=operands:
+                need(line in equations,"model transition",line)
+    height = {table[ap,()]:1 for ap in s.ap}
+    for depth in range(2,s.B+1):
+        old = set(height)
+        for (op,args),q in table.items():
+            if set(args)<=old:
+                height.setdefault(q,depth)
+        if len(old)==len(height):
+            break
+    same(data["fibers"],[x for x in data["catalog"] if height.get(x[1],s.B+1)+len(x[3])<=s.B],"height projection")
+    same(len(data["catalog"]),r["sampleFibers"],"catalog size")
     def output(o):
         return sorted(k for k,j in dict(a=0,d=1,p=3,h=5,i=9,f=10).items() if k in required and o[j])
     if required:

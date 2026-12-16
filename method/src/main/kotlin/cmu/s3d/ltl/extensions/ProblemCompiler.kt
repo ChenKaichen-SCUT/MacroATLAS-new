@@ -339,6 +339,9 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
                 unsupported("incomplete response shape")
             profile(Rule.PATH_L,"imp")
             profile(Rule.PATH_LR,"future")
+            // Retain the historical conjunction only under the independently
+            // typed root. Neither subset proves its own non-emptiness.
+            if (g) profile(Rule.OUTER,"future")
         }
         if (weak.isNotEmpty()) {
             val common = setOf("body","left","link")

@@ -304,7 +304,9 @@ def execute(out,kit):
     report=dict(checked=len(rows),rules=rules,differences=errors,adapted=sum(bool(r["adapter"]) for r in coverage))
     save(out/"summary.json",report)
     print(json.dumps(report))
-    assert not errors and len(rules)==19,report
+    legacy = {"ROOT_LABEL","ROOT","DIRECT","BELOW","REACH","DISTINCT","NO_REUSE","NO_REUSE_OP",
+              "NNF","COUNT","PROP","CNF","DNF","GLOBAL_PROP","RESPONSE","OUTER","DISJOINT_AP","WEAK_A","WEAK_C"}
+    assert not errors and len(legacy)==19 and set(rules)==legacy|{"PATH_L","PATH_LR"},report
 
 
 if __name__=="__main__":

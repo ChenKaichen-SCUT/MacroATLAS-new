@@ -11,7 +11,27 @@ class MacroAlloyModelBuilder<Q : Any>(val context: MacroCompilationContext<Q>, v
     init { require(costScope in 1..p.nodeBudget) }
     // A formula contains at least one anchor, so a single unary fiber can use at
     // most costScope-1 nodes. IDs remain the global catalog IDs for decoding.
-    val fibers = context.catalog.entries.filter { it.length < costScope }
+    // T10 HEIGHT. Unfolding preserves state and height, including shared nodes.
+    private val minimumHeight = buildMap<Int,Int> {
+        val registry=context.registry
+        for (ap in p.propositions) put(registry.literalTransition(ap),1)
+        var h=1
+        while (h<costScope && size<registry.states.size) {
+            val known=keys.toList()
+            ++h
+            for (q in known) {
+                for (op in p.allowedUnaryOperators) putIfAbsent(registry.unaryTransition(op,q),h)
+                for (op in p.allowedBinaryOperators) for (r in known)
+                    putIfAbsent(registry.binaryTransition(op,q,r),h)
+            }
+            if (known.size==size) break
+        }
+    }
+    val fibers = context.catalog.entries.filter {
+        val height=minimumHeight[it.qIn]
+        height!=null && it.length<=costScope-height
+    }
+    private val operandStates=fibers.map { it.qOut }.distinct().sorted()
     private val repairEdges = (p.objective as? MacroObjective.Repair)?.oldEdges.orEmpty()
     private val guaranteedActiveProtected = when {
         guaranteedKeptEdges == repairEdges.size && repairEdges.isNotEmpty() ->
@@ -162,9 +182,9 @@ class MacroAlloyModelBuilder<Q : Any>(val context: MacroCompilationContext<Q>, v
         line("R.fiber.qo in ($accept)")
         for ((i, label) in p.labels.withIndex()) when (label) {
             is MacroLabel.Literal -> line("all a: active | a.lab = T$i implies a.state = Q${context.registry.literalTransition(label.proposition)}")
-            is MacroLabel.Unary -> for (q in context.registry.states.indices)
+            is MacroLabel.Unary -> for (q in operandStates)
                 line("all a: active | a.lab = T$i and child[a].fiber.qo = Q$q implies a.state = Q${context.registry.unaryTransition(label.operator, q)}")
-            is MacroLabel.Binary -> for (l in context.registry.states.indices) for (r in context.registry.states.indices)
+            is MacroLabel.Binary -> for (l in operandStates) for (r in operandStates)
                 line("all a: active | a.lab = T$i and left[a].fiber.qo = Q$l and right[a].fiber.qo = Q$r implies a.state = Q${context.registry.binaryTransition(label.operator, l, r)}")
         }
         for (c in p.identityConstraints) when (c) {

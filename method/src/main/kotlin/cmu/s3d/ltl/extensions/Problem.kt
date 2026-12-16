@@ -107,7 +107,9 @@ class Problem(val task: Task, val B: Int, val hard: Map<String,String>, val opti
             else -> null
         }
     }.toSet()
-    val scopedTests = demand.isNotEmpty() || clauses.any { it.binderId!=null && it.rule in setOf(Rule.COUNT,Rule.ROOT_LABEL) }
+    // The path pair without a subtree quantifier is admitted only under a
+    // checked independent G root. Its complete legacy outer plan remains exact.
+    val scopedTests = demand.any { it !in setOf("i","f") } || clauses.any { it.binderId!=null && it.rule in setOf(Rule.COUNT,Rule.ROOT_LABEL) }
     private val origins = sourceIndices(task.customConstraints.orEmpty())
     fun origin(c:Clause) = origins[c.offset] ?: c.offset
     val derivations by lazy { deriveFacts(this,origins) }

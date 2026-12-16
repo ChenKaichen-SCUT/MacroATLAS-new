@@ -42,7 +42,10 @@ object BinaryBoundAnalyzer {
                 "offset" to c.offset,"end" to c.end))
         }
         for (c in p.clauses) {
-            if (c.rule in setOf(Rule.ROOT_LABEL,Rule.COUNT) && !p.requiredTest(c)) continue
+            // The schema-one flat language exposes its conservative arithmetic
+            // interval. Preserve it. Subtree programs also use proved lifts.
+            if (c.rule in setOf(Rule.ROOT_LABEL,Rule.COUNT) &&
+                (!p.requiredTest(c) || (!c.unconditional && p.demand.isEmpty()))) continue
             if (c.binderId!=null && c.rule in setOf(Rule.ROOT_LABEL,Rule.COUNT))
                 log.add(mapOf("domain" to c.domain,"binding" to c.binderId,"proof" to c.reason,"uses" to "C:${p.origin(c)}","offset" to c.offset))
             when(c.rule) {
