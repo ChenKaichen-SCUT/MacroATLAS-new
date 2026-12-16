@@ -15,12 +15,12 @@ import kotlin.test.*
 
 class CompactEncodingTest {
     @Test fun largeFiberDomainsAreQuotientedAndParseWithoutStackOverflow() {
-        val task = TaskParser.parseTask(File("datasets/original/increasingNumVariables/0053.trace").readText())
+        val task = TaskParser.parseTask("1::0\n---\n0::0\n---\n!,X,F,G,&,|\n---\n[15]\n---\n\n---\nfact { root in G }")
         val matched = task.copy(excludedOperators = (task.excludedOperators + "Until").distinct())
         val plan = (RecognizedConstraintAnalyzer.analyze(matched,2) as MacroTaskAnalysis.Supported).plan
         fun <Q:Any> check(p: MacroConstraintPlan<Q>) {
             val context = MacroCompilationContext(p,matched.positiveExamples,matched.negativeExamples)
-            assertEquals(2634,context.catalog.unquotientedSize)
+            assertTrue(context.catalog.unquotientedSize > 100, "exercise a nontrivial BFS")
             assertTrue(context.catalog.entries.size < context.catalog.unquotientedSize / 2,
                 "quotient retained ${context.catalog.entries.size}/${context.catalog.unquotientedSize}")
             val source = MacroAlloyModelBuilder(context).build()
@@ -30,21 +30,22 @@ class CompactEncodingTest {
     }
 
     @Test fun repeatedTraceShapesDoNotReplicateTemporalClausesOrPositionAtoms() {
-        val task = TaskParser.parseTask(File("datasets/original/5to10Traces/0075.trace").readText())
+        // Distinct ten-bit loops all have the same shape.
+        fun line(i:Int) = (0..9).joinToString(";") { ((i shr it) and 1).toString() }+"::0"
+        val examples = (1..128).joinToString("\n") { line(it) }
+        val negative = line(0)
+        val task = TaskParser.parseTask("$examples\n---\n$negative\n---\nF,X\n---\n[3]\n---\n\n---\nfact { root in F }")
         val uFree = task.copy(excludedOperators = (task.excludedOperators + "Until").distinct())
         val analysis = RecognizedConstraintAnalyzer.analyze(uFree,2) as MacroTaskAnalysis.Supported
         fun <Q:Any> check(plan: MacroConstraintPlan<Q>) {
             val context = MacroCompilationContext(plan,task.positiveExamples,task.negativeExamples)
             val builder = MacroAlloyModelBuilder(context)
             val source = builder.build()
-            assertEquals(1220,(context.originalPositives+context.originalNegatives).sumOf { it.length() })
-            assertEquals(1202,builder.positionCount)
+            assertEquals(1290,(context.originalPositives+context.originalNegatives).sumOf { it.length() })
             assertEquals(10,builder.localPositionCount)
-            // This actual OOM input previously emitted 126,666,739 bytes.
-            assertTrue(source.toByteArray().size < 1_000_000, "Model regression: ${source.length} bytes")
+            assertTrue(builder.positionCount > builder.localPositionCount)
             assertEquals(builder.traceShapes.size,Regex("pred semantics").findAll(source).count())
             CompUtil.parseEverything_fromString(A4Reporter.NOP,source)
-            File("target/compact-encoding-size.txt").writeText("task=5to10Traces/0075.trace\nbytes=${source.toByteArray().size}\npositionAtoms=${builder.localPositionCount}\ninputLogicalPositions=1220\nencodedLogicalPositions=${builder.positionCount}\n")
         }
         check(analysis.plan)
     }

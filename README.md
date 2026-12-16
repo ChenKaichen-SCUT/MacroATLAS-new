@@ -1,5 +1,16 @@
 # MacroATLAS with strong Until and lexicographic repair
 
+## Round 3 · Scoped constraints
+
+[Validation report](VALIDATION-ROUND3.md) · [Acceptance records](acceptance-round3.json) · [Grammar and coverage](docs/constraint-coverage.md) · [Proof map](proof-map.md) · [English paper](paper-round3/main.pdf) · [Supplement](theory/extensions.pdf) · [Download and verify](artifacts/round3/README.md)
+
+A universal scopes over explicit conjunctions in its body. The obligation in
+`all n: F | root in G` is vacuous on a graph without F. A private F on a
+macro edge activates it. Both quotients keep the necessary information.
+The binary interval uses only unconditional requirements. All four engines
+accept the same schema. See [examples and evidence](docs/extensions.md)
+and the [constrained regression protocol](REPRODUCING.md).
+
 ## Round 2
 
 [Download the source, patch and evidence](artifacts/round2/README.md) · [Acceptance results](acceptance-round2.json) · [Archive verification log](artifacts/round2/archive-check.txt)
@@ -11,7 +22,7 @@ python3 -B scripts/solve_extensions.py --engine macro --search guided \
   --request examples/extensions/C15.json --output "$(mktemp -d)/guided"
 ```
 
-Guided search defaults to catalog reuse, strict improvement probes and enhanced stopping. The existing adaptive default and the full and fixed comparators remain available. The independent SMT backend supports `--smt-session incremental`. [CLI and logs](docs/extensions.md) · [Proof map](proof-map.md) · [Joint validation](VALIDATION-ROUND2.md) · [Round 2 manuscript](paper-round2/main.pdf) · [Theory](theory/extensions.pdf)
+Guided search defaults to catalog reuse, strict improvement probes and enhanced stopping. The existing adaptive default and the full and fixed comparators remain available. The independent SMT backend supports `--smt-session incremental`. [CLI and logs](docs/extensions.md) · [Proof map](proof-map.md) · [Joint validation](VALIDATION-ROUND2.md) · [Round 2 manuscript](paper-round2/main.pdf) · [Round 2 theory](theory/round2/extensions.pdf)
 
 ## Complete bounded search
 
@@ -74,26 +85,20 @@ python3 -m unittest discover -s baselines/oracle -p 'test_*.py'
 python3 scripts/check_until.py
 ```
 
-The JVM build includes the historical regressions. One Python regression reads
-a pinned, SHA-256-checked CSV from upstream into memory when the historical
-archive is absent. The four-way check uses only local inputs. It compares
-independent Z3, exhaustive ordered DAG enumeration, ATLAS-B and MacroATLAS.
-The Docker image runs this check by default.
+The build uses the constrained correctness profile. The historical test
+inventory and substitutions are documented in [the migration notes](docs/test-migration.md).
+The four-way check compares Z3, exhaustive ordered enumeration, ATLAS-B and MacroATLAS.
 
-## Compare the solvers
+## Inspect the constrained plan
 
 ```sh
-python3 scripts/run_experiments.py --suite original --task 5to10Traces/0154.trace --output runs/original-solvers
-python3 scripts/run_experiments.py --suite original --task 5to10Traces/0154.trace --kind oracle --output runs/original-smt
-python3 scripts/run_experiments.py --suite original --task 5to10Traces/0154.trace --kind translation --output runs/original-cnf
+python3 -B scripts/run_experiments.py --output "$(mktemp -d)/plan"
 ```
 
-The two learners return `U(x0,x1)` with three reachable nodes. The oracle
-checks all smaller sizes. The same example under `--suite benchmark` has
-optimum five. Omit `--task` to process the whole suite. Supply a fresh output
-directory each time. The runner records input hashes, bounds and solver modes.
-Use `--methods macro` to exercise only native macro search. Explicit solving
-modes never invoke the unrestricted learner as fallback.
+This validates the selected original hashes, paths and effective constraints.
+It writes only a manifest and dispatch count. A real evaluation requires
+separate authorization and an execution entry point. Historical mixed-suite
+commands are archived at the preceding revision.
 
 The task alphabet uses `U`. Alloy constraints refer to `Until`, for example
 `one sig Until0 extends Until {}` and `fact { root = Until0 }`.

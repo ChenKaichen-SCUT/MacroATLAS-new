@@ -20,7 +20,7 @@ class MacroCliTest {
     }
 
     @Test fun defaultAndOffRetainOriginalCsvAndDoNotEnterMacro() {
-        val file="method/src/test/resources/samples2ltl/example0000.trace"
+        val file="method/src/test/resources/scoped/example0000.trace"
         val first=cli("-f",file,"-s","OpenWBOWeighted")
         val off=cli("-f",file,"-s","OpenWBOWeighted","--macro","off","--macro-max-binary","-1")
         assertEquals(0,first.first); assertEquals(0,off.first)
@@ -35,7 +35,7 @@ class MacroCliTest {
         val summary=StringBuilder()
         for(name in listOf("literal","eventually","next","nnf","repair")) {
             val directory=File("target/macro-smoke/$name")
-            val result=cli("-f","method/src/test/resources/macro/$name.trace","--macro","force","--macro-max-binary","1","--macro-debug",directory.path)
+            val result=cli("-f","method/src/test/resources/scoped/$name.trace","--macro","force","--macro-max-binary","1","--macro-debug",directory.path)
             assertEquals(0,result.first,result.second)
             assertTrue(result.second.contains("\"solverMode\":\"MACRO\""),result.second)
             assertTrue(directory.resolve("verification.json").readText().contains("PASSED"))
@@ -48,7 +48,7 @@ class MacroCliTest {
     }
 
     @Test fun untilRunsNativelyAndAutoStillHandlesUnsupportedAndBoundedUnsat() {
-        val u="method/src/test/resources/samples2ltl/example0000.trace"
+        val u="method/src/test/resources/scoped/example0000.trace"
         val auto=cli("--_run",u,"--macro","auto","--macro-max-binary","1")
         assertEquals(0,auto.first,auto.second)
         assertTrue(auto.second.contains("\"solverMode\":\"MACRO\""),auto.second)
@@ -64,7 +64,7 @@ class MacroCliTest {
         val rejected=cli("-f",unknown.path,"--macro","force","--macro-max-binary","1")
         assertTrue(rejected.first!=0)
         assertFalse(rejected.second.contains("solverMode\":\"ORIGINAL"))
-        val unsat=cli("--_run","method/src/test/resources/macro/next.trace","--macro","auto","--macro-max-binary","0","--macro-max-nodes","1")
+        val unsat=cli("--_run","method/src/test/resources/scoped/next.trace","--macro","auto","--macro-max-binary","0","--macro-max-nodes","1")
         assertEquals(0,unsat.first,unsat.second)
         assertTrue(unsat.second.contains("\"fallbackReason\":\"BOUNDED_MACRO_UNSAT\""),unsat.second)
         assertTrue(unsat.second.contains("\"solverMode\":\"ORIGINAL\""),unsat.second)

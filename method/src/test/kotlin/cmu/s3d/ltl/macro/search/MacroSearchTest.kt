@@ -11,7 +11,7 @@ import kotlin.test.*
 class MacroSearchTest {
     private fun trace(vararg values: Boolean) = LassoTrace(loop = values.map { State(mapOf("p" to it)) })
     @Test fun certifiedSmallFormulaBoundPreservesTheOptimalDagAndRejectsLargerOptima() {
-        val plain = MacroConstraintPlan(ProductConstraintAutomaton(emptyList()),listOf("p"),4,1,
+        val plain = MacroConstraintPlan(ProductConstraintAutomaton(listOf(NnfAutomaton())),listOf("p"),4,1,
             listOf(UnaryOperator.NOT),listOf(BinaryOperator.AND))
         val literal = MacroLearner(plain,listOf(trace(true)),listOf(trace(false))).solve()
         assertEquals(1,literal.dag!!.size())
@@ -30,7 +30,7 @@ class MacroSearchTest {
         assertEquals(2,shared.metadata["smallFormulaBound"])
 
         fun pq(p:Boolean,q:Boolean) = LassoTrace(loop=listOf(State(mapOf("p" to p,"q" to q))))
-        val conjunction = MacroConstraintPlan(ProductConstraintAutomaton(emptyList()),listOf("p","q"),3,1,
+        val conjunction = MacroConstraintPlan(ProductConstraintAutomaton(listOf(RequiredPropositionAutomaton("q"))),listOf("p","q"),3,1,
             emptyList(),listOf(BinaryOperator.AND))
         val larger = MacroLearner(conjunction,listOf(pq(true,true)),listOf(pq(false,true),pq(true,false))).solve()
         assertEquals(3,larger.dag!!.size())
@@ -55,19 +55,19 @@ class MacroSearchTest {
 
     @Test fun directSearchLearnsLiteralAndNegationAndReportsUnsat() {
         for (neg in listOf(false, true)) {
-            val plan = MacroConstraintPlan(ProductConstraintAutomaton(emptyList()), listOf("p"), 2, 0,
+            val plan = MacroConstraintPlan(ProductConstraintAutomaton(listOf(NnfAutomaton())), listOf("p"), 2, 0,
                 listOf(UnaryOperator.NOT), emptyList())
             val result = MacroLearner(plan, listOf(trace(!neg)), listOf(trace(neg))).solve()
             assertEquals(if (neg) 2 else 1, result.dag!!.size())
         }
-        val plan = MacroConstraintPlan(ProductConstraintAutomaton(emptyList()), listOf("p"), 1, 0)
+        val plan = MacroConstraintPlan(ProductConstraintAutomaton(listOf(RootOperatorAutomaton("Neg"))), listOf("p"), 1, 0)
         assertNull(MacroLearner(plan, listOf(trace(true)), listOf(trace(true))).solve().dag)
     }
 
     @Test fun expandedNodeBoundAndBinaryBoundAreHard() {
         val trueTrace = trace(true)
         for (bound in 1..3) {
-            val plan = MacroConstraintPlan(ProductConstraintAutomaton(emptyList()),listOf("p"),bound,0,listOf(UnaryOperator.NOT),emptyList())
+            val plan = MacroConstraintPlan(ProductConstraintAutomaton(listOf(RootOperatorAutomaton("Neg"))),listOf("p"),bound,0,listOf(UnaryOperator.NOT),emptyList())
             assertEquals(if(bound<2) null else 2,MacroLearner(plan,listOf(trace(false)),listOf(trueTrace)).solve().dag?.size())
         }
         val count = object : ConstraintAutomaton<Int> {
@@ -112,12 +112,12 @@ class MacroSearchTest {
     }
 
     @Test fun corruptAssignmentFailsVerificationInsteadOfYieldingAFormula() {
-        val plan=MacroConstraintPlan(ProductConstraintAutomaton(emptyList()),listOf("p"),2,0,listOf(UnaryOperator.NOT),emptyList())
+        val plan=MacroConstraintPlan(ProductConstraintAutomaton(listOf(RootOperatorAutomaton("Neg"))),listOf("p"),2,0,listOf(UnaryOperator.NOT),emptyList())
         val context=MacroCompilationContext(plan,listOf(trace(false)),listOf(trace(true)))
         val original=MacroLearner(context).solve().assignment!!
         val bad=original.copy(expandedSize=original.expandedSize+1)
         assertFailsWith<IllegalStateException> { FinalSolutionVerifier.verify(context,bad,MacroAssignmentDecoder.decode(context,bad)) }
-        val empty=context.catalog.entries.single { !it.key.nonEmpty }
+        val empty=context.catalog.entries.first { !it.key.nonEmpty }
         val badFiber=original.copy(ports=original.ports + ("R" to original.ports.getValue("R").copy(fiber=empty.id)))
         var fallbacks=0
         assertFails {
@@ -149,7 +149,7 @@ class MacroSearchTest {
             listOf(ProtectedIdentity(a,MacroLabel.Binary(BinaryOperator.AND)),ProtectedIdentity(p,MacroLabel.Literal("p"))),
             listOf(MacroIdentityConstraint.LeftNotEqualRight))
         val context=MacroCompilationContext(plan,emptyList(),emptyList())
-        val empty=context.catalog.entries.single { !it.key.nonEmpty }.id
+        val empty=context.catalog.entries.first { !it.key.nonEmpty }.id
         val f=context.catalog.entries.single { it.word == UnaryWord(UnaryOperator.F) }.id
         val assignment=MacroAssignment(mapOf(0 to AnchorAssignment(plan.labels.indexOf(MacroLabel.Binary(BinaryOperator.AND)),0),
             1 to AnchorAssignment(plan.labels.indexOf(MacroLabel.Literal("p")),0)),

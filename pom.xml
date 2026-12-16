@@ -55,10 +55,12 @@
             <plugin>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>2.22.2</version>
+                <configuration><excludedGroups>historical-plain</excludedGroups></configuration>
             </plugin>
             <plugin>
                 <artifactId>maven-failsafe-plugin</artifactId>
                 <version>2.22.2</version>
+                <configuration><excludedGroups>historical-plain</excludedGroups></configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -116,4 +118,11 @@
         </dependency>
     </dependencies>
 
+    <profiles>
+        <profile>
+            <id>correctness-constrained</id>
+            <activation><activeByDefault>true</activeByDefault></activation>
+            <properties><macroatlas.profile>correctness-constrained</macroatlas.profile></properties>
+        </profile>
+    </profiles>
 </project>

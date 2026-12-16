@@ -70,8 +70,7 @@ class MatchedAtlasLearner<Q : Any>(private val task: Task, private val plan: Mac
     fun modelAtScope(costScope: Int): String {
         require(costScope in 1..plan.nodeBudget)
         plan.extension?.let { p ->
-            require(costScope==p.B) { "Lexicographic decision models use the entire B scope" }
-            return cmu.s3d.ltl.extensions.LegacyBridge.model(p,"atlas-b",plan.binaryBudget)
+            return cmu.s3d.ltl.extensions.LegacyBridge.model(p,"atlas-b",plan.binaryBudget,costScope)
         }
         return template(costScope)
     }

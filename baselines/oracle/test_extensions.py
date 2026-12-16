@@ -124,7 +124,7 @@ class Extensions(unittest.TestCase):
         self.assertTrue(verify(p,1,r))
 
     def test_unknown_during_high_priority_exclusion_and_decode_failure(self):
-        p = self.spec(objectives=[dict(kind="max-count",op="F"),SIZE])
+        p = self.spec("fact { root in F }", objectives=[dict(kind="max-count",op="F"),SIZE])
         real = z3.Solver.check
         calls = []
         def fail_second(solver,*args):

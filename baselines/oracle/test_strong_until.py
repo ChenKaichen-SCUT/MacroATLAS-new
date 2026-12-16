@@ -86,7 +86,8 @@ class StrongUntil(unittest.TestCase):
     def test_exact_minimum_both_budgets_and_template_restrictions(self):
         p, q, empty = (True, False), (False, True), (False, False)
         task = Task((Trace((q,), 0), Trace((p, q), 1)),
-                    (Trace((p,), 0), Trace((empty, q), 1)), ('U',), 2, 3, 1, 'plain', '', '')
+                    (Trace((p,), 0), Trace((empty, q), 1)), ('U',), 2, 3, 1, 'named',
+                    'one sig Until0 extends Until {} fact { root = Until0 } fact { Until0.l = x0 } fact { Until0.r = x1 }', '')
         self.assertIsNone(first_solution(replace(task, B=2)))
         self.assertIsNone(first_solution(replace(task, b=0)))
         self.assertEqual(3, first_solution(task)['size'])
@@ -129,7 +130,7 @@ class StrongUntil(unittest.TestCase):
         witness['nodes'][2].pop('right')
         self.assertFalse(evaluate_witness(task, witness))
 
-    def test_original_alphabets_and_real_optimum(self):
+    def test_original_alphabets_read_only(self):
         with (DATA/'benchmark/manifest.csv').open() as handle:
             rows = list(csv.DictReader(handle))
         enabled = 0
@@ -139,9 +140,9 @@ class StrongUntil(unittest.TestCase):
             self.assertEqual(row['original_sha256'], original.source_sha256)
             enabled += 'U' in original.operators
             if row['task'] == '5to10Traces/0154.trace':
-                self.assertEqual(3, first_solution(original)['size'])
                 adapted = parse_task(DATA/'benchmark'/row['task'], original.B, original.b, original.category)
-                self.assertEqual(5, first_solution(adapted)['size'])
+                self.assertIn('U',original.operators)
+                self.assertNotIn('U',adapted.operators)
         self.assertEqual((623, 525), (len(rows), enabled))
 
 

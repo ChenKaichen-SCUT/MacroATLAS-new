@@ -8,7 +8,7 @@ import kotlin.test.assertEquals
 class SimpleLTLLearnerTests {
     @Test
     fun testSimpleG() {
-        val learner = LTLLearner(
+        fun example(fact:String) = LTLLearner(
             literals = listOf("X0", "X1"),
             positiveExamples = listOf(
                 // 1,1;1,1;0,1
@@ -54,6 +54,7 @@ class SimpleLTLLearnerTests {
             ),
             maxNumOfNode = 3,
             excludedOperators = listOf("F", "Until"),
+            customConstraints = fact,
         )
         assertEquals(
             """
@@ -165,10 +166,10 @@ class SimpleLTLLearnerTests {
                     minsome l + r
                 } for %d DAGNode
             """.trimIndent(),
-            learner.generateAlloyModel().trimIndent()
+            example("").generateAlloyModel().trimIndent()
         )
 
-        val solution = learner.learn()
+        val solution = example("fact { root in G }").learn()
         assert(solution != null)
         assertEquals(
             "(G X1)",
@@ -178,7 +179,7 @@ class SimpleLTLLearnerTests {
 
     @Test
     fun testSimpleUntil() {
-        val learner = LTLLearner(
+        val learner = LTLLearner(customConstraints="fact { root in Until }",
             literals = listOf("X0", "X1"),
             positiveExamples = listOf(
                 // 1,1;1,0;0,1

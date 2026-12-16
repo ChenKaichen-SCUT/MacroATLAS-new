@@ -44,7 +44,7 @@ class MacroDifferentialTest {
                 4 -> RequiredPropositionAutomaton(aps.last()); 5 -> FixedTemplateAutomaton()
                 6 -> FixedTemplateAutomaton(true); else -> ProductConstraintAutomaton(listOf(NnfAutomaton(),RequiredPropositionAutomaton(aps.last())))
             }
-            val plan = MacroConstraintPlan(ProductConstraintAutomaton(if (i % 3 == 0) emptyList() else listOf(profile)), aps, bound,b,unary,bin)
+            val plan = MacroConstraintPlan(ProductConstraintAutomaton(if (i % 3 == 0) listOf(RootOperatorAutomaton(unary.single().atlasName)) else listOf(profile)), aps, bound,b,unary,bin)
             val pos = if (i % 7 == 0) emptyList() else listOf(trace(random,aps))
             val neg = if (i % 11 == 0) pos else listOf(trace(random,aps))
             if (compare(plan,pos,neg,"tiny case $i")) sat++
@@ -58,7 +58,7 @@ class MacroDifferentialTest {
         // Mixed words exercise NOT duality, X shifts, FG/GF and complete product fibers in the solver.
         for (i in 0 until 40) {
             val profiles = when(i%4) {
-                0 -> emptyList(); 1 -> listOf(NnfAutomaton()); 2 -> listOf(RequiredPropositionAutomaton("p"))
+                0 -> listOf(RootOperatorAutomaton("F")); 1 -> listOf(NnfAutomaton()); 2 -> listOf(RootOperatorAutomaton("X"))
                 else -> listOf(NnfAutomaton(),RequiredPropositionAutomaton("p"))
             }
             val plan=MacroConstraintPlan(ProductConstraintAutomaton(profiles),listOf("p"),3+i%2,1,

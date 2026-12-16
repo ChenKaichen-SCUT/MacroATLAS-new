@@ -20,7 +20,7 @@ class AutoDomainSafetyTest {
         val command=listOf(File(System.getProperty("java.home"),"bin/java").path,
             "-Djava.library.path=./lib","-cp",System.getProperty("java.class.path"),
             "cmu.s3d.ltl.experiment.ExperimentMain",
-            "--mode","auto","--file","method/src/test/resources/macro/next.trace",
+            "--mode","auto","--file","method/src/test/resources/scoped/next.trace",
             "--b","0","--B","1","--output",output.path)
         val process=ProcessBuilder(command).redirectErrorStream(true).start()
         val log=StringBuilder()

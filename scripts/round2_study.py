@@ -38,7 +38,7 @@ def measure(path,case,configuration):
                 **{k:v for k,v in r.get("sessionStats",{}).items() if k!="sessions"})
 
 
-def main(run,cases,out):
+def main(run,cases,out,repeat=False):
     out.mkdir()
     def guided(c,config="both",rule="enhanced"):
         return run/f"{c}_macro_guided_on_{config}_{rule}"
@@ -64,7 +64,7 @@ def main(run,cases,out):
         return {r["config"]:{key:sum(seq[i][key] for seq in data.values()) for key in r
                 if type(r[key]) is int} for i,r in enumerate(next(iter(data.values())))}
     report=dict(macro=totals(macro),stop=totals(stops),smt=totals(smt),repeats={})
-    for c in ("K03","K14"):
+    for c in (("K03","K14") if repeat else ()):
         trials={m:[] for m in MODES}
         req=cases/(c+".json")
         p=Spec(req)

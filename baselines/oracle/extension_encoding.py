@@ -2,7 +2,7 @@
 from dataclasses import replace
 import z3
 from rq1_exact_smt import ExactEncoding, _or
-from extension_spec import OP, FULL, CMP
+from extension_spec import Domain, OP, FULL, CMP
 
 
 def total(terms):
@@ -50,10 +50,11 @@ class Encoding(ExactEncoding):
 
         kinds = {r[0] for r in t.rules}
         for kind,*a in t.rules:
-            if kind=="guard_root_kind":
-                s.add(z3.Implies(count("Neg") > 0, K(root,a[0])))
-            elif kind=="guard_count":
-                s.add(z3.Implies(count("Neg") > 0, CMP[a[1]](count(a[0]),a[2])))
+            if kind=="when":
+                domain,test,*values=a
+                active = z3.Not(lit(root)) if domain==Domain.OPS else count(domain.value)>0
+                rhs = K(root,values[0]) if test=="root_kind" else CMP[values[1]](count(values[0]),values[2])
+                s.add(z3.Implies(active,rhs))
             elif kind=="root_kind":
                 s.add(K(root,a[0]))
             elif kind=="root":

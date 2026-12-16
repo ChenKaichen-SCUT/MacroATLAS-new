@@ -15,7 +15,7 @@ class AlloySolutionDagExtractorTests {
 
     @Test
     fun realSampleExtractsRendersAndCompletesTheMacroRoundTrip() {
-        val task = task("example0000")
+        val task = task("example0000").copy(customConstraints="fact { root in Neg }")
         val solution = assertNotNull(task.buildLearner().learn())
         val dag = AlloySolutionDagExtractor().extract(solution)
         assertEquals(solution.getLTL2(), FormulaDagRenderer.render(dag))
@@ -26,8 +26,9 @@ class AlloySolutionDagExtractorTests {
             assertEquals(listOfNotNull(original.left, original.right), node.children().map { it.value })
             assertTrue(id.value.contains('$'))
         }
-        val raw = AnchorExtractor.extract(MacroEligibilityAnalyzer(NnfAutomaton()).analyze(dag,
-            unhandledAlloyConstraints = task.customConstraints))
+        assertTrue(dag.node(dag.root) is UnaryNode)
+        assertEquals("Neg",(dag.node(dag.root) as UnaryNode).operator.atlasName)
+        val raw = AnchorExtractor.extract(MacroEligibilityAnalyzer(NnfAutomaton()).analyze(dag))
         assertTrue(MacroRoundTripVerifier.verify(dag, FiberMacroCanonicalizer.canonicalize(raw)).isValid)
     }
 

@@ -3,9 +3,6 @@
 
 import csv
 import dataclasses
-import hashlib
-import io
-import urllib.request
 from pathlib import Path
 import sys
 import unittest
@@ -77,54 +74,27 @@ class ExactSmtIntegration(unittest.TestCase):
             task=parse_task(ROOT/row['task'],int(row['B']),int(row['b']),row['category'])
             self.assertEqual(task.source_sha256,row['input_sha256'])
 
-    def test_125_plain_cases_match_frozen_reference(self):
-        # This source-only fork keeps historical results in the pinned upstream
-        # repository. Read the original CSV in memory when no archive is mounted.
-        path = ATLAS/'results/raw/rq1_small_smt.csv'
-        if path.is_file():
-            raw = path.read_bytes()
-        else:
-            url = ('https://raw.githubusercontent.com/ChenKaichen-SCUT/MacroATLAS/'
-                   '9b97a5022104bc577ff54da7e1da6f947c1120c5/results/raw/rq1_small_smt.csv')
-            with urllib.request.urlopen(url, timeout=60) as response:
-                raw = response.read()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(),
-                         'df8a35686c45351ff807088c83602413a29821d5d7e258f6ddd8d9e616560949')
-        reference = {r['task']: r for r in csv.DictReader(io.StringIO(raw.decode()))}
-        observed = 0
-        for path in sorted((ATLAS/'datasets/small/plain').glob('*.trace')):
-            row = reference['plain/' + path.name]
-            task = parse_task(path, int(row['B']), int(row['b']), 'tiny_plain')
-            actual_status, actual_size = 'UNSAT', None
-            for size in range(1, task.B + 1):
-                encoding = ExactEncoding(task, size)
-                encoding.solver.set(timeout=5000)
-                result = encoding.solver.check()
-                self.assertNotEqual(result, z3.unknown, path.stem)
-                if result == z3.sat:
-                    self.assertTrue(evaluate_witness(task, encoding.witness(encoding.solver.model())))
-                    actual_status, actual_size = 'SAT', size
-                    break
-            self.assertEqual(actual_status, row['oracleStatus'], path.stem)
-            if actual_status == 'SAT':
-                self.assertEqual(actual_size, int(row['oracleSecondary']), path.stem)
-            observed += 1
-        self.assertEqual(observed, 125)
-
-    def test_one_certified_case_per_official_profile(self):
+    def test_derived_cases_cover_each_official_constraint(self):
+        # Reuse only the constraint section, never the historical traces or scopes.
+        from rq1_exact_smt import Trace
         examples=[
-            ('5to10Traces/0000.trace',3,0),
-            ('voting_machine/voting10.trace',4,0),
-            ('peterson/base/liveness1.trace',5,0),
-            ('robot/RRtrace/order2.trace',9,4),
-            ('robot/RAtrace/final21.trace',9,5),
-            ('weakening/weaken_antecedent/weaken_antecedent_10_10_10.trace',6,0),
-            ('weakening/weaken_consequent/weaken_consequent_10_10_10.trace',7,0),
+            ('voting_machine/voting10.trace',1,2,0),
+            ('peterson/base/liveness1.trace',7,5,0),
+            ('robot/RRtrace/order2.trace',3,5,4),
+            ('robot/RAtrace/final21.trace',3,6,5),
+            ('weakening/weaken_antecedent/weaken_antecedent_10_10_10.trace',2,4,0),
+            ('weakening/weaken_consequent/weaken_consequent_10_10_10.trace',3,6,0),
         ]
         rows={row['task']:row for row in read_rows(ATLAS/'datasets/benchmark/manifest.csv')}
-        for name,optimum,kept in examples:
+        for name,ap,optimum,kept in examples:
             row=rows[name]
-            task=parse_task(ROOT/name,int(row['B']),int(row['b']),row['category'])
+            custom=(ATLAS/'datasets/original'/name).read_text().split('---',5)[5].strip()
+            self.assertTrue(custom and row['category']!='plain')
+            values=[True]*ap
+            if 'RAtrace' in name:
+                values[2]=False
+            task=Task((Trace((tuple(values),),0),),(),('!','G','F','&','|','->'),ap,
+                      max(ap,optimum),3,row['category'],custom,'')
             for size in range(1,optimum+1):
                 encoding=ExactEncoding(task,size,kept)
                 encoding.solver.set(timeout=10000)

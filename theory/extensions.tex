@@ -33,7 +33,7 @@
 \begin{document}
 {\color{ink}\huge\bfseries Exact constrained LTL learning\par}
 {\large One size bound, two quotients and certified search\par}
-{\small\color{accent}\textbf{MacroATLAS}\quad Round 2 \quad Mathematical supplement\par}
+{\small\color{accent}\textbf{MacroATLAS}\quad Round 3 \quad Mathematical supplement\par}
 \heading{1}{Scope, types and semantics}
 
 A candidate $(H,\eta)$ is a nonempty finite ordered acyclic graph with a
@@ -48,38 +48,182 @@ denote objects. A feasible graph satisfies all hard constraints, accepts every
 positive lasso at position zero, rejects every negative one and has $m\le B$.
 A lasso denotes $xy^\omega$ for nonempty $y$.
 
-\topic{Fragment}
-The parser consumes whole fact blocks with explicit conjunction, adjacency
-of formulas, grouping and the supported universal over Neg. A quantifier
-extends through the explicit conjunction in its scope. Only block syntax
-introduces adjacent formulas. Comments are whitespace. Type checking resolves
-references in lexical scope and checks declarations, alphabet, AP range,
-port arity, endpoint reachability and goal types before any simplification.
-Hard roots, child edges, strict descendants, reachability, label counts and
-the named legacy profiles are compiled separately. The two recognized Robot
-repair profiles admit optional names. Unrecognized relational expressions
-have no completeness claim. An excluded label in a consequent is an input
-error even if its guard will be false.
+\topic{Source interpretation}
+Write $V$ for the objects of $H$, $r$ for the actual root, $L,R$ for the
+ordered partial child functions (unary uses $L$), and $E=L\cup R$ for
+their graph union. Write $E^+(v)$ and $E^*(v)$ for the strict and
+reflexive descendant sets. The subgraph at $v$ restricts the source of
+$E$ to $E^*(v)$. A signature denotes the objects of that label. An absent
+AP has empty denotation. Required references must exist. All label counts
+are natural numbers of distinct reachable objects, with decimal thresholds
+interpreted over the integers. These definitions require neither a macro
+representation nor a parser.
 
-\begin{lemma}[Closed conjuncts]\label{scope}
-Let $N$ be the set of real Neg objects and $A(v)$ say that the child of
-$v$ is a literal. If no $C_j$ contains a free occurrence of $v$, then
+\topic{Environment and grammar}
+$\Gamma$ assigns the declared types, AP columns and fresh binder identities.
+Each declaration names one operator with its declared arity and label.
+An AP cannot be redeclared. Reject collisions, unknown endpoints,
+unavailable operators, wrong arities and conflicting targets for a scored
+port. An optional endpoint may occur in a score. Require hard identities
+to be rooted by the supported reachability derivation. Sections 1A through 1C
+specify the source atoms, including the two historical adapters.
+Ignoring fixed declaration syntax, the grammar is
 \[
- \forall v\in N\, (A(v)\land\bigwedge_j C_j)
- \iff (\forall v\in N\, A(v))\land (|N|=0\lor\bigwedge_j C_j).
+\begin{array}{rl}
+ \mathrm{block}&::=\ \mathtt{fact}\ \{\ \mathrm{expr}^{*}\ \}\\
+ \mathrm{expr}&::=\ \mathrm{primary}\ (\mathrm{and}\ \mathrm{primary})^*\\
+ \mathrm{primary}&::=\ \mathrm{atom}\mid(\mathrm{expr})\mid
+ \mathrm{all}\ v:S\mid_{\!q}\ \mathrm{expr}.
+\end{array}
+\]
+Here $\mid_q$ denotes the literal quantifier separator. Its body takes
+the entire following expression. Conjunction also admits \texttt{\&\&}.
+Adjacent expressions are conjoined by the block. Unsupported combinations
+are rejected after parsing. The fixed dependent block has its own production.
+\newpage
+\heading{1A}{Scope and conditional obligations}
+\begin{lemma}[A. Binding preservation]\label{binding}
+For accepted input the parsed intervals give the source block boundaries,
+groups, conjunctions and lexical bindings, up to fresh renaming.
+\end{lemma}
+\begin{proof}
+Induct on the consumed token interval. Whitespace and complete line or
+block comments separate tokens. A declaration and each fixed atom consume
+their required punctuation and identifiers. The environment distinguishes
+an AP, a declared singleton, a signature and the current variable. Test
+the longer child or fixed disjunction patterns before generic relations.
+A grouped primary has a matching close and a strictly shorter interior.
+Parsing a universal allocates a fresh binder, consumes the typed domain and
+recursively consumes the maximal explicit conjunction to its right in this
+group. Return restores the enclosing environment. Thus a capture-free
+renaming changes only the spelling attached to the same binder. Another
+primary without a connective starts a new expression only in a block.
+Induction on the remaining block gives adjacency and full consumption.
+The weakening block explicitly binds its inner variables under the outer
+one. Its two prescribed disjunctions must stand alone or be grouped as
+whole operands when followed by conjunction. Neither a proper prefix nor
+an ambiguous continuation is accepted. Unresolved references, unsupported
+free predicates, missing operands and leftover tokens have no derivation.
+\end{proof}
+
+\begin{lemma}[B. Closed conjuncts]\label{scope}
+Fix the enclosing environment. If $v$ is not free in any $C_j$, then
+\[
+ \forall v\in S\, (A(v)\land\bigwedge_j C_j)
+ \iff (\forall v\in S\, A(v))\land (S=\varnothing\lor\bigwedge_j C_j).
 \]
 \end{lemma}
 \begin{proof}
-For $N=\varnothing$ both universals hold and the guard is vacuous.
-Otherwise select any $v\in N$. The left side gives each $C_j$ there,
-hence everywhere by closedness, and gives $A$ at every object. Conversely
-the right side implies all conjuncts at every object. Applying this argument
-to each scoped conjunction preserves the entire block by conjunction.
+Both sides hold for the empty domain. Otherwise select one element on the
+left to obtain every $C_j$. Closedness makes these truths independent of
+the selection. Each element satisfies $A$. Conversely conjoin those
+same truths with $A$ separately for every element. Take $A=\top$ when
+there is no dependent atom. No step moves a condition past an outer binder.
 \end{proof}
-In Q01 the only candidate at $B=1$ is $x_0$. Its empty $N$ makes the
-conditional F root true. Moving the root test to another fact in Q02 makes
-it unconditional and eliminates this graph. Requiring a guard consequent
-during static planning would lose Q01.
+
+\topic{Intermediate language}
+Conjoin the dependent rules with implications from a typed trigger to a
+root-label or count test. Preserve the original domain and binding.
+The whole graph and its literal set are nonempty by finiteness and
+acyclicity. A nonliteral exists exactly when the root is an operator,
+since a literal has no successors. A label domain is active precisely
+when that label occurs. An impossible consequent therefore excludes its
+trigger. At size one P1 admits $x_0$ by vacuity. P2 closes the quantifier
+before the root test, so it excludes this graph.
+\newpage
+\heading{1B}{Interpreting the structural rules}
+\begin{lemma}[C. Atoms and complete profiles]\label{atoms}
+Each typed rule tests its source relation on $(H,\eta)$. Each complete
+profile tests the conjunction of its defining formulas.
+\end{lemma}
+\begin{proof}
+\emph{Identity and ports.} Label membership reads the root label.
+Root equality instead compares $r$ with a singleton. Reachability uses
+$E^*$ and includes the source. Strict descent uses $E^+$ and excludes
+it by acyclicity. A direct edge compares the indicated child function to
+the bound singleton. A carrier of a given label contributes one exactly
+when its object belongs to that label, proving the five cardinality tests.
+All graph elements are reached, so counting the label inside $E^*(r)$
+counts precisely the same set.
+
+\emph{Sharing.} The inverse of $E$ returns the set of distinct parents.
+A repeated child of one binary parent contributes one member. Restricting
+the quantifier to operators exempts APs. Emptiness of $L\cap R$ independently
+excludes repeated children. For Peterson let each leaf return its singleton
+AP and each operator return the union of its children's sets. Induction in
+child-first order gives exactly the APs in its reflexive closure. The two
+branch sets have empty intersection exactly when the original intersection
+is empty. This also handles shared subgraphs and repeated requirements.
+
+\emph{Profiles.} At each node record its label and the union of labels in
+its children's inclusive subtrees. By induction this union is the set of
+strict descendant labels. A violation flag is the disjunction of child
+violations and a local violation. At a leaf the union is empty. This proves
+the invariant at every node, including a repeated argument. For NNF the
+local failure is a Neg with a nonliteral child. For propositional form it
+is a label outside AP, Neg, And, Or, Imply. The Boolean alphabet additionally
+excludes Imply. CNF combines that alphabet and NNF with an Or having no
+And descendant. DNF exchanges And and Or. The two forbidden-pair predicates
+use the proved union invariant. A bare Boolean alphabet fragment missing
+its required partners is rejected. A commented NNF in Voting creates no
+obligation. A separate G root remains mandatory.
+
+\emph{Shape.} Propagate the local child tests for $G(a\to F b)$ upwards.
+The conjunction at the root establishes the outer shape exactly. Adding the
+propositional flags for $a,b$ tests their subtree union, since a universal on
+a union holds exactly when it holds on both sets. Likewise $G(a)$ tests
+one body. Only mandatory shape facts guarantee these domains nonempty.
+The outer shape alone leaves both holes unrestricted.
+\end{proof}
+\newpage
+\heading{1C}{Adapters and compilation}
+\topic{Dependent weakening}
+The fixed block binds an implication $i$ and tests its strict descendants
+against the Boolean alphabet and NNF, the Or objects below or at $L(i)$
+against And descendants and dually the And objects at or below $R(i)$.
+A mandatory G root points to the mandatory implication. Thus every object
+except these two is a strict descendant of that implication. The Boolean
+condition excludes any further implication. The dependent block is therefore
+equivalent to child CNF and DNF by Lemma~\ref{atoms}. Conversely these child
+tests exclude other implications and satisfy the entire block. The left
+child must equal $x_0$ or be an And with left child $x_0$. The right child
+must equal $t$ or be an Or with left child $t$. The two variants use
+$t=x_1$ or the named And. In the latter case the subgraph test requires
+both edges to $x_1,x_2$. The disjunction puts the named source in the
+right closure. Its two ordered ports must therefore contain exactly these
+distinct targets in either order. These equivalences rely on the full
+fixed shape. No dependent domain is evaluated globally in isolation.
+
+\topic{Repair interpretation}
+For the recognized RA and RR edge sets with an unconditional And root,
+operator single-parent and distinct-child rules (and NNF for RR), interpret
+the historical named repair sources as optional identities. This adapter
+scores the intersection of the deduplicated requested pairs and $E$ on
+the reachable binding, followed by size minimization. It changes the
+declaration convention of unrestricted singleton Alloy signatures. Other
+hard facts still apply. Missing endpoints contribute zero. Within a port
+priority intersect with the indicated child relation instead. Thus two
+ports can score twice while one pair scores once. Deduplicate per priority.
+Operator priorities count the corresponding label. A mixed legacy and
+explicit priority list is rejected.
+
+\begin{theorem}[D. Source preservation]\label{source}
+For any successfully typed program $C$ and legal $(H,\eta)$,
+\[
+ (H,\eta)\models_{\rm src} C
+ \iff (H,\eta)\models_{\rm IR}\operatorname{compile}_{\Gamma}(C).
+\]
+The source and compiled vectors agree coordinate by coordinate.
+\end{theorem}
+\begin{proof}
+Induct over the tree of Lemma~\ref{binding}. Lemma~\ref{atoms} and the
+adapter arguments give both directions at leaves and fixed templates.
+Groups preserve their child. Conjoin the inductive equivalences for block
+adjacency and explicit conjunction. Apply Lemma~\ref{scope} within each
+universal and its exact domain nonemptiness test. This proves both
+implications. Each goal counts the identical set just defined, in the same
+direction and position. Final size counts the same objects.
+\end{proof}
 \newpage
 \heading{2}{Observations that survive concatenation}
 An outer-to-inner word $w$ acts on a child. Let $q$ be its input state in
@@ -99,7 +243,7 @@ Induction on contexts therefore proves the minimized automaton sufficient.
 \topic{Thresholds}
 For $o\in\Sigma_1$ use cap $c_o=B$ if an objective counts $o$. For each
 nonconstant comparison with threshold $t$, guarded or unconditional, require
-$c_o\ge\min(B,t+1)$. To detect any Neg for a guard require $c_{\neg}\ge1$.
+$c_o\ge\min(B,t+1)$. For each unary activation label require $c_o\ge1$.
 Take the maximum of these requirements and zero. Write
 $C_o(w)=\min(c_o,\cnt_o(w))$. Binary counts come from anchors alone.
 For conditional root labels retain $h(\varepsilon)=\bot$ and $h(aw)=a$.
@@ -121,8 +265,10 @@ threshold or equal the maximum possible count $B$, so each comparison is
 determined. Counts in goals are exact. State transitions, nonemptiness and
 head update deterministically. A nonempty virtual root port supplies its
 head, while an empty one supplies its target label. Thus Lemma~\ref{scope}
-is decidable even when the only Neg is private. Identity tests follow
-from the port argument on the next page.
+applies even to an F on the virtual word of $FXp$ or a private edge of
+$p\,U\,Fq$. Active anchors supply binary triggers. Root-word nonemptiness
+or a non-AP target proves the nonliteral trigger. The port argument below
+handles identity.
 \end{proof}
 For example, $Fp$ and $FFp$ agree on every trace but disagree on
 $\#F=2$. On a one-position loop $FG\neg p$ and $GF\neg p$ agree even
@@ -250,12 +396,13 @@ on a loop with left true and right false.
 \end{proof}
 
 \begin{theorem}[Local decision equivalence]\label{local}
-For $D_b$ the feasible domain with $k\le b$, the macro model is equisatisfiable
-with $D_b$, also under locks or comparisons on higher priorities and an
-upper bound on size. Binary interval tests are preserved as well.
+Let $D^{\rm src}_{B,b}=D_b$ contain the source-feasible pairs with $m\le B$
+and $k\le b$. With any locks on earlier priorities and a direction-correct
+next threshold (only an upper test for size), the macro model is satisfiable
+iff a pair in $D_b$ passes the same query. Binary intervals are preserved.
 \end{theorem}
 \begin{proof}
-A model supplies an acyclic active skeleton reachable from the virtual
+By Theorem~\ref{source} we can work in the IR. A model supplies an acyclic active skeleton reachable from the virtual
 target, typed labels, arity-correct ports and representative words with
 compatible endpoints. Expand by Lemma~\ref{slots}. Costs allocate disjoint
 units, one per anchor and one per private symbol. Per-label tags count exactly
@@ -411,4 +558,48 @@ $t_j$ use $O(N\sum_j t_j^2)$ entries before grouping, plus sorting and
 $O(\sum_j Bt_j)$ shift tables. Caching removes repeated construction
 but retains the catalog. Exact solving may still be exponential. Compression
 may vanish and a larger query may cost more.
+\newpage
+\heading{9}{The original bounded problem}
+\begin{theorem}[End-to-end guarantee]\label{endtoend}
+Fix an accepted input, the reachable-object interpretation of Section 1,
+a finite nonempty sample of defined lassos, total profile transitions,
+complete catalogs, adequate scopes and integer widths, and exact terminating
+decisions. Full, adaptive and guided searches covering $K_0$ return
+infeasibility exactly for the empty source domain. Otherwise they return
+a legal graph and binding with a lexicographically optimal source vector.
+A fixed bound certifies only its specified subdomain.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{source} every hard requirement and every score has its
+source meaning. By Lemmas~\ref{caps} and~\ref{slots}, the two replacements
+in Lemma~\ref{fibers} preserve every trigger, dependent test, higher
+priority and binary count. They may shorten a nonoptimal graph. If a
+source optimum were strictly shortened, expansion would exhibit a better
+source solution, a contradiction. Thus at least one optimum survives.
+
+Theorem~\ref{local} transfers the exact prefix decisions and comparisons.
+A size equality at an arbitrary intermediate stage, or a size lower bound,
+would require a different argument. Full search uses one complete domain.
+For adaptive search all prefixes are nested, and at the last possible
+binary count the union covers every graph. For guided search use
+Theorem~\ref{coverage}. Apply Theorem~\ref{stop} at each completed prefix,
+with Theorem~\ref{reuse} for each reused proof. Each early exit excludes
+every unseen improvement. A feasible better source vector would contradict
+either a decided threshold or this exclusion. An empty prefix can certify
+global infeasibility only upon complete coverage or necessary contradiction.
+The number of prefixes, thresholds and catalog states is finite. Every
+inheritance refers to a strictly earlier completed proof, so the procedure
+terminates under the stated decision hypothesis.
+\end{proof}
+
+\topic{Two checks on the argument}
+In T08 the first priority maximizes F. A nonzero count demands a G root.
+An AP and that root leave room for at most two F objects at $B=4$.
+$GFFx_0$ separates the constant examples, proving $[2,4]$. In T26 a
+positive Until count forces an outer F. With $B=3$ the best zero-binary
+vector $[0,1]$ loses to $[1,3]$ from $F(x_0\,U\,x_0)$. Size alone cannot
+justify stopping. A timeout, unknown answer, malformed model or failed
+witness check yields no global certificate. Neither finite tests nor
+the proof extend to arbitrary relational programs, unreachable signatures
+or optimality beyond the chosen bound.
 \end{document}

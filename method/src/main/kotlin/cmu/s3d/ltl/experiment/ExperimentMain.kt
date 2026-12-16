@@ -61,8 +61,7 @@ object ExperimentMain {
             val model=when(variant) {
                 "atlas-b" -> MatchedAtlasLearner(task,plan,AlloyMaxBase.defaultAlloyOptions()).modelAtScope(scope)
                 "macro" -> plan.extension?.let {
-                    require(scope==it.B)
-                    cmu.s3d.ltl.extensions.LegacyBridge.model(it,"macro",b)
+                    cmu.s3d.ltl.extensions.LegacyBridge.model(it,"macro",plan.binaryBudget,scope)
                 } ?: MacroAlloyModelBuilder(MacroCompilationContext(plan,task.positiveExamples,task.negativeExamples),scope).build()
                 else -> error("Expected --variant atlas-b|macro")
             }

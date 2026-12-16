@@ -26,9 +26,38 @@ enum class Rule {
     ROOT_LABEL, ROOT, DIRECT, BELOW, REACH, DISTINCT, NO_REUSE, NO_REUSE_OP, NNF,
     COUNT, PROP, CNF, DNF, GLOBAL_PROP, RESPONSE, OUTER, DISJOINT_AP, WEAK_A, WEAK_C
 }
+/** Source domains, kept even when the compiler proves a domain inhabited. */
+enum class Domain {
+    DAGNode, Literal, NonLiteral, Neg, X, F, G, And, Or, Imply, Until,
+    RootClosure, GlobalBody, ResponseHoles;
+    val trigger get() = when(this) {
+        DAGNode,Literal,RootClosure -> Trigger.ALWAYS
+        GlobalBody,ResponseHoles -> Trigger.ALWAYS // admitted only with the complete unconditional shape
+        NonLiteral -> Trigger.NON_LITERAL
+        else -> Trigger.LABEL
+    }
+}
+enum class Trigger { ALWAYS, NON_LITERAL, LABEL }
 data class Clause(val rule: Rule, val a: String = "", val b: String = "", val port: String = "",
                   val comparison: String = "", val limit: Long = 0, val offset: Int = 0, val end: Int = offset,
-                  val guard: Boolean = false, val binder: String? = null) {
+                  val trigger: Trigger = Trigger.ALWAYS, val binder: String? = null,
+                  val binderId: Int? = null, val domain: Domain? = null) {
+    val unconditional get() = trigger == Trigger.ALWAYS
+    val activationLabel get() = if (trigger==Trigger.LABEL) requireNotNull(domain).name else null
+    val reason get() = when {
+        binderId==null -> "outside a binder"
+        rule!=Rule.ROOT_LABEL && rule!=Rule.COUNT -> "universal structural predicate"
+        domain==Domain.Literal -> "a finite nonempty acyclic syntax graph has a leaf"
+        domain==Domain.GlobalBody || domain==Domain.ResponseHoles -> "total holes of validated outer shape"
+        unconditional -> "the reachable domain contains the root"
+        else -> "closed conjunct under a possibly empty domain"
+    }
+    init {
+        if (!unconditional) {
+            require(domain?.trigger==trigger && rule in setOf(Rule.ROOT_LABEL,Rule.COUNT))
+            if (trigger==Trigger.LABEL) require(domain!!.name in operators)
+        }
+    }
     fun admits(n: Int) = when (comparison) {
         "=" -> n.toLong() == limit
         ">" -> n > limit
@@ -62,14 +91,17 @@ class Problem(val task: Task, val B: Int, val hard: Map<String,String>, val opti
     val unary = UnaryOperator.LEXICAL_ORDER.filter { it.atlasName !in task.excludedOperators }
     val binary = BinaryOperator.values().filter { it.atlasName !in task.excludedOperators }
     val hi = if (binary.isEmpty()) 0 else B-1
-    val guards = clauses.filter { it.guard }
+    val guards = clauses.filterNot { it.unconditional }
+    val activationLabels = guards.mapNotNull { it.activationLabel }.toSet()
+    // A closed conjunct stays on the typed path even after promotion to ALWAYS.
+    val scopedTests = clauses.any { it.binderId!=null && it.rule in setOf(Rule.COUNT,Rule.ROOT_LABEL) }
     val observedCounts = clauses.filter { it.rule == Rule.COUNT }
-    val counts = observedCounts.filterNot { it.guard }
+    val counts = observedCounts.filter { it.unconditional }
     val observation = CountObservation(unary.mapNotNull { op ->
         val cap = if (goals.any { it.op == op.atlasName }) B else observedCounts
             .filter { it.a == op.atlasName && it.constant(B) == null }
             .maxOfOrNull { minOf(B.toLong(), it.limit + 1).toInt() } ?: 0
-        val needed = if (guards.isNotEmpty() && op.atlasName=="Neg") maxOf(cap,1) else cap
+        val needed = if (op.atlasName in activationLabels) maxOf(cap,1) else cap
         if (needed == 0) null else op to needed
     }.toMap(), guards.any { it.rule==Rule.ROOT_LABEL })
     fun compare(x: List<Int>, y: List<Int>): Int {
@@ -79,7 +111,7 @@ class Problem(val task: Task, val B: Int, val hard: Map<String,String>, val opti
         return 0
     }
     private val automaton by lazy {
-        val profiles = clauses.filterNot { it.guard }.mapNotNull { c -> when(c.rule) {
+        val profiles = clauses.filter { it.unconditional }.mapNotNull { c -> when(c.rule) {
             Rule.ROOT_LABEL -> RootOperatorAutomaton(c.a)
             Rule.NNF -> NnfAutomaton()
             Rule.PROP -> PropositionalAutomaton()
@@ -103,7 +135,7 @@ class Problem(val task: Task, val B: Int, val hard: Map<String,String>, val opti
             return NodeId(s)
         }
         goals.flatMap { it.items }.forEach { protect(it.source,false); protect(it.target,false) }
-        val relations = clauses.mapNotNull { c -> when (c.rule) {
+        val relations = clauses.filter { it.unconditional }.mapNotNull { c -> when (c.rule) {
             Rule.ROOT -> MacroIdentityConstraint.NamedRoot(protect(c.a))
             Rule.REACH -> { protect(c.a); null }
             Rule.DIRECT -> MacroIdentityConstraint.NamedDirectChild(protect(c.a),
@@ -128,8 +160,8 @@ class Problem(val task: Task, val B: Int, val hard: Map<String,String>, val opti
     fun analysis() = mapOf("B" to B, "bMax" to hi, "AP" to task.literals, "hard" to hard, "optional" to optional,
         "unary" to unary, "binary" to binary, "goals" to goals, "caps" to observation.caps.mapKeys { it.key.atlasName },
         "syntax" to syntax, "observeFirst" to observation.observeFirst,
-        "guards" to guards.map { mapOf("when" to "#Neg > 0","then" to it,"by" to "universal over Neg with closed conjunct") },
-        "clauses" to clauses.map { c -> mapOf("clause" to c, "encoding" to if (c.guard) "nonempty Neg implies expanded root/count" else when (c.rule) {
+        "guards" to guards.map { mapOf("when" to it.domain,"then" to it,"by" to it.reason) },
+        "clauses" to clauses.map { c -> mapOf("clause" to c, "encoding" to if (!c.unconditional) "nonempty ${c.domain} implies expanded root/count" else when (c.rule) {
             Rule.COUNT -> "active anchors + private chains (including root)"
             Rule.DIRECT, Rule.ROOT -> "protected endpoints + empty port"
             Rule.DISTINCT, Rule.NO_REUSE, Rule.NO_REUSE_OP -> "port ownership"

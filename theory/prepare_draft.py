@@ -1,10 +1,10 @@
-"""Build the R2 manuscript exclusively from the immutable R1 draft and current TeX."""
+"""Build the scoped manuscript exclusively from the immutable R1 draft and current TeX."""
 import argparse
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
 OLD=HERE.parent/"paper-extensions-draft"
-NEW=HERE.parent/"paper-round2"
+NEW=HERE.parent/"paper-round3"
 
 
 def sources():
@@ -24,26 +24,15 @@ def sources():
 
 """+related[related.index("% SOURCE 145"):]
     related=related.replace("adaptation tasks; MacroATLAS","adaptation tasks. MacroATLAS")
-    history=block(r"\section{Experimental Design}",r"\section{Related Work}")
-    history=history.replace(r"\section{Experimental Design}",r"""\section{Historical experimental design}
-\noindent\textbf{Version boundary.} Appendices A--C archive the earlier fixed-binary-budget study, its original weighted MaxSAT configuration and the separately identified strong-Until checks. The 623 inputs, RQ1--RQ4 and discussion figures here describe that historical implementation. The current decision procedure and reuse mechanisms have not been evaluated in that performance campaign.
-""").replace(r"\section{Experimental Results}",r"\section{Historical results and separate Until checks}")
-    history=history.replace(r"\section{Discussion}",r"\section{Discussion of the historical measurements}")
-    a=history.index("Beyond this implemented specialization")
-    b=history.index("\n",a)
-    history=history[:a]+"The present guarantee is limited to the compiled fragment."+history[b:]
     parts=[pre,r"\begin{document}",(HERE/"article-opening.tex").read_text(encoding="utf8"),
            r"\input{manuscript-extension}",related,(HERE/"article-evidence.tex").read_text(encoding="utf8"),
-           r"\clearpage",r"\appendix",history,r"\clearpage",r"\bibliographystyle{ACM-Reference-Format}",
+           r"\clearpage",r"\bibliographystyle{ACM-Reference-Format}",
            r"\bibliography{acmart}",r"\end{document}"]
     body="\n\n".join(t.strip() for t in parts)+"\n"
     body="\n".join(line.rstrip() for line in body.splitlines())+"\n"
     result={"main.tex":body.encode(),"manuscript-extension.tex":(HERE/"manuscript-extension.tex").read_bytes()}
     for name in ("acmart.cls","acmart.bib"):
         result[name]=(OLD/name).read_bytes()
-    for fig in (OLD/"figures").glob("*.pdf"):
-        if fig.stem!="macro-skeleton":
-            result["figures/"+fig.name]=fig.read_bytes()
     return result
 
 

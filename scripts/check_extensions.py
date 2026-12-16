@@ -86,7 +86,7 @@ def seeded(folder, rng, i):
             clauses.append(f"#({unary} & childrenAndSelfOf[root]) <= {B//2}")
     rng.shuffle(clauses)
     if i%2:
-        body = "fact { "+" &&\n".join(clauses)+" }\n"+declaration
+        body = "fact { "+" &&\n".join("("+c+")" if c.startswith("all ") else c for c in clauses)+" }\n"+declaration
     else:
         body = declaration+"\n"+" -- group\n".join("fact { "+c+" }" for c in clauses)
     ports = dict(kind="retain-ports",items=[[u,"L",v],[u,"R","x0"],[v,"R","x0"],[w,"C","x0"]])

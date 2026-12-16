@@ -19,6 +19,7 @@ abstract class AlloyDecisions(val round: Round) {
     protected abstract fun model(): String
     protected abstract fun count(op: String): String
     protected open fun rootIs(op: String) = "root in $op"
+    protected abstract fun present(c: Clause): String
     protected abstract fun size(): String
     protected abstract fun hit(item: Item): String
     protected abstract fun decode(solution: AlloyRead): Expanded
@@ -48,7 +49,7 @@ abstract class AlloyDecisions(val round: Round) {
                 false -> "some none"
                 null -> "(${count(c.a)}) ${c.comparison} ${c.limit}"
             }
-            appendLine("fact { (${count("Neg")} = 0) or ($rhs) }")
+            appendLine("fact { (${present(c)}) implies ($rhs) }")
         }
         p.goals.forEachIndexed { i,g ->
             val expr = when (g.kind) {

@@ -42,7 +42,9 @@ object BinaryBoundAnalyzer {
                 "offset" to c.offset,"end" to c.end))
         }
         for (c in p.clauses) {
-            if (c.guard) continue
+            if (!c.unconditional) continue
+            if (c.binderId!=null && c.rule in setOf(Rule.ROOT_LABEL,Rule.COUNT))
+                log.add(mapOf("domain" to c.domain,"binding" to c.binderId,"proof" to c.reason,"offset" to c.offset))
             when(c.rule) {
                 Rule.ROOT_LABEL -> tighten(c.a,1,B,"root label",listOf(c.offset))
                 Rule.REACH,Rule.ROOT -> requireName(c.a,c)

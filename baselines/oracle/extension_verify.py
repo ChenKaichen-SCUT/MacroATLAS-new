@@ -3,7 +3,7 @@ from collections import Counter
 from dataclasses import replace
 
 from rq1_exact_smt import evaluate_witness, BINARY
-from extension_spec import OP, CMP
+from extension_spec import Domain, OP, CMP
 
 
 def verify(spec, k, result, *, structural_only=False):
@@ -54,10 +54,13 @@ def verify(spec, k, result, *, structural_only=False):
         return tree is not None and all(labels[d] in spec.aps | {"Neg","And","Or","Imply"} for d in {tree}|below[tree])
 
     for kind,*a in spec.rules:
-        if kind.startswith("guard_"):
-            if counts["Neg"] == 0:
+        if kind=="when":
+            domain,kind,*a=a
+            if domain==Domain.OPS:
+                if not any(label in OP for label in labels):
+                    continue
+            elif counts[domain.value]==0:
                 continue
-            kind = kind[6:]
         if kind == "root":
             ok = ids.get(a[0])==root
         elif kind == "root_kind":

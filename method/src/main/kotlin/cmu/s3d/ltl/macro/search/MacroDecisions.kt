@@ -39,7 +39,7 @@ class MacroDecisions(r: Round, sample: Boolean, session:MacroSession=MacroSessio
     private val plan = context.plan
     private val builder = MacroAlloyModelBuilder(context)
     private val observed = (p.observedCounts.filter { it.constant(p.B)==null }.map { it.a } +
-        (if (p.guards.isEmpty()) emptyList() else listOf("Neg")) + p.goals.map { it.op }.filter { it.isNotEmpty() }).distinct()
+        p.activationLabels + p.goals.map { it.op }.filter { it.isNotEmpty() }).distinct()
 
     private fun slot(s: String) = plan.protectedIdentities.indexOfFirst { it.id==NodeId(s) }.also { check(it>=0) }
     override fun hit(item: Item): String {
@@ -64,6 +64,11 @@ class MacroDecisions(r: Round, sample: Boolean, session:MacroSession=MacroSessio
         } }
         check(label>=0)
         return "R.fiber in ($nonempty) or (R.fiber not in nonempty and R.target.lab=T$label)"
+    }
+    override fun present(c: Clause) = when(c.trigger) {
+        Trigger.NON_LITERAL -> "(R.fiber in nonempty) or (R.target.lab not in lit)"
+        Trigger.LABEL -> "some (Tags.of${c.activationLabel})"
+        Trigger.ALWAYS -> error("unconditional rule")
     }
     override fun size() = "#(Carrier.cost)"
 

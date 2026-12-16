@@ -7,9 +7,11 @@ import java.nio.file.Files
 
 /** Compatibility adapters never infer a decision from the absence of a DAG. */
 object LegacyBridge {
-    fun model(p: Problem, engine: String, b: Int): String {
+    fun model(p: Problem, engine: String, b: Int, scope: Int = p.B): String {
+        require(scope in 1..p.B)
         val r = Round(p,b,Files.createTempDirectory("macro-model").toFile(),Deadline(Long.MAX_VALUE))
-        return if (engine=="atlas-b") MatchedDecisions(r).decisionModel() else MacroDecisions(r,true).decisionModel()
+        val decision = if (engine=="atlas-b") MatchedDecisions(r) else MacroDecisions(r,true)
+        return decision.decisionModel() + "\nfact { score${p.goals.lastIndex} <= $scope }\n"
     }
 
     fun solve(p: Problem, engine: String, b: Int?, mode: String, directory: File?, sample: Boolean,

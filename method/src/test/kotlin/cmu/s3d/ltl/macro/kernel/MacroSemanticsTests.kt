@@ -184,7 +184,7 @@ class MacroSemanticsTests {
 
     @Test
     fun extractedSampleRetainsPositiveAndNegativeTraceClassification() {
-        val task = TaskParser.parseTask(ClassLoader.getSystemResource("samples2ltl/example0000.trace").readText())
+        val task = TaskParser.parseTask(ClassLoader.getSystemResource("scoped/example0000.trace").readText())
         val dag = AlloySolutionDagExtractor().extract(assertNotNull(task.buildLearner().learn()))
         val transformed = canonical(dag, NnfAutomaton(), emptySet())
         for ((traces, positive) in listOf(task.positiveExamples to true, task.negativeExamples to false)) {

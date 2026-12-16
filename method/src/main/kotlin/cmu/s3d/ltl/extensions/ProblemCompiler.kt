@@ -1,7 +1,6 @@
 package cmu.s3d.ltl.extensions
 
 import cmu.s3d.ltl.samples2ltl.*
-import cmu.s3d.ltl.macro.search.RecognizedConstraintAnalyzer as Legacy
 import com.fasterxml.jackson.core.JsonParser
 import com.fasterxml.jackson.databind.*
 import java.io.File
@@ -19,7 +18,12 @@ private fun lex(s: String) = token.findAll(s).filterNot {
 /** Half-open offsets in the trimmed constraint section. Blocks preserve implicit adjacency. */
 data class Syntax(val kind: String, val start: Int, val end: Int,
                   val parts: List<Syntax> = emptyList(), val binder: String? = null,
-                  val references: List<String> = emptyList(), val atom: Clause? = null)
+                  val references: List<String> = emptyList(),
+                  @get:com.fasterxml.jackson.annotation.JsonIgnoreProperties("trigger","binder","binderId","domain","reason","unconditional","activationLabel")
+                  val atom: Clause? = null,
+                  val binderId: Int? = null, val domain: Domain? = null,
+                  val fragment: String? = null, val pairs: Set<Item>? = null)
+private data class Binding(val id: Int, val name: String, val domain: Domain)
 
 class ProblemCompiler(private val task: Task, private val B: Int) {
     private val ts = lex(task.customConstraints.orEmpty())
@@ -65,112 +69,126 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
     private val declarations = linkedMapOf<String,Int>()
     private val end get() = ts[cursor-1].range.last+1
 
-    // An explicit conjunction belongs to the innermost unparenthesized quantifier.
-    // Juxtaposition is a production of a block only.
-    private fun expression(env: List<String>): Syntax {
+    private var nextId = 0
+    private val fragmentsAt = mutableMapOf<String,Syntax>()
+    private val weakParts = setOf("link","body","left","right","rightAnd","and12")
+    private val disjunctions = setOf("left","right","rightAnd")
+
+    // A block alone permits adjacency. A bar consumes an entire conjunction.
+    private fun expression(env: Binding? = null): Syntax {
         val parts = mutableListOf(primary(env))
         while (eat("and") || eat("&&")) parts.add(primary(env))
         if (peek=="or" || peek=="||") unsupported("general disjunction")
+        if (parts.size>1 && parts.any { it.fragment in disjunctions })
+            throw Unsupported("offset ${parts.first().start}: group the complete weakening disjunction")
         return if (parts.size==1) parts.single() else Syntax("and",parts.first().start,end,parts)
     }
-    private fun primary(env: List<String>): Syntax {
+
+    private fun quantified(outer: Binding?, start:Int): Syntax {
+        if (outer!=null) unsupported("dependent quantifier outside the fixed weakening block")
+        val v = name()
+        expect(":")
+        if (v in setOf("root","l","r","Literal","DAGNode","childrenOf","childrenAndSelfOf","subDAG") || v in operators)
+            throw Unsupported("offset $start: ambiguous captured symbol $v")
+        val domain = when {
+            pattern("DAGNode - Literal") -> Domain.NonLiteral
+            pattern("root.*(l+r)") -> Domain.RootClosure
+            pattern("childrenAndSelfOf[root.l.l] + childrenAndSelfOf[root.l.r.l]") -> Domain.ResponseHoles
+            pattern("childrenAndSelfOf[root.l]") -> Domain.GlobalBody
+            eat("DAGNode") -> Domain.DAGNode
+            eat("Literal") -> Domain.Literal
+            peek in operators -> Domain.valueOf(op(name()))
+            else -> unsupported("unknown domain")
+        }
+        val env=Binding(nextId++,v,domain)
+        val body=if (domain==Domain.Imply && eat("{")) weakening(env) else {
+            expect("|")
+            expression(env)
+        }
+        return Syntax("forall",start,end,listOf(body),v,binderId=env.id,domain=domain)
+    }
+
+    // This block is a single dependent production. Each inner variable is local.
+    private fun weakening(outer:Binding): Syntax {
+        val start=ts[cursor-1].range.first
+        val x=outer.name
+        val formulas=(0..3).map { i ->
+            val pos=at
+            expect("all")
+            val n=name()
+            if (n==x || n in operators || n in setOf("root","Literal","DAGNode","childrenOf","childrenAndSelfOf","l","r"))
+                unsupported("capture in weakening")
+            val dom=listOf("childrenOf[$x]","childrenOf[$x] & Neg",
+                "childrenAndSelfOf[$x.l] & Or","childrenAndSelfOf[$x.r] & And")[i]
+            val dep=listOf("$n in (Literal + And + Or + Neg)","$n.l in Literal",
+                "no childrenOf[$n] & And","no childrenOf[$n] & Or")[i]
+            if (!pattern(": $dom | $dep")) unsupported("incomplete dependent weakening rule")
+            Syntax("dependent $dom",pos,end,binder=n,binderId=nextId++,references=listOf(x,n))
+        }
+        if (!eat("}")) unsupported("additional weakening rule")
+        return Syntax("weakening",start,end,formulas,x,listOf("Literal","And","Or","Neg"),
+            binderId=outer.id,domain=outer.domain,fragment="body")
+    }
+
+    private fun primary(env: Binding?): Syntax {
         val start = at
+        val index = cursor
         if (peek==null || peek in setOf("}",")","and","&&")) invalid("missing conjunct")
+        if (eat("all")) return quantified(env,start)
+        fun node(kind:String, rule:Rule?=null, fragment:String?=null, pairs:Set<Item>?=null,
+                 atom:Clause?=rule?.let { Clause(it,offset=start,end=end) }): Syntax {
+            val refs=ts.subList(index,cursor).map { it.value }.filter { nameToken.matches(it) }
+            return Syntax(kind,start,end,binder=env?.name,references=refs,atom=atom?.copy(end=end),
+                binderId=env?.id,domain=env?.domain,fragment=fragment,pairs=pairs)
+        }
+        if (env!=null) {
+            val v=env.name
+            val d=env.domain
+            when {
+                d==Domain.RootClosure && pattern("($v.l.*(l+r) & $v.r.*(l+r) & Literal) = none") ->
+                    return node("branch intersection",Rule.DISJOINT_AP)
+                d in setOf(Domain.DAGNode,Domain.NonLiteral) && pattern("lone $v.~(l+r)") ->
+                    return node("parents",if(d==Domain.DAGNode) Rule.NO_REUSE else Rule.NO_REUSE_OP)
+                d==Domain.DAGNode && pattern("$v in (Literal + Neg + And + Or)") ->
+                    return node("alphabet",fragment="bool")
+                d in setOf(Domain.DAGNode,Domain.GlobalBody,Domain.ResponseHoles) &&
+                    pattern("$v in (Literal + Neg + And + Or + Imply)") -> return when(d) {
+                        Domain.DAGNode -> node("propositional",Rule.PROP)
+                        Domain.GlobalBody -> node("G body",fragment="global")
+                        else -> node("response holes",fragment="response")
+                    }
+                d==Domain.Or && pattern("no childrenOf[$v] & And") -> return node("no And",fragment="cnf")
+                d==Domain.And && pattern("no childrenOf[$v] & Or") -> return node("no Or",fragment="dnf")
+                peek==v && ts.getOrNull(cursor+1)?.value=="." -> {
+                    cursor+=2
+                    val port=name()
+                    if (port !in listOf("l","r") || (d.name in unaryNames && port=="r")) invalid("illegal child role")
+                    if (!eat("in")) unsupported("unsupported binding relation")
+                    val target=name()
+                    if (d==Domain.Neg && target=="Literal") return node("child type",Rule.NNF)
+                    return node("unclassified child type")
+                }
+            }
+        }
         if (peek=="(" && ts.getOrNull(cursor+2)?.value!="->") {
             cursor++
             val inner = expression(env)
             expect(")")
             return Syntax("group",start,end,listOf(inner))
         }
-        if (peek=="all" && ts.getOrNull(cursor+2)?.value==":" && ts.getOrNull(cursor+3)?.value=="Neg" &&
-            ts.getOrNull(cursor+4)?.value=="|") {
-            cursor++
-            val v = name()
-            cursor+=3
-            val body = expression(env+v)
-            return Syntax("forall Neg",start,end,listOf(body),v)
-        }
-        if (env.isNotEmpty()) {
-            if (peek in env && ts.getOrNull(cursor+1)?.value==".") {
-                val v = name()
-                expect(".")
-                val port=name()
-                if (port!="l") invalid("Neg has only l")
-                expect("in")
-                val target=name()
-                return Syntax("child type",start,end,binder=v,references=listOf(v,target))
-            }
-            if (peek!="root" && peek!="#") unsupported("unsupported quantified atom")
-        }
-        val index = cursor
-        val atom = clause()
-        val refs = ts.subList(index,cursor).map { it.value }.filter { nameToken.matches(it) }
-        return Syntax(atom?.rule?.name ?: "profile",start,end,references=refs,atom=atom?.copy(end=end))
-    }
-    private fun lower(t: Syntax, env: List<String>) {
-        fun bad(reason: String): Nothing = throw IllegalArgumentException("offset ${t.start}: $reason")
-        fun reject(reason: String): Nothing = throw Unsupported("offset ${t.start}: $reason")
-        when (t.kind) {
-            "forall Neg" -> {
-                if ("Neg" in task.excludedOperators) bad("excluded signature Neg")
-                if (env.isNotEmpty()) reject("nested quantifier outside supported profiles")
-                val before = clauses.size
-                lower(t.parts.single(),env+t.binder!!)
-                if (clauses.drop(before).none { it.rule==Rule.NNF }) reject("missing bound Literal restriction")
-            }
-            "block","and","group" -> t.parts.forEach { lower(it,env) }
-            else -> {
-                for (n in t.references.filterNot { it in env }) {
-                    if (n in operators && n in task.excludedOperators) bad("excluded signature $n")
-                    if (n.matches(Regex("x[0-9]+")) && n !in task.literals) bad("out of range AP $n")
-                }
-                if (t.kind=="child type") {
-                    val target=t.references.last()
-                    if (target!="Literal" || target in env) {
-                        if (target !in operators && target !in env && target !in hard && target !in task.literals &&
-                            target!="DAGNode") bad("undeclared target $target")
-                        reject("extra relation on bound variable ${t.binder}")
-                    }
-                    clauses.add(Clause(Rule.NNF,offset=t.start,end=t.end,binder=t.binder))
-                } else if (t.atom!=null) {
-                    val a=t.atom
-                    if (env.isNotEmpty() && (a.rule !in setOf(Rule.ROOT_LABEL,Rule.COUNT) ||
-                        t.references.any { it in env })) reject("conjunct depends on a bound variable or has unsupported shape")
-                    if (a.rule in setOf(Rule.ROOT_LABEL,Rule.COUNT) && a.a !in operators) bad("unknown operator ${a.a}")
-                    clauses.add(a.copy(guard=env.isNotEmpty(),binder=env.lastOrNull()))
-                } else if (env.isNotEmpty()) reject("legacy template in quantified body")
-            }
-        }
-    }
-    private fun clause(): Clause? {
+        if (env!=null && peek!="root" && peek!="#") unsupported("unsupported quantified atom")
         var parsed: Clause? = null
-        val start = at
         fun add(rule: Rule, a: String = "", b: String = "", p: String = "") {
             parsed=Clause(rule, a, b, p, offset = start)
         }
         when {
-            pattern("all n: DAGNode | lone n.~(l+r)") -> add(Rule.NO_REUSE)
-            pattern("all n: DAGNode - Literal | lone n.~(l+r)") -> add(Rule.NO_REUSE_OP)
             pattern("no l & r") -> add(Rule.DISTINCT)
-            pattern(Legacy.PROPOSITIONAL) -> add(Rule.PROP)
-            pattern("all n: DAGNode | n in (Literal + Neg + And + Or)") -> fragments.add("bool")
-            pattern("all n: Or | no childrenOf[n] & And") -> fragments.add("cnf")
-            pattern("all n: And | no childrenOf[n] & Or") -> fragments.add("dnf")
-            pattern(Legacy.GLOBAL_PROP.substringAfter('\n')) -> fragments.add("global")
-            pattern(Legacy.RESPONSE.substringAfterLast('\n')) -> fragments.add("response")
-            pattern("root.l in Imply") -> fragments.add("imp")
-            pattern("root.l.r in F") -> fragments.add("future")
-            pattern("all n: root.*(l+r) | (n.l.*(l+r) & n.r.*(l+r) & Literal) = none") -> add(Rule.DISJOINT_AP)
-            pattern("""all imply: Imply {
-                all n: childrenOf[imply] | n in (Literal + And + Or + Neg)
-                all n: childrenOf[imply] & Neg | n.l in Literal
-                all n: childrenAndSelfOf[imply.l] & Or | no childrenOf[n] & And
-                all n: childrenAndSelfOf[imply.r] & And | no childrenOf[n] & Or
-            }""") -> weak.add("body")
-            pattern("Imply0.l = x0 or (Imply0.l in And and Imply0.l.l = x0)") -> weak.add("left")
-            pattern("Imply0.r = x1 or (Imply0.r in Or and Imply0.r.l = x1)") -> weak.add("right")
-            pattern("Imply0.r = And0 or (Imply0.r in Or and Imply0.r.l = And0)") -> weak.add("rightAnd")
-            pattern("(And0->x1 + And0->x2) in subDAG[Imply0.r]") -> weak.add("and12")
+            pattern("root.l in Imply") -> return node("shape",fragment="imp")
+            pattern("root.l.r in F") -> return node("shape",fragment="future")
+            pattern("Imply0.l = x0 or (Imply0.l in And and Imply0.l.l = x0)") -> return node("or",fragment="left")
+            pattern("Imply0.r = x1 or (Imply0.r in Or and Imply0.r.l = x1)") -> return node("or",fragment="right")
+            pattern("Imply0.r = And0 or (Imply0.r in Or and Imply0.r.l = And0)") -> return node("or",fragment="rightAnd")
+            pattern("(And0->x1 + And0->x2) in subDAG[Imply0.r]") -> return node("edges",fragment="and12")
             pattern("root in") -> add(Rule.ROOT_LABEL, name())
             pattern("root =") -> add(Rule.ROOT, name())
             eat("#") -> {
@@ -188,7 +206,6 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
                 parsed=Clause(Rule.COUNT, label, comparison=cmp, limit=v, offset=start)
             }
             pattern("maxsome[2] subDAG[root] & (") -> {
-                if (old != null) invalid("multiple legacy objectives")
                 val pairs = linkedSetOf<Item>()
                 do {
                     val a = name()
@@ -196,7 +213,7 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
                     pairs.add(Item(a, name()))
                 } while (eat("+"))
                 expect(")")
-                old = pairs
+                return node("maxsome",pairs=pairs)
             }
             peek in setOf("all","some","lone","no","one","not","let","or","root","(", "maxsome") ->
                 unsupported("unrecognized relation starting at '$peek'")
@@ -217,7 +234,50 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
                 }
             }
         }
-        return parsed
+        return node(parsed!!.rule.name,atom=parsed)
+    }
+
+    private fun lower(t: Syntax, env: Syntax? = null) {
+        fun bad(reason: String): Nothing = throw IllegalArgumentException("offset ${t.start}: $reason")
+        fun reject(reason: String): Nothing = throw Unsupported("offset ${t.start}: $reason")
+        when(t.kind) {
+            "forall" -> { lower(t.parts.single(),t); return }
+            "block","and","group" -> { t.parts.forEach { lower(it,env) }; return }
+        }
+        for (n in t.references.filterNot { it==env?.binder }) {
+            if (n in operators && n in task.excludedOperators) bad("excluded signature $n")
+            if (n.matches(Regex("x[0-9]+")) && n !in task.literals) bad("out of range AP $n")
+        }
+        if (t.kind=="unclassified child type") {
+            val target=t.references.last()
+            if (target !in operators && target!=env?.binder && target !in hard && target !in task.literals &&
+                target !in setOf("Literal","DAGNode")) bad("undeclared target $target")
+            reject("unsupported dependent child type")
+        }
+        if (t.fragment!=null) {
+            if (env!=null && t.fragment in setOf("imp","future")) reject("shape in quantified body")
+            if (t.fragment in weakParts) weak.add(t.fragment) else fragments.add(t.fragment)
+            fragmentsAt[t.fragment]=t
+            return
+        }
+        if (t.pairs!=null) {
+            if (old!=null) bad("multiple legacy objectives")
+            old=t.pairs
+            return
+        }
+        val a=requireNotNull(t.atom)
+        val closed=a.rule in setOf(Rule.ROOT_LABEL,Rule.COUNT)
+        if (closed && a.a !in operators) bad("unknown operator ${a.a}")
+        if (env!=null && closed && env.binder in t.references) reject("not a closed test")
+        if (env!=null && !closed && a.rule !in setOf(Rule.PROP,Rule.DISJOINT_AP,Rule.NO_REUSE,Rule.NO_REUSE_OP,Rule.NNF))
+            reject("unsupported bound predicate")
+        val trigger=if (closed && env!=null) env.domain!!.trigger else Trigger.ALWAYS
+        clauses.add(a.copy(trigger=trigger,binder=env?.binder,binderId=env?.binderId,domain=env?.domain))
+    }
+
+    private fun profile(rule:Rule,key:String) {
+        val src=fragmentsAt.getValue(key)
+        clauses.add(Clause(rule,offset=src.start,end=src.end,binderId=src.binderId,binder=src.binder,domain=src.domain))
     }
 
     private fun program() {
@@ -247,35 +307,40 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
                     declared(n,label)
                     if (hard.put(n,label) != null) invalid("duplicate declaration $n")
                     expect("{"); expect("}")
-                    if (n=="G0" && pattern("{ l = Imply0 }")) weak.add("link")
+                    if (n=="G0" && pattern("{ l = Imply0 }")) syntax.add(Syntax("signature link",decl,end,fragment="link"))
                 }
                 eat("fact") -> {
                     val start=ts[cursor-1].range.first
                     expect("{")
                     if (peek == "}") invalid("empty fact")
                     val block=mutableListOf<Syntax>()
-                    while (!eat("}")) block.add(expression(emptyList()))
+                    while (!eat("}")) block.add(expression())
                     syntax.add(Syntax("block",start,end,block))
                 }
                 peek in setOf("pred","sig","fun","abstract","assert","open") -> unsupported("outside v1")
                 else -> invalid("expected declaration or fact, got $peek")
             }
         }
-        syntax.forEach { lower(it,emptyList()) }
-        val g = clauses.any { !it.guard && it.rule == Rule.ROOT_LABEL && it.a=="G" }
+        syntax.forEach { lower(it) }
+        val g = clauses.any { it.unconditional && it.rule == Rule.ROOT_LABEL && it.a=="G" }
+        for (c in clauses) {
+            if (c.domain==Domain.GlobalBody && !g) unsupported("need an unconditional G root")
+            if (c.domain==Domain.ResponseHoles && (!g || !fragments.containsAll(listOf("imp","future"))))
+                unsupported("need unconditional response shape")
+        }
         if (fragments.any { it in setOf("bool","cnf","dnf") }) {
             if ("bool" !in fragments || !clauses.any { it.rule == Rule.NNF } ||
                 fragments.none { it=="cnf" || it=="dnf" }) unsupported("incomplete CNF/DNF shape")
-            if ("cnf" in fragments) clauses.add(Clause(Rule.CNF))
-            if ("dnf" in fragments) clauses.add(Clause(Rule.DNF))
+            if ("cnf" in fragments) profile(Rule.CNF,"cnf")
+            if ("dnf" in fragments) profile(Rule.DNF,"dnf")
         }
         if ("global" in fragments) {
             if (!g) unsupported("G(Prop) needs G root")
-            clauses.add(Clause(Rule.GLOBAL_PROP))
+            profile(Rule.GLOBAL_PROP,"global")
         }
         if (fragments.any { it in setOf("imp","future","response") }) {
             if (!g || !fragments.containsAll(listOf("imp","future"))) unsupported("incomplete response shape")
-            clauses.add(Clause(if ("response" in fragments) Rule.RESPONSE else Rule.OUTER))
+            if ("response" in fragments) profile(Rule.RESPONSE,"response") else profile(Rule.OUTER,"future")
         }
         if (weak.isNotEmpty()) {
             val common = setOf("body","left","link")
@@ -283,9 +348,12 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
             if ((!consequent && weak != common + "right") || clauses.none { it.rule == Rule.ROOT && it.a=="G0" })
                 unsupported("incomplete weakening shape")
             if (hard["Imply0"]!="Imply" || (consequent && hard["And0"]!="And")) invalid("missing weakening identity")
-            clauses.add(Clause(Rule.DIRECT,"G0","Imply0","l"))
-            if (consequent) clauses.add(Clause(Rule.BELOW,"Imply0","And0"))
-            clauses.add(Clause(if (consequent) Rule.WEAK_C else Rule.WEAK_A))
+            val origin=fragmentsAt.getValue("link")
+            clauses.add(Clause(Rule.DIRECT,"G0","Imply0","l",offset=origin.start,end=origin.end))
+            if (consequent) fragmentsAt.getValue("and12").let {
+                clauses.add(Clause(Rule.BELOW,"Imply0","And0",offset=it.start,end=it.end))
+            }
+            profile(if (consequent) Rule.WEAK_C else Rule.WEAK_A,"body")
         }
         // Frozen Robot declarations were optional outside the root. Only the two
         // historical repair profiles have this exception to hard reachability.
@@ -293,7 +361,7 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
         val rr = setOf("And0->F0","F0->x0","And0->F1","F1->x1")
         val edges = old?.map { "${it.source}->${it.target}" }?.toSet()
         if ((edges == ra || edges == rr) && clauses.any { it.rule == Rule.NO_REUSE_OP } &&
-            clauses.any { it.rule == Rule.DISTINCT } && clauses.any { !it.guard && it.rule==Rule.ROOT_LABEL && it.a=="And" } &&
+            clauses.any { it.rule == Rule.DISTINCT } && clauses.any { it.unconditional && it.rule==Rule.ROOT_LABEL && it.a=="And" } &&
             (edges!=rr || clauses.any { it.rule==Rule.NNF })) {
             for (s in edges.map { it.substringBefore("->") }.toSet()) {
                 optional[s] = hard.remove(s) ?: invalid("missing Robot declaration $s")

@@ -18,7 +18,7 @@ object RoundTwoGraphs {
             })
             val w=Expanded(p,graph)
             mapOf("name" to row["name"].asText(),"structure" to w.structural(p.hi),"sample" to w.samples(),
-                "vector" to w.vector,"clauses" to p.analysis()["clauses"])
+                "vector" to w.vector,"syntax" to p.syntax,"clauses" to p.analysis()["clauses"])
         }
         File(args[1]).record(result)
     }

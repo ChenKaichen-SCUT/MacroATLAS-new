@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import json
 import operator
+from enum import Enum
 import re
 
 from rq1_exact_smt import parse_task, BINARY
@@ -12,24 +13,9 @@ CMP = {"=": operator.eq, "<=": operator.le, ">=": operator.ge, "<": operator.lt,
 ID = r"[a-zA-Z_][a-zA-Z_0-9]*"
 TOKEN = re.compile(r"//[^\n]*|--[^\n]*|/\*.*?\*/|" + ID + r"|\d+|->|&&|<=|>=|[^\s]", re.S)
 FIXED = {
-    "tree": "all n: DAGNode | lone n.~(l+r)",
-    "tree_ops": "all n: DAGNode - Literal | lone n.~(l+r)",
     "different": "no l & r",
-    "prop": "all n: DAGNode | n in (Literal + Neg + And + Or + Imply)",
-    "bool": "all n: DAGNode | n in (Literal + Neg + And + Or)",
-    "cnf": "all n: Or | no childrenOf[n] & And",
-    "dnf": "all n: And | no childrenOf[n] & Or",
-    "global": "all n: childrenAndSelfOf[root.l] | n in (Literal + Neg + And + Or + Imply)",
     "imp": "root.l in Imply",
     "future": "root.l.r in F",
-    "response": "all n: childrenAndSelfOf[root.l.l] + childrenAndSelfOf[root.l.r.l] | n in (Literal + Neg + And + Or + Imply)",
-    "disjoint": "all n: root.*(l+r) | (n.l.*(l+r) & n.r.*(l+r) & Literal) = none",
-    "body": """all imply: Imply {
-        all n: childrenOf[imply] | n in (Literal + And + Or + Neg)
-        all n: childrenOf[imply] & Neg | n.l in Literal
-        all n: childrenAndSelfOf[imply.l] & Or | no childrenOf[n] & And
-        all n: childrenAndSelfOf[imply.r] & And | no childrenOf[n] & Or
-    }""",
     "lhs": "Imply0.l = x0 or (Imply0.l in And and Imply0.l.l = x0)",
     "rhs": "Imply0.r = x1 or (Imply0.r in Or and Imply0.r.l = x1)",
     "rhs_and": "Imply0.r = And0 or (Imply0.r in Or and Imply0.r.l = And0)",
@@ -44,6 +30,39 @@ GRAMMAR.extend([
     ("count", rf"# \( ({ID}) & childrenAndSelfOf \[ root \] \) (<=|>=|=|<|>) ([0-9]+)"),
     ("old", rf"maxsome \[ 2 \] subDAG \[ root \] & \( ({ID} -> {ID}(?: \+ {ID} -> {ID})*) \)"),
 ])
+
+
+class Domain(str, Enum):
+    ALL = "DAGNode"
+    LITERALS = "Literal"
+    OPS = "DAGNode - Literal"
+    WHOLE = "root.*(l+r)"
+    ARG = "childrenAndSelfOf[root.l]"
+    HOLES = "childrenAndSelfOf[root.l.l] + childrenAndSelfOf[root.l.r.l]"
+    NOT = "Neg"
+    NEXT = "X"
+    EVENTUALLY = "F"
+    ALWAYS = "G"
+    AND = "And"
+    OR = "Or"
+    IMPLIES = "Imply"
+    UNTIL = "Until"
+
+
+DOMAINS = {" ".join(TOKEN.findall(d.value)):d for d in Domain}
+INHABITED = {Domain.ALL,Domain.LITERALS,Domain.WHOLE,Domain.ARG,Domain.HOLES}
+ALPHABET = "v in (Literal + Neg + And + Or + Imply)"
+BOUND = {
+    Domain.ALL: [("tree","lone v.~(l+r)"),("prop",ALPHABET),("bool","v in (Literal + Neg + And + Or)")],
+    Domain.OPS: [("tree_ops","lone v.~(l+r)")],
+    Domain.NOT: [("nnf","v.l in Literal")],
+    Domain.OR: [("cnf","no childrenOf[v] & And")],
+    Domain.AND: [("dnf","no childrenOf[v] & Or")],
+    Domain.WHOLE: [("disjoint","(v.l.*(l+r) & v.r.*(l+r) & Literal) = none")],
+    Domain.ARG: [("global",ALPHABET)],
+    Domain.HOLES: [("response",ALPHABET)]
+}
+CAPTURE=set(OP)|{"root","Literal","DAGNode","l","r","childrenOf","childrenAndSelfOf","subDAG"}
 
 
 class Unsupported(ValueError):
@@ -145,48 +164,96 @@ class Spec:
             need(peek()==w, f"expected {w} at offset {pos()}")
             i += 1
 
-        def expression():
-            nonlocal i
-            # Explicit conjunction is right associative. Only the enclosing
-            # block may consume an unconnected formula.
-            start = pos()
-            if q := match(rf"all ({ID}) : Neg \|"):
-                node = dict(kind="forall",name=q[1],children=[expression()])
-            elif peek()=="(" and words[i+2:i+3]!=["->"]:
-                i+=1
-                node = dict(kind="group",children=[expression()])
-                expect(")")
-            else:
-                for kind, regex in [*GRAMMAR,("member",rf"({ID}) \. (l|r) in ({ID})")]:
-                    if m := match(regex):
-                        refs = re.findall(ID,m[0])
-                        node = dict(kind=kind,args=m.groups(),references=refs)
-                        break
-                else:
-                    rest = " ".join(words[i:i+12])
-                    if re.match(rf"(?:(?:all|some|no|lone|one|let|not|or) |root \.|# DAGNode|{ID} (?:in |\. [lr] (?:\.|in)))",rest):
-                        raise Unsupported(f"unsupported relation at offset {start}: {rest}")
-                    raise ValueError(f"missing or invalid clause at offset {start}: {rest}")
-            node.update(start=start,end=toks[i-1].end())
-            if peek()=="or":
-                raise Unsupported(f"disjunction at offset {pos()}")
-            if peek() in ("and","&&"):
-                i+=1
-                rhs=expression()
-                return dict(kind="and",start=start,end=rhs["end"],children=[node,rhs])
-            return node
+        serial = 0
 
-        def lower(node, env=()):
+        def bind(v):
+            nonlocal serial
+            if v in CAPTURE:
+                raise Unsupported(f"ambiguous binder {v} at offset {pos()}")
+            serial += 1
+            return serial
+
+        def exact(text):
+            return match(re.escape(" ".join(TOKEN.findall(text))))
+
+        def dependent(v):
+            start = pos()
+            expect("{")
+            parts = []
+            for raw in [f"childrenOf[{v}] | % in (Literal + And + Or + Neg)",
+                        f"childrenOf[{v}] & Neg | %.l in Literal",
+                        f"childrenAndSelfOf[{v}.l] & Or | no childrenOf[%] & And",
+                        f"childrenAndSelfOf[{v}.r] & And | no childrenOf[%] & Or"]:
+                begin=pos()
+                q=match(rf"all ({ID}) :")
+                if not q or q[1]==v or not exact(raw.replace("%",q[1])):
+                    raise Unsupported(f"dependent weakening rule at offset {begin}")
+                parts.append(dict(name=q[1],binderId=bind(q[1]),start=begin,end=toks[i-1].end(),pattern=raw))
+            if peek()!="}":
+                raise Unsupported(f"extra dependent rule at offset {pos()}")
+            expect("}")
+            return dict(kind="body",args=(),start=start,end=toks[i-1].end(),dependent=parts,
+                        references=["Literal","And","Or","Neg"])
+
+        def primary(scope):
+            nonlocal i
+            start = pos()
+            if q := match(rf"all ({ID}) :"):
+                if scope is not None:
+                    raise Unsupported(f"nested binding at offset {start}")
+                v = q[1]
+                identity=bind(v)
+                head=i
+                while i<len(words) and words[i] not in ("|","{","}"):
+                    i+=1
+                symbol=" ".join(words[head:i])
+                if symbol not in DOMAINS:
+                    raise Unsupported(f"unsupported domain at offset {start}")
+                domain=DOMAINS[symbol]
+                if domain.value in OP:
+                    need(OP[domain.value] in self.task.operators,"excluded signature at offset "+str(start))
+                info=dict(name=v,binderId=identity,domain=domain)
+                if domain==Domain.IMPLIES and peek()=="{":
+                    body=dependent(v)
+                else:
+                    expect("|")
+                    body=expression(info)
+                return dict(kind="forall",**info,children=[body],start=start,end=body["end"])
+            if scope is not None:
+                for kind,raw in BOUND.get(scope["domain"],()):
+                    pattern=re.sub(r"\bv\b",scope["name"],raw)
+                    if m := exact(pattern):
+                        return dict(kind=kind,args=(),bound=scope["binderId"],references=re.findall(ID,m[0]),
+                                    start=start,end=toks[i-1].end())
+            if peek()=="(" and words[i+2:i+3]!=["->"]:
+                i+=1
+                inner=expression(scope)
+                expect(")")
+                return dict(kind="group",children=[inner],start=start,end=toks[i-1].end())
+            for kind, regex in [*GRAMMAR,("member",rf"({ID}) \. (l|r) in ({ID})")]:
+                if m := match(regex):
+                    return dict(kind=kind,args=m.groups(),references=re.findall(ID,m[0]),start=start,end=toks[i-1].end())
+            rest = " ".join(words[i:i+12])
+            if re.match(rf"(?:(?:all|some|no|lone|one|let|not|or) |root \.|# DAGNode|{ID} (?:in |\. [lr] (?:\.|in)))",rest):
+                raise Unsupported(f"unsupported relation at offset {start}: {rest}")
+            raise ValueError(f"missing or invalid clause at offset {start}: {rest}")
+
+        def expression(scope=None):
+            nonlocal i
+            parts=[primary(scope)]
+            while peek() in ("and","&&"):
+                i+=1
+                parts.append(primary(scope))
+            if peek()=="or" or words[i:i+2]==["|","|"] or (len(parts)>1 and
+                    any(p["kind"] in ("lhs","rhs","rhs_and") for p in parts)):
+                raise Unsupported(f"disjunction at offset {pos()}")
+            return parts[0] if len(parts)==1 else dict(kind="and",start=parts[0]["start"],end=parts[-1]["end"],children=parts)
+
+        def lower(node, env=None):
             kind = node["kind"]
             where = f' at offset {node["start"]}'
             if kind=="forall":
-                need("!" in self.task.operators, "excluded Neg"+where)
-                if env:
-                    raise Unsupported("nested binding"+where)
-                before = len(self.rules)
-                lower(node["children"][0],env+(node["name"],))
-                if ("nnf",) not in self.rules[before:]:
-                    raise Unsupported("missing Literal restriction"+where)
+                lower(node["children"][0],{k:node[k] for k in ("name","domain","binderId")})
                 return
             if "children" in node:
                 for child in node["children"]:
@@ -194,21 +261,19 @@ class Spec:
                 return
             args = node["args"]
             refs = set(node["references"])
-            for name in refs-set(env):
+            for name in refs-({env["name"]} if env else set()):
                 if name in OP:
                     need(OP[name] in self.task.operators, "excluded "+name+where)
                 if re.fullmatch(r"x[0-9]+",name):
                     need(name in self.aps, "out of range "+name+where)
             if kind=="member":
                 v,port,target = args
-                if v not in env:
-                    raise Unsupported("unrecognized member test"+where)
-                need(port=="l" and target in (set(OP)|set(env)|self.aps|self.hard.keys()|{"Literal","DAGNode"}),
-                     "invalid Neg port or target"+where)
-                if target!="Literal" or target in env:
-                    raise Unsupported("extra bound relation"+where)
-                kind,args = "nnf",()
-            elif env and (kind not in ("count","root_kind") or refs.intersection(env)):
+                if env and env["name"]==v:
+                    need((port=="l" or env["domain"].value not in {"F","G","X","Neg"}) and
+                         target in (set(OP)|{v}|self.aps|self.hard.keys()|{"Literal","DAGNode"}),"invalid child"+where)
+                raise Unsupported("extra bound relation"+where)
+            if env and kind!="body" and node.get("bound")!=env["binderId"] and (
+                    kind not in ("count","root_kind") or env["name"] in refs):
                 raise Unsupported("non-closed consequent"+where)
             if kind=="old":
                 need(self.old is None, "multiple legacy objectives"+where)
@@ -219,8 +284,8 @@ class Spec:
                 if kind=="count":
                     n = args[2].lstrip("0") or "0"
                     args = (*args[:2],min(self.B+1,int(n) if len(n)<=10 else self.B+1))
-                if env:
-                    kind = "guard_"+kind
+                if env and env["domain"] not in INHABITED:
+                    kind,args="when",(env["domain"],kind,*args)
             self.rules.append((kind,*args))
             self.origins.append(dict(start=node["start"],end=node["end"],scope=env))
         link = False
@@ -249,12 +314,17 @@ class Spec:
         kinds = {rule[0] for rule in self.rules}
         if kinds & {"cnf","dnf","bool"} and not ({"bool","nnf"} <= kinds and kinds & {"cnf","dnf"}):
             raise Unsupported("incomplete normal form at program end")
+        scopes={a["scope"]["domain"] for a in self.origins if a["scope"]}
+        if Domain.ARG in scopes or Domain.HOLES in scopes:
+            if ("root_kind","G") not in self.rules or (Domain.HOLES in scopes and not {"imp","future"}<=kinds):
+                raise Unsupported("unguaranteed hole at offset 0")
         if kinds & {"future","imp","response","global"} and ("root_kind","G") not in self.rules:
             raise Unsupported("missing root shape at program end")
         if kinds & {"future","imp","response"} and not {"imp","future"} <= kinds:
             raise Unsupported("incomplete response at program end")
         weak = kinds & {"body","lhs","rhs","rhs_and","and12"}
         if weak or link:
+            need("Imply0" in self.hard and ("and12" not in kinds or "And0" in self.hard),"missing weakening identity at offset 0")
             if not (link and ("root","G0") in self.rules and
                     weak in ({"body","lhs","rhs"}, {"body","lhs","rhs_and","and12"})):
                 raise Unsupported("incomplete weakening at program end")

@@ -1,4 +1,4 @@
-# MacroATLAS 使用说明（schema 1，第二轮）
+# MacroATLAS 使用说明（schema 1，第三轮）
 
 从仓库根目录运行。构建和完整核验步骤见 [REPRODUCING.md](../REPRODUCING.md)。四个引擎读取同一个 JSON 和同一个原始 trace。以下本地示例与外部验收包独立，文件名相同也可能含不同的轨迹、目标或预算。验收结果须用外部包中的原始请求重放。
 
@@ -117,7 +117,9 @@ fact { #(F & childrenAndSelfOf[root]) = 1 }
 fact { all t: Neg | t.l in Literal and root in F }
 ```
 
-上式在 Neg 为空时不限制根。若改写成两个独立 fact 或在量词表达式外先闭合括号再合取，根条件无条件生效。显式 and 或 && 把下一项接入当前表达式。换行只是空白，块中相邻的独立公式由语法区分。量词体支持绑定变量的 Literal 孩子约束以及与该变量无关的根标签、计数合取。一般析取和额外依赖绑定变量的关系不在此片段。输入位置以去除首尾空白的第六段为基准，使用左闭右开区间。analysis.json 记录作用域、条件和来源。guard 后件不参与静态剪枝。全局和样本键按需保存非空性、首算子和计数，私有链及虚根链上的 Neg 都能激活条件。
+上式在 Neg 为空时不限制根。括号外合取或独立 fact 则要求根无条件成立。显式 and 或 && 接入当前表达式，换行视为空白，块中相邻的独立公式由语法区分。条件量词现支持 DAGNode、Literal、DAGNode - Literal 和所有已启用的单算子标签。后件为根标签与计数，可以单独出现，也可以和同域的已识别依赖谓词组合。例如 `all n: Neg | root in Neg` 不会增加 NNF。一般析取和任意嵌套量词不在支持片段。[逐项覆盖和限制](constraint-coverage.md)
+
+位置按去除首尾空白的第六段计，采用左闭右开区间。查看 analysis.json 中的 syntax、clauses、caps 与 binaryPlan。对每条闭合后件记录原始域、binderId、trigger、activationLabel 和 reason。DAGNode 与 Literal 有非空证明。全局与样本观察共同保留链空性、所需首算子与饱和计数。条件后件不能单独参与静态剪枝。输出模型里的 Until 采用最终见证语义。对小问题还可先枚举原始图，再单独检查日志和最优性证书。
 
 ## 成本与证书
 

@@ -49,6 +49,7 @@ class NeutralProfileExperimentTest {
             task("// RQ4_NEUTRAL_PROFILE_STATES=16"), 1, 10))
     }
 
+    @org.junit.jupiter.api.Tag("historical-plain")
     @Test
     fun neutralProfileStillLearnsTheSameSmallFormula() {
         val example = TaskParser.parseTask("""

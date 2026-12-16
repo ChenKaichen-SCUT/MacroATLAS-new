@@ -31,9 +31,9 @@ CASES = [
     ('now', '0,1::0', '1,0::0', 'U', 3, 1, PINNED, (0, 3)),
     ('never', '1,0::0', '', 'U', 3, 1, PINNED, None),
     ('gap', '1,0;0,0;0,1::1', '', 'U', 3, 1, PINNED, None),
-    ('future', '1,0;1,0;0,1::1\n0,1::0', '0,0;0,1::1\n1,0::0', 'U', 3, 1, '', (0, 3)),
-    ('small-size', '1,0;0,1::1\n0,1::0', '1,0::0', 'U', 2, 1, '', None),
-    ('small-binary', '1,0;0,1::1\n0,1::0', '1,0::0', 'U', 3, 0, '', None),
+    ('future', '1,0;1,0;0,1::1\n0,1::0', '0,0;0,1::1\n1,0::0', 'U', 3, 1, PINNED, (0, 3)),
+    ('small-size', '1,0;0,1::1\n0,1::0', '1,0::0', 'U', 2, 1, PINNED, None),
+    ('small-binary', '1,0;0,1::1\n0,1::0', '1,0::0', 'U', 3, 0, PINNED, None),
     ('wrap', '0,1;1,0::0\n0,0;1,0;0,1::1', '0,1;1,0::1\n1,0::0', 'U,X', 4, 1,
      PINNED.replace('root = Until0', 'root = X0') + '\none sig X0 extends X {}\nfact { X0.l = Until0 }', (0, 4)),
     ('shared', '1,0;0,1::1', '1,0::0', 'U', 4, 2, SHARED, (0, 4)),
@@ -99,7 +99,8 @@ def main():
         with (nullcontext(Path(root)/name) if root else TemporaryDirectory(prefix='macro-until-')) as temp:
             path = Path(temp)/'input.trace'
             path.write_text(f'{pos}\n---\n{neg}\n---\n{ops}\n---\n[{size-2}]\n---\n\n---\n{facts}\n')
-            task = parse_task(path, size, binaries, 'named' if facts else 'plain')
+            assert facts.strip()
+            task = parse_task(path, size, binaries, 'named')
             values = {'z3': smt(task,path.parent if root else None)}
             for mode in ('oracle', 'atlas-b', 'macro'):
                 values[mode] = jvm(mode, path, size, binaries)

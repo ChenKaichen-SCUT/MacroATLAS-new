@@ -20,19 +20,37 @@ For a pair $(a,c)$ the contribution is one if both endpoints are present and som
 \section{Compiling a constraint into two kinds of information}
 The compiler retains source ranges, lexical bindings, groups and fact blocks. It parses explicit conjunction inside the current quantifier until a syntactic boundary. Adjacent block formulas can start independently. Neither a line break nor a comment ends a quantifier. The compiler checks types and references before simplifying. Its first output specifies the observations needed by the unary quotient. Its second supplies necessary facts about every feasible graph.
 
-\subsection{A conditional obligation}
-Let $N$ be all reachable Neg objects and let $A(t)$ require a literal child. For a conjunction $C$ of root-label and count tests independent of $t$,
-\[
- \forall t\in N\, (A(t)\land C)
- \quad\Longleftrightarrow\quad
- (\forall t\in N\, A(t))\land(|N|=0\lor C).
-\]
-If $N$ is empty both universals hold. Otherwise the left side supplies $C$ at any selected object and $A$ everywhere, and the converse uses the same $C$ for every object. Consider the following inputs.
+\subsection{From source scope to typed obligations}
+\label{sec:domain}
+Interpret every signature on the reachable objects. Write $L,R$ for the child relations, $E=L\cup R$ for their union, and $E^+$ and $E^*$ for strict and inclusive descent. A subgraph restricts the source of $E$ to an inclusive subtree. A missing AP denotes the empty set. Counts use natural numbers. An environment assigns types and lexical binder identities. Each fact block conjoins adjacent expressions. Parentheses delimit groups. A universal consumes the explicit conjunction in its body up to its group boundary or the next adjacent expression. In particular a newline alone never ends its scope. The following two programs make different demands.
 \begin{quote}\small\ttfamily
-fact \{ all t: Neg | t.l in Literal and root in F \}\\[3pt]
-fact \{ all t: Neg | t.l in Literal \} fact \{ root in F \}
+all v: DAGNode - Literal | lone v.\textasciitilde(l+r) and root in F\\[3pt]
+(all v: DAGNode - Literal | lone v.\textasciitilde(l+r)) and root in F
 \end{quote}
-With $B=1$ and one distinguishing proposition, Q01 accepts that proposition. Q02 requires an F root and is infeasible. A conditional test can force finer observations even though it supplies no unconditional lower bound.
+At $B=1$ the only candidate in P1 and P2 is $x_0$. Its operator domain is empty. P1 accepts $x_0$. P2 requires an F root unconditionally and is infeasible. Using P1's root condition as a global lower bound would eliminate its optimum.
+
+\begin{paperlemma}[Scoped lowering]\label{lem:closed}
+Let $S$ denote all objects, APs, nonliterals or the objects of an enabled operator label. Let $A(v)$ be a supported dependent test, possibly true everywhere, and $C$ a conjunction of root-label and count tests without free $v$. Then
+\[
+ \forall v\in S\, (A(v)\land C)
+ \ \Longleftrightarrow\
+ (\forall v\in S\, A(v))\land (S=\varnothing\lor C).
+\]
+\end{paperlemma}
+\begin{proof}
+Both sides hold for an empty domain. Otherwise extract $C$ at any member and $A$ at each member. In reverse, closedness permits conjoining $C$ at every member. This argument fixes all enclosing bindings. The graph is nonempty and has a leaf. A nonliteral exists exactly when the root is an operator. Any other trigger tests the presence of its specific label. A false consequent excludes exactly its activating graphs.
+\end{proof}
+
+\begin{papertheorem}[Source preservation]\label{thm:compile}
+On a legal graph and binding, the compiled obligations and profiles accept exactly the source programs that hold under the stated interpretation, with identical goal vectors.
+\end{papertheorem}
+\begin{proof}
+Induct over consumed token intervals. Each group or quantified body consumes a shorter delimited expression. A fresh binder is visible only in its body. Comments act as whitespace. A whole fixed profile must match, including any identity links and required alphabet. Dangling connectives, unsupported predicates, capture and partial shapes are rejected. Thus explicit and adjacent conjunctions retain their operands. Lemma~\ref{lem:closed} handles their closed terms under a universal.
+
+For the remaining atoms compare the same singleton, port or closure. Inverse $E$ counts distinct parents. Repeated ports from one parent count once. A left-right inequality separately excludes such repetition. For each subtree propagate its AP set, label set and violation flags from its children. Induction gives the exact unions, including for shared children. Checking the AP intersection tests branch disjointness. A Neg violation is a nonliteral child. Propositional subtrees allow APs, Neg, And, Or and Imply. Clausal subtrees drop Imply and require NNF. An Or with an And descendant violates CNF, and the reverse violates DNF. Membership in the union of child label sets decides each strict descendant test. An outer $G(a\to F b)$ pattern examines just three labels. Requiring propositional holes adds both subtree flags. The single-body variant tests the subtree under G. Mandatory shapes ensure those domains are nonempty.
+
+In the two fixed weakening forms, the named G points to the implication. Its descendant alphabet excludes further implications. The dependent tests therefore apply to the antecedent and consequent of this object, checking CNF and DNF respectively. Direct disjunctions test the retained boundary objects. The named conjunction variant also tests both specified children in the right subgraph. Only the two documented Robot profiles reinterpret their repair sources as optional. They score present requested pairs under that convention. All remaining retention priorities intersect the requested set with the same typed bound edges, and label counts and final size count identical objects. These local equivalences give both directions by conjunction.
+\end{proof}
 
 \subsection{Necessary counts}
 For each allowed label $o$, initialize $[\ell_o,h_o]=[0,B]$. Intersect with each unconditional comparison on its count. Strict lower and upper comparisons use $t+1$ and $t-1$, respectively. Thresholds beyond $B$ may be represented by $B+1$ because all realizable counts are smaller. Preserve a negative upper bound. Raise each lower endpoint to the maximum of that endpoint, the number of distinct required names of this label, and one if the root must have the label. These sources can refer to the same object.
@@ -77,11 +95,13 @@ Bottom-up state $q$ summarizes structural profiles. We form the reachable produc
 \]
 Here $\sigma(w)=(d,T,s)$ represents $X^d T(\neg^s\,\cdot)$ with $T\in\{I,F,G,FG,GF\}$. On infinite words next commutes with the other unary operations. Negation dualizes $F$ and $G$. Both are idempotent, and the $FG$ and $GF$ properties are invariant under finite shifts. These identities give a deterministic prefix transition.
 
-For a conditional root test retain the first letter $h(aw)=a$, with an empty sentinel. The actual root is this letter on a nonempty virtual word and the target label otherwise. For each observed unary label $o$, $C_o(w)$ saturates its occurrence count at $c_o$. Take the maximum of one for Neg presence when needed, $\min(B,t+1)$ for each relevant nonconstant threshold, and $B$ when a priority counts $o$. Include conditional thresholds. With no requirement the cap is zero. For $x,y\ge 0$,
+For a conditional root test retain the first letter $h(aw)=a$, with an empty sentinel. The actual root is this letter on a nonempty virtual word and the target label otherwise. For each observed unary label $o$, $C_o(w)$ saturates its occurrence count at $c_o$. Take the maximum of one for each activation label when needed, $\min(B,t+1)$ for each relevant nonconstant threshold, and $B$ when a priority counts $o$. Include conditional thresholds. With no requirement the cap is zero. For $x,y\ge 0$,
 \[
  \min(c,x+y)=\min(c,\min(c,x)+\min(c,y)).
 \]
 If either count saturates both sides equal $c$. Otherwise both inner minima are identities. This proves closure under prefix and aggregation. Every observed predicate is decided below saturation or has a constant truth value above it. Breadth-first enumeration from the empty key for each $q$ prefixes every permitted letter through depth $B$. Keys have deterministic successors. A later, longer path to the same key cannot improve a continuation. Resolve equal-length ties in lexical order before advancing a layer.
+
+An F occurring only on the virtual chain of $GFFx_0$ still fires the F condition of T08. At $B=4$, maximizing the F count requires two F objects, one G and one AP. Semantic idempotence alone loses the optimum $[2,4]$. An F on the private right edge of $p\,U\,Fq$ triggers the same condition. A binary trigger instead reads the active anchors directly.
 
 \subsection{The sample quotient}
 Normalize each sample by reducing the period and rotating matching trailing stem states into the loop. These operations preserve the infinite sequence. On every distinct normalized lasso shape, compute the action of $\sigma$ at every position on an arbitrary vector of child truth values. Shift $d$ steps and apply the sign to each bit. Read a singleton for $I$, an existential or universal aggregate over the reachable suffix for $F$ or $G$, and a universal or existential aggregate over the loop for $FG$ or $GF$. A sorted support, polarity and aggregate kind specify the action, with singleton aggregates collapsed to a read. Replace only $\sigma$ in the key by these actions and take the shortest word of each resulting group. This second grouping is valid for the current shapes. It uses no assumption about the actual child vector.
@@ -133,6 +153,8 @@ C15 & 4 & $(1,1,1)$ & $[1,2]$ & $(1,1,3)\to(3,1,4)$\\
 
 Table~\ref{tab:guided} illustrates the difference. In B01 and B02 the hard root is Until, its left port is $x_0$, $x_1$ must occur, and exactly two F objects are required. Sharing cannot reduce the object count below five. In K02 a single F suffices. The minimizing count attains its lower bound of one, and $4\le R(1)=5$. The classic count extreme of zero prevents this stop. In C15 retaining an additional pair of ordered items outweighs one extra object. A size-only rule could discard the winning graph.
 
+In T26, maximizing Until precedes minimizing size. Any Until requires an F root. The singleton at $b=0$ yields $[0,1]$. At $b=1$ the formula $F(x_0\,U\,x_0)$ attains $[1,3]$ and separates the two constant examples. Its two ports share the same AP. The smaller prefix cannot certify the first priority.
+
 \subsection{Reusing only justified information}
 We prepare the sample, positions, reachable state registry and catalogs once per request when catalog reuse is enabled. Each round uses its own model and decoder. Suppose $v^*$ is optimal at $a<b$. The first query at $b$ may ask for a graph in $D_b$ with $k>a$ and
 \[
@@ -179,7 +201,7 @@ In Algorithm~\ref{alg:guided}, a locally infeasible round sets $H^*=\bot$. Each 
 For the supported fragment, sufficient scopes, complete catalogs and conclusive exact decisions, guided search is sound, complete and lexicographically optimal on $D_{K_0}$.
 \end{papertheorem}
 \begin{proof}
-Expanding any model gives a feasible graph by port accounting and the state and valuation equations. Conversely contract a feasible graph, use Lemma~\ref{lem:same-fiber}, allocate the slots and costs and assign the computed valuations. Every prefix comparison and final size upper test remains attainable. Thus threshold decisions are exact. Induction on locks gives the local optimum. By induction on rounds a strict improvement over the previous optimum must use a new binary count. Substitution preserves that count and cannot destroy an improvement. A negative probe therefore justifies inheritance and a positive probe seeds an exact new optimization. By Lemma~\ref{lem:interval}, the final endpoint covers every feasible candidate. Earlier termination excludes improvements by all higher extremes and the residual bound. An empty local prefix alone cannot justify a global negative answer.
+Theorem~\ref{thm:compile} transfers the source predicates and scores. Expanding any model gives a feasible graph by port accounting and the state and valuation equations. Conversely contract a feasible graph, use Lemma~\ref{lem:same-fiber}, allocate the slots and costs and assign the computed valuations. Every prefix comparison and final size upper test remains attainable. Thus threshold decisions are exact. Induction on locks gives the local optimum. By induction on rounds a strict improvement over the previous optimum must use a new binary count. Substitution preserves that count and cannot destroy an improvement. A negative probe therefore justifies inheritance and a positive probe seeds an exact new optimization. By Lemma~\ref{lem:interval}, the final endpoint covers every feasible candidate. Earlier termination excludes improvements by all higher extremes and the residual bound. An empty local prefix alone cannot justify a global negative answer. A strict shortening of a source optimum would expand to a better legal graph, a contradiction. Consequently at least one optimum survives even though arbitrary exact sizes need not survive.
 \end{proof}
 
 \subsection{Validation solvers and complexity}

@@ -102,7 +102,7 @@ object RecognizedConstraintAnalyzer {
                 MacroTaskAnalysis.Unsupported(listOf(MacroUnsupportedReason.UNKNOWN_CUSTOM_ALLOY_CONSTRAINT),
                     e.message ?: "Invalid signature or reference")
         }
-        if (old is MacroTaskAnalysis.Supported && problem.guards.isEmpty()) return old
+        if (old is MacroTaskAnalysis.Supported && !problem.scopedTests && problem.observedCounts.isEmpty()) return old
         return MacroTaskAnalysis.Supported(problem.instantiate(minOf(binaryBudget,problem.hi)),
             problem.clauses.map { it.rule.name }+problem.goals.map { it.kind })
     }

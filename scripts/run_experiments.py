@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
-"""Portable serial replay of the frozen inputs. New runs never overwrite evidence.
-
-Each observation starts a fresh process. On timeout the entire process group,
-including the native MaxSAT solver, is killed. A failed or censored run never
-receives a completed-runtime value for PAR-2. Use Linux or the Docker image.
-"""
+"""Build a checked original-input plan. This entry point has no solver worker."""
 import argparse
 import csv
+import re
+import tempfile
 import hashlib
 import json
 import os
@@ -49,147 +46,89 @@ def execute(command,directory,timeout):
     return status,time.monotonic()-start
 
 
-def java_base(args):
-    # Count available processors consistently; CPU affinity is explicit and logged.
-    prefix=['taskset','-c',args.cpu] if args.cpu else []
-    return prefix+['java','-XX:ActiveProcessorCount=2','-Xms512m','-Xmx'+args.heap,
-                   '-Djava.library.path='+str(ROOT/'lib')]
+
+MANIFEST_SHA = "f26c3e3910b3640f911fcbb935915b54d5a303f5f79d37f76276d5a9f5b469e2"
+FIELDS = ("task", "family", "category", "B", "original_sha256")
+CATEGORIES = {"required", "repair", "nnf_template", "weakening_b2", "weakening_b3"}
 
 
-def learner(args,row,path,folder,method):
-    cp=os.pathsep.join([str(ROOT/'target/classes'),str(ROOT/'lib/AlloyMax-1.0.3.jar'),
-                        (ROOT/'target/runtime-classpath.txt').read_text().strip()])
-    entry=java_base(args)+['-cp',cp,'cmu.s3d.ltl.experiment.ExperimentMain']
-    common=['--file',str(path),'--output',str(folder),'--B',row['B'],'--b',row['b']]
-    if args.kind=='translation':
-        state,wall=execute(entry+['--mode','emit-scope','--variant',method,'--scope',row['scope']]+common,folder/'emission',120)
-        if state!='OK':return dict(status='EMIT_'+state,totalSec=wall)
-        command=java_base(args)+['-Djava.io.tmpdir='+str(folder),'-cp',cp,'Rq2Translate',str(folder/'model.als')]
-        state,seconds=execute(command,folder/'translation',180)
-        if state!='OK':return dict(status='TRANSLATION_'+state,totalSec=wall+seconds)
-        data=json.loads((folder/'translation/stdout.txt').read_text().strip())
-        assert data['solverInvoked'] is False and data['status']=='TRANSLATED_ONLY'
-        data['totalSec']=wall+seconds
-        return data
-    state,wall=execute(entry+['--mode',method]+common,folder,180)
-    data=load(folder/'metadata.json')
-    if state!='OK':data['status']=state
-    status=data.get('status','ERROR')
-    data.update(totalSec=wall,par2Sec=wall if status in {'SAT','UNSAT'} else 360,
-                verification=load(folder/'verification.json').get('status','NOT_RUN'))
-    if status=='SAT' and data['verification']!='PASSED':
-        raise AssertionError('SAT output did not pass verification: '+str(folder))
-    return data
+def candidates():
+    raw = (ROOT/"datasets/benchmark/manifest.csv").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != MANIFEST_SHA:
+        raise ValueError("Unreviewed source manifest")
+    rows = [r for r in csv.DictReader(raw.decode().splitlines()) if r["category"] in CATEGORIES]
+    return {r["task"]: {k:r[k] for k in FIELDS} for r in rows}
 
 
-def oracle_worker(args):
-    """Ascending exact sizes prove minimality; repair priorities remain lexicographic."""
-    from rq1_exact_smt import parse_task,check_size,maximum_retention
-    import z3
-    if z3.get_version_string() != '4.14.1':
-        raise RuntimeError('This artifact requires Z3 4.14.1; install requirements.txt.')
-    if args.oracle_memory_gib:
-        import resource
-        cap=int(args.oracle_memory_gib*1024**3)
-        resource.setrlimit(resource.RLIMIT_AS,(cap,cap))
-    row=json.loads(args.row)
-    task=parse_task(Path(args.input),int(row['B']),int(row['b']),row['category'])
-    assert task.source_sha256==row['input_sha256']
-    folder=Path(args.output);begin=time.monotonic();steps=[];final=None
-    tiny=row['category'].startswith('tiny_')
-    # Only descend a retention level after every admissible size is UNSAT.
-    priorities=range(maximum_retention(task), -1, -1)
-    for kept in priorities:
-        for size in range(1,task.B+1):
-            seconds=args.oracle_query_seconds
-            if not tiny:seconds=min(seconds,4500-(time.monotonic()-begin)-1)
-            if seconds<=0:final=dict(status='TIMEOUT',reason='CASE_DEADLINE');break
-            dest=folder/f'kept_{kept}'/f'size_{size:03d}'
-            record=check_size(task,size,dest,max(1,int(seconds*1000)),kept);steps.append(record)
-            if record['status']=='sat':
-                witness=load(dest/'witness.json')
-                final=dict(status='SAT' if tiny else 'OPTIMAL',objectivePrimary=witness.get('keptEdges',0),objectiveSecondary=size,verification='PASSED')
-                break
-            if record['status']=='unknown':
-                final=dict(status='TIMEOUT' if 'timeout' in record['reasonUnknown'].lower() else 'UNKNOWN',reason=record['reasonUnknown']);break
-        if final:break
-    if final is None:
-        final=dict(status='UNSAT')
-    final.update(task=row['task'],totalSec=time.monotonic()-begin,z3Version=z3.get_version_string(),steps=steps)
-    save(folder/'result.json',final)
+def prepare(row, approved, original):
+    from extension_spec import Spec
+    name = row["task"]
+    if Path(name).is_absolute() or ".." in Path(name).parts or "\\" in name:
+        raise ValueError("Unsafe task path")
+    if approved.get(name) != row or row["category"] not in CATEGORIES:
+        raise ValueError("Not an approved constrained task")
+    path = (original/name).resolve(strict=True)
+    if not path.is_relative_to(original.resolve(strict=True)):
+        raise ValueError("Outside original tree")
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != row["original_sha256"]:
+        raise ValueError("Stale input")
+    parts = data.decode().split("---",5)
+    if len(parts)!=6 or not re.search(r"\bfact\s*\{",re.sub(r"/\*.*?\*/|--[^\n]*|//[^\n]*","",parts[5],flags=re.S)):
+        raise ValueError("No constraint program")
+    with tempfile.TemporaryDirectory() as folder:
+        f = Path(folder)/"request.json"
+        f.write_text(json.dumps(dict(schema=1,B=int(row["B"]),trace=str(path))))
+        spec = Spec(f)
+        if not spec.rules and not spec.old:
+            raise ValueError("No structural or repair requirement")
+    return dict(row)
+
+
+def plan(rows, approved, original, *, dispatch=None):
+    # Check the whole selection before handing any row to an injected recorder.
+    verified = [prepare(row, approved, original) for row in rows]
+    if dispatch is not None:
+        for row in verified:
+            dispatch(row)
+    return verified
 
 
 def main(args):
-    if os.name!='posix':raise SystemExit('Run inside Linux or the supplied Docker image.')
-    if args.kind=='translation' and args.suite not in {'original','benchmark'}:raise SystemExit('Translation uses only the frozen benchmark scopes.')
-    if args.kind=='oracle' and args.suite not in {'original','benchmark','small'}:raise SystemExit('Oracle suites: original, benchmark, small.')
-    if args.limit is not None and args.limit<1:raise SystemExit('--limit must be positive')
-    manifest=ROOT/'datasets'/MANIFESTS[args.suite]
-    with manifest.open() as f: data=list(csv.DictReader(f))
-    inputs=manifest.parent
-    if args.suite=='original':
-        # Use the original bytes with the matched B, b and translation scope.
-        # qStates is a measurement of the historical adapted alphabet only.
-        inputs=ROOT/'datasets/original'
-        for row in data:
-            row['input_sha256']=row['original_sha256']
-            row.pop('qStates',None)
-    if args.task:
-        data=[r for r in data if r['task']==args.task]
-        if len(data)!=1:raise SystemExit('Task must match exactly one manifest entry.')
-    if args.limit:data=data[:args.limit]
-    output=Path(args.output).resolve()
-    if any(output.is_relative_to(ROOT/d) for d in ('datasets','results')):
-        raise SystemExit('Keep new runs outside frozen inputs and historical evidence.')
-    output.mkdir(parents=True,exist_ok=False)
-    methods=args.methods.split(',')
-    if any(m not in NAMES for m in methods):raise SystemExit('Methods: atlas-b,macro')
-    if args.suite=='profile':methods=['macro']
-    if args.kind=='oracle':methods=['oracle']
-    query_seconds=args.oracle_query_seconds or (30 if args.suite=='small' else 1500)
-    config=vars(args).copy();config.update(cases=len(data),methods=methods,oracle_query_seconds=query_seconds,
-                                       runTimeoutSec=180,emitTimeoutSec=120,translationTimeoutSec=180,
-                                       replay=True,manifest_sha256=hashlib.sha256(manifest.read_bytes()).hexdigest())
-    config['java']=subprocess.run(['java','-version'],capture_output=True,text=True).stderr.strip()
-    save(output/'configuration.json',config)
-    observations=[]
-    for row in data:
-        path=inputs/row['task']
-        if hashlib.sha256(path.read_bytes()).hexdigest()!=row['input_sha256']:
-            raise ValueError('Input digest mismatch: '+str(path))
-        for method in methods:
-            folder=output/'jobs'/row['task'].removesuffix('.trace')/method
-            if args.kind=='oracle':
-                command=[sys.executable,str(Path(__file__).resolve()),'--worker','--row',json.dumps(row),
-                         '--input',str(path),'--output',str(folder),'--oracle-query-seconds',str(query_seconds),
-                         '--oracle-memory-gib',str(args.oracle_memory_gib)]
-                deadline=max(60,2*int(row['B'])*(query_seconds+5)) if args.suite=='small' else 4500
-                state,wall=execute(command,folder,deadline)
-                result=load(folder/'result.json')
-                if state!='OK':result=dict(status=state,totalSec=wall)
-            else:result=learner(args,row,path,folder,method)
-            record={**result,'suite':args.suite,'task':row['task'],'algorithm':NAMES.get(method,'SMT Oracle'),
-                    'B':row['B'],'b':row['b'],'inputSha256':row['input_sha256']}
-            save(folder/'replay.json',record)
-            observations.append({k:v for k,v in record.items() if isinstance(v,(str,int,float,bool))})
-            print(f"{len(observations)} {row['task']} {method} {result['status']} {result['totalSec']:.3f}s",flush=True)
-    keys=list(dict.fromkeys(k for r in observations for k in r))
-    with (output/'observations.csv').open('w',newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=keys,lineterminator='\n');writer.writeheader();writer.writerows(observations)
+    if args.suite != "original":
+        raise SystemExit("Only original constrained candidates are eligible")
+    if args.limit is not None and args.limit<1:
+        raise SystemExit("Positive limit required")
+    pool = candidates()
+    if args.task is not None and args.task not in pool:
+        raise SystemExit("No matching constrained task")
+    rows = ([pool[args.task]] if args.task else list(pool.values()))[:args.limit]
+    out = Path(args.output).resolve()
+    if any(out.is_relative_to(ROOT/d) for d in ("results","datasets","artifacts")):
+        raise SystemExit("Protected directory")
+    out.mkdir(parents=True,exist_ok=False)
+    checked, errors = [], []
+    for row in rows:
+        try:
+            checked += plan([row],pool,ROOT/"datasets/original")
+        except (OSError,ValueError) as exc:
+            errors.append(dict(task=row["task"],reason=str(exc)))
+    with (out/"constrained-original.csv").open("w",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=FIELDS,lineterminator="\n")
+        w.writeheader()
+        w.writerows(checked)
+    report=dict(mode="plan",included=len(checked),rejected=errors,dispatched=0)
+    save(out/"plan.json",report)
+    print(json.dumps(report))
+    if errors:
+        raise SystemExit(1)
 
 
-if __name__=='__main__':
+if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--suite',choices=MANIFESTS,default='benchmark')
-    p.add_argument('--kind',choices=['solving','translation','oracle'],default='solving')
-    p.add_argument('--output',required=True)
-    p.add_argument('--methods',default='atlas-b,macro')
-    p.add_argument('--limit',type=int);p.add_argument('--task')
-    p.add_argument('--heap',default='4g');p.add_argument('--cpu')
-    p.add_argument('--oracle-query-seconds',type=float)
-    p.add_argument('--oracle-memory-gib',type=float,default=5)
-    p.add_argument('--worker',action='store_true',help=argparse.SUPPRESS)
-    p.add_argument('--row',help=argparse.SUPPRESS);p.add_argument('--input',help=argparse.SUPPRESS)
-    args=p.parse_args()
-    if args.worker:oracle_worker(args)
-    else:main(args)
+    p.add_argument("--suite",choices=MANIFESTS,default="original")
+    p.add_argument("--kind",choices=["solving","translation","oracle"],default="solving")
+    p.add_argument("--output",required=True)
+    p.add_argument("--limit",type=int)
+    p.add_argument("--task")
+    main(p.parse_args())

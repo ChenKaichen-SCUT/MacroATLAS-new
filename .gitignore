@@ -18,3 +18,10 @@ __pycache__/
 /paper-round2/*.out
 /paper-round2/*.fdb_latexmk
 /paper-round2/*.xdv
+/paper-round3/*.aux
+/paper-round3/*.bbl
+/paper-round3/*.blg
+/paper-round3/*.fls
+/paper-round3/*.out
+/paper-round3/*.fdb_latexmk
+/paper-round3/*.xdv

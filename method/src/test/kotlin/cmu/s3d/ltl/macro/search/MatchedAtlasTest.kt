@@ -74,7 +74,7 @@ class MatchedAtlasTest {
         fun trace(bits:List<Boolean>)=LassoTrace(loop=listOf(State(aps.zip(bits).toMap())))
         val task=Task(aps,listOf(trace(listOf(true,true,true))),
             (0..2).map { missing->trace((0..2).map { it!=missing }) },
-            listOf("Until","Neg","X","F","G","Or","Imply"),2,emptyList(),null)
+            listOf("Until","Neg","X","F","G","Or","Imply"),2,emptyList(),"fact { root in And }")
         for(b in 0..2) {
             val analysis=RecognizedConstraintAnalyzer.analyze(task,b,5) as MacroTaskAnalysis.Supported
             fun <Q:Any> solve(plan:MacroConstraintPlan<Q>)=MatchedAtlasLearner(task,plan,AlloyMaxBase.defaultAlloyOptions()).solve(File("target/matched-binary/$b"))
@@ -97,7 +97,7 @@ class MatchedAtlasTest {
                 i%4==0 -> "fact { ${RecognizedConstraintAnalyzer.NNF} }"
                 i%4==1 -> "fact { x0 in childrenAndSelfOf[root] }"
                 i%4==2 -> "fact { no l & r }"
-                else -> null
+                else -> "fact { root in F }"
             }
             val task=Task(aps,listOf(trace()),listOf(trace()),listOf("Until","X","G","Or","Imply"),3,emptyList(),raw)
             val analysis=RecognizedConstraintAnalyzer.analyze(task,i%2,1+i%4) as MacroTaskAnalysis.Supported

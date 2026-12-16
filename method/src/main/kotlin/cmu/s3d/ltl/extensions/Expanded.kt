@@ -80,7 +80,14 @@ class Expanded(val p: Problem, val dag: FormulaDag) {
                 is BinaryNode -> it.operator !in p.binary
             } }) return false
         if (p.hard.keys.any { it !in ids } || p.names.any { (s,label) -> s in ids && op(ids[s])!=label }) return false
-        return p.clauses.all { it.guard && "Neg" !in counts || accepts(it) }
+        return p.clauses.all { c ->
+            val active = when(c.trigger) {
+                Trigger.ALWAYS -> true
+                Trigger.NON_LITERAL -> nodes.values.any { it !is LiteralNode }
+                Trigger.LABEL -> c.activationLabel in counts
+            }
+            !active || accepts(c)
+        }
     }
     fun samples() =
             p.task.positiveExamples.all { ConcreteLassoEvaluator.values(dag,it).getValue(root)[0] } &&

@@ -89,16 +89,17 @@ def execute(kit,v1,out):
     step("interfaces",["javap","-classpath",JAR,"-public",
          "edu.mit.csail.sdg.translator.TranslateAlloyToKodkod","edu.mit.csail.sdg.translator.A4Solution",
          "kodkod.engine.IncrementalSolver","org.sat4j.specs.ISolver","org.sat4j.specs.IProblem"])
-    step("paper-source",[*PY,"theory/prepare_draft.py","--check"])
+    step("paper-source",[*PY,"theory/round2/prepare_draft.py","--check"])
 
     def latex():
-        step("theory",["sh","scripts/build_theory.sh"])
-        stage=ROOT/"paper-round2"
+        step("theory",["sh","scripts/build_theory.sh","round2"])
+        stage=out/"manuscript"
+        shutil.copytree(ROOT/"paper-round2",stage)
         step("manuscript",[env.get("LATEXMK","latexmk"),"-g","-xelatex","-interaction=nonstopmode",
                             "-halt-on-error","main.tex"],stage)
         docs=out/"pdf"
         docs.mkdir()
-        for base,name in [(ROOT/"target/theory","extensions"),(stage,"main")]:
+        for base,name in [(ROOT/"target/round2-theory","extensions"),(stage,"main")]:
             text=(base/(name+".log")).read_text(errors="replace")
             if re.search(r"Overfull|undefined references|undefined citations|multiply defined|^! |LaTeX Warning: (?:Reference|Citation).*undefined|Missing character:",text,re.M):
                 raise ValueError("see "+name+".log")
@@ -106,7 +107,7 @@ def execute(kit,v1,out):
                 f=base/(name+ext)
                 if f.is_file():
                     shutil.copyfile(f,docs/f.name)
-        step("paper-source-after",[*PY,"theory/prepare_draft.py","--check"])
+        step("paper-source-after",[*PY,"theory/round2/prepare_draft.py","--check"])
 
     def second():
         step("r2-run",[*PY,kit/"checks/accept.py","run","--repo",ROOT,"--out",out/"r2"])

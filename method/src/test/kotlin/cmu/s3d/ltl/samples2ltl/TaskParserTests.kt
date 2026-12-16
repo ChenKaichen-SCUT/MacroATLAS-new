@@ -17,7 +17,7 @@ class TaskParserTests {
         assertEquals(5, task.maxLengthOfTraces())
         assertEquals(listOf("G(!(x0))", "!(F(x0))"), task.expected)
 
-        val solution = task.buildLearner().learn()
+        val solution = task.copy(customConstraints="fact { root in Neg }").buildLearner().learn()
         assert(solution != null)
         assertEquals(
             "!(F(x0))",
@@ -58,7 +58,7 @@ class TaskParserTests {
         assertEquals(5, task.maxLengthOfTraces())
         assertEquals(listOf("G(!(x0))"), task.expected)
 
-        val solution = task.buildLearner().learn()
+        val solution = task.copy(customConstraints="fact { root in G x0 in childrenAndSelfOf[root] }").buildLearner().learn()
         assert(solution != null)
         assertEquals(
             "G(x0)",
@@ -78,7 +78,7 @@ class TaskParserTests {
         assertEquals(5, task.maxLengthOfTraces())
         assertEquals(listOf("G(!(x0))"), task.expected)
 
-        val solution = task.buildLearner().learn()
+        val solution = task.copy(customConstraints="fact { root in Imply }").buildLearner().learn()
         assert(solution != null)
         assertEquals(
             "->(x1,x1)",
@@ -118,7 +118,7 @@ class TaskParserTests {
         assertEquals(5, task.maxLengthOfTraces())
         assertEquals(listOf("G(!(x0))"), task.expected)
 
-        val solution = task.buildLearner().learn()
+        val solution = task.copy(customConstraints="fact { root in Neg }").buildLearner().learn()
         assert(solution != null)
         assertEquals(
             "!(F(x0))",
@@ -138,7 +138,7 @@ class TaskParserTests {
         assertEquals(5, task.maxLengthOfTraces())
         assertEquals(listOf("G(!(x0))"), task.expected)
 
-        val solution = task.buildLearner().learn()
+        val solution = task.copy(customConstraints="fact { root in Neg }").buildLearner().learn()
         assert(solution != null)
         assertEquals(
             "!(F(x0))",

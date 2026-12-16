@@ -104,7 +104,7 @@ class StrongUntilTest {
         assertNull(compare("never",task("1,0::0","",facts=pinned),3,1).dag)
         assertNull(compare("broken-left",task("1,0;0,0;0,1::1","",facts=pinned),3,1).dag)
         assertNull(compare("swapped",task("1,0::0","0,1::0",facts=pinned),3,1).dag)
-        val delayed = task("1,0;1,0;0,1::1\n0,1::0","1,0::0\n0,0;0,1::1")
+        val delayed = task("1,0;1,0;0,1::1\n0,1::0","1,0::0\n0,0;0,1::1",facts=pinned)
         assertNull(compare("small-size",delayed,2,1).dag)
         assertNull(compare("small-binary",delayed,3,0).dag)
         assertEquals("U(x0,x1)",compare("ordered",delayed,3,1).formula)
@@ -229,7 +229,7 @@ class StrongUntilTest {
                 0 -> "fact { root in Until }"
                 1 -> "fact { all n: Neg | n.l in Literal }"
                 2 -> "fact { no l & r }"
-                else -> ""
+                else -> "fact { root in Until }"
             }
             val ops = listOf("X,U","!,U,->","G,U,|","!,X,F,G,&,|,->,U")[i%4]
             fun sample() = List(2) { traces[rng.nextInt(traces.size)] }

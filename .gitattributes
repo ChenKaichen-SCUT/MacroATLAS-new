@@ -17,3 +17,7 @@ datasets/** -text
 results/raw/** -text
 results/evidence/** -text -whitespace
 results/discussion/*.csv -text -whitespace
+paper-round3/acmart.* -text
+paper-round3/acmart.cls -whitespace
+paper-round3/main.tex -text
+docs/historical-tests/** -text -whitespace

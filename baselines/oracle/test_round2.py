@@ -38,7 +38,7 @@ class RoundTwo(unittest.TestCase):
     def test_lexical_scope_and_fail_closed(self):
         for v in ("t","x999","F0","v"):
             self.make(f"all {v}: Neg | (({v}.l in Literal) /* }} */ && root in F) // \n")
-            self.assertEqual(Spec(self.req).rules,[("nnf",),("guard_root_kind","F")])
+            self.assertEqual(Spec(self.req).rules,[("nnf",),("when","Neg","root_kind","F")])
         for rhs,exc in [("n.l in F",Unsupported),("root in G",ValueError),("root in F and",ValueError),
                         ("n.r in Literal",ValueError),("n.l in x88",ValueError)]:
             self.make("all n: Neg | n.l in Literal and "+rhs)

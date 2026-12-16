@@ -8,6 +8,11 @@ class MatchedDecisions(r: Round): AlloyDecisions(r) {
     private val nameIndices = p.names.keys.withIndex().associate { it.value to it.index }
     private fun ref(s: String) = nameIndices[s]?.let { "(Binding.id$it)" } ?: s
     override fun count(op: String) = "#(reach & $op)"
+    override fun present(c: Clause) = when(c.trigger) {
+        Trigger.NON_LITERAL -> "some (reach - Literal)"
+        Trigger.LABEL -> "some (reach & ${c.activationLabel})"
+        Trigger.ALWAYS -> error("unconditional rule")
+    }
     override fun size() = "#reach"
     override fun hit(item: Item): String {
         val u = ref(item.source)
@@ -74,7 +79,7 @@ class MatchedDecisions(r: Round): AlloyDecisions(r) {
             appendLine("fact { DAGNode = reach + Literal\n#reach <= ${p.B} }")
             if (p.binary.isNotEmpty())
                 appendLine("fact { #(reach & (${p.binary.joinToString(" + ") { it.atlasName }})) <= ${round.k} }")
-            for (c in p.clauses) if (!c.guard && c.rule!=Rule.COUNT) appendLine("fact { ${rule(c)} }")
+            for (c in p.clauses) if (c.unconditional && c.rule!=Rule.COUNT) appendLine("fact { ${rule(c)} }")
         }
     }
 
