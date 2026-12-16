@@ -1,0 +1,1106 @@
+{
+  "atlas-boff": {
+    "APdeclared": 1,
+    "APused": 1,
+    "B": 3,
+    "Eall": 2,
+    "Ereach": 2,
+    "Vall": 3,
+    "Vreach": 3,
+    "actualCalls": 2,
+    "alphabet": [
+      "F",
+      "G"
+    ],
+    "b": 0,
+    "backend": "AlloyMax-1.0.3/SAT4J",
+    "binaryAll": 0,
+    "binaryReach": 0,
+    "budget": "[2]",
+    "caseId": "eq",
+    "certificate": "EXHAUSTED",
+    "compileNs": 12194018,
+    "completedCalls": 2,
+    "components": [
+      [
+        0,
+        -1,
+        2
+      ]
+    ],
+    "controlCalls": 0,
+    "directions": [
+      "MIN"
+    ],
+    "domain": "COMPLETE@final-scope",
+    "effectiveScope": 3,
+    "elapsedNs": 662377694,
+    "engine": "atlas-b",
+    "fallback": false,
+    "formula": "F(G(x0))",
+    "fromCall": 1,
+    "gains": [
+      -2
+    ],
+    "lastRoundCalls": 2,
+    "mask": [
+      true,
+      true,
+      true
+    ],
+    "normalization": "primitive-rotate-1",
+    "objective": [
+      2
+    ],
+    "operatorAll": 2,
+    "operatorReach": 2,
+    "options": {
+      "b": null,
+      "engine": "atlas-b",
+      "expected": false,
+      "findAny": false,
+      "firstQuotient": "off",
+      "reuse": "off",
+      "sampleQuotient": "off",
+      "scopePolicy": "final-scope",
+      "search": "full",
+      "semantics": "atlas-release",
+      "smtSession": "fresh",
+      "stopRule": "classic",
+      "stride": 1
+    },
+    "proofLevel": "pending-independent-check",
+    "regions": null,
+    "representation": "explicit",
+    "requestHash": "240debd90eb1eaaa02f76dba50c7dba18d1fdb6839de07584e88906baa9e573e",
+    "samples": [
+      true,
+      true
+    ],
+    "scopePolicy": "final-scope",
+    "scopeSequence": [
+      3
+    ],
+    "scopes": [
+      {
+        "certificate": "EXHAUSTED",
+        "effectiveScope": 3,
+        "firstCall": 1,
+        "lastCall": 2,
+        "request": 3,
+        "rounds": [
+          {
+            "actualCalls": 2,
+            "b": 0,
+            "candidate": {
+              "fromCall": 1,
+              "regions": null,
+              "values": {
+                "APdeclared": 1,
+                "APused": 1,
+                "Eall": 2,
+                "Ereach": 2,
+                "Vall": 3,
+                "Vreach": 3,
+                "binaryAll": 0,
+                "binaryReach": 0,
+                "components": [
+                  [
+                    0,
+                    -1,
+                    2
+                  ]
+                ],
+                "directions": [
+                  "MIN"
+                ],
+                "gains": [
+                  -2
+                ],
+                "mask": [
+                  true,
+                  true,
+                  true
+                ],
+                "objective": [
+                  2
+                ],
+                "operatorAll": 2,
+                "operatorReach": 2,
+                "samples": [
+                  true,
+                  true
+                ],
+                "structural": true
+              },
+              "witness": {
+                "names": {},
+                "nodes": [
+                  [
+                    "x0",
+                    []
+                  ],
+                  [
+                    "G",
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    "F",
+                    [
+                      1
+                    ]
+                  ]
+                ],
+                "root": 2
+              }
+            },
+            "certificate": "EXHAUSTED",
+            "compileNs": 12194018,
+            "elapsedNs": 633251171,
+            "firstCall": 1,
+            "lastCall": 2,
+            "locked": [
+              -2
+            ],
+            "method": "FRESH",
+            "optimistic": null,
+            "request": 3,
+            "solveNs": 19154157,
+            "translateNs": 541298419,
+            "verifyNs": 216257
+          }
+        ],
+        "status": "SAT"
+      }
+    ],
+    "search": "full",
+    "semantics": "atlas-release",
+    "solveNs": 19154157,
+    "sourceHash": "fb54e610bf06a1ea974d4411262e97cd79ebd3a026adad4e5bfbf4c4f40fc7ef",
+    "status": "OPTIMAL",
+    "structural": true,
+    "timeoutMs": 120000,
+    "translateNs": 541298419,
+    "values": {
+      "APdeclared": 1,
+      "APused": 1,
+      "Eall": 2,
+      "Ereach": 2,
+      "Vall": 3,
+      "Vreach": 3,
+      "binaryAll": 0,
+      "binaryReach": 0,
+      "components": [
+        [
+          0,
+          -1,
+          2
+        ]
+      ],
+      "directions": [
+        "MIN"
+      ],
+      "gains": [
+        -2
+      ],
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "objective": [
+        2
+      ],
+      "operatorAll": 2,
+      "operatorReach": 2,
+      "samples": [
+        true,
+        true
+      ],
+      "structural": true
+    },
+    "verifyNs": 216257,
+    "witness": {
+      "names": {},
+      "nodes": [
+        [
+          "x0",
+          []
+        ],
+        [
+          "G",
+          [
+            0
+          ]
+        ],
+        [
+          "F",
+          [
+            1
+          ]
+        ]
+      ],
+      "root": 2
+    }
+  },
+  "macrooff": {
+    "APdeclared": 1,
+    "APused": 1,
+    "B": 3,
+    "Eall": 2,
+    "Ereach": 2,
+    "Vall": 3,
+    "Vreach": 3,
+    "actualCalls": 2,
+    "alphabet": [
+      "F",
+      "G"
+    ],
+    "b": 0,
+    "backend": "AlloyMax-1.0.3/SAT4J",
+    "binaryAll": 0,
+    "binaryReach": 0,
+    "budget": "[2]",
+    "caseId": "eq",
+    "certificate": "EXHAUSTED",
+    "compileNs": 9327982,
+    "completedCalls": 2,
+    "components": [
+      [
+        0,
+        -1,
+        2
+      ]
+    ],
+    "controlCalls": 0,
+    "directions": [
+      "MIN"
+    ],
+    "domain": "COMPLETE@final-scope",
+    "effectiveScope": 3,
+    "elapsedNs": 660443071,
+    "engine": "macro",
+    "fallback": false,
+    "formula": "F(G(x0))",
+    "fromCall": 1,
+    "gains": [
+      -2
+    ],
+    "lastRoundCalls": 2,
+    "mask": [
+      true,
+      true,
+      true
+    ],
+    "normalization": "primitive-rotate-1",
+    "objective": [
+      2
+    ],
+    "operatorAll": 2,
+    "operatorReach": 2,
+    "options": {
+      "b": null,
+      "engine": "macro",
+      "expected": false,
+      "findAny": false,
+      "firstQuotient": "on",
+      "reuse": "off",
+      "sampleQuotient": "off",
+      "scopePolicy": "final-scope",
+      "search": "full",
+      "semantics": "atlas-release",
+      "smtSession": "fresh",
+      "stopRule": "classic",
+      "stride": 1
+    },
+    "proofLevel": "pending-independent-check",
+    "regions": {
+      "blocks": [
+        {
+          "slots": [
+            2,
+            1
+          ],
+          "word": [
+            "F",
+            "G"
+          ]
+        }
+      ],
+      "crossings": [],
+      "explicit": [
+        0
+      ],
+      "private": 2,
+      "reason": "exact interface, private chains"
+    },
+    "representation": "blocks",
+    "requestHash": "240debd90eb1eaaa02f76dba50c7dba18d1fdb6839de07584e88906baa9e573e",
+    "samples": [
+      true,
+      true
+    ],
+    "scopePolicy": "final-scope",
+    "scopeSequence": [
+      3
+    ],
+    "scopes": [
+      {
+        "certificate": "EXHAUSTED",
+        "effectiveScope": 3,
+        "firstCall": 1,
+        "lastCall": 2,
+        "request": 3,
+        "rounds": [
+          {
+            "actualCalls": 2,
+            "b": 0,
+            "candidate": {
+              "fromCall": 1,
+              "regions": {
+                "blocks": [
+                  {
+                    "slots": [
+                      2,
+                      1
+                    ],
+                    "word": [
+                      "F",
+                      "G"
+                    ]
+                  }
+                ],
+                "crossings": [],
+                "explicit": [
+                  0
+                ],
+                "private": 2,
+                "reason": "exact interface, private chains"
+              },
+              "values": {
+                "APdeclared": 1,
+                "APused": 1,
+                "Eall": 2,
+                "Ereach": 2,
+                "Vall": 3,
+                "Vreach": 3,
+                "binaryAll": 0,
+                "binaryReach": 0,
+                "components": [
+                  [
+                    0,
+                    -1,
+                    2
+                  ]
+                ],
+                "directions": [
+                  "MIN"
+                ],
+                "gains": [
+                  -2
+                ],
+                "mask": [
+                  true,
+                  true,
+                  true
+                ],
+                "objective": [
+                  2
+                ],
+                "operatorAll": 2,
+                "operatorReach": 2,
+                "samples": [
+                  true,
+                  true
+                ],
+                "structural": true
+              },
+              "witness": {
+                "names": {},
+                "nodes": [
+                  [
+                    "x0",
+                    []
+                  ],
+                  [
+                    "G",
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    "F",
+                    [
+                      1
+                    ]
+                  ]
+                ],
+                "root": 2
+              }
+            },
+            "certificate": "EXHAUSTED",
+            "compileNs": 9327982,
+            "elapsedNs": 627783686,
+            "firstCall": 1,
+            "lastCall": 2,
+            "locked": [
+              -2
+            ],
+            "method": "FRESH",
+            "optimistic": null,
+            "request": 3,
+            "solveNs": 16997795,
+            "translateNs": 541357575,
+            "verifyNs": 255801
+          }
+        ],
+        "status": "SAT"
+      }
+    ],
+    "search": "full",
+    "semantics": "atlas-release",
+    "solveNs": 16997795,
+    "sourceHash": "fb54e610bf06a1ea974d4411262e97cd79ebd3a026adad4e5bfbf4c4f40fc7ef",
+    "status": "OPTIMAL",
+    "structural": true,
+    "timeoutMs": 120000,
+    "translateNs": 541357575,
+    "values": {
+      "APdeclared": 1,
+      "APused": 1,
+      "Eall": 2,
+      "Ereach": 2,
+      "Vall": 3,
+      "Vreach": 3,
+      "binaryAll": 0,
+      "binaryReach": 0,
+      "components": [
+        [
+          0,
+          -1,
+          2
+        ]
+      ],
+      "directions": [
+        "MIN"
+      ],
+      "gains": [
+        -2
+      ],
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "objective": [
+        2
+      ],
+      "operatorAll": 2,
+      "operatorReach": 2,
+      "samples": [
+        true,
+        true
+      ],
+      "structural": true
+    },
+    "verifyNs": 255801,
+    "witness": {
+      "names": {},
+      "nodes": [
+        [
+          "x0",
+          []
+        ],
+        [
+          "G",
+          [
+            0
+          ]
+        ],
+        [
+          "F",
+          [
+            1
+          ]
+        ]
+      ],
+      "root": 2
+    }
+  },
+  "macroon": {
+    "B": 3,
+    "actualCalls": 1,
+    "alphabet": [
+      "F",
+      "G"
+    ],
+    "b": 0,
+    "backend": "AlloyMax-1.0.3/SAT4J",
+    "budget": "[2]",
+    "caseId": "eq",
+    "certificate": "EXHAUSTED",
+    "compileNs": 6289079,
+    "completedCalls": 1,
+    "controlCalls": 0,
+    "domain": "COMPLETE@final-scope",
+    "effectiveScope": 3,
+    "elapsedNs": 593351670,
+    "engine": "macro",
+    "fallback": false,
+    "lastRoundCalls": 1,
+    "normalization": "primitive-rotate-1",
+    "objective": null,
+    "options": {
+      "b": null,
+      "engine": "macro",
+      "expected": false,
+      "findAny": false,
+      "firstQuotient": "on",
+      "reuse": "off",
+      "sampleQuotient": "on",
+      "scopePolicy": "final-scope",
+      "search": "full",
+      "semantics": "atlas-release",
+      "smtSession": "fresh",
+      "stopRule": "classic",
+      "stride": 1
+    },
+    "proofLevel": "pending-independent-check",
+    "representation": "blocks",
+    "requestHash": "240debd90eb1eaaa02f76dba50c7dba18d1fdb6839de07584e88906baa9e573e",
+    "scopePolicy": "final-scope",
+    "scopeSequence": [
+      3
+    ],
+    "scopes": [
+      {
+        "certificate": "EXHAUSTED",
+        "effectiveScope": 3,
+        "firstCall": 1,
+        "lastCall": 1,
+        "request": 3,
+        "rounds": [
+          {
+            "actualCalls": 1,
+            "b": 0,
+            "candidate": null,
+            "certificate": "EXHAUSTED",
+            "compileNs": 6289079,
+            "elapsedNs": 570302537,
+            "firstCall": 1,
+            "lastCall": 1,
+            "locked": [],
+            "method": "FRESH",
+            "optimistic": null,
+            "request": 3,
+            "solveNs": 12675298,
+            "translateNs": 503501242,
+            "verifyNs": 679
+          }
+        ],
+        "status": "UNSAT"
+      }
+    ],
+    "search": "full",
+    "semantics": "atlas-release",
+    "solveNs": 12675298,
+    "sourceHash": "fb54e610bf06a1ea974d4411262e97cd79ebd3a026adad4e5bfbf4c4f40fc7ef",
+    "status": "UNSAT",
+    "timeoutMs": 120000,
+    "translateNs": 503501242,
+    "verifyNs": 679,
+    "witness": null
+  },
+  "smtoff": {
+    "APdeclared": 1,
+    "APused": 1,
+    "B": 3,
+    "Eall": 2,
+    "Ereach": 2,
+    "Vall": 3,
+    "Vreach": 3,
+    "actualCalls": 2,
+    "alphabet": [
+      "F",
+      "G"
+    ],
+    "b": 0,
+    "backend": "Z3",
+    "binaryAll": 0,
+    "binaryReach": 0,
+    "budget": "[2]",
+    "caseId": "eq",
+    "certificate": "EXHAUSTED",
+    "compileNs": 10045017,
+    "completedCalls": 2,
+    "components": [
+      [
+        0,
+        -1,
+        2
+      ]
+    ],
+    "controlCalls": 0,
+    "directions": [
+      "MIN"
+    ],
+    "domain": "COMPLETE@final-scope",
+    "effectiveScope": 3,
+    "elapsedNs": 131574121,
+    "engine": "smt",
+    "fallback": false,
+    "formula": "F(G(x0))",
+    "fromCall": 1,
+    "gains": [
+      -2
+    ],
+    "lastRoundCalls": 2,
+    "mask": [
+      true,
+      true,
+      true
+    ],
+    "normalization": "primitive-rotate-1",
+    "objective": [
+      2
+    ],
+    "operatorAll": 2,
+    "operatorReach": 2,
+    "options": {
+      "b": null,
+      "engine": "smt",
+      "expected": false,
+      "findAny": false,
+      "firstQuotient": "off",
+      "reuse": "off",
+      "sampleQuotient": "off",
+      "scopePolicy": "final-scope",
+      "search": "full",
+      "semantics": "atlas-release",
+      "smtSession": "fresh",
+      "stopRule": "classic",
+      "stride": 1
+    },
+    "proofLevel": "pending-independent-check",
+    "regions": null,
+    "representation": "adjacency",
+    "requestHash": "240debd90eb1eaaa02f76dba50c7dba18d1fdb6839de07584e88906baa9e573e",
+    "samples": [
+      true,
+      true
+    ],
+    "scopePolicy": "final-scope",
+    "scopeSequence": [
+      3
+    ],
+    "scopes": [
+      {
+        "certificate": "EXHAUSTED",
+        "effectiveScope": 3,
+        "firstCall": 1,
+        "lastCall": 2,
+        "request": 3,
+        "rounds": [
+          {
+            "actualCalls": 2,
+            "b": 0,
+            "candidate": {
+              "fromCall": 1,
+              "regions": null,
+              "values": {
+                "APdeclared": 1,
+                "APused": 1,
+                "Eall": 2,
+                "Ereach": 2,
+                "Vall": 3,
+                "Vreach": 3,
+                "binaryAll": 0,
+                "binaryReach": 0,
+                "components": [
+                  [
+                    0,
+                    -1,
+                    2
+                  ]
+                ],
+                "directions": [
+                  "MIN"
+                ],
+                "gains": [
+                  -2
+                ],
+                "mask": [
+                  true,
+                  true,
+                  true
+                ],
+                "objective": [
+                  2
+                ],
+                "operatorAll": 2,
+                "operatorReach": 2,
+                "samples": [
+                  true,
+                  true
+                ],
+                "structural": true
+              },
+              "witness": {
+                "names": {},
+                "nodes": [
+                  [
+                    "x0",
+                    []
+                  ],
+                  [
+                    "G",
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    "F",
+                    [
+                      1
+                    ]
+                  ]
+                ],
+                "root": 2
+              }
+            },
+            "certificate": "EXHAUSTED",
+            "compileNs": 10045017,
+            "elapsedNs": 116095135,
+            "firstCall": 1,
+            "lastCall": 2,
+            "locked": [
+              -2
+            ],
+            "method": "FRESH",
+            "optimistic": null,
+            "request": 3,
+            "solveNs": 2323835,
+            "translateNs": 34217142,
+            "verifyNs": 183572
+          }
+        ],
+        "status": "SAT"
+      }
+    ],
+    "search": "full",
+    "semantics": "atlas-release",
+    "solveNs": 2323835,
+    "sourceHash": "fb54e610bf06a1ea974d4411262e97cd79ebd3a026adad4e5bfbf4c4f40fc7ef",
+    "status": "OPTIMAL",
+    "structural": true,
+    "timeoutMs": 120000,
+    "translateNs": 34217142,
+    "values": {
+      "APdeclared": 1,
+      "APused": 1,
+      "Eall": 2,
+      "Ereach": 2,
+      "Vall": 3,
+      "Vreach": 3,
+      "binaryAll": 0,
+      "binaryReach": 0,
+      "components": [
+        [
+          0,
+          -1,
+          2
+        ]
+      ],
+      "directions": [
+        "MIN"
+      ],
+      "gains": [
+        -2
+      ],
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "objective": [
+        2
+      ],
+      "operatorAll": 2,
+      "operatorReach": 2,
+      "samples": [
+        true,
+        true
+      ],
+      "structural": true
+    },
+    "verifyNs": 183572,
+    "witness": {
+      "names": {},
+      "nodes": [
+        [
+          "x0",
+          []
+        ],
+        [
+          "G",
+          [
+            0
+          ]
+        ],
+        [
+          "F",
+          [
+            1
+          ]
+        ]
+      ],
+      "root": 2
+    }
+  },
+  "tinyoff": {
+    "APdeclared": 1,
+    "APused": 1,
+    "B": 3,
+    "Eall": 2,
+    "Ereach": 2,
+    "Vall": 3,
+    "Vreach": 3,
+    "actualCalls": 1,
+    "alphabet": [
+      "F",
+      "G"
+    ],
+    "b": 0,
+    "backend": "ordered-enumeration",
+    "binaryAll": 0,
+    "binaryReach": 0,
+    "budget": "[2]",
+    "caseId": "eq",
+    "certificate": "EXHAUSTED",
+    "compileNs": 448,
+    "completedCalls": 1,
+    "components": [
+      [
+        0,
+        -1,
+        2
+      ]
+    ],
+    "controlCalls": 0,
+    "directions": [
+      "MIN"
+    ],
+    "domain": "COMPLETE@final-scope",
+    "effectiveScope": 3,
+    "elapsedNs": 25956536,
+    "engine": "tiny",
+    "fallback": false,
+    "formula": "F(G(x0))",
+    "fromCall": 1,
+    "gains": [
+      -2
+    ],
+    "lastRoundCalls": 1,
+    "mask": [
+      true,
+      true,
+      true
+    ],
+    "normalization": "primitive-rotate-1",
+    "objective": [
+      2
+    ],
+    "operatorAll": 2,
+    "operatorReach": 2,
+    "options": {
+      "b": null,
+      "engine": "tiny",
+      "expected": false,
+      "findAny": false,
+      "firstQuotient": "off",
+      "reuse": "off",
+      "sampleQuotient": "off",
+      "scopePolicy": "final-scope",
+      "search": "full",
+      "semantics": "atlas-release",
+      "smtSession": "fresh",
+      "stopRule": "classic",
+      "stride": 1
+    },
+    "proofLevel": "pending-independent-check",
+    "regions": null,
+    "representation": "ordered",
+    "requestHash": "240debd90eb1eaaa02f76dba50c7dba18d1fdb6839de07584e88906baa9e573e",
+    "samples": [
+      true,
+      true
+    ],
+    "scopePolicy": "final-scope",
+    "scopeSequence": [
+      3
+    ],
+    "scopes": [
+      {
+        "certificate": "EXHAUSTED",
+        "effectiveScope": 3,
+        "firstCall": 1,
+        "lastCall": 1,
+        "request": 3,
+        "rounds": [
+          {
+            "actualCalls": 1,
+            "b": 0,
+            "candidate": {
+              "fromCall": 1,
+              "regions": null,
+              "values": {
+                "APdeclared": 1,
+                "APused": 1,
+                "Eall": 2,
+                "Ereach": 2,
+                "Vall": 3,
+                "Vreach": 3,
+                "binaryAll": 0,
+                "binaryReach": 0,
+                "components": [
+                  [
+                    0,
+                    -1,
+                    2
+                  ]
+                ],
+                "directions": [
+                  "MIN"
+                ],
+                "gains": [
+                  -2
+                ],
+                "mask": [
+                  true,
+                  true,
+                  true
+                ],
+                "objective": [
+                  2
+                ],
+                "operatorAll": 2,
+                "operatorReach": 2,
+                "samples": [
+                  true,
+                  true
+                ],
+                "structural": true
+              },
+              "witness": {
+                "names": {},
+                "nodes": [
+                  [
+                    "x0",
+                    []
+                  ],
+                  [
+                    "G",
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    "F",
+                    [
+                      1
+                    ]
+                  ]
+                ],
+                "root": 2
+              }
+            },
+            "certificate": "EXHAUSTED",
+            "compileNs": 448,
+            "elapsedNs": 9839880,
+            "firstCall": 1,
+            "lastCall": 1,
+            "locked": [],
+            "method": "ENUMERATE",
+            "optimistic": null,
+            "request": 3,
+            "solveNs": 1844133,
+            "translateNs": 0,
+            "verifyNs": 120567
+          }
+        ],
+        "status": "SAT"
+      }
+    ],
+    "search": "full",
+    "semantics": "atlas-release",
+    "solveNs": 1844133,
+    "sourceHash": "fb54e610bf06a1ea974d4411262e97cd79ebd3a026adad4e5bfbf4c4f40fc7ef",
+    "status": "OPTIMAL",
+    "structural": true,
+    "timeoutMs": 120000,
+    "translateNs": 0,
+    "values": {
+      "APdeclared": 1,
+      "APused": 1,
+      "Eall": 2,
+      "Ereach": 2,
+      "Vall": 3,
+      "Vreach": 3,
+      "binaryAll": 0,
+      "binaryReach": 0,
+      "components": [
+        [
+          0,
+          -1,
+          2
+        ]
+      ],
+      "directions": [
+        "MIN"
+      ],
+      "gains": [
+        -2
+      ],
+      "mask": [
+        true,
+        true,
+        true
+      ],
+      "objective": [
+        2
+      ],
+      "operatorAll": 2,
+      "operatorReach": 2,
+      "samples": [
+        true,
+        true
+      ],
+      "structural": true
+    },
+    "verifyNs": 120567,
+    "witness": {
+      "names": {},
+      "nodes": [
+        [
+          "x0",
+          []
+        ],
+        [
+          "G",
+          [
+            0
+          ]
+        ],
+        [
+          "F",
+          [
+            1
+          ]
+        ]
+      ],
+      "root": 2
+    }
+  }
+}

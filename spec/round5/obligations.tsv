@@ -33,7 +33,8 @@ HIT	P05	PORTS NAMES	missing optional allowed	distinct pairs and roles	repair	R1	
 COST	P05	HIT REACH	source distinct	e=u+2k-d	account	S09	S10 sharing by text	count actual pairs
 POINT	P05	COST RANK PROFILE	functional auxiliaries	per-graph truth and vector	plan	M1	bit wrap in gain	diagnose
 DEMAND	P06	POINT	all consumers inventoried	exact coordinates or protection	kernel	S02	S03 hidden adjacency	explicit region
-MOORE	P06	DEMAND	full output vector	congruence on both ordered child slots	state	root test	accepted bit only	identity
+EQUALITY	P06	DEMAND	singleton root and unary set equality	head plus global natural frequency	guards scores compression	FG	FF at one position	exact incidence
+MOORE	P06	DEMAND EQUALITY	full output vector	congruence on both ordered child slots	state	root test	accepted bit only	identity
 PRIVATE	P06	DEMAND REACH	port-unique anonymous interiors	protected interface	split	S07	two ports from same parent	anchor
 WORDS	P07	MOORE PRIVATE	full unary alphabet and length	all admissible blocks represented	catalog	empty connector	unobserved nonempty identity	enumerate
 GLOBAL	P07	WORDS	sound temporal rewrite	equal action after each common prefix	layer one	FFG FGG	FF F count	refine key
