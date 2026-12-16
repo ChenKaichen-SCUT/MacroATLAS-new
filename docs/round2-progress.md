@@ -34,3 +34,7 @@ HEAD 8623b6e08e282ad3b1015869ca448da58dd4abcd，起始 git status --short -uall 
 PDF 逐页检查记录在 pdf-review.md。合稿保留旧书目元数据的 15 条 BibTeX 提示。小试记录单独保留负结果，目录复用不保证缩短总耗时。K03 与 K14 各配置预热后重复三次，原始数据见 study/。
 
 干净目录首次试应用发现系统 Git 将 LF 自动转换为 CRLF，已用 core.autocrlf=false 应用并逐文件比对。干净副本重跑构建、C15、A06 和 85 个固定图。最终补丁包含独立验证之后完成的报告和日志索引，执行源码与验证快照相同。没有改动历史数据或旧稿，没有发布到远程。
+
+## 验收后的 GitHub 交付
+
+用户随后要求推送到 MacroATLAS-new。实现提交 [f92066c](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/commit/f92066c167945cbee7062be0d191cccfe50d9a78) 中的 62 个变更文件均与本地交付清单逐字节一致。另行归档[源码、补丁和公开验证证据](../artifacts/round2/README.md)。运行 `bash artifacts/round2/verify-archives.sh` 从公开版重新解包，两批复验分别通过 241/241 和 327/327，2,189 个模型重放无差异。详见[复验输出](../artifacts/round2/archive-check.txt)。

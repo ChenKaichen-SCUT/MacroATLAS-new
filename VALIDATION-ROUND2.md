@@ -1,6 +1,6 @@
 # MacroATLAS 第二轮联合验收
 
-本轮在 MacroATLAS-new 的工作树中实施，基线为 `8623b6e08e282ad3b1015869ca448da58dd4abcd`。2026 年 12 月 16 日的联合运行通过全部八项门槛。结果清单见 [acceptance-round2.json](acceptance-round2.json)。本文中的联合证据路径均相对于证据包内的 `joint-01/`，旧版回算单独标识。交付保留在本地。没有运行 623 例性能实验，没有发布到远端。
+本轮在 MacroATLAS-new 的工作树中实施，基线为 `8623b6e08e282ad3b1015869ca448da58dd4abcd`。2026 年 12 月 16 日的联合运行通过全部八项门槛。结果清单见 [acceptance-round2.json](acceptance-round2.json)。本文中的联合证据路径均相对于证据包内的 `joint-01/`，旧版回算单独标识。验收时先在本地归档，随后按用户要求发布[实现快照和验证证据](artifacts/round2/README.md)。没有运行 623 例性能实验。
 
 ## 验收矩阵
 

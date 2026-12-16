@@ -2,6 +2,8 @@
 
 ## Round 2
 
+[Download the source, patch and evidence](artifacts/round2/README.md) · [Acceptance results](acceptance-round2.json) · [Archive verification log](artifacts/round2/archive-check.txt)
+
 Use a single total-object budget and let hard constraints select the binary interval. For the new mode run the following command after building.
 
 ```sh

@@ -1,0 +1,95 @@
+MacroATLAS-round2-changes.zip: OK
+MacroATLAS-round2-source.zip: OK
+MacroATLAS-round2-evidence.zip: OK
+MANIFEST.json: OK
+verify-archives.sh: OK
+Extracted files in /tmp/tmp.jS2hQ4eZp4
+Verified round2-changes
+Verified MacroATLAS-new
+Verified round2-evidence
+Fresh replay output in /tmp/tmp.LVilc9K2f1
++ cd /tmp/tmp.jS2hQ4eZp4/round2-evidence/kit/MacroATLAS-round2-kit
++ sha256sum -c SHA256SUMS
++ cd /tmp/tmp.jS2hQ4eZp4/round2-evidence/baseline/archive/extension-evidence/kit
++ sha256sum -c SHA256SUMS
++ python3 -B theory/prepare_draft.py --check
+main.tex
+manuscript-extension.tex
+acmart.cls
+acmart.bib
+figures/rq4-scalability.pdf
+figures/rq2-encoding-ratios.pdf
+figures/discussion-controls.pdf
++ python3 -B /tmp/tmp.jS2hQ4eZp4/round2-evidence/baseline/archive/extension-evidence/kit/checks/accept.py verify --out /tmp/tmp.jS2hQ4eZp4/round2-evidence/joint-01/v1/blackbox
+Independent fixture optima checked for 36 valid cases. Planned invocations: 241
+{
+  "action": "verify",
+  "total": 241,
+  "passed": 241,
+  "failures": []
+}
++ python3 -B /tmp/tmp.jS2hQ4eZp4/round2-evidence/kit/MacroATLAS-round2-kit/checks/accept.py verify --out /tmp/tmp.jS2hQ4eZp4/round2-evidence/joint-01/r2
+Cases 66 + 6 planned calls 327 {'macro': 213, 'smt': 54, 'atlas-b': 30, 'tiny': 30}
+{"action": "verify", "total": 327, "passed": 327, "failures": []}
++ python3 -B scripts/round2_audit.py /tmp/tmp.jS2hQ4eZp4/round2-evidence/joint-01/r2 /tmp/tmp.jS2hQ4eZp4/round2-evidence/kit/MacroATLAS-round2-kit/cases /tmp/tmp.jS2hQ4eZp4/round2-evidence/baseline/archive/extension-evidence/kit/../joint-01/blackbox
+{
+  "current": {
+    "jobs": 327,
+    "calls_macro": 780,
+    "OPTIMAL": 234,
+    "certificates": 167,
+    "UNSAT": 81,
+    "calls_smt": 1342,
+    "calls_atlas-b": 67,
+    "calls_tiny": 30,
+    "INVALID_INPUT": 8,
+    "UNSUPPORTED": 4
+  },
+  "tamperingRejected": {
+    "missing AP": "('requiredAP', ['x0'], ['x0', 'x1'])",
+    "duplicate endpoint": "('requiredAP', ['x0', 'x0'], ['x0'])",
+    "upper": "('upper', {'F': 3, 'And': 5}, {'And': 5, 'F': 2})",
+    "priority": "(PosixPath('/tmp/tmp.jS2hQ4eZp4/round2-evidence/joint-01/r2/C15_macro_guided_on_both_enhanced'), 'objective')",
+    "last b": "(PosixPath('/tmp/tmp.jS2hQ4eZp4/round2-evidence/joint-01/r2/K02_macro_guided_on_both_enhanced'), 'coverage')"
+  },
+  "historical": {
+    "adaptive": {
+      "tasks": 36,
+      "oldTop": 102,
+      "recovered": 234
+    },
+    "full": {
+      "tasks": 36,
+      "oldTop": 104,
+      "recovered": 104
+    },
+    "C15": {
+      "rounds": [
+        [
+          1,
+          797
+        ],
+        [
+          5,
+          505
+        ],
+        [
+          7,
+          291
+        ],
+        [
+          7,
+          208
+        ]
+      ],
+      "totalMs": 2547,
+      "calls": 20,
+      "elapsed": 1801
+    },
+    "missingRounds": null
+  }
+}
++ python3 -B /tmp/tmp.jS2hQ4eZp4/round2-evidence/kit/MacroATLAS-round2-kit/checks/replay.py --run /tmp/tmp.jS2hQ4eZp4/round2-evidence/joint-01/r2 --jar /tmp/tmp.jS2hQ4eZp4/MacroATLAS-new/lib/AlloyMax-1.0.3.jar --out /tmp/tmp.LVilc9K2f1/replay
+{"total": 2189, "errors": [], "engines": {"macro": 780, "smt": 1342, "atlas-b": 67}, "z3": "4.14.1.0", "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22", "exit": 0}
++ echo 'Archived results and decision replay PASS'
+Archived results and decision replay PASS

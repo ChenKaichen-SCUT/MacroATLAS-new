@@ -1,0 +1,31 @@
+{
+  "baseline": "8623b6e08e282ad3b1015869ca448da58dd4abcd",
+  "patchSha256": "3d23fb655d62544dd1c98b719dc9081533d9c015a6fd72eb90425325c9813cf0",
+  "changedFiles": 62,
+  "jointSourceManifestSha256": "669b91da52160dde1f97eba7d9d37368be3951219a0e38ba084f64bdae11f9b2",
+  "format": "File counts include the internal SHA256SUMS. Bytes and SHA-256 refer to the archive itself.",
+  "archives": {
+    "MacroATLAS-round2-changes.zip": {
+      "files": 67,
+      "bytes": 2260950,
+      "sha256": "79a565422f1c272e09505946876e823fdd81927fb5dbcf8632aa7392add0c440",
+      "root": "round2-changes"
+    },
+    "MacroATLAS-round2-source.zip": {
+      "files": 2603,
+      "bytes": 26100904,
+      "sha256": "6b142ccc43f4c0aa581accf8b51a2faf2e746d316da04cf04bffd5b9432e92bd",
+      "root": "MacroATLAS-new"
+    },
+    "MacroATLAS-round2-evidence.zip": {
+      "files": 25967,
+      "bytes": 31089511,
+      "sha256": "789523c54b12058407ef874cfe364b0176f6d6cf2083331add0e998ed997f01d",
+      "root": "round2-evidence",
+      "originalLocalSha256": "f11eba9feadd7890ea109702a64c2f141a8a2d0ca9d0efd1c3f7d89732541690",
+      "redactedFiles": 2359
+    }
+  },
+  "implementationCommit": "f92066c167945cbee7062be0d191cccfe50d9a78",
+  "publication": "Replaced the local account name in log, command and runtime metadata. Updated the archive checksums. Inputs, kits, solver models, results and certificates are byte-identical to the original run."
+}
