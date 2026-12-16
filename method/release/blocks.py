@@ -28,6 +28,9 @@ def analyze(p,a,opts):
         o,i,y=x[:3]
         if o in ("in","=","!=","notin") and identifier(y)=="root" and identifier(x[3]) in UNARY:
             record(x[3],"root","head")
+            # Equality with a type is singleton equality over all of V.
+            if o in ("=","!="):
+                record(x[3],"V","frequency")
             return
         if o in ("#","one","lone","some","no",*OBJECTIVE):
             v=x[-1]
@@ -60,7 +63,7 @@ def analyze(p,a,opts):
             consumers.append(dict(json=i,label=g["op"],domain="V",observation="frequency"))
     shapes=sorted({(len(ys),j) for _,j,ys in normalize(p["traces"])})
     width=1 if exact else max(1,min(4,a["effective"]-p["n"]))
-    key=dict(version="R5.1-private-4",source=p["sourceHash"],request=p["requestHash"],
+    key=dict(version="R5.1-private-4-eq",source=p["sourceHash"],request=p["requestHash"],
              shapes=shapes,config=opts,allocation=a,consumers=consumers,
              normalizer="primitive-rotate-1",width=width,frequencies=sorted(watched))
     return dict(**key,keyHash=sha256(json.dumps(key,sort_keys=True).encode()).hexdigest(),
