@@ -18,6 +18,7 @@ class MinimizedConstraintAutomaton<Q : Any>(
     private val unaryTransitions: Map<Pair<UnaryOperator, Int>, Int>
     private val binaryTransitions: Map<Triple<BinaryOperator, Int, Int>, Int>
     private val accepting: Set<Int>
+    private val outputs: List<Set<String>>
     val rawStateCount: Int
     val stateCount: Int
 
@@ -35,12 +36,17 @@ class MinimizedConstraintAutomaton<Q : Any>(
         rawStateCount = states.size
         fun id(q: Q) = rawId.getValue(q)
 
-        var partition = IntArray(states.size) { if (base.isAccepting(states[it])) 1 else 0 }
+        val colors = linkedMapOf<Pair<Boolean,Set<String>>,Int>()
+        val initial = IntArray(states.size) {
+            val q=states[it]
+            colors.getOrPut(base.isAccepting(q) to base.output(q)) { colors.size }
+        }
+        var partition = initial
         while (true) {
             val classes = linkedMapOf<List<Int>, Int>()
             val refined = IntArray(states.size)
             for ((i, q) in states.withIndex()) {
-                val signature = arrayListOf(if (base.isAccepting(q)) 1 else 0)
+                val signature = arrayListOf(initial[i])
                 unaryOperators.forEach { signature.add(partition[id(base.unaryState(it, q))]) }
                 for (op in binaryOperators) for (other in states) {
                     signature.add(partition[id(base.binaryState(op, q, other))])
@@ -62,6 +68,7 @@ class MinimizedConstraintAutomaton<Q : Any>(
             for (left in representatives.indices) for (right in representatives.indices) for (op in binaryOperators)
                 put(Triple(op, left, right), partition[id(base.binaryState(op, representatives[left], representatives[right]))])
         }
+        outputs = representatives.map { base.output(it).toSet() }
         accepting = representatives.indices.filter { base.isAccepting(representatives[it]) }.toSet()
     }
 
@@ -69,5 +76,6 @@ class MinimizedConstraintAutomaton<Q : Any>(
     override fun unaryState(operator: UnaryOperator, child: Int) = unaryTransitions.getValue(operator to child)
     override fun binaryState(operator: BinaryOperator, left: Int, right: Int) =
         binaryTransitions.getValue(Triple(operator, left, right))
+    override fun output(state:Int) = outputs[state]
     override fun isAccepting(state: Int) = state in accepting
 }

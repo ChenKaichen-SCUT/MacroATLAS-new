@@ -48,6 +48,9 @@ class Expanded(val p: Problem, val dag: FormulaDag) {
             (b==target || op(b)=="Or" && at(b,0)==target) &&
             (!consequent || dag.children(target).map { op(it) }.toSet()==setOf("x1","x2"))
     }
+    private fun subtree(n:NodeId?) = if (n==null) emptySet() else below(n)+n
+    private val holes by lazy { subtree(at(root,0,0)) + subtree(at(root,0,1,0)) }
+    private fun propositional(n:NodeId) = op(n) in p.task.literals || op(n) in setOf("Neg","And","Or","Imply")
     private fun accepts(c: Clause): Boolean = when (c.rule) {
         Rule.ROOT_LABEL -> op(root)==c.a
         Rule.ROOT -> ids[c.a]==root
@@ -66,9 +69,11 @@ class Expanded(val p: Problem, val dag: FormulaDag) {
         Rule.PROP -> prop(root)
         Rule.CNF -> prop(root,true) && nnf() && normal(root,"Or","And")
         Rule.DNF -> prop(root,true) && nnf() && normal(root,"And","Or")
-        Rule.GLOBAL_PROP -> op(root)=="G" && prop(at(root,0))
-        Rule.OUTER, Rule.RESPONSE -> op(root)=="G" && op(at(root,0))=="Imply" && op(at(root,0,1))=="F" &&
-            (c.rule==Rule.OUTER || prop(at(root,0,0)) && prop(at(root,0,1,0)))
+        Rule.GLOBAL_PROP -> subtree(at(root,0)).all(::propositional)
+        Rule.RESPONSE -> holes.all(::propositional)
+        Rule.PATH_L -> op(at(root,0)) in setOf(null,"Imply")
+        Rule.PATH_LR -> op(at(root,0,1)) in setOf(null,"F")
+        Rule.OUTER -> op(root)=="G" && op(at(root,0))=="Imply" && op(at(root,0,1))=="F"
         Rule.WEAK_A, Rule.WEAK_C -> weak(c.rule==Rule.WEAK_C)
     }
     fun feasible(k: Int) = structural(k) && samples()
@@ -84,6 +89,8 @@ class Expanded(val p: Problem, val dag: FormulaDag) {
             val active = when(c.trigger) {
                 Trigger.ALWAYS -> true
                 Trigger.NON_LITERAL -> nodes.values.any { it !is LiteralNode }
+                Trigger.LEFT -> at(root,0)!=null
+                Trigger.HOLES -> holes.isNotEmpty()
                 Trigger.LABEL -> c.activationLabel in counts
             }
             !active || accepts(c)

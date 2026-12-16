@@ -1,0 +1,62 @@
+{
+  "parent": "78c1f26baf47534ece9119c4049e64f1aba4a2eb",
+  "stage": "S4 development",
+  "matrix": {
+    "calls": 385,
+    "complete": true,
+    "engines": {
+      "atlas-b": 46,
+      "macro": 247,
+      "smt": 46,
+      "tiny": 46
+    },
+    "failed": 6,
+    "passed": 379,
+    "status": {
+      "OPTIMAL": 295,
+      "TIMEOUT": 6,
+      "UNSAT": 84
+    }
+  },
+  "failed": [
+    "RH2-macro-guided-on",
+    "RH2-macro-guided-off",
+    "RH2-macro-full-on",
+    "RH2-macro-full-off",
+    "RH2-macro-fixed-on-0",
+    "RH2-macro-fixed-on-1"
+  ],
+  "graphs": {
+    "bad": [],
+    "checked": 220,
+    "complete": true
+  },
+  "templateInventory": {
+    "checked": 145,
+    "rules": [
+      "BELOW",
+      "CNF",
+      "COUNT",
+      "DIRECT",
+      "DISJOINT_AP",
+      "DISTINCT",
+      "DNF",
+      "GLOBAL_PROP",
+      "NNF",
+      "NO_REUSE",
+      "NO_REUSE_OP",
+      "PATH_L",
+      "PATH_LR",
+      "PROP",
+      "REACH",
+      "RESPONSE",
+      "ROOT",
+      "ROOT_LABEL",
+      "WEAK_A",
+      "WEAK_C"
+    ],
+    "differences": [],
+    "adapted": 8
+  },
+  "reason": "S4 retained the full reachable registry in models. Six timeouts at 89 states, 356 encoded fibers. Strengthen S2/T10 with a height restriction only on model emission. T11 through T14 require the new simulation. Path factoring also requires explicit legacy profile coverage."
+}

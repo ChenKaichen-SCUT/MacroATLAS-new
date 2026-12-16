@@ -48,11 +48,31 @@ class Encoding(ExactEncoding):
         def prop(i):
             return z3.Or(lit(i),*[K(i,o) for o in ("Neg","Imply","And","Or")])
 
+        # Relational image, indexed only by actual earlier objects. The solver's
+        # unused integer fields on leaves and unary right ports carry no edges.
+        paths = {"":[z3.BoolVal(i==root) for i in range(n)]}
+        def image(path):
+            if path not in paths:
+                before = image(path[:-1])
+                right = path[-1]=="r"
+                paths[path] = [_or(z3.And(before[i], self.is_binary(i) if right else z3.Not(lit(i)),
+                                    (self.right if right else self.left)[i]==j) for i in range(j+1,n))
+                               for j in range(n)]
+            return paths[path]
+
+        def seeds(domain):
+            if domain==Domain.ARG:
+                return image("l")
+            return [z3.Or(a,b) for a,b in zip(image("ll"),image("lrl"))]
+
         kinds = {r[0] for r in t.rules}
         for kind,*a in t.rules:
             if kind=="when":
                 domain,test,*values=a
-                active = z3.Not(lit(root)) if domain==Domain.OPS else count(domain.value)>0
+                if domain in (Domain.ARG,Domain.HOLES):
+                    active = _or(seeds(domain))
+                else:
+                    active = z3.Not(lit(root)) if domain==Domain.OPS else count(domain.value)>0
                 rhs = K(root,values[0]) if test=="root_kind" else CMP[values[1]](count(values[0]),values[2])
                 s.add(z3.Implies(active,rhs))
             elif kind=="root_kind":
@@ -78,8 +98,12 @@ class Encoding(ExactEncoding):
             elif kind=="nnf":
                 for i in range(1,n):
                     s.add(z3.Implies(K(i,"Neg"),self.choose(self.left,i,[lit(j) for j in range(i)])))
-            elif kind in ("bool","prop","global"):
-                for i in range(n-(kind=="global")):
+            elif kind in ("global","response"):
+                for i,seed in enumerate(seeds(Domain.ARG if kind=="global" else Domain.HOLES)):
+                    for j in range(i+1):
+                        s.add(z3.Implies(z3.And(seed,graph[i][j]),prop(j)))
+            elif kind in ("bool","prop"):
+                for i in range(n):
                     s.add(prop(i))
                     if kind=="bool":
                         s.add(z3.Not(K(i,"Imply")))
@@ -95,21 +119,10 @@ class Encoding(ExactEncoding):
                         vals = [contained[j][a_id] for j in range(i)]
                         s.add(z3.Not(z3.And(self.is_binary(i),self.choose(self.left,i,vals),
                                             self.choose(self.right,i,vals))))
-            elif kind=="imp":
-                s.add(self.child_kind(root,"left","->"))
-            elif kind=="future":
-                s.add(_or(z3.And(self.left[root]==i,self.child_kind(i,"right","F")) for i in range(1,root)))
-            elif kind=="response":
-                # Boolean holes exclude temporal sharing through the left argument as well.
-                for i in range(1,root):
-                    for f in range(1,i):
-                        cond = z3.And(self.left[root]==i,self.right[i]==f)
-                        for j in range(i):
-                            s.add(z3.Implies(z3.And(cond, self.left[i]==j),
-                                   z3.And(*[z3.Implies(graph[j][d],prop(d)) for d in range(j+1)])))
-                        for j in range(f):
-                            s.add(z3.Implies(z3.And(cond, self.left[f]==j),
-                                   z3.And(*[z3.Implies(graph[j][d],prop(d)) for d in range(j+1)])))
+            elif kind in ("imp","future"):
+                path,label = ("l","Imply") if kind=="imp" else ("lr","F")
+                for i,exists in enumerate(image(path)):
+                    s.add(z3.Implies(exists,K(i,label)))
             elif kind=="body":
                 # Invoke the independent historical CNF/DNF weakening encoding and bind its endpoint.
                 self._encode_weakening("and12" in kinds)

@@ -65,8 +65,16 @@ class MacroDecisions(r: Round, sample: Boolean, session:MacroSession=MacroSessio
         check(label>=0)
         return "R.fiber in ($nonempty) or (R.fiber not in nonempty and R.target.lab=T$label)"
     }
+    private val colors = context.registry.states.map { plan.automaton.output(it) }
+    private fun member(bit:String):String {
+        check(bit in p.demand)
+        val states=colors.indices.filter { bit in colors[it] }.joinToString(" + ") { "Q$it" }.ifEmpty { "none" }
+        return "R.fiber.qo in ($states)"
+    }
     override fun present(c: Clause) = when(c.trigger) {
         Trigger.NON_LITERAL -> "(R.fiber in nonempty) or (R.target.lab not in lit)"
+        Trigger.LEFT -> member("a")
+        Trigger.HOLES -> member("d")
         Trigger.LABEL -> "some (Tags.of${c.activationLabel})"
         Trigger.ALWAYS -> error("unconditional rule")
     }
@@ -79,6 +87,22 @@ class MacroDecisions(r: Round, sample: Boolean, session:MacroSession=MacroSessio
             "constraintStates" to context.registry.states.size,"representation" to "MACRO"))
         round.dir.resolve("fibers.txt").writeText(context.catalog.entries.joinToString("\n"))
         append(builder.buildCore(minimumIntegerRange=maxScore))
+        for (bit in p.demand-setOf("a","d")) appendLine("fact { ${member(bit)} }")
+        val registry=context.registry
+        val states=registry.states.indices
+        val transitions=plan.labels.associate { label ->
+            when (label) {
+                is MacroLabel.Literal -> label.proposition to listOf(registry.literalTransition(label.proposition))
+                is MacroLabel.Unary -> label.operator.atlasName to states.map { registry.unaryTransition(label.operator,it) }
+                is MacroLabel.Binary -> label.operator.atlasName to states.flatMap { l ->
+                    states.map { r -> registry.binaryTransition(label.operator,l,r) }
+                }
+            }
+        }
+        round.dir.resolve("machine.json").record(mapOf(
+            "labels" to transitions.keys, "transitions" to transitions, "colors" to colors,
+            "accepting" to states.filter { plan.automaton.isAccepting(registry.states[it]) },
+            "fibers" to builder.fibers.map { listOf(it.id,it.qIn,it.qOut,it.word.map { o -> o.atlasName }) }))
         if (observed.isNotEmpty()) {
             appendLine("one sig Tags { ${observed.joinToString { "of$it: set Unit" }} }")
             for ((i,op) in observed.withIndex()) {

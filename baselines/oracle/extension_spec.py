@@ -50,7 +50,7 @@ class Domain(str, Enum):
 
 
 DOMAINS = {" ".join(TOKEN.findall(d.value)):d for d in Domain}
-INHABITED = {Domain.ALL,Domain.LITERALS,Domain.WHOLE,Domain.ARG,Domain.HOLES}
+INHABITED = {Domain.ALL,Domain.LITERALS,Domain.WHOLE}
 ALPHABET = "v in (Literal + Neg + And + Or + Imply)"
 BOUND = {
     Domain.ALL: [("tree","lone v.~(l+r)"),("prop",ALPHABET),("bool","v in (Literal + Neg + And + Or)")],
@@ -117,6 +117,7 @@ class Spec:
         self.names = {**self.hard, **self.optional}
         self.goals = self._goals(obj)
         self._references()
+        self.derivations = self._derive()
 
     def _operator(self, name):
         need(isinstance(name, str) and OP.get(name) in self.task.operators, f"unknown or excluded signature {name}")
@@ -144,6 +145,7 @@ class Spec:
         need(not stack, f"missing delimiter at offset {len(src)}")
         self.syntax, self.declarations = [], {}
         self.origins = []
+        self.index = {t.start(): i for i,t in enumerate(toks)}
         i = 0
 
         def pos():
@@ -315,13 +317,9 @@ class Spec:
         if kinds & {"cnf","dnf","bool"} and not ({"bool","nnf"} <= kinds and kinds & {"cnf","dnf"}):
             raise Unsupported("incomplete normal form at program end")
         scopes={a["scope"]["domain"] for a in self.origins if a["scope"]}
-        if Domain.ARG in scopes or Domain.HOLES in scopes:
-            if ("root_kind","G") not in self.rules or (Domain.HOLES in scopes and not {"imp","future"}<=kinds):
-                raise Unsupported("unguaranteed hole at offset 0")
-        if kinds & {"future","imp","response","global"} and ("root_kind","G") not in self.rules:
-            raise Unsupported("missing root shape at program end")
-        if kinds & {"future","imp","response"} and not {"imp","future"} <= kinds:
-            raise Unsupported("incomplete response at program end")
+        if kinds & {"imp","future"}:
+            if not {"imp","future"}<=kinds or (Domain.HOLES not in scopes and ("root_kind","G") not in self.rules):
+                raise Unsupported("incomplete response at program end")
         weak = kinds & {"body","lhs","rhs","rhs_and","and12"}
         if weak or link:
             need("Imply0" in self.hard and ("and12" not in kinds or "And0" in self.hard),"missing weakening identity at offset 0")
@@ -389,3 +387,72 @@ class Spec:
             reachable.update(extra)
         if self.hard.keys()-reachable:
             raise Unsupported(f"unreachable hard identities at program end: {self.hard.keys()-reachable}")
+
+    def _derive(self):
+        """Instantiate finite Horn clauses over real origins. Z3 keeps every guard."""
+        implications = []
+        def add(rule, target, *parents, at=-1):
+            implications.append((target,rule,list(parents),at))
+        for domain in ("DAGNode","Literal","RootClosure"):
+            add("BASE","A:"+domain)
+        add("BASE","P:")
+        names = {Domain.WHOLE:"RootClosure",Domain.OPS:"NonLiteral",
+                 Domain.ARG:"GlobalBody",Domain.HOLES:"ResponseHoles"}
+        for key,label in self.hard.items():
+            add("EXIST","A:"+label,"N:"+key,at=self.index[self.declarations[key]])
+        for j,(kind,*args) in enumerate(self.rules):
+            if j<len(self.origins):
+                origin = self.origins[j]
+                i = self.index[origin["start"]]
+                ctx = origin["scope"]
+            elif kind=="direct":
+                i = self.index[self.declarations["G0"]]
+            else:
+                i = self.index[self.origins[[row[0] for row in self.rules].index("and12")]["start"]]
+            if kind=="when":
+                _,kind,*args = args
+            if kind in ("count","root_kind"):
+                key = f"C:{i}"
+                if ctx:
+                    d = ctx["domain"]
+                    add("LIFT",key,"A:"+names.get(d,d.value),at=i)
+                else:
+                    add("SOURCE",key,at=i)
+                if kind=="root_kind":
+                    add("ROOT","T::"+args[0],key,at=i)
+                elif args[1]==">" or (args[1] in ("=",">=") and args[2]):
+                    add("EXIST","A:"+args[0],key,at=i)
+            elif kind in ("root","reach"):
+                add("SEED","N:"+args[0],at=i)
+                if kind=="root" and args[0] in self.hard:
+                    add("ROOT","T::"+self.hard[args[0]],"N:"+args[0],at=i)
+            elif kind=="direct":
+                add("EDGE","N:"+args[2],"N:"+args[0],at=i)
+            elif kind=="below":
+                add("EDGE","N:"+args[0],"N:"+args[1],at=i)
+            elif kind=="imp":
+                add("TYPE","T:L:Imply","P:L",at=i)
+            elif kind=="future":
+                add("TYPE","T:LR:F","P:LR",at=i)
+        for op in self.task.operators:
+            label = FULL[op]
+            add("LEFT","P:L","A:"+label)
+            for path in ("","L","LR"):
+                concrete = f"T:{path}:{label}"
+                add("EXIST","A:"+label,concrete)
+                add("PATH","P:"+path+"L",concrete)
+                if path=="L" and op in BINARY:
+                    add("PATH","P:LR",concrete)
+        add("LEFT","A:NonLiteral","P:L")
+        add("LEFT","A:GlobalBody","P:L")
+        add("HOLES","A:ResponseHoles","P:LL")
+        done = {}
+        depth = 0
+        while True:
+            frozen = set(done)
+            for f,rule,parents,at in implications:
+                if f not in done and frozen.issuperset(parents):
+                    done[f] = dict(id=f,fact=f,layer=depth,origin=at,parents=parents,rule=rule,scope="B")
+            if len(done)==len(frozen):
+                return list(done.values())
+            depth += 1

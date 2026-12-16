@@ -96,7 +96,12 @@ def parse_task(path: Path, B: int, b: int, category: str) -> Task:
                 raise ValueError("Expected a sample of bits")
             states = tuple(tuple(bit.strip() == "1" for bit in state.split(","))
                            for state in state_part.split(";"))
-            loop = int(loop_part.split("[")[0]) if loop_part.split("[")[0] else 0
+            index = loop_part.split("[")[0].strip()
+            if category == "extensions" and index and not re.fullmatch("[0-9]+",index):
+                raise ValueError("Invalid loop index")
+            loop = int(index or 0)
+            if category == "extensions" and loop == len(states):
+                raise ValueError("Empty loop")
             if loop == len(states):  # ATLAS stutters at the end of a finite trace.
                 loop -= 1
             if not states or not 0 <= loop < len(states):
@@ -109,6 +114,8 @@ def parse_task(path: Path, B: int, b: int, category: str) -> Task:
     if not all_traces:
         raise ValueError("No examples")
     ap = len(all_traces[0].states[0])
+    if category == "extensions" and any(len(row)!=ap for tr in all_traces for row in tr.states):
+        raise ValueError("Inconsistent state width")
     # TaskParser fixes the alphabet from the first example. Both missing and
     # extra columns occur in official voting inputs: absent APs test false,
     # while extra APs cannot be referenced by a formula.

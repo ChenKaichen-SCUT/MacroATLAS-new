@@ -24,7 +24,7 @@ fun node(id: NodeId, label: String, args: List<NodeId>): FormulaNode = when (lab
 
 enum class Rule {
     ROOT_LABEL, ROOT, DIRECT, BELOW, REACH, DISTINCT, NO_REUSE, NO_REUSE_OP, NNF,
-    COUNT, PROP, CNF, DNF, GLOBAL_PROP, RESPONSE, OUTER, DISJOINT_AP, WEAK_A, WEAK_C
+    COUNT, PROP, CNF, DNF, GLOBAL_PROP, RESPONSE, OUTER, PATH_L, PATH_LR, DISJOINT_AP, WEAK_A, WEAK_C
 }
 /** Source domains, kept even when the compiler proves a domain inhabited. */
 enum class Domain {
@@ -32,12 +32,13 @@ enum class Domain {
     RootClosure, GlobalBody, ResponseHoles;
     val trigger get() = when(this) {
         DAGNode,Literal,RootClosure -> Trigger.ALWAYS
-        GlobalBody,ResponseHoles -> Trigger.ALWAYS // admitted only with the complete unconditional shape
+        GlobalBody -> Trigger.LEFT
+        ResponseHoles -> Trigger.HOLES
         NonLiteral -> Trigger.NON_LITERAL
         else -> Trigger.LABEL
     }
 }
-enum class Trigger { ALWAYS, NON_LITERAL, LABEL }
+enum class Trigger { ALWAYS, NON_LITERAL, LABEL, LEFT, HOLES }
 data class Clause(val rule: Rule, val a: String = "", val b: String = "", val port: String = "",
                   val comparison: String = "", val limit: Long = 0, val offset: Int = 0, val end: Int = offset,
                   val trigger: Trigger = Trigger.ALWAYS, val binder: String? = null,
@@ -48,7 +49,8 @@ data class Clause(val rule: Rule, val a: String = "", val b: String = "", val po
         binderId==null -> "outside a binder"
         rule!=Rule.ROOT_LABEL && rule!=Rule.COUNT -> "universal structural predicate"
         domain==Domain.Literal -> "a finite nonempty acyclic syntax graph has a leaf"
-        domain==Domain.GlobalBody || domain==Domain.ResponseHoles -> "total holes of validated outer shape"
+        trigger==Trigger.LEFT -> "left subtree nonempty"
+        trigger==Trigger.HOLES -> "union of LL and LRL closures nonempty"
         unconditional -> "the reachable domain contains the root"
         else -> "closed conjunct under a possibly empty domain"
     }
@@ -94,9 +96,25 @@ class Problem(val task: Task, val B: Int, val hard: Map<String,String>, val opti
     val guards = clauses.filterNot { it.unconditional }
     val activationLabels = guards.mapNotNull { it.activationLabel }.toSet()
     // A closed conjunct stays on the typed path even after promotion to ALWAYS.
-    val scopedTests = clauses.any { it.binderId!=null && it.rule in setOf(Rule.COUNT,Rule.ROOT_LABEL) }
+    val demand = clauses.mapNotNull {
+        when {
+            it.trigger==Trigger.LEFT -> "a"
+            it.trigger==Trigger.HOLES -> "d"
+            it.rule==Rule.GLOBAL_PROP -> "p"
+            it.rule==Rule.RESPONSE -> "h"
+            it.rule==Rule.PATH_L -> "i"
+            it.rule==Rule.PATH_LR -> "f"
+            else -> null
+        }
+    }.toSet()
+    val scopedTests = demand.isNotEmpty() || clauses.any { it.binderId!=null && it.rule in setOf(Rule.COUNT,Rule.ROOT_LABEL) }
+    private val origins = sourceIndices(task.customConstraints.orEmpty())
+    fun origin(c:Clause) = origins[c.offset] ?: c.offset
+    val derivations by lazy { deriveFacts(this,origins) }
+    val necessary by lazy { derivations.map { it.fact }.toSet() }
+    fun requiredTest(c:Clause) = "C:${origin(c)}" in necessary
     val observedCounts = clauses.filter { it.rule == Rule.COUNT }
-    val counts = observedCounts.filter { it.unconditional }
+    val counts by lazy { observedCounts.filter { requiredTest(it) } }
     val observation = CountObservation(unary.mapNotNull { op ->
         val cap = if (goals.any { it.op == op.atlasName }) B else observedCounts
             .filter { it.a == op.atlasName && it.constant(B) == null }
@@ -117,13 +135,12 @@ class Problem(val task: Task, val B: Int, val hard: Map<String,String>, val opti
             Rule.PROP -> PropositionalAutomaton()
             Rule.CNF -> CnfAutomaton()
             Rule.DNF -> DnfAutomaton()
-            Rule.GLOBAL_PROP -> FixedTemplateAutomaton()
-            Rule.RESPONSE -> FixedTemplateAutomaton(true)
+            Rule.GLOBAL_PROP, Rule.RESPONSE, Rule.PATH_L, Rule.PATH_LR -> null
             Rule.OUTER -> ResponseOuterShapeAutomaton()
             Rule.WEAK_C, Rule.WEAK_A -> WeakeningTemplateAutomaton(c.rule == Rule.WEAK_C)
             else -> null
         } }
-        MinimizedConstraintAutomaton(ProductConstraintAutomaton(profiles), task.literals, unary, binary)
+        MinimizedConstraintAutomaton(ProductConstraintAutomaton(profiles + listOfNotNull(if (demand.isEmpty()) null else SubtreeObserver(demand))), task.literals, unary, binary)
     }
     fun instantiate(k: Int): MacroConstraintPlan<Int> {
         require(k in 0..hi)
@@ -159,7 +176,7 @@ class Problem(val task: Task, val B: Int, val hard: Map<String,String>, val opti
     }
     fun analysis() = mapOf("B" to B, "bMax" to hi, "AP" to task.literals, "hard" to hard, "optional" to optional,
         "unary" to unary, "binary" to binary, "goals" to goals, "caps" to observation.caps.mapKeys { it.key.atlasName },
-        "syntax" to syntax, "observeFirst" to observation.observeFirst,
+        "syntax" to syntax,"derivations" to derivations,"declarations" to declarations,"demand" to demand, "observeFirst" to observation.observeFirst,
         "guards" to guards.map { mapOf("when" to it.domain,"then" to it,"by" to it.reason) },
         "clauses" to clauses.map { c -> mapOf("clause" to c, "encoding" to if (!c.unconditional) "nonempty ${c.domain} implies expanded root/count" else when (c.rule) {
             Rule.COUNT -> "active anchors + private chains (including root)"

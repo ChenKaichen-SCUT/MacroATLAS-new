@@ -157,6 +157,17 @@ def main():
             result.update(recover(out))
         else:
             result.update(counters)
+    if result["status"] in ("OPTIMAL","UNSAT"):
+        try:
+            from source_proof import publish
+            publish(out,result)
+            if time.monotonic() >= deadline:
+                raise TimeoutError("proof deadline")
+        except Exception as exc:
+            (out/"source-proof.json").unlink(missing_ok=True)
+            result.update(status="TIMEOUT" if isinstance(exc,TimeoutError) else "ERROR",
+                          diagnostic="source proof: "+str(exc),objective=None,dag=None,verified=False,
+                          certificate=None,bindings={},levels=[])
     result["totalMs"] = int((time.monotonic() - start)*1000)
     (out / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
     print(json.dumps({k: result.get(k) for k in ("engine","search","status","objective","certificate","diagnostic")}))

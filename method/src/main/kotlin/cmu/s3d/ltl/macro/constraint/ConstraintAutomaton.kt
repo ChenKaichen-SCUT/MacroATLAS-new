@@ -17,6 +17,9 @@ interface ConstraintAutomaton<S : Any> {
     /** State of operator(left, right), including ATLAS's binary Until operator. */
     fun binaryState(operator: BinaryOperator, left: S, right: S): S
 
+    /** Additional externally observable Moore outputs. */
+    fun output(state:S): Set<String> = emptySet()
+
     /** Whether this complete subtree satisfies the constraint. */
     fun isAccepting(state: S): Boolean
 }

@@ -36,7 +36,7 @@ abstract class AlloyDecisions(val round: Round) {
             appendLine("abstract sig Mark {}")
             appendLine("one sig ${(0 until tokens).joinToString { "M$it" }} extends Mark {}")
         }
-        p.counts.forEach { c ->
+        p.observedCounts.filter { it.unconditional }.forEach { c ->
             when(c.constant(p.B)) {
                 true -> Unit
                 false -> appendLine("fact { some none }")

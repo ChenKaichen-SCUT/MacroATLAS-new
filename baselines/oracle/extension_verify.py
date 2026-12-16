@@ -51,13 +51,21 @@ def verify(spec, k, result, *, structural_only=False):
         return None if i is None else labels[i]
 
     def boolean(tree):
-        return tree is not None and all(labels[d] in spec.aps | {"Neg","And","Or","Imply"} for d in {tree}|below[tree])
+        return tree is None or all(labels[d] in spec.aps | {"Neg","And","Or","Imply"} for d in {tree}|below[tree])
 
+    left = child(root,0)
+    seeds = (child(left,0), child(child(left,1),0))
     for kind,*a in spec.rules:
         if kind=="when":
             domain,kind,*a=a
             if domain==Domain.OPS:
                 if not any(label in OP for label in labels):
+                    continue
+            elif domain==Domain.ARG:
+                if left is None:
+                    continue
+            elif domain==Domain.HOLES:
+                if all(j is None for j in seeds):
                     continue
             elif counts[domain.value]==0:
                 continue
@@ -87,12 +95,11 @@ def verify(spec, k, result, *, structural_only=False):
             outer,inner = ("Or","And") if kind=="cnf" else ("And","Or")
             ok = not any(outer==op and any(labels[j]==inner for j in below[i]) for i,op in enumerate(labels))
         elif kind=="imp":
-            ok = label(child(root,0))=="Imply"
+            ok = label(left) in (None,"Imply")
         elif kind=="future":
-            ok = label(child(child(root,0),1))=="F"
+            ok = label(child(left,1)) in (None,"F")
         elif kind=="response":
-            i = child(root,0)
-            ok = boolean(child(i,0)) and boolean(child(child(i,1),0))
+            ok = all(boolean(j) for j in seeds)
         elif kind=="body":
             consequent = "and12" in {r[0] for r in spec.rules}
             weak = replace(plain,category="weakening_b3" if consequent else "weakening_b2")

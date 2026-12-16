@@ -6,7 +6,7 @@ import sys
 import time
 import traceback
 import z3
-from extension_spec import Spec, Unsupported
+from extension_spec import FULL, Spec, Unsupported
 from extension_encoding import Encoding, total
 from extension_verify import verify
 
@@ -209,7 +209,8 @@ def solve(spec, mode, b, output, deadline, session=None):
     if mode not in ("adaptive","full","fixed") or (mode=="fixed") != (b is not None) or b is not None and b<0:
         raise ValueError("conflicting b and search")
     save(output/"analysis.json",dict(backend="Z3",B=spec.B,hard=spec.hard,optional=spec.optional,
-         syntax=spec.syntax,origins=spec.origins,rules=spec.rules,objectives=[asdict(g) for g in spec.goals]))
+         syntax=spec.syntax,origins=spec.origins,declarations=spec.declarations,
+         derivations=spec.derivations,operators=sorted(FULL[o] for o in spec.task.operators),AP=sorted(spec.aps,key=lambda v:int(v[1:])),rules=spec.rules,objectives=[asdict(g) for g in spec.goals]))
     limits = range(spec.hi+1) if mode=="adaptive" else [spec.hi if mode=="full" else min(b,spec.hi)]
     rounds = []
     last = None

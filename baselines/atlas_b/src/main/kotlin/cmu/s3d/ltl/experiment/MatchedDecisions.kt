@@ -10,6 +10,8 @@ class MatchedDecisions(r: Round): AlloyDecisions(r) {
     override fun count(op: String) = "#(reach & $op)"
     override fun present(c: Clause) = when(c.trigger) {
         Trigger.NON_LITERAL -> "some (reach - Literal)"
+        Trigger.LEFT -> "some childrenAndSelfOf[root.l]"
+        Trigger.HOLES -> "some (childrenAndSelfOf[root.l.l] + childrenAndSelfOf[root.l.r.l])"
         Trigger.LABEL -> "some (reach & ${c.activationLabel})"
         Trigger.ALWAYS -> error("unconditional rule")
     }
@@ -37,8 +39,10 @@ class MatchedDecisions(r: Round): AlloyDecisions(r) {
             "reach in Literal+Neg+And+Or\nall n: $u | no childrenOf[n] & $v"
         }
         Rule.GLOBAL_PROP -> "childrenAndSelfOf[root.l] in Literal+Neg+And+Or+Imply"
-        Rule.OUTER,Rule.RESPONSE -> "root.l in Imply\nroot.l.r in F" + if (c.rule!=Rule.RESPONSE) "" else
-            "\nchildrenAndSelfOf[root.l.l] + childrenAndSelfOf[root.l.r.l] in Literal+Neg+And+Or+Imply"
+        Rule.PATH_L -> "root.l in Imply"
+        Rule.PATH_LR -> "root.l.r in F"
+        Rule.OUTER -> "root in G\nroot.l in Imply\nroot.l.r in F"
+        Rule.RESPONSE -> "(childrenAndSelfOf[root.l.l] + childrenAndSelfOf[root.l.r.l]) in Literal+Neg+And+Or+Imply"
         Rule.WEAK_A,Rule.WEAK_C -> {
             val i = ref("Imply0")
             val target = if (c.rule==Rule.WEAK_C) ref("And0") else "x1"

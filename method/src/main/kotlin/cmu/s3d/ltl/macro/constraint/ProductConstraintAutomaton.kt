@@ -48,6 +48,11 @@ class ProductConstraintAutomaton(automata: List<ConstraintAutomaton<*>>) : Const
         })
     }
 
+    override fun output(state:ProductState):Set<String> {
+        validate(state)
+        return components.flatMapIndexed { i,a -> a.output(state.components[i]) }.toSet()
+    }
+
     /** Accept iff every component accepts; the empty product accepts vacuously. */
     override fun isAccepting(state: ProductState): Boolean {
         validate(state)

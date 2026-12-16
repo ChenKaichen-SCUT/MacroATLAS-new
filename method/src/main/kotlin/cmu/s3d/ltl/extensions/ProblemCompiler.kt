@@ -15,6 +15,8 @@ private fun lex(s: String) = token.findAll(s).filterNot {
     it.value.isBlank() || it.value.startsWith("//") || it.value.startsWith("--") || it.value.startsWith("/*")
 }.toList()
 
+internal fun sourceIndices(s:String) = lex(s).mapIndexed { i,t -> t.range.first to i }.toMap()
+
 /** Half-open offsets in the trimmed constraint section. Blocks preserve implicit adjacency. */
 data class Syntax(val kind: String, val start: Int, val end: Int,
                   val parts: List<Syntax> = emptyList(), val binder: String? = null,
@@ -70,7 +72,7 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
     private val end get() = ts[cursor-1].range.last+1
 
     private var nextId = 0
-    private val fragmentsAt = mutableMapOf<String,Syntax>()
+    private val fragmentsAt = linkedMapOf<String,MutableList<Syntax>>()
     private val weakParts = setOf("link","body","left","right","rightAnd","and12")
     private val disjunctions = setOf("left","right","rightAnd")
 
@@ -257,7 +259,7 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
         if (t.fragment!=null) {
             if (env!=null && t.fragment in setOf("imp","future")) reject("shape in quantified body")
             if (t.fragment in weakParts) weak.add(t.fragment) else fragments.add(t.fragment)
-            fragmentsAt[t.fragment]=t
+            fragmentsAt.getOrPut(t.fragment) { mutableListOf() }.add(t)
             return
         }
         if (t.pairs!=null) {
@@ -276,7 +278,7 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
     }
 
     private fun profile(rule:Rule,key:String) {
-        val src=fragmentsAt.getValue(key)
+        for (src in fragmentsAt.getValue(key))
         clauses.add(Clause(rule,offset=src.start,end=src.end,binderId=src.binderId,binder=src.binder,domain=src.domain))
     }
 
@@ -323,24 +325,20 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
         }
         syntax.forEach { lower(it) }
         val g = clauses.any { it.unconditional && it.rule == Rule.ROOT_LABEL && it.a=="G" }
-        for (c in clauses) {
-            if (c.domain==Domain.GlobalBody && !g) unsupported("need an unconditional G root")
-            if (c.domain==Domain.ResponseHoles && (!g || !fragments.containsAll(listOf("imp","future"))))
-                unsupported("need unconditional response shape")
-        }
         if (fragments.any { it in setOf("bool","cnf","dnf") }) {
             if ("bool" !in fragments || !clauses.any { it.rule == Rule.NNF } ||
                 fragments.none { it=="cnf" || it=="dnf" }) unsupported("incomplete CNF/DNF shape")
             if ("cnf" in fragments) profile(Rule.CNF,"cnf")
             if ("dnf" in fragments) profile(Rule.DNF,"dnf")
         }
-        if ("global" in fragments) {
-            if (!g) unsupported("G(Prop) needs G root")
-            profile(Rule.GLOBAL_PROP,"global")
-        }
-        if (fragments.any { it in setOf("imp","future","response") }) {
-            if (!g || !fragments.containsAll(listOf("imp","future"))) unsupported("incomplete response shape")
-            if ("response" in fragments) profile(Rule.RESPONSE,"response") else profile(Rule.OUTER,"future")
+        if ("global" in fragments) profile(Rule.GLOBAL_PROP,"global")
+        if ("response" in fragments) profile(Rule.RESPONSE,"response")
+        if ("imp" in fragments || "future" in fragments) {
+            val hasHoles = clauses.any { it.domain==Domain.ResponseHoles }
+            if (!fragments.containsAll(listOf("imp","future")) || (!g && !hasHoles))
+                unsupported("incomplete response shape")
+            profile(Rule.PATH_L,"imp")
+            profile(Rule.PATH_LR,"future")
         }
         if (weak.isNotEmpty()) {
             val common = setOf("body","left","link")
@@ -348,9 +346,9 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
             if ((!consequent && weak != common + "right") || clauses.none { it.rule == Rule.ROOT && it.a=="G0" })
                 unsupported("incomplete weakening shape")
             if (hard["Imply0"]!="Imply" || (consequent && hard["And0"]!="And")) invalid("missing weakening identity")
-            val origin=fragmentsAt.getValue("link")
+            val origin=fragmentsAt.getValue("link").single()
             clauses.add(Clause(Rule.DIRECT,"G0","Imply0","l",offset=origin.start,end=origin.end))
-            if (consequent) fragmentsAt.getValue("and12").let {
+            if (consequent) fragmentsAt.getValue("and12").forEach {
                 clauses.add(Clause(Rule.BELOW,"Imply0","And0",offset=it.start,end=it.end))
             }
             profile(if (consequent) Rule.WEAK_C else Rule.WEAK_A,"body")
@@ -458,7 +456,7 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
             }
             val trace = file.absoluteFile.parentFile.resolve(r["trace"].asText())
             require(trace.isFile) { "missing trace $trace" }
-            val text = trace.readText()
+            val text = trace.readBytes().decodeToString(throwOnInvalidSequence=true)
             val parts = text.split("---",limit=6)
             require(parts.size>=4 && parts[3].trim().matches(Regex("""\[[0-9]+]|[0-9]+"""))) { "invalid trace sections/bound" }
             for (section in parts.take(2)) for (line in section.lines().filterNot { it.isBlank() }) {
@@ -466,6 +464,14 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
                     "expected a sample of bits"
                 }
             }
+            val widths = mutableSetOf<Int>()
+            for (section in parts.take(2)) for (line in section.lines().filter { it.isNotBlank() }) {
+                val states=line.substringBefore("::").split(';')
+                states.forEach { widths.add(it.split(',').size) }
+                val idx=line.substringAfter("::","").substringBefore('[').trim()
+                require(idx.isEmpty() || (idx.matches(Regex("[0-9]+")) && idx.toInt() in states.indices)) { "invalid loop start" }
+            }
+            require(widths.size==1) { "empty or inconsistent sample width" }
             val alphabet = parts[2].split(",").map { it.trim() }
             require(alphabet.distinct().size==alphabet.size) { "duplicate operator" }
             val task = try { TaskParser.parseTask(text) } catch (e: Exception) {
