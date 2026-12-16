@@ -1,0 +1,56 @@
+{
+  "utc": "2026-12-16T07:27:52.062412+00:00",
+  "status": "running",
+  "base": "f92135b317dae5feb0e124dee29b219865ecae2e",
+  "open": [
+    "Reproduce frozen distribution and historical counterexamples separately from environment faults",
+    "Check archived inputs, guide, graph divergences and solver dispatch boundary",
+    "Freeze production and test trees before language changes"
+  ],
+  "parent": "f92135b317dae5feb0e124dee29b219865ecae2e",
+  "completed": "2026-12-16T07:30:41.288049+00:00",
+  "checks": {
+    "preflight": "exit 0. All four manifests verified. Independent Alloy rows and table byte equal.",
+    "baseline": "exit 0 including expected matrix exit 1. JVM 135 clean. Full matrix byte equal.",
+    "graphbase": "exit 0 including two expected exits 1. Both fixed batches byte equal. Errors 6/32 and 6/21 including M01.",
+    "matrix": {
+      "calls": 385,
+      "complete": true,
+      "engines": {
+        "atlas-b": 46,
+        "macro": 247,
+        "smt": 46,
+        "tiny": 46
+      },
+      "failed": 278,
+      "passed": 107,
+      "status": {
+        "OPTIMAL": 84,
+        "UNSAT": 115,
+        "UNSUPPORTED": 186
+      }
+    },
+    "inputs": {
+      "matrix": "58d749733c6885e04a37efc8c4adeeeac5fe3ce11ac4a94151247168349e8da8",
+      "traced": "eb15eebe2b989875d2e1e556b92c78b4631ca0d32e82713fd2d7d6f0f1fe7b65",
+      "extra": "ed6ab4c5c18a91f11c45c65ec7c1cb96b40e8c40413acf7a689d1616ef0773ca",
+      "guide": "622447974e74f9f0c68d7a25489ae9748550cae3af71f8576d6c1d6fba65ca04",
+      "kit": "181c970eb876199436368e58fcf9422eb5bc2b460b745d8d4fa816b5789d8294",
+      "kitManifest": "061012a68b19d2ab95d303b637f81c78805a11cf1426891f018a51570c7ff5b3",
+      "original": "1afa88f8b48d0349f62b2406824d40b0e59d1b0e9dac1a7ef7bf2009e5444c36",
+      "table": "9fe8ad0351b522bfe9542e3dfd39df8517c159b1ddb51b87ad7212865b0359f4",
+      "rows": "f1689c01f400a658a7f9d6ef4522ec26b21a21b771c53102f44f108d9e85c850",
+      "jar": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22"
+    },
+    "platform": "WSL Ubuntu 26.04 JDK 21.0.13.1 Maven 3.9.9 Python 3.14.4 Z3 4.14.1",
+    "scope": "scripts/build.sh constrained profile and kit only, no dataset solver or performance dispatch"
+  },
+  "files": {},
+  "freeze": {
+    "method": "07d0a74cad850312f42f2e24faf1c4b2593a2c6f",
+    "baselines": "6d194b30c663b1b9a3732689666257b6c9b56913",
+    "scripts": "84566d9b1f74ba212b97f0f5323898df0ff584e1",
+    "pom.xml": "d2748ec212e3504b996b6b37b54462bd596b6dab",
+    "lib": "c8de9bd84dd29a789d191d437af986196b77ddba"
+  }
+}
