@@ -55,6 +55,7 @@ def allocation(p,s,o,sd):
     same(read(sd/"bounds.json"),dict(allocation=a,bounds=bd),"scope and inference")
     names,aliases=declaration_types(p)
     roots,required,targets=set(),set(),set()
+    leaves={f"x{i}" for i in range(n)}
     def inspect(t):
         if t[0]=="and":
             inspect(t[2])
@@ -64,10 +65,10 @@ def allocation(p,s,o,sd):
         dest=t[3]
         if arg=="root" and dest[0]=="id":
             x=dest[2]
-            if x in names or x in p["ops"] or x=="Literal" or x.startswith("x"):
-                roots.add(names.get(x,"Literal" if x.startswith("x") else x))
-                if x in names or x.startswith("x"): targets.add(aliases.get(x,x))
-        if arg.startswith("x") and dest[0]=="call" and dest[2] in ("childrenAndSelfOf","subNodes") and dest[3][0][0]=="id" and dest[3][0][2]=="root":
+            if x in names or x in p["ops"] or x=="Literal" or x in leaves:
+                roots.add(names.get(x,"Literal" if x in leaves else x))
+                if x in names or x in leaves: targets.add(aliases.get(x,x))
+        if arg in leaves and dest[0]=="call" and dest[2] in ("childrenAndSelfOf","subNodes") and dest[3][0][0]=="id" and dest[3][0][2]=="root":
             required.add(arg)
     for _,k,owner,t in p["facts"]:
         if k is None and not owner: inspect(t)

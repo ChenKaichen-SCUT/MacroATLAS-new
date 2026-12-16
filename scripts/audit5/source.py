@@ -557,7 +557,7 @@ def interpret(p, nodes, root, names, mode="atlas-release", default=True):
 
     def terms(x):
         if x[0] in GOALS:
-            credit(("source",x[1]),x[2],1 if x[0]=="maxsome" else -1,0)
+            credit(("source",x[1],owner),x[2],1 if x[0]=="maxsome" else -1,0)
         elif x[0] in ("and","implies","if"):
             for y in x[2 if x[0]=="and" else 3:]:
                 terms(y)
@@ -592,7 +592,7 @@ def interpret(p, nodes, root, names, mode="atlas-release", default=True):
             return within(decimal(a))
         if op in GOALS:
             count = len(go(x[3]))
-            credit(("source",i),a,1 if op=="maxsome" else -1,count)
+            credit(("source",i,owner),a,1 if op=="maxsome" else -1,count)
             return bool(count or op=="softno")
         if op=="call":
             args = list(map(go,x[3]))

@@ -15,7 +15,7 @@
     ]
   },
   "baselines/oracle/extension_spec.py": {
-    "sha256": "1a9f8a5b59afad63b1b8fa7723b583f524c74df790ec6b14221378ad78bf6ad2",
+    "sha256": "0890b9260bf60e76583e88094c12d3ae4850fe966ec739d9893baaf263864fcb",
     "theorems": [
       "T01",
       "T03",
@@ -29,25 +29,25 @@
     ]
   },
   "baselines/oracle/extensions.py": {
-    "sha256": "57087a44bf4032dddf9d883e0bff534bda76101de873f749bb1e5273bbce28a6",
+    "sha256": "fef55b33ff7adcdac60c55142947e8bea7b2d0056bff70b4e1c84c2e8f49a8a5",
     "theorems": [
       "T12"
     ]
   },
   "baselines/oracle/rq1_exact_smt.py": {
-    "sha256": "92982f8149a30e1c26456e07efdc916928798965669c4d20097cdccaf877185c",
+    "sha256": "312af929e35d88af5a3b86933a5b3f2975a56e3aa02bc379c3adb733f5f89294",
     "theorems": [
       "T01"
     ]
   },
   "method/src/main/kotlin/cmu/s3d/ltl/app/CLI.kt": {
-    "sha256": "756b65e7708efb543c4dde7d3da975a2227ba85649dbb12e5dec5d5eb38974b1",
+    "sha256": "5e66d80c293287e8fef827b057e20aaf9d91c2eb99d5bf78c036ba98284f02da",
     "theorems": [
       "T07"
     ]
   },
   "method/src/main/kotlin/cmu/s3d/ltl/experiment/ExperimentMain.kt": {
-    "sha256": "d0ea5ee3522d6ff1fdbfb8b3fe112717987df50545ae9eb07aed6bb87d667e63",
+    "sha256": "7b6699a26e29659b35bafe8fde7db560fde92003f5e776f6dbef9a974ba82eb2",
     "theorems": [
       "T07"
     ]
@@ -72,7 +72,7 @@
     ]
   },
   "method/src/main/kotlin/cmu/s3d/ltl/extensions/ExtensionMain.kt": {
-    "sha256": "2398e2b78ec099e7f1d2dd525c767d8d7afc983fc162c33b41bc24936d54fcdd",
+    "sha256": "d6be6cccb58e88f4039ae61de164ccbbb133ff3791f22dfc6745c01869b74ce3",
     "theorems": [
       "T07"
     ]
@@ -99,7 +99,7 @@
     ]
   },
   "method/src/main/kotlin/cmu/s3d/ltl/extensions/ProblemCompiler.kt": {
-    "sha256": "16beb8534fb2be78ac16808fdebfb516b5046a5635128cbf06967ad510e0d64b",
+    "sha256": "1eb8298ebe6d648ac48307f8881640fb649939901c727bb7b0774d87c6ac0546",
     "theorems": [
       "T01",
       "T03"
@@ -354,7 +354,7 @@
     ]
   },
   "method/src/main/kotlin/cmu/s3d/ltl/samples2ltl/TaskParser.kt": {
-    "sha256": "8ec3041e199827299c0cfb4e64225fc7232d35bde20e42fa7c8a4c24e38f138b",
+    "sha256": "698be02dc1c74f33800f6aaa4dc672eeac549bc34d2eb97ca96263e2f2742c6b",
     "theorems": [
       "T01"
     ]
@@ -402,7 +402,7 @@
     ]
   },
   "scripts/solve_extensions.py": {
-    "sha256": "2ea2f3c1500117657b0b7f1e219e348e91734e0b61053b15119d88aebd79de09",
+    "sha256": "9036e08370bf73788193808503a9681d26923856b87e820e3f37efffb620db48",
     "theorems": [
       "T07"
     ]
@@ -432,7 +432,7 @@
     ]
   },
   "scripts/verify_source_certificate.py": {
-    "sha256": "b30c1dd06ddc843fcc9466ffe3efe70dc33fdbb5cbaa6a8a87bcdcf70ff79f96",
+    "sha256": "d32f75afe3b46df190f39fb84cc71072130a629c30cb9401048f3810ea88f5c5",
     "theorems": [
       "T13"
     ]

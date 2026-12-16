@@ -1,0 +1,15 @@
+{
+  "phase": "S5",
+  "parent": "c2d6e1d1206fba326cc17bca8c216c4ad64165b8",
+  "utc": "2026-12-16T15:11:09.470235+00:00",
+  "priorTrees": {
+    "method": "042a097402b60afee1eefccfa3e83987fa1c3b7b",
+    "baselines": "4362856104a4183c2472752fa922820898615f08",
+    "scripts": "01653ac59ca58128a20073c4157a9e17a35a4729",
+    "datasets": "b97690206f5040e61f8be27542090dd13a688c00",
+    "lib": "c8de9bd84dd29a789d191d437af986196b77ddba",
+    "theory": "baf5fb4ac90168eb40c0b3454691f51ce6c7dcf5",
+    "spec": "57313fd9e68ee8c7e3f15e88c3a956a228b5bb82"
+  },
+  "record": "P01–P14. c9aff10 explicit domains and direct temporal trials, 3ec88bd tiles, 6f6b156 queries, c2d6e1d complete file attribution. 29 x 4 cases in initial release run, 233 decisions. The audit of shared signature bodies distinguished owner-specific occurrences and the regression covers adjacent negation. Frozen joint runner and new constrained controls in this commit. Follow-up validation is separate."
+}

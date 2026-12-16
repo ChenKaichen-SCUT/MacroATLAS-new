@@ -1,0 +1,4 @@
+des (0,3,2)
+(0,"send / ack",1)
+(1,"confirm / ready",0)
+(1,"retry / ready",0)
