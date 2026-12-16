@@ -1,0 +1,20 @@
+bash artifacts/round4/verify-archives.sh "$WORK/checked"
+MacroATLAS-round4-changes.zip: OK
+MacroATLAS-round4-source.zip: OK
+MacroATLAS-round4-evidence.zip: OK
+MANIFEST.json: OK
+verify-archives.sh: OK
+verify_exports.py: OK
+rebuild.sh: OK
+MacroATLAS-round4-changes.zip 68 file hashes checked
+MacroATLAS-round4-source.zip 2583 file hashes checked
+MacroATLAS-round4-evidence.zip 68917 file hashes checked
+legacy/v1 241 0
+legacy/r2 327 0
+legacy/new 370 0
+r4/run 385 0
+study/run 516 0
+{"calls": {"legacy/v1": 241, "legacy/r2": 327, "legacy/new": 370, "r4/run": 385, "study/run": 516}, "status": {"OPTIMAL": 1655, "UNSAT": 502, "UNSUPPORTED": 38, "INVALID_INPUT": 85, "TIMEOUT": 3}, "engines": {"atlas-b": 311, "macro": 1214, "smt": 375, "tiny": 383}, "totals": {"sourceTransformation": 2157, "witness": 1655, "decisions": 8606, "conditionalOptimum": 2157, "exhaustiveOptimum": 2157, "enumerated": 1519928, "prefixes": 2700, "steps": 19285, "inputRejected": 116}, "extraGuided": {"B01-cli": {"decisions": 0, "objective": null, "status": "UNSAT"}, "B01-experiment": {"decisions": 0, "objective": null, "status": "UNSAT"}, "B01-tiny-main": {"decisions": 0, "objective": null, "status": "UNSAT"}, "K02-cli": {"decisions": 6, "objective": [4], "status": "OPTIMAL"}, "K02-experiment": {"decisions": 6, "objective": [4], "status": "OPTIMAL"}, "K02-tiny-main": {"decisions": 9, "objective": [1, 4], "status": "OPTIMAL"}}, "distinctSources": 362, "failures": 0}
+rejected 56
+{"source": "25ba213882a80a656bb76e3602717ce5bce71c9c", "checked": {"legacy/v1-replay": 1134, "legacy/r2-replay": 2186, "legacy/new/replay-G": 133, "legacy/new/replay-P": 72, "legacy/new/replay-TZ": 405, "legacy/aux-replay": 2224, "r4/replay": 773, "study-replay": 1922, "fault-replay": 9}, "mutations": 56, "audit": {"sourceTransformation": 2157, "witness": 1655, "decisions": 8606, "conditionalOptimum": 2157, "exhaustiveOptimum": 2157, "enumerated": 1519928, "prefixes": 2700, "steps": 19285, "inputRejected": 116}}
+exit 0

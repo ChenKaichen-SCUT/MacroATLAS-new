@@ -1,0 +1,46 @@
+{
+  "opened": {
+    "utc": "2026-12-16T08:56:14.225239+00:00",
+    "base": "bc0e44a2f633b890abd41c7c706e16418368e609",
+    "open": "Freeze implementation, both manuscripts and checks, run complete constrained acceptance and independent reconstruction."
+  },
+  "completed": "2026-12-16T09:24:04.510290+00:00",
+  "measuredCommit": "25ba213882a80a656bb76e3602717ce5bce71c9c",
+  "manifest": "63fd667c0882d0347d7e8f319688ab7f68751a414bc5a58941b4d30d3c46d329",
+  "jointExit": 0,
+  "cleanExit": 0,
+  "unpackExit": 0,
+  "commands": [
+    "python3 -B scripts/validate_round4.py --v1 \"$V1\" --r2 \"$R2\" --r3 \"$R3\" --kit \"$KIT\" --before \"$OLD/baseline\" --profile correctness-constrained --output \"$E/joint-01\"",
+    "bash \"$E/rebuild.sh\" \"$E/clean01/clean\" \"$KIT\" \"$R3\" \"$E/clean01/proof\"",
+    "bash artifacts/round4/verify-archives.sh \"$WORK/checked\""
+  ],
+  "evidence": {
+    "source": "25ba213882a80a656bb76e3602717ce5bce71c9c",
+    "checked": {
+      "legacy/v1-replay": 1134,
+      "legacy/r2-replay": 2186,
+      "legacy/new/replay-G": 133,
+      "legacy/new/replay-P": 72,
+      "legacy/new/replay-TZ": 405,
+      "legacy/aux-replay": 2224,
+      "r4/replay": 773,
+      "study-replay": 1922,
+      "fault-replay": 9
+    },
+    "mutations": 56,
+    "audit": {
+      "sourceTransformation": 2157,
+      "witness": 1655,
+      "decisions": 8606,
+      "conditionalOptimum": 2157,
+      "exhaustiveOptimum": 2157,
+      "enumerated": 1519928,
+      "prefixes": 2700,
+      "steps": 19285,
+      "inputRejected": 116
+    }
+  },
+  "acceptance": "d22c871004338568c2ea38690d953dc234bac53f0316e96773386e0539778b75",
+  "unresolved": "No failed gate. Exact decision and implementation trust assumptions are given in VALIDATION-ROUND4.md."
+}

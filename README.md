@@ -1,5 +1,11 @@
 # MacroATLAS with strong Until and lexicographic repair
 
+## Round 4 · Guarded subtree constraints
+
+[Validation](VALIDATION-ROUND4.md) · [Release and archives](artifacts/round4/README.md) · [Reproduce](REPRODUCING.md) · [Semantics](spec/round4/language.md) · [Proof map](proof-map.md) · [English paper](paper-round4/main.pdf) · [Independent supplement](theory/round4/extensions.pdf)
+
+MacroATLAS now checks conditions over the root’s left subtree and the union of both response holes even when a path is absent. A finite proof system licenses each unconditional consequence. Both quotient layers preserve the observable effects of the remaining conditions. An isolated checker reconstructs the input semantics, the derivations, decision records and bounded optimum. All four external correctness matrices passed on the measured snapshot. The results cover 1,323 configurations and make no performance claim.
+
 ## Round 3 · Scoped constraints
 
 [Validation report](VALIDATION-ROUND3.md) · [Acceptance records](acceptance-round3.json) · [Grammar and coverage](docs/constraint-coverage.md) · [Proof map](proof-map.md) · [English paper](paper-round3/main.pdf) · [Supplement](theory/extensions.pdf) · [Download and verify](artifacts/round3/README.md)

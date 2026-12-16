@@ -1,3 +1,73 @@
+# Reproducing the fourth round
+
+Use a clean Git checkout on x86-64 Linux or WSL2 with JDK 21, Maven 3.9.9, Python 3.14, Git and TeX Live including pdfLaTeX, XeLaTeX, latexmk, BibTeX and the ACM reference style. Maven 3.9 reads MAVEN_ARGS. On WSL with Windows TeX set `PDFLATEX=pdflatex.exe` and `LATEXMK=latexmk.exe`. Use a sibling directory visible to the TeX tools.
+
+## Inspect the distribution independently
+
+Start at the published Git checkout. The verifier needs only Python's standard library and space for a fresh extraction. It checks the immutable kits and original bytes, independently enumerates the recorded tasks, repeats the semantic attacks and verifies replayed model digests. A separate solver run below regenerates the backend decisions.
+
+```bash
+set -euo pipefail
+export REPO="$PWD" PYTHONDONTWRITEBYTECODE=1
+WORK=$(mktemp -d "$REPO/../round4.XXXXXXXX")
+export WORK
+bash artifacts/round4/verify-archives.sh "$WORK/checked"
+E="$WORK/checked/round4-evidence"
+OLD="$E/old"
+V1="$OLD/baseline/archive/extension-evidence/kit"
+R2="$OLD/kit/MacroATLAS-round2-kit"
+R3="$OLD/kit/MacroATLAS-round3-kit"
+KIT="$E/kit/MacroATLAS-round4-kit"
+export E OLD V1 R2 R3 KIT
+python3 -B -m pip install z3-solver==4.14.1.0
+export LIBZ3="$(python3 -B -c 'import pathlib,z3;print(next((pathlib.Path(z3.__file__).parent/"lib").glob("libz3.so*")))')"
+export JAR="$REPO/lib/AlloyMax-1.0.3.jar"
+```
+
+The old kits can also be obtained from the round-three archive. Verify `artifacts/round3/SHA256SUMS` from that directory, unpack its evidence zip into another directory, set OLD to the extracted `round3-evidence` and reset V1, R2 and R3. The fourth-round evidence includes the old inputs and historical records needed by the driver. Its `before` folder is the newly executed S0 matrix.
+
+## Apply the binary patch and build a clean copy
+
+```bash
+mkdir "$WORK/applied"
+git archive f92135b317dae5feb0e124dee29b219865ecae2e | tar -x -C "$WORK/applied"
+PATCH="$WORK/checked/round4-changes/MacroATLAS-round4.patch"
+(cd "$WORK/applied" && git apply --check "$PATCH" && git apply "$PATCH")
+bash artifacts/round4/rebuild.sh "$WORK/applied" "$KIT" "$R3" "$WORK/smoke"
+```
+
+The clean check used this patched tree with historical artifacts omitted. It compares the exact JVM test IDs, invokes the constrained Python tests, checks Until, reruns the six historical mistakes and six positive controls plus three additional cases across the configuration grid, compares the fixed graphs, and generates fresh inputs to the certificate attacks. The extracted `MacroATLAS-new` source is equivalent for this step. See `clean01/proof/run.log` in the evidence.
+
+## Full joint run
+
+The full driver requires Git and the archived earlier artifacts. The publication adds reports and archives to the measured implementation. To obtain the measured Git head, use a separate local clone at the manifest commit. The original run used the default sibling location for the S0 matrix. The following command names it explicitly.
+
+```bash
+git clone --local --no-checkout "$REPO" "$WORK/frozen"
+cd "$WORK/frozen"
+git checkout --detach "$(python3 -B -c 'import json,os;print(json.load(open(os.environ["REPO"]+"/artifacts/round4/MANIFEST.json"))["implementation"])')"
+python3 -B scripts/validate_round4.py \
+  --v1 "$V1" --r2 "$R2" --r3 "$R3" --kit "$KIT" \
+  --before "$OLD/baseline" --baseline "$E/before" \
+  --profile correctness-constrained --output "$WORK/joint"
+```
+
+For S0, use another clean clone at `f92135b`. Set REPO and JAR to that checkout, E to a new directory, BASELINE_SCRIPTS to the original evidence directory and KIT to the read-only fourth kit. From the clone run `bash -e "$BASELINE_SCRIPTS/baseline.sh"` and `bash -e "$BASELINE_SCRIPTS/graphbase.sh"`. These check the expected nonzero matrix exit and compare both old discrepancy tables byte for byte. In the original shell after the full run, the independent reference and a sample certificate can be rebuilt as follows.
+
+```bash
+(cd "$KIT" && sha256sum -c --quiet SHA256SUMS && python3 -B selftest.py &&
+ python3 -B reference.py --jar "$WORK/frozen/lib/AlloyMax-1.0.3.jar" --out "$WORK/native" &&
+ cmp truth/rows.json "$WORK/native/rows.json" &&
+ cmp truth/table.json "$WORK/native/table.json")
+python3 -I -B scripts/verify_source_certificate.py \
+  --request "$KIT/cases/GB1.json" --run "$WORK/joint/r4/run/GB1-macro-guided-on" \
+  --exhaustive --out "$WORK/gb1"
+```
+
+Published diagnostic paths use portable prefixes. `/workspace/project/implementation` denotes the measured checkout and `/workspace/project/round4-evidence` the run root. Resolve its `unpack/round3-evidence` path to OLD. `/home/research` denotes the executing account. The runtime manifests include dependency digests. `metadata-original-digests.json` identifies sanitized diagnostics. Request bytes, traces, query files, solver models, bound proofs and semantic certificates retain their content. The source zip omits historical artifact trees and two old machine-specific acceptance JSON files. Git keeps those files.
+
+The sections below describe earlier releases at their own commits.
+
 # Reproducing scoped MacroATLAS
 
 Use the Git checkout on x86-64 Linux or WSL2. Start at the repository root.

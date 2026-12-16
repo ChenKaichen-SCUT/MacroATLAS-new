@@ -1,0 +1,808 @@
+{
+  "round": 4,
+  "base": "f92135b317dae5feb0e124dee29b219865ecae2e",
+  "snapshot": "25ba213882a80a656bb76e3602717ce5bce71c9c",
+  "sourceSHA256": "98621a45b495c8a39b44e4afb22878b62bdf224d9623740300bee33f4895a80c",
+  "scope": {
+    "selection": {
+      "manifestSha256": "f26c3e3910b3640f911fcbb935915b54d5a303f5f79d37f76276d5a9f5b469e2",
+      "source": "datasets/original",
+      "read": 623,
+      "excludedPlain": 485,
+      "included": 138,
+      "category": {
+        "required": 30,
+        "repair": 20,
+        "nnf_template": 10,
+        "weakening_b2": 39,
+        "weakening_b3": 39
+      },
+      "allowUntil": 40,
+      "dispatched": 0,
+      "allowlistSha256": "8e54198707cc8aa13330d5ea10781b3b0f94be7196bb2f93e92b9730fb45bb3e"
+    },
+    "formal": 0,
+    "plain": 0,
+    "manifestScansOnly": true
+  },
+  "gates": {
+    "R0": {
+      "passed": true,
+      "evidenceSHA256": {
+        "before/matrix.json": "58d749733c6885e04a37efc8c4adeeeac5fe3ce11ac4a94151247168349e8da8",
+        "traced/comparison.json": "eb15eebe2b989875d2e1e556b92c78b4631ca0d32e82713fd2d7d6f0f1fe7b65",
+        "extra/comparison.json": "ed6ab4c5c18a91f11c45c65ec7c1cb96b40e8c40413acf7a689d1616ef0773ca",
+        "joint-01/legacy/new/selection.log": "ea910cbbf6a9fd40fc13c134a337f829dc9f3b5d100dfc98b3b8ca583f460e37",
+        "joint-01/legacy/planning/plan.json": "c9722e85196cb0e265b35543209c128a11e39c88c96f9436d8d9284e5cc40213"
+      }
+    },
+    "R1": {
+      "passed": true,
+      "evidenceSHA256": {
+        "spec/round4/language.md": "cbf9e9f93c9abcb38c7f35816eb62fe775c3c492c620c3d52734bf63ce0ea3c5",
+        "spec/round4/semantics.md": "99ad4bd0c16396c0ac9f64624ba7e24dd7736a2427a66c3d2707c9bf54c8f670",
+        "spec/round4/coverage.csv": "443556a8ad973e07b4f7e5b05e1c7df13f48e07682acdcff866cd3a3a4177b5f",
+        "spec/round4/stages/S1.json": "22322ca5634336b2d28f1cdf8ee96f058646e30f6668851e57d2069f81c40ab8",
+        "spec/round4/stages/S2.json": "6ebb558e8f203e6c0ba205f35057bf0037ec58b59cc4d03c95dc0fa8678872c6",
+        "spec/round4/stages/S3.json": "41ba174fcc779ba360ed5067a555bfec01c52c155e1450baa7be5c0e5d426b0c",
+        "clean01/history.txt": "665f170af1cdeb28cf424286bcfbb171efaff78243daa0cdee55c0a9200879c3"
+      }
+    },
+    "R2": {
+      "passed": true,
+      "evidenceSHA256": {
+        "theory/round4/extensions.tex": "f765d374e2ba06315c8719404f22016111344ea424bd137964e88ab3c27bbc17",
+        "theory/round4/extensions.pdf": "79a953bb98869c6eb0e87bd2809abb5c69919ab327bed3bcd7884a6d987f0a4a",
+        "theory/round4/dependencies.dot": "5138618af0569fa572ef53d08a227ef60328d8e8594b409670fb894801cfe082",
+        "theory/round4/proof-review.md": "4b1f0ae5eb4efc13ff3d4056aa887f70ad01b2e84f79332fcfd3da7da45f729b",
+        "spec/round4/implementation.csv": "89afea66d892c7a3c61469b425b21ee6b96aa2c17364fd77386b759358aa9c23",
+        "joint-01/map-after.log": "57bce8d13629f58215550bd57d8877a6cdc8d8feadc66d97e292391fe6c656b4"
+      }
+    },
+    "R3": {
+      "passed": true,
+      "evidenceSHA256": {
+        "spec/round4/rules.md": "491d93cbea8637258a627866d2e48cd5765bf5e73d5e28e1085b3b7676769cbd",
+        "spec/round4/certificate.md": "d657c5c12ccbe3666d6e384fc149dc8153bf910df10f54d1c46c58efa8f01f00",
+        "joint-01/study/run/cycle0-macro/source-proof.json": "a1922f64d7655e48c57c36a22ffa66b82b7c15d4195c850145a5fb73eda72502",
+        "joint-01/study/run/cycle1-macro/source-proof.json": "929c1936b67551308dec279fbd0ad91965955ca7ae76d16a5358a724ebb75962",
+        "joint-01/r4/run/OK2-macro-guided-on/bound-proof.json": "4e747b10dcc4c8a72d1703c93c9ad6c7d1135b693f43cff904132e07ea86ae82"
+      }
+    },
+    "R4": {
+      "passed": true,
+      "evidenceSHA256": {
+        "joint-01/r4/run/summary.json": "5c01433e7ee11d4faf0408f5df7736a9d9bbaebc37abb0216a000a2350d403fe",
+        "joint-01/r4/graphs/summary.json": "48227e0e3ace16b3221ea9a65c10de82f84bfab4ccba2ba899728fc102217c7d",
+        "joint-01/r4/replay/summary.json": "4ee4396c3cc6c407379649b9ad41f7da88ff2e1242fa76da84a7db1cf1ddb7d8",
+        "joint-01/r4/native/table.json": "9fe8ad0351b522bfe9542e3dfd39df8517c159b1ddb51b87ad7212865b0359f4",
+        "joint-01/study/report.json": "20227e0059197411f934e5a250598638b59fb8a44cdffdcb6fc661fdd8f39e2e"
+      }
+    },
+    "R5": {
+      "passed": true,
+      "evidenceSHA256": {
+        "joint-01/certificates/summary.json": "b042169134c1cb585bbf29be65f787425567746737565150134072de0d39d7e1",
+        "joint-01/certificates/records.json": "47d08de2dccf709c11849f741ca393ab23977c53885f96f2f35283ad082986b6",
+        "joint-01/certificates/refutations.json": "d836d36f8203fbf863f788116d61035dc543c7f001dbca734c7ec6e89a14dad4",
+        "joint-01/attacks/attacks.json": "38db084f8dc591d8b2e28b8791ef3b16cb6e35ce5d552b0ff8810473056c2e50",
+        "joint-01/isolated/verify_source_certificate.py": "b30c1dd06ddc843fcc9466ffe3efe70dc33fdbb5cbaa6a8a87bcdcf70ff79f96"
+      }
+    },
+    "R6": {
+      "passed": true,
+      "evidenceSHA256": {
+        "joint-01/legacy/joint.json": "a0cd6bfcc6bfca1debd2d7c1d4c92270e630d69217909e4e49ff0484876bb11b",
+        "joint-01/legacy/v1/kit-summary.json": "c7ec538014fab1dadb7a07fe543bbe7766974ad1813a8278ca6d9823610b4bb2",
+        "joint-01/legacy/r2/summary.json": "dbfa4c3f7259a7b6302e534b16eb9c3563b2ed570ab0431afd654044ef99e0b6",
+        "joint-01/legacy/new/TZ/summary.json": "8ff7ae03cebcfe14c93ad2b453a7135b1c39706c9c35b6c2c80dee201b42bb44",
+        "joint-01/legacy/new/graphs.log": "e91e6826b158a55781d56ab277d6b75907273ec9964ae70b0b0f1fb339bda963",
+        "joint-01/legacy/comparison.log": "023e934e0faa90c561ca0f7330ee1fd203bd332d3a5c3ebb61570c112bfd468e",
+        "joint-01/legacy/templates/summary.json": "859965fed181450568fa15e5fc003de1f2e7b8b21fcb3c22fb5b964b54009d43",
+        "joint-01/legacy/until.log": "a3e45103f2df4b21c690e62959feb9d40dc0ab30bce5ae52da823b38024635d8",
+        "joint-01/study/generation.json": "84ee64d5a7b0e2b6e9907b42b44e4b5f8f808c6252405f7cc353eed4999753a3",
+        "joint-01/legacy/random.log": "d1a6f691192e84e83b361c0e26faa55910e1b983563a8088943ccc67b7cc04c6",
+        "joint-01/legacy/random3.log": "bb28b71e0599c458ee8faae7e9a02edf3e98a2c89be4b19bb06ab115b65b17db",
+        "joint-01/study/entries/summary.json": "0a4b9e74f20777998ed9394ff140ed81965053667aae899a29fced43ad7b8dbd",
+        "joint-01/fault-replay/summary.json": "5294bbc61c32efbc11a6dabef04a453eabf7fa03cf02b2eac27dafe14e21c3e4"
+      }
+    },
+    "R7": {
+      "passed": true,
+      "evidenceSHA256": {
+        "clean01/application.json": "de58695867bf240ddf423706adac09833fa0ebff4e844c90b54a339de6333327",
+        "clean01/proof/run/summary.json": "0a6a5e2176f914eab355f7644afe114a9d726892ec8247e07fd5e603e0a3ef9a",
+        "clean01/proof/attacks/attacks.json": "38db084f8dc591d8b2e28b8791ef3b16cb6e35ce5d552b0ff8810473056c2e50",
+        "joint-01/after-source.json": "98621a45b495c8a39b44e4afb22878b62bdf224d9623740300bee33f4895a80c",
+        "joint-01/before-source.json": "98621a45b495c8a39b44e4afb22878b62bdf224d9623740300bee33f4895a80c",
+        "paper-round4/main.pdf": "165242f814e34717ee2750c77e61b942b783ca402da3b5d74645a6e21578e4c1",
+        "pages.json": "ad4e8c33778a9b360ec2385f37f85f6e68cd69e77110631555545565bd7756bf"
+      }
+    }
+  },
+  "guide": "622447974e74f9f0c68d7a25489ae9748550cae3af71f8576d6c1d6fba65ca04",
+  "kitZip": "181c970eb876199436368e58fcf9422eb5bc2b460b745d8d4fa816b5789d8294",
+  "truth": {
+    "orderedFixed": 196,
+    "probes": 24,
+    "prefixes": 63,
+    "completeCases": 46
+  },
+  "configurationChecks": {
+    "legacy/v1": {
+      "OPTIMAL": 195,
+      "calls": 241,
+      "static": 0,
+      "fixed": 13,
+      "guided": 0,
+      "prefixes": 347,
+      "fallback": 0,
+      "UNSAT": 34,
+      "UNSUPPORTED": 2,
+      "INVALID_INPUT": 10,
+      "requestByteDigests": 42
+    },
+    "legacy/r2": {
+      "OPTIMAL": 234,
+      "calls": 327,
+      "static": 20,
+      "fixed": 10,
+      "guided": 173,
+      "prefixes": 430,
+      "fallback": 0,
+      "UNSAT": 81,
+      "INVALID_INPUT": 8,
+      "UNSUPPORTED": 4,
+      "requestByteDigests": 72
+    },
+    "legacy/new": {
+      "OPTIMAL": 238,
+      "calls": 370,
+      "static": 6,
+      "fixed": 0,
+      "guided": 96,
+      "prefixes": 338,
+      "fallback": 0,
+      "UNSAT": 100,
+      "INVALID_INPUT": 20,
+      "UNSUPPORTED": 12,
+      "requestByteDigests": 58
+    },
+    "r4/run": {
+      "OPTIMAL": 301,
+      "calls": 385,
+      "static": 10,
+      "fixed": 63,
+      "guided": 92,
+      "prefixes": 383,
+      "fallback": 0,
+      "UNSAT": 84,
+      "requestByteDigests": 46
+    },
+    "study/run": {
+      "OPTIMAL": 418,
+      "calls": 516,
+      "static": 11,
+      "fixed": 28,
+      "guided": 185,
+      "prefixes": 636,
+      "fallback": 0,
+      "UNSUPPORTED": 8,
+      "INVALID_INPUT": 20,
+      "UNSAT": 70,
+      "requestByteDigests": 95
+    }
+  },
+  "legacyTests": {
+    "jvm": 135,
+    "python": 25
+  },
+  "additionalTests": {
+    "jvm": 4,
+    "python": 8
+  },
+  "graphs": [
+    85,
+    316,
+    145,
+    220
+  ],
+  "audit": {
+    "calls": {
+      "legacy/v1": 241,
+      "legacy/r2": 327,
+      "legacy/new": 370,
+      "r4/run": 385,
+      "study/run": 516
+    },
+    "status": {
+      "OPTIMAL": 1655,
+      "UNSAT": 502,
+      "UNSUPPORTED": 38,
+      "INVALID_INPUT": 85,
+      "TIMEOUT": 3
+    },
+    "engines": {
+      "atlas-b": 311,
+      "macro": 1214,
+      "smt": 375,
+      "tiny": 383
+    },
+    "totals": {
+      "sourceTransformation": 2157,
+      "witness": 1655,
+      "decisions": 8606,
+      "conditionalOptimum": 2157,
+      "exhaustiveOptimum": 2157,
+      "enumerated": 1519928,
+      "prefixes": 2700,
+      "steps": 19285,
+      "inputRejected": 116
+    },
+    "extraGuided": {
+      "B01-cli": {
+        "decisions": 0,
+        "objective": null,
+        "status": "UNSAT"
+      },
+      "B01-experiment": {
+        "decisions": 0,
+        "objective": null,
+        "status": "UNSAT"
+      },
+      "B01-tiny-main": {
+        "decisions": 0,
+        "objective": null,
+        "status": "UNSAT"
+      },
+      "K02-cli": {
+        "decisions": 6,
+        "objective": [
+          4
+        ],
+        "status": "OPTIMAL"
+      },
+      "K02-experiment": {
+        "decisions": 6,
+        "objective": [
+          4
+        ],
+        "status": "OPTIMAL"
+      },
+      "K02-tiny-main": {
+        "decisions": 9,
+        "objective": [
+          1,
+          4
+        ],
+        "status": "OPTIMAL"
+      }
+    },
+    "distinctSources": 362,
+    "failures": 0
+  },
+  "independentRefutations": {
+    "P1": {
+      "refuted": true,
+      "original": "UNSAT",
+      "reported": null,
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          19,
+          "root_kind",
+          "NonLiteral",
+          "F"
+        ]
+      ],
+      "assignments": 1
+    },
+    "P6": {
+      "refuted": true,
+      "original": "OPTIMAL",
+      "reported": [
+        2
+      ],
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          19,
+          "root_kind",
+          "NonLiteral",
+          "F"
+        ]
+      ],
+      "assignments": 3
+    },
+    "T19": {
+      "refuted": true,
+      "original": "UNSAT",
+      "reported": null,
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          41,
+          "root_kind",
+          "Or",
+          "Or"
+        ]
+      ],
+      "assignments": 1
+    },
+    "T20": {
+      "refuted": true,
+      "original": "UNSAT",
+      "reported": null,
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          41,
+          "root_kind",
+          "And",
+          "And"
+        ]
+      ],
+      "assignments": 1
+    },
+    "GB1": {
+      "refuted": true,
+      "original": "UNSAT",
+      "reported": null,
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          12,
+          "root_kind",
+          "GlobalBody",
+          "G"
+        ]
+      ],
+      "assignments": 1
+    },
+    "GB2": {
+      "refuted": true,
+      "original": "OPTIMAL",
+      "reported": [
+        2
+      ],
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          12,
+          "root_kind",
+          "GlobalBody",
+          "G"
+        ]
+      ],
+      "assignments": 2
+    },
+    "GB3": {
+      "refuted": true,
+      "original": "OPTIMAL",
+      "reported": [
+        2
+      ],
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          26,
+          "root_kind",
+          "GlobalBody",
+          "G"
+        ]
+      ],
+      "assignments": 6
+    },
+    "RH1": {
+      "refuted": true,
+      "original": "UNSAT",
+      "reported": null,
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          37,
+          "root_kind",
+          "ResponseHoles",
+          "G"
+        ]
+      ],
+      "assignments": 1
+    },
+    "RH2": {
+      "refuted": true,
+      "original": "UNSAT",
+      "reported": null,
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          51,
+          "root_kind",
+          "ResponseHoles",
+          "G"
+        ]
+      ],
+      "assignments": 7
+    },
+    "MIX": {
+      "refuted": true,
+      "original": "UNSAT",
+      "reported": null,
+      "minimum": [
+        1
+      ],
+      "countermodel": [
+        [
+          "x0"
+        ]
+      ],
+      "bindings": {},
+      "graphJudgment": [
+        true,
+        true,
+        [
+          1
+        ],
+        0
+      ],
+      "conditional": [
+        [
+          37,
+          "root_kind",
+          "ResponseHoles",
+          "G"
+        ],
+        [
+          50,
+          "count",
+          "GlobalBody",
+          "F",
+          ">",
+          0
+        ]
+      ],
+      "assignments": 1
+    }
+  },
+  "mutations": 56,
+  "generation": {
+    "feasible": 65,
+    "generator": 1,
+    "invalid": [
+      "badCapture",
+      "badDecl",
+      "badJson",
+      "badLoop",
+      "badParen",
+      "badProfile",
+      "badUnicode"
+    ],
+    "models": 1930,
+    "objects": 1958,
+    "seeds": [
+      440117,
+      921449
+    ],
+    "valid": 82
+  },
+  "replays": {
+    "legacy/v1-replay": {
+      "total": 1134,
+      "errors": [],
+      "engines": {
+        "atlas-b": 105,
+        "macro": 612,
+        "smt": 417
+      },
+      "z3": "4.14.1.0",
+      "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22",
+      "exit": 0
+    },
+    "legacy/r2-replay": {
+      "total": 2186,
+      "errors": [],
+      "engines": {
+        "macro": 778,
+        "smt": 1341,
+        "atlas-b": 67
+      },
+      "z3": "4.14.1.0",
+      "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22",
+      "exit": 0
+    },
+    "legacy/new/replay-G": {
+      "total": 133,
+      "errors": [],
+      "engines": {
+        "atlas-b": 15,
+        "macro": 60,
+        "smt": 58
+      },
+      "z3": "4.14.1.0",
+      "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22",
+      "exit": 0
+    },
+    "legacy/new/replay-P": {
+      "total": 72,
+      "errors": [],
+      "engines": {
+        "atlas-b": 15,
+        "macro": 37,
+        "smt": 20
+      },
+      "z3": "4.14.1.0",
+      "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22",
+      "exit": 0
+    },
+    "legacy/new/replay-TZ": {
+      "total": 405,
+      "errors": [],
+      "engines": {
+        "atlas-b": 54,
+        "macro": 220,
+        "smt": 131
+      },
+      "z3": "4.14.1.0",
+      "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22",
+      "exit": 0
+    },
+    "r4/replay": {
+      "total": 773,
+      "errors": [],
+      "engines": {
+        "atlas-b": 84,
+        "macro": 473,
+        "smt": 216
+      },
+      "z3": "4.14.1.0",
+      "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22",
+      "exit": 0
+    },
+    "legacy/aux-replay": {
+      "total": 2224,
+      "status": {
+        "decision": 2184,
+        "diagnostic export": 1,
+        "injected failure": 1,
+        "emission": 8,
+        "legacy scope": 30
+      },
+      "errors": [],
+      "exit": 0
+    },
+    "study-replay": {
+      "total": 1922,
+      "errors": [],
+      "engines": {
+        "macro": 972,
+        "smt": 751,
+        "atlas-b": 199
+      },
+      "z3": "4.14.1.0",
+      "jarSha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22",
+      "exit": 0
+    },
+    "fault-replay": {
+      "total": 9,
+      "status": {
+        "decision": 8,
+        "diagnostic export": 1
+      },
+      "errors": [],
+      "exit": 0
+    }
+  },
+  "proofMap": {
+    "kit": 48,
+    "rules": 21,
+    "obligations": 134,
+    "proofs": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14"
+    ],
+    "files": 71
+  },
+  "commands": {
+    "attacks": 0,
+    "certificates": 0,
+    "fault-replay": 0,
+    "jvm": 0,
+    "legacy": 0,
+    "map-after": 0,
+    "map-before": 0,
+    "new": 0,
+    "paper": 0,
+    "proof1": 0,
+    "proof2": 0,
+    "protected-after": 0,
+    "protected-before": 0,
+    "python": 0,
+    "r2-hash-after": 0,
+    "r2-hash-before": 0,
+    "r3-hash-after": 0,
+    "r3-hash-before": 0,
+    "r4-hash-after": 0,
+    "r4-hash-before": 0,
+    "study": 0,
+    "study-replay": 0,
+    "v1-hash-after": 0,
+    "v1-hash-before": 0,
+    "verify": 0
+  },
+  "build": {
+    "fingerprintFiles": 264,
+    "clean": {
+      "calls": 127,
+      "complete": false,
+      "engines": {
+        "atlas-b": 15,
+        "macro": 82,
+        "smt": 15,
+        "tiny": 15
+      },
+      "failed": 0,
+      "passed": 127,
+      "status": {
+        "OPTIMAL": 95,
+        "UNSAT": 32
+      }
+    },
+    "patch": "8b1af907207540ec64a1dcaf30b3148a3b684eb9152d3e3b0100815fb3c975bd"
+  },
+  "evidence": "Source and evidence roots as in VALIDATION-ROUND4.md. Diagnostics with account substitutions use metadata-original-digests.json. Export verification is archived separately."
+}

@@ -1,0 +1,30 @@
+{
+  "implementation": "25ba213882a80a656bb76e3602717ce5bce71c9c",
+  "baseline": "f92135b317dae5feb0e124dee29b219865ecae2e",
+  "joint": "joint-01",
+  "patchSHA256": "8b1af907207540ec64a1dcaf30b3148a3b684eb9152d3e3b0100815fb3c975bd",
+  "sourceManifestSHA256": "98621a45b495c8a39b44e4afb22878b62bdf224d9623740300bee33f4895a80c",
+  "changed": 63,
+  "measured": 264,
+  "archives": {
+    "MacroATLAS-round4-changes.zip": {
+      "bytes": 1345707,
+      "files": 68,
+      "sha256": "b16eb64dc1b1dc8bf7bbf5f86ad808f1944b208a21eb694d367bdb2fbc06dd77",
+      "portableMetadata": 0
+    },
+    "MacroATLAS-round4-source.zip": {
+      "bytes": 22826326,
+      "files": 2583,
+      "sha256": "1422b75c9c688a6740e4a681d9fd7b567ac2376cc802b61c6d43575d39250deb",
+      "portableMetadata": 0
+    },
+    "MacroATLAS-round4-evidence.zip": {
+      "bytes": 67154104,
+      "files": 68917,
+      "sha256": "e23540b00c93a2fc0f00464d795c0c7dc386d6ae0d0e9a5e070b1cfe147a6fa9",
+      "portableMetadata": 4848
+    }
+  },
+  "publication": "Path metadata is portable. See metadata-original-digests.json. Historical release archives and machine-specific old acceptance JSON stay in Git."
+}
