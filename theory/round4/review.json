@@ -930,5 +930,12 @@
     ],
     "check": "Trace fidelity, exact decisions, concrete witness and exhaustive optimality are separate assertions.",
     "counterexample": "remove or reverse REPLAY"
+  },
+  "HEIGHT": {
+    "proofs": [
+      "T10"
+    ],
+    "check": "Height lower bound by induction on unfolded height. Every used output remains covered. T11 to T14 inherit T10 without a new assumption.",
+    "counterexample": "omit an attainable fiber"
   }
 }
