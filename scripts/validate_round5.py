@@ -38,7 +38,7 @@ def identity(a):
         meta,name=line.split("\t")
         blob=meta.split()[-1]
         data=(atl/name).read_bytes()
-        if name.endswith((".kt",".java")) and hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()!=blob:
+        if b"\0" not in data and hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()!=blob:
             data=data.replace(b"\r\n",b"\n")
         same(hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest(),blob,name)
         upstream[name]=blob
