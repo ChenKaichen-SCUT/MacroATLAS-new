@@ -1,0 +1,42 @@
+{
+  "utc": "2026-12-16T07:38:24.404116+00:00",
+  "base": "dcbe73ab39cae386804714a0c54df1193ca797f9",
+  "open": [
+    "Prove pointwise translation before optimization",
+    "Discharge output congruence, bounded carrier and lexicographic search assumptions",
+    "Audit irreducible trusted components and stage order"
+  ],
+  "parent": "dcbe73ab39cae386804714a0c54df1193ca797f9",
+  "completed": "2026-12-16T07:47:36.741559+00:00",
+  "checks": {
+    "command": "pdflatex -halt-on-error -interaction=nonstopmode extensions.tex twice, pdftoppm -png -scale-to 650, DFS dependencies.dot, compare obligation labels, git diff f92135b -- method baselines scripts lib pom.xml",
+    "proofs": 14,
+    "pages": 12,
+    "reviewed": 132,
+    "graph": "acyclic",
+    "layout": "all pages reviewed without clipping, unresolved references or overfull boxes"
+  },
+  "files": {
+    "spec/round4/certificate.md": "d657c5c12ccbe3666d6e384fc149dc8153bf910df10f54d1c46c58efa8f01f00",
+    "spec/round4/coverage.csv": "443556a8ad973e07b4f7e5b05e1c7df13f48e07682acdcff866cd3a3a4177b5f",
+    "spec/round4/language.md": "34b7d8f2b0f48b984d5ce4a4247c1ee6df90ad36c31620e0fa4834dff42fdeac",
+    "spec/round4/obligations.csv": "672f92008553818c1609207d3cd005d56855840c8f778dfcf54fef880afb01c8",
+    "spec/round4/rules.md": "153fefc9abeeb8aa2814c3cad3ffb112141fd2fd03b22d802d3d5508c65c2e98",
+    "spec/round4/semantics.md": "99ad4bd0c16396c0ac9f64624ba7e24dd7736a2427a66c3d2707c9bf54c8f670",
+    "spec/round4/stages/S0.json": "ad8c809e17571b2b107f30b76463e6a3badeee7edfd4bef9c570c6204f048d5c",
+    "spec/round4/stages/S1.json": "22322ca5634336b2d28f1cdf8ee96f058646e30f6668851e57d2069f81c40ab8",
+    "spec/round4/stages/S2.json": "6ebb558e8f203e6c0ba205f35057bf0037ec58b59cc4d03c95dc0fa8678872c6",
+    "theory/round4/dependencies.dot": "5138618af0569fa572ef53d08a227ef60328d8e8594b409670fb894801cfe082",
+    "theory/round4/extensions.pdf": "e83486729e4c8780537f6e4a3082ca3dd98408531e4166ae3daf847a21cff6a3",
+    "theory/round4/extensions.tex": "7b44d909d64489997779eb36f265cc076f90e796887385d44ff4046b68d1288e",
+    "theory/round4/proof-review.md": "fbe5620b9581a53427734b82d4fa058acf705ebd4595df95e81331fa6cda6a5f",
+    "theory/round4/review.json": "640b1f840ab854cd0bf865130096f1694c7fc508d13e72b137f818f1aab69a39"
+  },
+  "freeze": {
+    "method": "07d0a74cad850312f42f2e24faf1c4b2593a2c6f",
+    "baselines": "6d194b30c663b1b9a3732689666257b6c9b56913",
+    "scripts": "84566d9b1f74ba212b97f0f5323898df0ff584e1",
+    "pom.xml": "d2748ec212e3504b996b6b37b54462bd596b6dab",
+    "lib": "c8de9bd84dd29a789d191d437af986196b77ddba"
+  }
+}

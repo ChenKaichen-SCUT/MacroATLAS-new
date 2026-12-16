@@ -1,0 +1,934 @@
+{
+  "PARSE": {
+    "proofs": [
+      "T01"
+    ],
+    "check": "Lexical priority and termination checked with a grouped quantifier versus block adjacency. Scope restoration handles sibling reuse.",
+    "counterexample": "移动括号或捕获同名变量"
+  },
+  "TYPE": {
+    "proofs": [
+      "T01"
+    ],
+    "check": "Lexical priority and termination checked with a grouped quantifier versus block adjacency. Scope restoration handles sibling reuse.",
+    "counterexample": "引用已禁用签名或偏移互换"
+  },
+  "ROOT_LABEL": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "把条件标签当硬标签"
+  },
+  "ROOT": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "同标签不同绑定"
+  },
+  "REACH": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "删除等于根的情形"
+  },
+  "BELOW": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "替换为自反闭包"
+  },
+  "DIRECT": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "左右交换或穿过非空宏边"
+  },
+  "DISTINCT": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "在重复端口和不同私链间混淆"
+  },
+  "NO_REUSE": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "把两个相同父端口计两次"
+  },
+  "NO_REUSE_OP": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "空域强制 F"
+  },
+  "DISJOINT_AP": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "只检查直接孩子"
+  },
+  "COUNT": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "计树展开次数或只计域内"
+  },
+  "NNF": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "仅出现 Neg 域就加 NNF"
+  },
+  "PROP": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "混入时间算子"
+  },
+  "CNF": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "量词空域激活根要求"
+  },
+  "DNF": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "只看一层孩子"
+  },
+  "GLOBAL_PROP": {
+    "proofs": [
+      "T02",
+      "T04"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "附加 G 根"
+  },
+  "OUTER": {
+    "proofs": [
+      "T02",
+      "T04"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "把子集当存在"
+  },
+  "RESPONSE": {
+    "proofs": [
+      "T02",
+      "T04"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "忽略 LRL 或自动添 Prop"
+  },
+  "WEAK_A": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "未分组析取错误合并"
+  },
+  "WEAK_C": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "换同构 And"
+  },
+  "ROBOT": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "用条件 And 根识别"
+  },
+  "PAIR": {
+    "proofs": [
+      "T02",
+      "T07"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "重复端口重复得分"
+  },
+  "PORT": {
+    "proofs": [
+      "T02",
+      "T07"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "漏掉右端口"
+  },
+  "GOALS": {
+    "proofs": [
+      "T02",
+      "T07"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "颠倒优先级"
+  },
+  "SCOPE": {
+    "proofs": [
+      "T03"
+    ],
+    "check": "Both empty lists and empty domains allowed. The instantiation argument only uses closed conjuncts.",
+    "counterexample": "把全称分离成全局后件"
+  },
+  "GLOBAL_BODY": {
+    "proofs": [
+      "T04"
+    ],
+    "check": "Path induction independent of T02. LRL implies LL by arity. The right universal remains.",
+    "counterexample": "在右儿子上错误求值"
+  },
+  "RESPONSE_HOLES": {
+    "proofs": [
+      "T04"
+    ],
+    "check": "Path induction independent of T02. LRL implies LL by arity. The right universal remains.",
+    "counterexample": "用根为非 AP 替代 LL"
+  },
+  "BASE": {
+    "proofs": [
+      "T05"
+    ],
+    "check": "All rules preserve the judgment in the current scope. Finite path vocabulary and strict layers exclude ungrounded cycles.",
+    "counterexample": "把所有单标签域设为非空"
+  },
+  "PATH": {
+    "proofs": [
+      "T05"
+    ],
+    "check": "All rules preserve the judgment in the current scope. Finite path vocabulary and strict layers exclude ungrounded cycles.",
+    "counterexample": "从空左侧子集推出存在"
+  },
+  "CLOSURE": {
+    "proofs": [
+      "T05"
+    ],
+    "check": "All rules preserve the judgment in the current scope. Finite path vocabulary and strict layers exclude ungrounded cycles.",
+    "counterexample": "无根循环自证"
+  },
+  "LIFT": {
+    "proofs": [
+      "T06"
+    ],
+    "check": "All additions retain the source context. Replacement needs the stronger hypothesis. Clipping restricted to B.",
+    "counterexample": "依赖被替换事实本身"
+  },
+  "FALSE": {
+    "proofs": [
+      "T06"
+    ],
+    "check": "All additions retain the source context. Replacement needs the stronger hypothesis. Clipping restricted to B.",
+    "counterexample": "静态 UNSAT"
+  },
+  "IR": {
+    "proofs": [
+      "T07"
+    ],
+    "check": "Induction ranges over all typed DAGs, including rejecting graphs. Group sharing uses idempotence only.",
+    "counterexample": "丢一条或新增约束"
+  },
+  "OUTPUT": {
+    "proofs": [
+      "T08"
+    ],
+    "check": "Color includes each externally consumed bit. Both ordered contexts and missing child identities checked.",
+    "counterexample": "丢失激活位"
+  },
+  "MINIMIZE": {
+    "proofs": [
+      "T08"
+    ],
+    "check": "Color includes each externally consumed bit. Both ordered contexts and missing child identities checked.",
+    "counterexample": "只按 accepting 划分"
+  },
+  "QUOTIENT1": {
+    "proofs": [
+      "T09"
+    ],
+    "check": "Suffix replacement uses a common prefix. Shape maps quantified over arbitrary inputs. No size equality after shortening.",
+    "counterexample": "删除计数或根标签"
+  },
+  "QUOTIENT2": {
+    "proofs": [
+      "T09"
+    ],
+    "check": "Suffix replacement uses a common prefix. Shape maps quantified over arbitrary inputs. No size equality after shortening.",
+    "counterexample": "跨不同形状复用"
+  },
+  "DAG": {
+    "proofs": [
+      "T10"
+    ],
+    "check": "Incoming port surplus accounts for shared unaries. Fresh private nodes and disjoint charges. Earliest witness precludes spurious cycles.",
+    "counterexample": "错误地复制共享对象"
+  },
+  "UNTIL": {
+    "proofs": [
+      "T10"
+    ],
+    "check": "Incoming port surplus accounts for shared unaries. Fresh private nodes and disjoint charges. Earliest witness precludes spurious cycles.",
+    "counterexample": "去掉 eventuality 检查"
+  },
+  "MODEL": {
+    "proofs": [
+      "T10",
+      "T11"
+    ],
+    "check": "Incoming port surplus accounts for shared unaries. Fresh private nodes and disjoint charges. Earliest witness precludes spurious cycles.",
+    "counterexample": "模型与计划各自正确但不对应"
+  },
+  "BOUNDS": {
+    "proofs": [
+      "T11"
+    ],
+    "check": "Last threshold uses an upper test. Independently derived bounds only. Hard names and required leaves deduplicated.",
+    "counterexample": "重复相加或伪造证明"
+  },
+  "LOCKS": {
+    "proofs": [
+      "T11",
+      "T12"
+    ],
+    "check": "Last threshold uses an upper test. Independently derived bounds only. Hard names and required leaves deduplicated.",
+    "counterexample": "跳过排除阈值"
+  },
+  "STOP": {
+    "proofs": [
+      "T12"
+    ],
+    "check": "Midpoint intervals shrink. A better new layer requires reoptimization. Inherited source precedes current prefix.",
+    "counterexample": "只有大小较小即早停"
+  },
+  "DELTA": {
+    "proofs": [
+      "T12"
+    ],
+    "check": "Midpoint intervals shrink. A better new layer requires reoptimization. Inherited source precedes current prefix.",
+    "counterexample": "改善后直接继承"
+  },
+  "CERT": {
+    "proofs": [
+      "T13"
+    ],
+    "check": "Trace fidelity, exact decisions, concrete witness and exhaustive optimality are separate assertions.",
+    "counterexample": "只比较生成端字段"
+  },
+  "FAILURE": {
+    "proofs": [
+      "T13"
+    ],
+    "check": "Trace fidelity, exact decisions, concrete witness and exhaustive optimality are separate assertions.",
+    "counterexample": "失败后发最优性证书"
+  },
+  "TOTAL": {
+    "proofs": [
+      "T14"
+    ],
+    "check": "Fixed prefix scope distinguished. Finite capacity, correct runtime refinement and decision exactness are explicit assumptions.",
+    "counterexample": "固定前缀替代全域"
+  },
+  "LEX": {
+    "proofs": [
+      "T01"
+    ],
+    "check": "Lexical priority and termination checked with a grouped quantifier versus block adjacency. Scope restoration handles sibling reuse.",
+    "counterexample": "remove or reverse LEX"
+  },
+  "SPANS": {
+    "proofs": [
+      "T01"
+    ],
+    "check": "Lexical priority and termination checked with a grouped quantifier versus block adjacency. Scope restoration handles sibling reuse.",
+    "counterexample": "remove or reverse SPANS"
+  },
+  "GROUP": {
+    "proofs": [
+      "T01"
+    ],
+    "check": "Lexical priority and termination checked with a grouped quantifier versus block adjacency. Scope restoration handles sibling reuse.",
+    "counterexample": "remove or reverse GROUP"
+  },
+  "BINDER": {
+    "proofs": [
+      "T01"
+    ],
+    "check": "Lexical priority and termination checked with a grouped quantifier versus block adjacency. Scope restoration handles sibling reuse.",
+    "counterexample": "remove or reverse BINDER"
+  },
+  "DECLARE": {
+    "proofs": [
+      "T01"
+    ],
+    "check": "Lexical priority and termination checked with a grouped quantifier versus block adjacency. Scope restoration handles sibling reuse.",
+    "counterexample": "remove or reverse DECLARE"
+  },
+  "ENVELOPE": {
+    "proofs": [
+      "T01"
+    ],
+    "check": "Lexical priority and termination checked with a grouped quantifier versus block adjacency. Scope restoration handles sibling reuse.",
+    "counterexample": "remove or reverse ENVELOPE"
+  },
+  "ROLES": {
+    "proofs": [
+      "T01"
+    ],
+    "check": "Lexical priority and termination checked with a grouped quantifier versus block adjacency. Scope restoration handles sibling reuse.",
+    "counterexample": "remove or reverse ROLES"
+  },
+  "LASSO": {
+    "proofs": [
+      "T01"
+    ],
+    "check": "Lexical priority and termination checked with a grouped quantifier versus block adjacency. Scope restoration handles sibling reuse.",
+    "counterexample": "remove or reverse LASSO"
+  },
+  "PATH_L": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse PATH_L"
+  },
+  "PATH_LR": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse PATH_LR"
+  },
+  "BOOL": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse BOOL"
+  },
+  "OR_EXCLUDE": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse OR_EXCLUDE"
+  },
+  "AND_EXCLUDE": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse AND_EXCLUDE"
+  },
+  "LINK": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse LINK"
+  },
+  "W_DESC": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse W_DESC"
+  },
+  "W_NEG": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse W_NEG"
+  },
+  "W_LEFT": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse W_LEFT"
+  },
+  "W_RIGHT": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse W_RIGHT"
+  },
+  "W_LHS": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse W_LHS"
+  },
+  "W_RHS": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse W_RHS"
+  },
+  "W_AND": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse W_AND"
+  },
+  "W_EDGES": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse W_EDGES"
+  },
+  "RA": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse RA"
+  },
+  "RR": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse RR"
+  },
+  "OPTIONAL": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse OPTIONAL"
+  },
+  "LEGACY": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse LEGACY"
+  },
+  "MIN_COUNT": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse MIN_COUNT"
+  },
+  "MAX_COUNT": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse MAX_COUNT"
+  },
+  "SIZE": {
+    "proofs": [
+      "T02"
+    ],
+    "check": "Complete shape and hard endpoints precede profile folding. Robot demotion has independent premises. Weakening compares the actual identity.",
+    "counterexample": "remove or reverse SIZE"
+  },
+  "ALL": {
+    "proofs": [
+      "T03"
+    ],
+    "check": "Both empty lists and empty domains allowed. The instantiation argument only uses closed conjuncts.",
+    "counterexample": "remove or reverse ALL"
+  },
+  "LITERAL": {
+    "proofs": [
+      "T03"
+    ],
+    "check": "Both empty lists and empty domains allowed. The instantiation argument only uses closed conjuncts.",
+    "counterexample": "remove or reverse LITERAL"
+  },
+  "ROOT_CLOSURE": {
+    "proofs": [
+      "T03"
+    ],
+    "check": "Both empty lists and empty domains allowed. The instantiation argument only uses closed conjuncts.",
+    "counterexample": "remove or reverse ROOT_CLOSURE"
+  },
+  "NON_LITERAL": {
+    "proofs": [
+      "T03"
+    ],
+    "check": "Both empty lists and empty domains allowed. The instantiation argument only uses closed conjuncts.",
+    "counterexample": "remove or reverse NON_LITERAL"
+  },
+  "LABEL": {
+    "proofs": [
+      "T03"
+    ],
+    "check": "Both empty lists and empty domains allowed. The instantiation argument only uses closed conjuncts.",
+    "counterexample": "remove or reverse LABEL"
+  },
+  "SOURCE": {
+    "proofs": [
+      "T05"
+    ],
+    "check": "All rules preserve the judgment in the current scope. Finite path vocabulary and strict layers exclude ungrounded cycles.",
+    "counterexample": "remove or reverse SOURCE"
+  },
+  "SEED": {
+    "proofs": [
+      "T05"
+    ],
+    "check": "All rules preserve the judgment in the current scope. Finite path vocabulary and strict layers exclude ungrounded cycles.",
+    "counterexample": "remove or reverse SEED"
+  },
+  "EDGE": {
+    "proofs": [
+      "T05"
+    ],
+    "check": "All rules preserve the judgment in the current scope. Finite path vocabulary and strict layers exclude ungrounded cycles.",
+    "counterexample": "remove or reverse EDGE"
+  },
+  "EXIST": {
+    "proofs": [
+      "T05"
+    ],
+    "check": "All rules preserve the judgment in the current scope. Finite path vocabulary and strict layers exclude ungrounded cycles.",
+    "counterexample": "remove or reverse EXIST"
+  },
+  "LEFT": {
+    "proofs": [
+      "T05"
+    ],
+    "check": "All rules preserve the judgment in the current scope. Finite path vocabulary and strict layers exclude ungrounded cycles.",
+    "counterexample": "remove or reverse LEFT"
+  },
+  "HOLES": {
+    "proofs": [
+      "T05"
+    ],
+    "check": "All rules preserve the judgment in the current scope. Finite path vocabulary and strict layers exclude ungrounded cycles.",
+    "counterexample": "remove or reverse HOLES"
+  },
+  "ENDPOINT": {
+    "proofs": [
+      "T05"
+    ],
+    "check": "All rules preserve the judgment in the current scope. Finite path vocabulary and strict layers exclude ungrounded cycles.",
+    "counterexample": "remove or reverse ENDPOINT"
+  },
+  "ROOT_TYPE": {
+    "proofs": [
+      "T05"
+    ],
+    "check": "All rules preserve the judgment in the current scope. Finite path vocabulary and strict layers exclude ungrounded cycles.",
+    "counterexample": "remove or reverse ROOT_TYPE"
+  },
+  "CONFLICT": {
+    "proofs": [
+      "T06"
+    ],
+    "check": "All additions retain the source context. Replacement needs the stronger hypothesis. Clipping restricted to B.",
+    "counterexample": "remove or reverse CONFLICT"
+  },
+  "CLIP": {
+    "proofs": [
+      "T06"
+    ],
+    "check": "All additions retain the source context. Replacement needs the stronger hypothesis. Clipping restricted to B.",
+    "counterexample": "remove or reverse CLIP"
+  },
+  "FOLD": {
+    "proofs": [
+      "T06"
+    ],
+    "check": "All additions retain the source context. Replacement needs the stronger hypothesis. Clipping restricted to B.",
+    "counterexample": "remove or reverse FOLD"
+  },
+  "ASSEMBLE": {
+    "proofs": [
+      "T07"
+    ],
+    "check": "Induction ranges over all typed DAGs, including rejecting graphs. Group sharing uses idempotence only.",
+    "counterexample": "remove or reverse ASSEMBLE"
+  },
+  "ROUTE": {
+    "proofs": [
+      "T07"
+    ],
+    "check": "Induction ranges over all typed DAGs, including rejecting graphs. Group sharing uses idempotence only.",
+    "counterexample": "remove or reverse ROUTE"
+  },
+  "EXPORT": {
+    "proofs": [
+      "T07"
+    ],
+    "check": "Induction ranges over all typed DAGs, including rejecting graphs. Group sharing uses idempotence only.",
+    "counterexample": "remove or reverse EXPORT"
+  },
+  "PRODUCT": {
+    "proofs": [
+      "T08"
+    ],
+    "check": "Color includes each externally consumed bit. Both ordered contexts and missing child identities checked.",
+    "counterexample": "remove or reverse PRODUCT"
+  },
+  "COLOR": {
+    "proofs": [
+      "T08"
+    ],
+    "check": "Color includes each externally consumed bit. Both ordered contexts and missing child identities checked.",
+    "counterexample": "remove or reverse COLOR"
+  },
+  "REGISTRY": {
+    "proofs": [
+      "T08"
+    ],
+    "check": "Color includes each externally consumed bit. Both ordered contexts and missing child identities checked.",
+    "counterexample": "remove or reverse REGISTRY"
+  },
+  "CAP": {
+    "proofs": [
+      "T09"
+    ],
+    "check": "Suffix replacement uses a common prefix. Shape maps quantified over arbitrary inputs. No size equality after shortening.",
+    "counterexample": "remove or reverse CAP"
+  },
+  "HEAD": {
+    "proofs": [
+      "T09"
+    ],
+    "check": "Suffix replacement uses a common prefix. Shape maps quantified over arbitrary inputs. No size equality after shortening.",
+    "counterexample": "remove or reverse HEAD"
+  },
+  "EMPTY": {
+    "proofs": [
+      "T09"
+    ],
+    "check": "Suffix replacement uses a common prefix. Shape maps quantified over arbitrary inputs. No size equality after shortening.",
+    "counterexample": "remove or reverse EMPTY"
+  },
+  "PREFIX": {
+    "proofs": [
+      "T09"
+    ],
+    "check": "Suffix replacement uses a common prefix. Shape maps quantified over arbitrary inputs. No size equality after shortening.",
+    "counterexample": "remove or reverse PREFIX"
+  },
+  "CANONICAL": {
+    "proofs": [
+      "T09"
+    ],
+    "check": "Suffix replacement uses a common prefix. Shape maps quantified over arbitrary inputs. No size equality after shortening.",
+    "counterexample": "remove or reverse CANONICAL"
+  },
+  "SHAPE": {
+    "proofs": [
+      "T09"
+    ],
+    "check": "Suffix replacement uses a common prefix. Shape maps quantified over arbitrary inputs. No size equality after shortening.",
+    "counterexample": "remove or reverse SHAPE"
+  },
+  "PROTECT": {
+    "proofs": [
+      "T10"
+    ],
+    "check": "Incoming port surplus accounts for shared unaries. Fresh private nodes and disjoint charges. Earliest witness precludes spurious cycles.",
+    "counterexample": "remove or reverse PROTECT"
+  },
+  "SLOTS": {
+    "proofs": [
+      "T10"
+    ],
+    "check": "Incoming port surplus accounts for shared unaries. Fresh private nodes and disjoint charges. Earliest witness precludes spurious cycles.",
+    "counterexample": "remove or reverse SLOTS"
+  },
+  "CARRIER": {
+    "proofs": [
+      "T10"
+    ],
+    "check": "Incoming port surplus accounts for shared unaries. Fresh private nodes and disjoint charges. Earliest witness precludes spurious cycles.",
+    "counterexample": "remove or reverse CARRIER"
+  },
+  "TAGS": {
+    "proofs": [
+      "T10"
+    ],
+    "check": "Incoming port surplus accounts for shared unaries. Fresh private nodes and disjoint charges. Earliest witness precludes spurious cycles.",
+    "counterexample": "remove or reverse TAGS"
+  },
+  "EXPAND": {
+    "proofs": [
+      "T10"
+    ],
+    "check": "Incoming port surplus accounts for shared unaries. Fresh private nodes and disjoint charges. Earliest witness precludes spurious cycles.",
+    "counterexample": "remove or reverse EXPAND"
+  },
+  "EXPLICIT": {
+    "proofs": [
+      "T10"
+    ],
+    "check": "Incoming port surplus accounts for shared unaries. Fresh private nodes and disjoint charges. Earliest witness precludes spurious cycles.",
+    "counterexample": "remove or reverse EXPLICIT"
+  },
+  "SMT": {
+    "proofs": [
+      "T10"
+    ],
+    "check": "Incoming port surplus accounts for shared unaries. Fresh private nodes and disjoint charges. Earliest witness precludes spurious cycles.",
+    "counterexample": "remove or reverse SMT"
+  },
+  "TINY": {
+    "proofs": [
+      "T10"
+    ],
+    "check": "Incoming port surplus accounts for shared unaries. Fresh private nodes and disjoint charges. Earliest witness precludes spurious cycles.",
+    "counterexample": "remove or reverse TINY"
+  },
+  "LEAVES": {
+    "proofs": [
+      "T11"
+    ],
+    "check": "Last threshold uses an upper test. Independently derived bounds only. Hard names and required leaves deduplicated.",
+    "counterexample": "remove or reverse LEAVES"
+  },
+  "LOWER": {
+    "proofs": [
+      "T11"
+    ],
+    "check": "Last threshold uses an upper test. Independently derived bounds only. Hard names and required leaves deduplicated.",
+    "counterexample": "remove or reverse LOWER"
+  },
+  "UPPER": {
+    "proofs": [
+      "T11"
+    ],
+    "check": "Last threshold uses an upper test. Independently derived bounds only. Hard names and required leaves deduplicated.",
+    "counterexample": "remove or reverse UPPER"
+  },
+  "STRICT": {
+    "proofs": [
+      "T11"
+    ],
+    "check": "Last threshold uses an upper test. Independently derived bounds only. Hard names and required leaves deduplicated.",
+    "counterexample": "remove or reverse STRICT"
+  },
+  "STATIC": {
+    "proofs": [
+      "T11"
+    ],
+    "check": "Last threshold uses an upper test. Independently derived bounds only. Hard names and required leaves deduplicated.",
+    "counterexample": "remove or reverse STATIC"
+  },
+  "WIDTH": {
+    "proofs": [
+      "T11"
+    ],
+    "check": "Last threshold uses an upper test. Independently derived bounds only. Hard names and required leaves deduplicated.",
+    "counterexample": "remove or reverse WIDTH"
+  },
+  "FIXED": {
+    "proofs": [
+      "T12"
+    ],
+    "check": "Midpoint intervals shrink. A better new layer requires reoptimization. Inherited source precedes current prefix.",
+    "counterexample": "remove or reverse FIXED"
+  },
+  "ADAPTIVE": {
+    "proofs": [
+      "T12"
+    ],
+    "check": "Midpoint intervals shrink. A better new layer requires reoptimization. Inherited source precedes current prefix.",
+    "counterexample": "remove or reverse ADAPTIVE"
+  },
+  "GUIDED": {
+    "proofs": [
+      "T12"
+    ],
+    "check": "Midpoint intervals shrink. A better new layer requires reoptimization. Inherited source precedes current prefix.",
+    "counterexample": "remove or reverse GUIDED"
+  },
+  "EXTREME": {
+    "proofs": [
+      "T12"
+    ],
+    "check": "Midpoint intervals shrink. A better new layer requires reoptimization. Inherited source precedes current prefix.",
+    "counterexample": "remove or reverse EXTREME"
+  },
+  "RESIDUAL": {
+    "proofs": [
+      "T12"
+    ],
+    "check": "Midpoint intervals shrink. A better new layer requires reoptimization. Inherited source precedes current prefix.",
+    "counterexample": "remove or reverse RESIDUAL"
+  },
+  "INHERIT": {
+    "proofs": [
+      "T12"
+    ],
+    "check": "Midpoint intervals shrink. A better new layer requires reoptimization. Inherited source precedes current prefix.",
+    "counterexample": "remove or reverse INHERIT"
+  },
+  "CATALOG": {
+    "proofs": [
+      "T12"
+    ],
+    "check": "Midpoint intervals shrink. A better new layer requires reoptimization. Inherited source precedes current prefix.",
+    "counterexample": "remove or reverse CATALOG"
+  },
+  "STACK": {
+    "proofs": [
+      "T12"
+    ],
+    "check": "Midpoint intervals shrink. A better new layer requires reoptimization. Inherited source precedes current prefix.",
+    "counterexample": "remove or reverse STACK"
+  },
+  "TRACEABILITY": {
+    "proofs": [
+      "T13"
+    ],
+    "check": "Trace fidelity, exact decisions, concrete witness and exhaustive optimality are separate assertions.",
+    "counterexample": "remove or reverse TRACEABILITY"
+  },
+  "MODEL_BIND": {
+    "proofs": [
+      "T13"
+    ],
+    "check": "Trace fidelity, exact decisions, concrete witness and exhaustive optimality are separate assertions.",
+    "counterexample": "remove or reverse MODEL_BIND"
+  },
+  "ACCOUNT": {
+    "proofs": [
+      "T13"
+    ],
+    "check": "Trace fidelity, exact decisions, concrete witness and exhaustive optimality are separate assertions.",
+    "counterexample": "remove or reverse ACCOUNT"
+  },
+  "DECODE": {
+    "proofs": [
+      "T13"
+    ],
+    "check": "Trace fidelity, exact decisions, concrete witness and exhaustive optimality are separate assertions.",
+    "counterexample": "remove or reverse DECODE"
+  },
+  "REPLAY": {
+    "proofs": [
+      "T13"
+    ],
+    "check": "Trace fidelity, exact decisions, concrete witness and exhaustive optimality are separate assertions.",
+    "counterexample": "remove or reverse REPLAY"
+  }
+}
