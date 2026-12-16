@@ -1,0 +1,14 @@
+# S3 cross-check before implementation
+
+I checked the forward construction against the reverse construction and the counterexamples below. This is an analytic review by the author. It is not an external review or a machine proof.
+
+| Contract | Reverse check and decision |
+|---|---|
+| P01–03 | Removing padding never removes an AP. Removing isolated AP objects would change Literal, a global quantifier and possibly a signed cardinality. The source universe for bare star is explicitly the formula carrier. External many-sort identities are outside that graph expression. The parse tree, independent integer interpretation and domain masks are required before evaluation. |
+| P04–05 | A named G can be outside A. A root identity and a typed singleton jointly suffice. A closed consequence in an empty universal is vacuous. An activated nonempty requirement is a hard bit even after removing score preferences. Keeping activations instead of erasing them avoids a circular premise. Repeated declarations and repeated tuples have different weights. |
+| P06–08 | Try to refute substitution by requesting equality at a locked level, distinct equal-looking children, an external address or a new unary parent. Exact length, demand frequencies, one incoming port, explicit boundaries and whole-word formation cover these respectively. FFGF versus FGFF rules out a label-only treatment of joins. Do not merge on outputs for one observed child. |
+| P09–10 | The port sum counts an incoming edge twice for equal binary children, the edge charge counts it once. The first excludes a private target. Cutting only from A misses S07. Assigning a chain interval deep end first provides a numbering even if the root has parents. The singleton and mixed-length probes require a local successor for every temporal operator. |
+| P11–12 | Taking all n literals as reached fails on E1 with extra isolated APs. A lower bound on global edge count must come from the reached projection or another proved premise. DELTA needs a previous optimum in the identical instance. A new request with the same k ceiling can still improve the first level. Non-consecutive prefixes need the whole interval. |
+| P13–14 | Two legitimate optima may have different witnesses. Check each query separately. A correct enumerated answer can accompany an unrelated base model, so the proof level for the answer cannot certify that model. Replay and a hash do not exclude a common inserted condition. Prior T13 remains conditional. |
+
+The complete text is theory/round5/extensions.tex. The S3 manuscript compiled twice with pdfLaTeX, 13 pages, no overfull boxes or undefined references. The git trees of method, baselines and scripts are unchanged from 1372871. See the stage records for the exact prior tree identities. Each later theorem amendment must be recorded before using it.
