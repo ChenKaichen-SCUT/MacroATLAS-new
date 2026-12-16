@@ -131,6 +131,8 @@ def directory(p,a,o,sd,used):
             if op=="id" and str(i) not in p["bindings"] and y in UNARY:
                 parent=trail[-1] if trail else None
                 if parent and parent[0] in ("=","!=","in","notin") and parent[2][0]=="id" and parent[2][2]=="root" and str(parent[2][1]) not in p["bindings"] and parent[3] is t:
+                    if parent[0] in ("=","!="):
+                        check(y in freq,"equality needs full label multiplicity")
                     return
                 if parent and parent[0]=="&":
                     other=parent[2] if parent[3] is t else parent[3]

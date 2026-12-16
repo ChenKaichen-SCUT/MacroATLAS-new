@@ -64,6 +64,10 @@ def emit(dst):
         "all n:F | (some n.l & F) or (no n.l & G)"
     ]):
         put(f"ast-{k:02}", "fact { "+body+" }")
+    put("equality","fact { root = F #subNodes[root] = 3 }")
+    put("neq","fact {root in G root != G #subNodes[root]=3}")
+    put("eq-guard","fact {root in F #subNodes[root]=3 root=F implies some G} soft[2] fact { root=F }")
+    put("eq-outside","one sig A extends F {} fact {root=F A not in subNodes[root]}")
     put("macro","fact { #DAGNode = 5 root in F #childrenAndSelfOf[root] = 5 }",q=4)
     put("frequency","fact { #DAGNode = 5 #F=3 root in F #childrenAndSelfOf[root]=5 }",q=4)
     put("adjacency","fact { #DAGNode = 5 #F=3 root in F root.l in F #childrenAndSelfOf[root]=5 }",q=4)

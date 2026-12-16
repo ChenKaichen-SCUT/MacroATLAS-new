@@ -39,7 +39,7 @@ def plan(kit,dst,created):
             for b in range(max(p["B"]-1,scope(p,p["B"])[0]-p["n"])+1):
                 for en in ENGINES:
                     yield name+"-"+en+f"-b{b}",f,config(en,"fixed",b=b)
-    for k in ("macro","frequency","adjacency","hybrid","word1","word2","word3","word4","word5","shape9","u-block","S07"):
+    for k in ("equality","neq","eq-guard","eq-outside","macro","frequency","adjacency","hybrid","word1","word2","word3","word4","word5","shape9","u-block","S07"):
         for a,b in product(("on","off"),repeat=2):
             if a==b=="on": continue
             yield k+"-"+a+"-"+b,data[k],config(search="guided",firstQuotient=a,sampleQuotient=b)
@@ -116,6 +116,7 @@ def rollup(rows,results):
           delta["IMPROVE"]>0 and delta["INHERIT"]>0 and counts["models"]==counts["replayed"],"coverage")
     def result(k): return read(results/k/"result.json")
     def book(k): return read(next((results/(k+"-macro")).rglob("representative-proof.json")))
+    same(result("equality-macro")["formula"],"F(G(x0))","head alone loses the legal graph")
     check(book("macro")["raw"]>book("macro")["globalCount"]>book("macro")["sampleCount"],"quotients")
     check(book("frequency")["sampleCount"]>book("macro")["sampleCount"],"refinement")
     check(book("adjacency")["raw"]==3 and result("adjacency-macro")["regions"]["private"]==0,"explicit")
