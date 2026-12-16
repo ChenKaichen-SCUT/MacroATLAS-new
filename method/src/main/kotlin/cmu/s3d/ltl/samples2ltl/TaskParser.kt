@@ -4,7 +4,6 @@ import cmu.s3d.ltl.LassoTrace
 import cmu.s3d.ltl.State
 import cmu.s3d.ltl.learning.LTLLearner
 import edu.mit.csail.sdg.translator.A4Options
-import kotlin.math.pow
 
 data class Task(
     val literals: List<String>,
@@ -74,7 +73,9 @@ object TaskParser {
                 it.substring(1, it.length - 1).toInt()
             } else {
                 // otherwise, it is the depth
-                (2.0).pow(it.toInt()) - 1
+                val depth = it.toInt()
+                require(depth in 0..31) { "depth exceeds supported bound" }
+                (1L shl depth) - 1
             }
         }.toInt()
         val expected = if (parts.size > 4) parts[4].split(';').map { it.trim() } else emptyList()
@@ -111,7 +112,8 @@ object TaskParser {
                 val lasso = if (parts.size == 1) {
                     0
                 } else {
-                    val ending = parts[1].substringBefore('[')
+                    require(parts.size == 2 && parts[1].matches(Regex("""\s*\d*\s*(?:\[[^]]*])?\s*"""))) { "invalid loop suffix" }
+                    val ending = parts[1].substringBefore('[').trim()
                     if (ending.isBlank()) 0 else ending.toInt()
                 }
                 LassoTrace(prefix = trace.subList(0, lasso), loop = trace.subList(lasso, trace.size))

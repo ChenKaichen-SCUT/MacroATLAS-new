@@ -170,6 +170,7 @@ class Spec:
 
         def bind(v):
             nonlocal serial
+            need(v not in "abstract all and assert as but check disjoint disj else enum exactly exhaustive exh expect extends soft fact for fun iden iff implies Int int in let lone module none not no softno one open or partition part pred private run seq set sig some maxsome minsome String sum this univ true false".split(), "reserved binder "+v)
             if v in CAPTURE:
                 raise Unsupported(f"ambiguous binder {v} at offset {pos()}")
             serial += 1
@@ -318,7 +319,9 @@ class Spec:
             raise Unsupported("incomplete normal form at program end")
         scopes={a["scope"]["domain"] for a in self.origins if a["scope"]}
         if kinds & {"imp","future"}:
-            if not {"imp","future"}<=kinds or (Domain.HOLES not in scopes and ("root_kind","G") not in self.rules):
+            if not {"imp","future"}<=kinds or (Domain.HOLES not in scopes and
+                    ("root_kind","G") not in self.rules and not any(
+                        row[0]=="root" and self.hard.get(row[1])=="G" for row in self.rules)):
                 raise Unsupported("incomplete response at program end")
         weak = kinds & {"body","lhs","rhs","rhs_and","and12"}
         if weak or link:

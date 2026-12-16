@@ -12,6 +12,7 @@ import kotlin.system.exitProcess
 /** Separate experiment entry point: exactly one task/JVM. CLI OFF remains byte-for-byte compatible. */
 object ExperimentMain {
     @JvmStatic fun main(args: Array<String>) {
+        cmu.s3d.ltl.extensions.ReleaseEntry.dispatch(args)
         require(args.size%2==0) { "Expected --key value pairs" }
         val a=args.toList().chunked(2).associate { it[0].removePrefix("--") to it[1] }
         val requested=a["b"]?.toInt()

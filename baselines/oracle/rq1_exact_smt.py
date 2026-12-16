@@ -96,6 +96,8 @@ def parse_task(path: Path, B: int, b: int, category: str) -> Task:
                 raise ValueError("Expected a sample of bits")
             states = tuple(tuple(bit.strip() == "1" for bit in state.split(","))
                            for state in state_part.split(";"))
+            if category=="extensions" and not re.fullmatch(r"\s*[0-9]*\s*(?:\[[^]]*\])?\s*",loop_part):
+                raise ValueError("Invalid loop suffix")
             index = loop_part.split("[")[0].strip()
             if category == "extensions" and index and not re.fullmatch("[0-9]+",index):
                 raise ValueError("Invalid loop index")

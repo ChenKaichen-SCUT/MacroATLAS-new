@@ -9,6 +9,7 @@ val json: ObjectMapper = ObjectMapper().enable(JsonParser.Feature.STRICT_DUPLICA
     .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
 fun File.record(data: Any) = json.writerWithDefaultPrettyPrinter().writeValue(this, data)
 class Unsupported(message: String): IllegalArgumentException(message)
+private val reserved = "abstract all and assert as but check disjoint disj else enum exactly exhaustive exh expect extends soft fact for fun iden iff implies Int int in let lone module none not no softno one open or partition part pred private run seq set sig some maxsome minsome String sum this univ true false".split(" ").toSet()
 private val nameToken = Regex("[A-Za-z_][A-Za-z_0-9]*")
 private val token = Regex("""\s+|//[^\n]*|--[^\n]*|/\*[\s\S]*?\*/|[A-Za-z_][A-Za-z_0-9]*|[0-9]+|->|&&|<=|>=|[^\s]""")
 private fun lex(s: String) = token.findAll(s).filterNot {
@@ -42,7 +43,7 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
     private fun expect(t: String) { if (!eat(t)) invalid("expected '$t', got '$peek'") }
     private fun name(): String {
         val n = peek ?: invalid("missing identifier")
-        if (!nameToken.matches(n)) invalid("expected identifier, got '$n'")
+        if (n in reserved || !nameToken.matches(n)) invalid("expected identifier, got '$n'")
         cursor++
         return n
     }
@@ -324,7 +325,8 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
             }
         }
         syntax.forEach { lower(it) }
-        val g = clauses.any { it.unconditional && it.rule == Rule.ROOT_LABEL && it.a=="G" }
+        val g = clauses.any { it.unconditional && ((it.rule == Rule.ROOT_LABEL && it.a=="G") ||
+            (it.rule == Rule.ROOT && hard[it.a]=="G")) }
         if (fragments.any { it in setOf("bool","cnf","dnf") }) {
             if ("bool" !in fragments || !clauses.any { it.rule == Rule.NNF } ||
                 fragments.none { it=="cnf" || it=="dnf" }) unsupported("incomplete CNF/DNF shape")
@@ -452,7 +454,7 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
 
     companion object {
         fun read(file: File): Problem {
-            val r = json.readTree(file) ?: throw IllegalArgumentException("empty request")
+            val r = json.readTree(file.readBytes().decodeToString(throwOnInvalidSequence=true)) ?: throw IllegalArgumentException("empty request")
             require(r.isObject && r.fieldNames().asSequence().all { it in setOf("schema","trace","B","optional","objectives") } &&
                 r.path("schema").isInt && r["schema"].asInt()==1 && r.path("B").isInt && r.path("trace").isTextual) {
                 "invalid request schema or extra fields"

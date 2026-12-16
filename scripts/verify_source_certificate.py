@@ -92,6 +92,7 @@ def trace(payload):
             if not line.strip():
                 continue
             states, sep, suffix = line.strip().partition("::")
+            need(re.fullmatch(r"\s*[0-9]*\s*(?:\[[^]]*\])?\s*",suffix),"loop annotations")
             suffix = suffix.split("[")[0].strip()
             need(not suffix or re.fullmatch("[0-9]+", suffix), "loop integer")
             j = int(suffix or "0")
@@ -205,6 +206,7 @@ class Source:
 
     def binder(self):
         v = self.name()
+        need(v not in "abstract all and assert as but check disjoint disj else enum exactly exhaustive exh expect extends soft fact for fun iden iff implies Int int in let lone module none not no softno one open or partition part pred private run seq set sig some maxsome minsome String sum this univ true false".split(),"reserved")
         need(v not in U+D+("Literal","DAGNode","root","childrenOf","childrenAndSelfOf","l","r","subDAG"), "capture")
         self.eat(":")
         return v
@@ -335,6 +337,7 @@ class Source:
                     if re.fullmatch("x[0-9]+",w):
                         need(w in self.ap, "undeclared AP")
         roots = {a[3] for a in self.atoms if a[1]=="root_kind" and a[2] in BASE+(None,)}
+        roots.update(self.hard.get(t[3]) for t in self.atoms if t[1]=="root" and t[2] is None)
         if kinds & {"imp","future"}:
             need({"imp","future"}<=kinds and (RH in self.domains or "G" in roots), "shape")
         if kinds & {"bool","cnf","dnf"}:
@@ -802,7 +805,8 @@ def translation(s, a, py):
             u, = args
         expected.append([rule,s.spans[i][4],s.spans[spans[i]-1][5],d,
                          trigger(d) if k in CLOSED else "ALWAYS",u,v,h,cmp,limit])
-    if any(t[1]=="root_kind" and t[2] in (None,*BASE) and t[3]=="G" for t in s.atoms):
+    if any((t[1]=="root_kind" and t[2] in (None,*BASE) and t[3]=="G") or
+           (t[1]=="root" and t[2] is None and s.hard.get(t[3])=="G") for t in s.atoms):
         expected.extend([["OUTER",*t[1:]] for t in expected if t[0]=="PATH_LR"])
     for entry in a["clauses"]:
         c = entry["clause"]

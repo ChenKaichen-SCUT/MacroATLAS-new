@@ -284,4 +284,10 @@ def main(request,engine,mode,raw_b,quotient,ms,out,session_mode="fresh"):
 
 
 if __name__ == "__main__":
+    if any(k.split("=")[0]=="--semantics" for k in sys.argv[1:]):
+        import subprocess
+        if "--engine" in sys.argv and sys.argv[sys.argv.index("--engine")+1]!="smt":
+            raise SystemExit("the oracle entry only accepts smt")
+        sys.exit(subprocess.call([sys.executable,"-B",str(Path(__file__).resolve().parents[2]/"scripts/solve_extensions.py"),
+                                  *sys.argv[1:],"--engine","smt"]))
     sys.exit(main(*sys.argv[1:]))

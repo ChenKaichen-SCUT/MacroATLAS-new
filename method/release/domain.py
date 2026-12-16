@@ -1,5 +1,6 @@
 """Primitive hierarchy, monotone evidence, real graph checks and Tiny (P02/P04/P10)."""
 from collections import Counter
+import time
 from itertools import product
 from .frontend import BINARY,UNARY,identities
 from .relations import Program,atoms,operands
@@ -192,7 +193,7 @@ def render(g):
     return visit(g["root"])
 
 
-def tiny(p,a,mode,default,maximum):
+def tiny(p,a,mode,default,maximum,deadline=float("inf")):
     """Explicit length layers, all type-feasible bindings, arbitrary roots."""
     n=p["n"]
     base=[[f"x{i}",[]] for i in range(n)]
@@ -205,6 +206,7 @@ def tiny(p,a,mode,default,maximum):
             i=length-1
             options.append([[o,list(args)] for o in p["ops"] for args in product(range(i),repeat=1+(o in BINARY))])
         for tail in product(*options):
+            if time.monotonic()>=deadline: raise TimeoutError("enumeration deadline")
             count=Counter(o for o,_ in tail)
             if any(count[o]>a["signatures"][o]["cap"] or count[o]<a["mandatory"].get(o,0) for o in p["ops"]): continue
             nodes=base+list(tail)
@@ -217,6 +219,7 @@ def tiny(p,a,mode,default,maximum):
                 for root in range(length):
                     g=dict(nodes=nodes,names=names,root=root)
                     tests+=1
+                    if tests%64==0 and time.monotonic()>=deadline: raise TimeoutError("enumeration deadline")
                     values=verify(p,a,g,mode,default,True)
                     if values["structural"] and all(values["samples"]) and values["binaryReach"]<=maximum:
                         ok.append((g,values))

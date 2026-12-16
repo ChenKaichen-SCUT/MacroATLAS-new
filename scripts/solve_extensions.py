@@ -57,7 +57,13 @@ def recover(folder):
 def main():
     start = time.monotonic()
     p = argparse.ArgumentParser(description="Solve a bounded rooted LTL DAG problem. Omit b for complete adaptive search.")
-    p.add_argument("--request", type=Path, required=True, help="v1 JSON with trace relative to the JSON file")
+    p.add_argument("--request", type=Path, required=True, help="schema 1 JSON or a direct .trace under release semantics")
+    p.add_argument("--semantics", choices=["l4","atlas-release","atlas-paper-cost"], default="l4")
+    p.add_argument("--scope-policy", choices=["first-sat","final-scope"],default="final-scope")
+    p.add_argument("--first-quotient", choices=["on","off"])
+    p.add_argument("--stride", type=int, default=1)
+    p.add_argument("--findAny", action="store_true")
+    p.add_argument("--expected", action="store_true")
     p.add_argument("--engine", choices=["macro", "atlas-b", "tiny", "smt"], default="macro")
     p.add_argument("--search", choices=["adaptive", "full", "fixed","guided"])
     p.add_argument("--reuse", choices=["off","catalog","delta","both"])
@@ -75,9 +81,20 @@ def main():
         p.error("output cannot be under frozen datasets or results")
     if out.exists() and (not out.is_dir() or any(out.iterdir())):
         p.error("refusing to overwrite existing output")
+    if a.semantics!="l4":
+        sys.path[:0]=[str(ROOT/x) for x in ("method","baselines/atlas_b","baselines/oracle")]
+        from release.search import config,solve
+        opts=config(a.engine,search,a.semantics,a.scope_policy,a.b,a.first_quotient,sample,a.reuse,
+                    a.stop_rule,a.smt_session,a.findAny,a.expected,a.stride)
+        record=solve(a.request,out,opts,a.timeout_ms)
+        print(json.dumps({k:record.get(k) for k in ("engine","semantics","scopePolicy","search","status","objective","certificate","diagnostic")}))
+        return 0 if record["status"] in COMPLETE|{"SAT"} else 1
+    if a.scope_policy!="final-scope" or a.first_quotient or a.findAny or a.expected or a.stride!=1:
+        p.error("release options require explicit ATLAS semantics")
     out.mkdir(parents=True, exist_ok=True)
     request = a.request.resolve()
     result = dict(engine=a.engine, search=search, sampleQuotient=sample, fallback=False,
+                  semantics="l4",scopePolicy="final-scope",objectiveAdapter="L4-zero-hit-last-size",
                   status="ERROR", objective=None, dag=None, bindings={}, verified=False)
     result.update(metricsVersion=2,rounds=[],metricsComplete=True,
                   callUnit={"tiny":"ENUMERATION","smt":"Z3_CHECK"}.get(a.engine,"ALLOY_DECISION"))
@@ -168,6 +185,7 @@ def main():
             result.update(status="TIMEOUT" if isinstance(exc,TimeoutError) else "ERROR",
                           diagnostic="source proof: "+str(exc),objective=None,dag=None,verified=False,
                           certificate=None,bindings={},levels=[])
+    result["actualCalls"]=result.get("totalSolverCalls")
     result["totalMs"] = int((time.monotonic() - start)*1000)
     (out / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
     print(json.dumps({k: result.get(k) for k in ("engine","search","status","objective","certificate","diagnostic")}))

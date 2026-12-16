@@ -238,5 +238,6 @@ class CLI : CliktCommand(
 }
 
 fun main(args: Array<String>) {
+    cmu.s3d.ltl.extensions.ReleaseEntry.dispatch(args)
     CLI().main(args)
 }

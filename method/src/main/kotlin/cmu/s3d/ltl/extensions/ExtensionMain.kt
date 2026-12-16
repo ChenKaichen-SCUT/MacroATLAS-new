@@ -30,6 +30,7 @@ object ExtensionSolver {
 
 object ExtensionMain {
     @JvmStatic fun main(args: Array<String>) {
+        cmu.s3d.ltl.extensions.ReleaseEntry.dispatch(args)
         val (request,engine,mode,rawB,quotient,timeout,out) = args.toList().let {
             Arguments(it[0],it[1],it[2],it[3],it[4],it[5],it[6])
         }

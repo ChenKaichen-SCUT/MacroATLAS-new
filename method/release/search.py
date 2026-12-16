@@ -1,0 +1,381 @@
+"""Search and evidence protocol over a fixed complete graph instance (P10--P14)."""
+from pathlib import Path
+from hashlib import sha256
+import json
+import os
+import time
+import traceback
+
+from . import frontend
+from .backends import Alloy, SMT, MissingDecision
+from .blocks import analyze,catalog,regions
+from .domain import scopes,allocate,bound,render,verify,tiny,normalize
+from .encoding import construct,recover
+
+
+def dump(path,obj):
+    data=(json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n").encode()
+    path.write_bytes(data)
+    return sha256(data).hexdigest()
+
+
+def append(path,row):
+    with path.open("ab",buffering=0) as f:
+        f.write((json.dumps(row,ensure_ascii=False,sort_keys=True)+"\n").encode())
+        os.fsync(f.fileno())
+
+
+def digest(v):
+    return sha256(json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+
+
+def config(engine="macro",search="adaptive",semantics="atlas-release",scopePolicy="final-scope",
+           b=None,firstQuotient=None,sampleQuotient=None,reuse=None,stopRule=None,smtSession=None,
+           findAny=False,expected=False,stride=1):
+    macro=engine=="macro"
+    on="on" if macro else "off"
+    return dict(engine=engine,semantics=semantics,scopePolicy=scopePolicy,search=search,b=b,
+                firstQuotient=firstQuotient or on,sampleQuotient=sampleQuotient or on,
+                reuse=reuse or ("both" if search=="guided" else "off"),
+                stopRule=stopRule or ("enhanced" if search=="guided" else "classic"),
+                smtSession=smtSession or "fresh",findAny=findAny,expected=expected,stride=stride)
+
+
+def validate(o):
+    valid=frontend.require
+    valid(o["engine"] in ("macro","atlas-b","smt","tiny"),"engine")
+    valid(o["semantics"] in ("atlas-release","atlas-paper-cost"),"semantics")
+    valid(o["search"] in ("full","adaptive","guided","fixed") and
+          o["scopePolicy"] in ("first-sat","final-scope"),"strategy")
+    valid((o["search"]=="fixed")== (o["b"] is not None) and
+          (o["b"] is None or type(o["b"]) is int and o["b"]>=0),"fixed requires a prefix")
+    valid(o["firstQuotient"] in ("off","on") and o["sampleQuotient"] in ("off","on") and
+          (o["engine"]=="macro" or o["firstQuotient"]==o["sampleQuotient"]=="off"),"quotient")
+    valid(o["reuse"] in ("off","catalog","delta","both") and o["stopRule"] in ("classic","enhanced"),"reuse")
+    valid((o["engine"]=="macro" if o["search"]=="guided" else
+           (o["reuse"]=="off" and o["stopRule"]=="classic" and o["stride"]==1))
+          and type(o["stride"]) is int and o["stride"]>=1,"guided options")
+    valid(o["smtSession"]=="fresh" or o["smtSession"]=="incremental" and o["engine"]=="smt","SMT session")
+
+
+def optimism(levels,terms,b,limits,enhanced):
+    result=[]
+    for row in levels:
+        total=row["hi"]
+        for item in terms:
+            if item["priority"]!=row["priority"] or item["origin"]!=["default"]:
+                continue
+            leaf=limits["L"] if enhanced else 1
+            unary=limits["U"] if enhanced else 0
+            total-=max(leaf+unary+b,int(limits["needEdge"]))
+        result.append(total)
+    return result
+
+
+class Run:
+    def __init__(self,folder,opts,deadline,worker):
+        self.out,self.o,self.deadline,self.worker=folder,opts,deadline,worker
+        self.engine,self.mode=opts["engine"],opts["semantics"]
+        self.default=not opts["findAny"]
+        self.completed=self.calls=self.controls=0
+        self.rounds=[]
+        self.records=[]
+        self.counters={z:0 for z in ("compileNs","translateNs","solveNs","verifyNs")}
+        self.pending=None
+
+    def time_check(self):
+        if time.monotonic()>=self.deadline:
+            raise MissingDecision("TIMEOUT","end-to-end deadline")
+
+    def event(self,kind,**data):
+        append(self.out/"events.jsonl",dict(event=kind,call=self.calls,atNs=time.monotonic_ns(),
+                                          request=self.a["request"],engine=self.engine,**data))
+
+    def decide(self,kind,locks=(),threshold=None,after=None,incumbent=None):
+        self.time_check()
+        q=dict(kind=kind,b=self.b,locks=list(locks),threshold=threshold,after=after,incumbent=incumbent)
+        t=time.monotonic_ns()
+        p,a,o=self.p,self.a,self.o
+        m=None
+        book=None
+        reused=False
+        file=None
+        folder=self.current
+        if self.engine=="macro":
+            if self.cached is not None:
+                if self.cached[0]!=self.plan["keyHash"]:
+                    raise ValueError("contaminated catalog")
+                book=self.cached[1]
+                reused=True
+            else:
+                book=catalog(p,self.plan)
+                if o["reuse"] in ("both","catalog"):
+                    self.cached=self.plan["keyHash"],book
+            if not (self.sd/"representative-proof.json").exists():
+                dump(self.sd/"representative-proof.json",book)
+        if self.engine!="tiny":
+            m=construct(p,a,o,self.plan,book)
+            m.request(q)
+            if self.levels is None:
+                self.levels=m.levels
+                self.terms=list(m.terms.values())
+                dump(self.sd/"goals.json",dict(levels=self.levels,terms=self.terms))
+            elif self.levels!=m.levels or self.terms!=list(m.terms.values()):
+                raise ValueError("changed goals")
+            ext="smt2" if self.engine=="smt" else "als"
+            file=folder/f"decision-{self.calls+1}.{ext}"
+            text=m.c.smt() if ext=="smt2" else m.c.alloy()
+            file.write_bytes(text.encode())
+        duration=time.monotonic_ns()-t
+        self.counters["compileNs"]+=duration
+        self.time_check()
+        self.calls+=1
+        start=dict(call=self.calls,query=q,model=file.relative_to(self.out).as_posix() if file else None,
+                   modelHash=sha256(text.encode()).hexdigest() if file else None,catalogHit=reused,
+                   compileNs=duration,circuit=digest(m.c.descriptor()) if m else None)
+        self.pending=start
+        self.event("START",**{k:v for k,v in start.items() if k!="call"})
+        witness=None
+        projection=None
+        info=None
+        selected=[]
+        if self.engine=="tiny":
+            t=time.monotonic_ns()
+            count,pool=tiny(p,a,self.mode,self.default,self.b,self.deadline)
+            if pool:
+                witness,projection=max(pool,key=lambda x:x[1]["gains"])
+            raw=dict(status="SAT" if pool else "UNSAT",translateNs=0,solveNs=time.monotonic_ns()-t,
+                     enumerated=count,feasible=len(pool))
+        else:
+            raw=self.backend.execute(file,self.deadline)
+        self.event("RETURN",**raw)
+        self.counters["translateNs"]+=raw["translateNs"]
+        self.counters["solveNs"]+=raw["solveNs"]
+        self.completed+=1
+        self.pending=None
+        self.time_check()
+        t=time.monotonic_ns()
+        if raw["status"]=="SAT":
+            if m:
+                selected=set(raw["assignment"])&set(m.c.inputs.values())
+                witness,projection=recover(m,a,selected)
+                if self.engine!="smt":
+                    bits=m.c.evaluate(selected)
+                    declared={int(x[1:]) for x in text.split("{")[1].partition(":")[0].replace(","," ").split()}
+                    if {i for i in declared if bits(i)}!=set(raw["assignment"]):
+                        raise ValueError("Alloy definitions do not match assignment")
+            values=verify(p,a,witness,self.mode,self.default)
+            if any(values[k]!=v for k,v in projection.items()):
+                raise ValueError("projection disagreement")
+            scores=values["gains"]
+            if (values["binaryReach"]>self.b or scores[:len(locks)]!=list(locks) or
+                threshold is not None and scores[len(locks)]<threshold or
+                after is not None and (values["binaryReach"]<=after or scores<=incumbent)):
+                raise ValueError("decision mismatch")
+            if self.engine=="macro":
+                info=regions(witness,values,[k for k,b in m.c.inputs.items() if b in selected],self.plan)
+            candidate=dict(witness=witness,values=values,fromCall=self.calls,regions=info)
+        elif raw["status"]=="UNSAT":
+            candidate=None
+        else:
+            raise MissingDecision("UNKNOWN",raw["status"])
+        elapsed=time.monotonic_ns()-t
+        self.counters["verifyNs"]+=elapsed
+        record=dict(**start,**raw,verifyNs=elapsed,candidate=candidate)
+        append(folder/"queries.jsonl",record)
+        return candidate
+
+    def lex(self,prior):
+        if self.engine=="tiny":
+            return self.decide("ENUMERATE"),"ENUMERATE",[]
+        if prior and prior["candidate"] and self.o["reuse"] in ("both","delta"):
+            prior_gains=prior["candidate"]["values"]["gains"]
+            winner=self.decide("DELTA",after=prior["b"],incumbent=prior_gains)
+            if not winner:
+                return prior["candidate"],"INHERIT",[]
+            how="IMPROVE"
+        else:
+            winner=self.decide("FEASIBLE")
+            how="FRESH"
+        if not winner: return None,how,[]
+        locked=[]
+        for j,row in enumerate(self.levels):
+            lower=winner["values"]["gains"][j]
+            upper=row["hi"]
+            if not row["lo"]<=lower<=upper:
+                raise ValueError("unsound score interval")
+            while lower<upper:
+                target=(lower+upper+1)//2
+                better=self.decide("LEVEL",locked,target)
+                if better:
+                    winner=better
+                    lower=better["values"]["gains"][j]
+                    if lower>upper: raise ValueError("failed exclusion")
+                else:
+                    upper=target-1
+            locked.append(lower)
+        return winner,how,locked
+
+    def fixed_scope(self,s):
+        self.a=a=allocate(self.p,s)
+        o,p=self.o,self.p
+        if a["effective"]>256:
+            raise MissingDecision("CAPACITY","finite circuit allocation exceeds 256 slots")
+        self.time_check()
+        self.sd=self.out/f"scope-{s}"
+        self.sd.mkdir()
+        self.levels=self.terms=self.plan=self.cached=None
+        self.backend=self.worker if self.engine!="smt" else SMT(o["smtSession"]=="incremental")
+        bd=bound(p,a,self.mode,self.default)
+        if self.engine=="macro":
+            self.plan=analyze(p,a,o)
+            dump(self.sd/"observation-plan.json",self.plan)
+        dump(self.sd/"bounds.json",dict(allocation=a,bounds=bd))
+        strategy=o["search"]
+        record=dict(request=s,effectiveScope=a["effective"],firstCall=self.calls+1,rounds=[])
+        self.records.append(record)
+        if strategy=="guided" and bd["conflict"]:
+            record.update(status="UNSAT",certificate="STATIC_UNSAT",lastCall=self.calls)
+            return None
+        high=bd["high"] if strategy=="guided" else bd["ceiling"]
+        low=bd["low"] if strategy=="guided" else 0
+        if strategy=="fixed": low=high=min(o["b"],bd["ceiling"])
+        if strategy=="full": low=high
+        previous=None
+        winner=None
+        self.b=low
+        try:
+            while True:
+                self.time_check()
+                start=time.monotonic_ns()
+                before=self.calls
+                spent=self.counters.copy()
+                self.current=self.sd/f"round-{self.b}"
+                self.current.mkdir()
+                winner,how,locked=self.lex(previous)
+                upper=None
+                if strategy=="fixed": certificate="FIXED"
+                elif self.b==high: certificate="EXHAUSTED"
+                else:
+                    certificate="CONTINUE"
+                    if winner and self.engine!="tiny":
+                        upper=optimism(self.levels,self.terms,self.b,bd,o["stopRule"]=="enhanced")
+                        if winner["values"]["gains"]>=upper:
+                            certificate="BOUND"
+                previous=dict(request=s,b=self.b,candidate=winner,locked=locked,method=how,
+                              actualCalls=self.calls-before,firstCall=before+1,lastCall=self.calls,
+                              certificate=certificate,optimistic=upper,elapsedNs=time.monotonic_ns()-start,
+                              **{k:v-spent[k] for k,v in self.counters.items()})
+                record["rounds"].append(previous)
+                self.rounds.append(previous)
+                dump(self.current/"result.json",previous)
+                if certificate!="CONTINUE": break
+                self.b=min(self.b+o["stride"],high)
+            record.update(lastCall=self.calls,certificate=certificate,status="SAT" if winner else "UNSAT")
+            return winner
+        finally:
+            if self.engine=="smt": self.backend.close()
+
+    def execute(self,p,data):
+        self.p=p
+        winner=None
+        scopes_to_try=scopes(p,self.o["scopePolicy"])
+        for s in scopes_to_try:
+            winner=self.fixed_scope(s)
+            if winner: break
+        self.time_check()
+        chosen=self.records[-1]
+        result=dict(status="UNSAT",objective=None,witness=None,certificate=chosen["certificate"],
+                    proofLevel="pending-independent-check",scopeSequence=[r["request"] for r in self.records],
+                    effectiveScope=chosen["effectiveScope"],b=chosen["rounds"][-1]["b"] if chosen["rounds"] else None,
+                    domain=("PREFIX" if self.o["search"]=="fixed" else "COMPLETE")+"@"+self.o["scopePolicy"])
+        if winner:
+            result.update(**winner,formula=render(winner["witness"]),**winner["values"])
+            result["status"]="OPTIMAL" if result["objective"] else "SAT"
+            if self.engine=="macro":
+                dump(self.out/"explicit-regions.json",winner["regions"])
+        if self.o["expected"]:
+            # A separate deterministic enumeration. No expected text enters decisions.
+            targets={s.strip() for s in data.decode().split("---",5)[4].split(";") if s.strip()}
+            attempt=dict(status="EXHAUSTED",results=[])
+            result["expectation"]=attempt
+            for s in scopes_to_try:
+                self.controls+=1
+                a=allocate(p,s)
+                cap=self.o["b"] if self.o["search"]=="fixed" else a["effective"]
+                ret=dict(request=s,b=cap)
+                append(self.out/"enumeration.jsonl",dict(ret,event="START"))
+                count,pool=tiny(p,a,self.mode,self.default,cap,self.deadline)
+                best=max((z["gains"] for _,z in pool),default=None)
+                found=next((g for g,z in pool if z["gains"]==best and render(g) in targets),None)
+                ret.update(visited=count,gains=best,match=found)
+                append(self.out/"enumeration.jsonl",dict(ret,event="RETURN"))
+                attempt["results"].append(ret)
+                if found:
+                    attempt["status"]="HIT"
+                    break
+        self.time_check()
+        return result
+
+
+def solve(request,out,options,timeout_ms=120000,worker=None):
+    request,out=Path(request),Path(out)
+    start=time.monotonic_ns()
+    out.mkdir(parents=True,exist_ok=True)
+    if any(out.iterdir()): raise FileExistsError(out)
+    own=worker is None
+    worker=worker or Alloy(out/"alloy.log")
+    run=Run(out,options,time.monotonic()+timeout_ms/1000,worker)
+    engine=options["engine"]
+    record=dict(caseId=request.stem,options=options,semantics=options["semantics"],
+                scopePolicy=options["scopePolicy"],engine=engine,search=options["search"],
+                backend={"smt":"Z3","tiny":"ordered-enumeration"}.get(engine,"AlloyMax-1.0.3/SAT4J"),
+                representation={"smt":"adjacency","tiny":"ordered","atlas-b":"explicit","macro":"blocks"}[engine],
+                fallback=False,timeoutMs=timeout_ms)
+    dump(out/"command.json",record)
+    try:
+        try:
+            validate(options)
+            frontend.require(timeout_ms>0,"timeout")
+            if request.suffix==".trace":
+                data=request.read_bytes()
+                (out/"input.trace").write_bytes(data)
+                raw=json.dumps(dict(schema=1,trace=request.name,B=frontend.split(data)["B"])).encode()
+            else:
+                raw=request.read_bytes()
+                (out/"request.json").write_bytes(raw)
+                doc=json.loads(raw.decode(),object_pairs_hook=frontend.distinct)
+                frontend.require(isinstance(doc,dict) and type(doc.get("trace")) is str,"trace")
+                data=(request.parent/doc["trace"]).read_bytes()
+            (out/"request.json").write_bytes(raw)
+            (out/"input.trace").write_bytes(data)
+            p=frontend.compile_bytes(raw,data)
+        except frontend.Rejected:
+            raise
+        except (ValueError,TypeError,KeyError,UnicodeError,OSError) as exc:
+            raise frontend.Rejected(str(exc)) from exc
+        record.update(sourceHash=p["sourceHash"],requestHash=p["requestHash"],budget=p["budget"],B=p["B"],
+                      alphabet=p["ops"],normalization="primitive-rotate-1")
+        dump(out/"source.json",p)
+        dump(out/"sample.json",normalize(p["traces"]))
+        record.update(run.execute(p,data))
+    except BaseException as err:
+        if isinstance(err,(KeyboardInterrupt,SystemExit)): raise
+        if isinstance(err,(OverflowError,MemoryError,RecursionError)): status="CAPACITY"
+        elif isinstance(err,TimeoutError): status="TIMEOUT"
+        elif isinstance(err,frontend.Rejected) and run.calls==0: status=err.status
+        elif isinstance(err,MissingDecision): status=err.status
+        else: status="INVALID_MODEL" if isinstance(err,ValueError) else "BACKEND_ERROR"
+        record.update(status=status,diagnostic=str(err),witness=None,objective=None,
+                      certificate=None,proofLevel="none")
+        if run.pending:
+            run.event("FAILURE",status=status,diagnostic=str(err))
+        if status not in ("INVALID_INPUT","UNSUPPORTED"):
+            (out/"failure.txt").write_text(traceback.format_exc())
+    finally:
+        if own: worker.close()
+    record.update(actualCalls=run.calls,completedCalls=run.completed,controlCalls=run.controls,
+                  lastRoundCalls=run.rounds[-1]["actualCalls"] if run.rounds else 0,
+                  scopes=run.records,elapsedNs=time.monotonic_ns()-start,**run.counters)
+    dump(out/"result.json",record)
+    return record
