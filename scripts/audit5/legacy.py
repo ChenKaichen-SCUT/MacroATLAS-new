@@ -5,6 +5,7 @@ request, prefix, incremental context and individual probes independently. No
 caller-supplied formula text reaches the template library.
 """
 import atexit
+from threading import Lock
 from functools import lru_cache
 import hashlib
 import json
@@ -20,13 +21,16 @@ sys.path.insert(0,str(ROOT/"baselines/oracle"))
 _work=tempfile.TemporaryDirectory(prefix="L4-recompile-")
 dest=Path(_work.name)
 worker=None
+comparison=None
+transport=Lock()
 
 
 def finish():
-    if worker is not None and worker.poll() is None:
-        worker.stdin.close()
-        worker.wait()
-        worker.stdout.close()
+    for handle in (worker,comparison):
+        if handle is not None and handle.poll() is None:
+            handle.stdin.close()
+            handle.wait()
+            handle.stdout.close()
 
 
 atexit.register(finish)
@@ -45,6 +49,11 @@ def relocated(request,data):
 
 @lru_cache(2048)
 def alloy(request,data,engine,b,sample):
+    with transport:
+        return instantiate(request,data,engine,b,sample)
+
+
+def instantiate(request,data,engine,b,sample):
     global worker
     if worker is None:
         cp=os.pathsep.join(["target/classes","lib/AlloyMax-1.0.3.jar",(ROOT/"target/runtime-classpath.txt").read_text().strip()])
@@ -72,6 +81,23 @@ def instance(request,data,n,b,session):
 
 
 def smt(request,data,q,session,text):
+    # A single-threaded child owns its context, including retained frames and
+    # all AST destruction. A concurrent caller can run its own Z3 solver safely.
+    global comparison
+    with transport:
+        if comparison is None:
+            comparison=subprocess.Popen([sys.executable,"-B","-u",str(Path(__file__).resolve()),"check"],
+                cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,encoding="ascii")
+        msg=[request.hex(),data.hex(),q,session,text]
+        comparison.stdin.write(json.dumps(msg,ensure_ascii=True)+"\n")
+        comparison.stdin.flush()
+        result=comparison.stdout.readline().strip()
+        if result not in ("yes","no"):
+            raise RuntimeError("legacy SMT schema unavailable")
+        return result=="yes"
+
+
+def compare(request,data,q,session,text):
     import z3
     e=instance(request,data,q["size"],q["b"],session)
     solver=e.solver
@@ -111,3 +137,10 @@ def smt(request,data,q,session,text):
         return len(a)==len(b) and all(u.eq(v) for u,v in zip(a,b))
     finally:
         solver.pop()
+
+
+if __name__=="__main__" and sys.argv[1:]==["check"]:
+    for line in sys.stdin:
+        req,data,q,session,text=json.loads(line)
+        decision=compare(bytes.fromhex(req),bytes.fromhex(data),q,session,text)
+        print("yes" if decision else "no",flush=True)
