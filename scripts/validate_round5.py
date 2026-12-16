@@ -74,18 +74,22 @@ def l4_attribution(out):
     summary=validation["audit"]
     same([summary["calls"][k] for k in ("legacy/v1","legacy/r2","legacy/new","r4/run")],
          [241,327,370,385],"external matrices")
+    # The first pass is a detached source audit. Reconstruct every command
+    # from the authoritative inputs in a separate checkout-based pass, also
+    # covering the six CLI routes that do not write a request sidecar.
+    secondary=out/"attribution"
+    same(read(secondary/"summary.json"),summary,"two-pass statistics")
+    same(read(secondary/"refutations.json"),read(old/"certificates/refutations.json"),"prior counterexamples")
+    first=read(old/"certificates/records.json")
+    second=read(secondary/"records.json")
+    same(sorted(first),sorted(second),"legacy coverage")
     records={}
-    # The detached R4 audit has already proved the source truth. Reconstruct
-    # all templates in the trusted checkout as well, with all SMT frames.
-    for tag,entry in read(old/"certificates/records.json").items():
-        d=old/tag
-        if not entry.get("sourceTransformation"): continue
-        raw=(d/"input.trace").read_bytes()
-        req=d/"request.json"
-        same([sha(req.read_bytes()),sha(raw)],[entry["request"],entry["trace"]],"record bytes")
-        v=l4.verify(req,d,payload=raw)
-        same([v["modelAttribution"],v["decisions"]],["reconstructed",entry["decisions"]],tag)
-        records[tag]=v
+    for tag,entry in first.items():
+        if entry.get("sourceTransformation"):
+            same(entry["modelAttribution"],"unverified-detached",tag)
+            entry=dict(entry,modelAttribution="reconstructed")
+            records[tag]=second[tag]
+        same(entry,second[tag],tag)
     same(len(records),summary["totals"]["sourceTransformation"],"legacy attribution")
     dump(out/"recompiled.json",records)
     # Apply the S0 attacks to this run, then re-sign the manifest.
@@ -144,6 +148,8 @@ def execute(a):
     def old():
         step("previous",[*PY,"scripts/validate_round4.py","--profile",PROFILE,"--v1",a.v1,"--r2",a.r2,"--r3",a.r3,
              "--kit",a.r4,"--before",a.before,"--baseline",a.baseline,"--output",out/"previous"])
+        step("attribution",[*PY,"scripts/round4_audit.py",out/"previous",out/"attribution",
+                            a.before,a.v1,a.r2,a.r3,a.r4,a.baseline])
         return l4_attribution(out)
     def native():
         b=out/"java"

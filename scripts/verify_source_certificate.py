@@ -138,7 +138,10 @@ class Source:
              0 < o["B"] < 2**31 and type(o["trace"]) is str, "schema")
         if payload is None:
             payload = (request.parent/o["trace"]).read_bytes()
-        self.request, self.trace = sha(request.read_bytes()), sha(payload)
+        # Direct CLI routes are trace-only. Keep the authoritative source
+        # rather than expecting a request sidecar from every frontend.
+        self.original = request.read_bytes(), payload
+        self.request, self.trace = map(sha, self.original)
         self.B, self.ap, self.ops, self.samples, self.text, base = trace(payload)
         need(o["B"] == self.B, "bound disagreement")
         self.hi = self.B-1 if set(D) & set(self.ops) else 0
@@ -1253,7 +1256,7 @@ def optimize(s,eng,qs,r,prev):
 
 def search(s, run, res, a, facts, pool):
     eng,mode,rr = res["engine"],res["search"],res["rounds"]
-    original = (run/"request.json").read_bytes(),(run/"input.trace").read_bytes()
+    original = s.original
     fixed = mode=="fixed"
     guided = mode=="guided"
     need(mode in ("full","guided","fixed","adaptive") and (not guided or eng=="macro"),"strategy")

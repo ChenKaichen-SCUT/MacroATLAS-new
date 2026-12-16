@@ -432,7 +432,7 @@
     ]
   },
   "scripts/verify_source_certificate.py": {
-    "sha256": "d32f75afe3b46df190f39fb84cc71072130a629c30cb9401048f3810ea88f5c5",
+    "sha256": "1d6c0fd450e75138dc964a16360076a95cfc35ebcea2711616b6cd03699742bb",
     "theorems": [
       "T13"
     ]
