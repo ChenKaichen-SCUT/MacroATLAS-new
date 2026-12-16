@@ -1,0 +1,5 @@
+{
+  "at": "1d897875e9bc633f051d236efcfad76c63252b9d",
+  "inspection": "Archived check_extensions.py seed 21267 contains 19 finite-syntax instances across 76 calls. A proposed stricter loop decoder is incompatible. Restore the established finite adapter. Retain the singleton case as a positive and add an out-of-bounds negative, before joint testing.",
+  "rule": "T01"
+}
