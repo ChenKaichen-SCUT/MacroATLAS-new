@@ -114,8 +114,6 @@ def parse_task(path: Path, B: int, b: int, category: str) -> Task:
     if not all_traces:
         raise ValueError("No examples")
     ap = len(all_traces[0].states[0])
-    if category == "extensions" and any(len(row)!=ap for tr in all_traces for row in tr.states):
-        raise ValueError("Inconsistent state width")
     # TaskParser fixes the alphabet from the first example. Both missing and
     # extra columns occur in official voting inputs: absent APs test false,
     # while extra APs cannot be referenced by a formula.

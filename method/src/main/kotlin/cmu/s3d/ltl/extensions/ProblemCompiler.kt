@@ -467,14 +467,11 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
                     "expected a sample of bits"
                 }
             }
-            val widths = mutableSetOf<Int>()
             for (section in parts.take(2)) for (line in section.lines().filter { it.isNotBlank() }) {
                 val states=line.substringBefore("::").split(';')
-                states.forEach { widths.add(it.split(',').size) }
                 val idx=line.substringAfter("::","").substringBefore('[').trim()
                 require(idx.isEmpty() || (idx.matches(Regex("[0-9]+")) && idx.toInt() in states.indices)) { "invalid loop start" }
             }
-            require(widths.size==1) { "empty or inconsistent sample width" }
             val alphabet = parts[2].split(",").map { it.trim() }
             require(alphabet.distinct().size==alphabet.size) { "duplicate operator" }
             val task = try { TaskParser.parseTask(text) } catch (e: Exception) {

@@ -99,8 +99,8 @@ def trace(payload):
             for state in states.split(";"):
                 values = [bit.strip() for bit in state.split(",")]
                 n = n or len(values)
-                need(len(values) == n and set(values) <= {"0", "1"}, "bit row width")
-                rows.append(tuple(v == "1" for v in values))
+                need(set(values) <= {"0", "1"}, "bit row")
+                rows.append(tuple(v == "1" for v in values[:n]) + (False,)*max(0,n-len(values)))
             need(j < len(rows), "empty loop")
             samples.append((positive, j, rows))
     alphabet = [w.strip() for w in fields[2].split(",")]
@@ -812,6 +812,89 @@ def obs(op,l=(),r=()):
             not l or left[6],left[8])
 
 
+
+def sample_shapes(s):
+    shapes = set()
+    for sign,start,word in s.samples:
+        pre,loop = word[:start],word[start:]
+        for i in range(1,len(loop)+1):
+            if loop[:i]*(len(loop)//i)==loop:
+                loop=loop[:i]
+                break
+        while pre and pre[-1]==loop[-1]:
+            loop,pre=[pre[-1]]+loop[:-1],pre[:-1]
+        shapes.add((len(pre),len(loop)))
+    return sorted(shapes)
+
+
+def catalog(s,r,table,data):
+    """Independently recover the minimum lexical witnesses of both finite keys."""
+    limits,first = caps(s)
+    unary = [op for op in U if op in s.ops]
+    shapes = sample_shapes(s)
+    same(r["shapes"],len(shapes),"sample shapes")
+    def word_key(w):
+        return len(w),tuple(U.index(o) for o in w)
+    def temporal(w):
+        # Push every complement through the remaining suffix. Then keep
+        # the two innermost distinct alternating quantifiers.
+        shift,neg,quant = 0,False,[]
+        for o in w:
+            if o=="X":
+                shift += 1
+            elif o=="Neg":
+                neg = not neg
+            else:
+                t = ("F" if o=="G" else "G") if neg else o
+                if not quant or quant[-1]!=t:
+                    quant.append(t)
+        return shift,"".join(quant[-2:]),neg
+    def finite(key):
+        shift,tail,neg = key
+        for a,b in shapes:
+            for j in range(a+b):
+                i=j+shift
+                if i>=a+b:
+                    i=a+(i-a)%b
+                support = (i,) if not tail else tuple(range(min(a,i) if len(tail)==1 else a,a+b))
+                yield support,neg,("G" if tail.endswith("G") else "F") if len(support)>1 else ""
+    def state(q,w):
+        for op in reversed(w):
+            q=table[op,(q,)]
+        return q
+    def global_key(q,w):
+        return (q,state(q,w),bool(w),w[:1] if first else (),
+                tuple(min(w.count(o),n) for o,n in sorted(limits.items())),temporal(w))
+    def sampled(k):
+        return k[:-1]+(tuple(finite(k[-1])),) if r["sampleQuotient"]=="on" else k
+    candidates = {}
+    for q in range(len(data["colors"])):
+        layer=[()]
+        for depth in range(s.B+1):
+            nxt=[]
+            for w in sorted(layer,key=word_key):
+                k=global_key(q,w)
+                if k in candidates:
+                    continue
+                candidates[k]=w
+                nxt.extend((o,)+w for o in unary)
+            layer=nxt
+            if not layer:
+                break
+    same(len(candidates),r["globalFibers"],"global coordinate deletion")
+    expected = {}
+    for k,w in sorted(candidates.items(),key=lambda row:word_key(row[1])):
+        expected.setdefault(sampled(k),w)
+    seen = set()
+    for j,(eid,q,target,word) in enumerate(data["catalog"]):
+        w=tuple(word)
+        need(j==eid and state(q,w)==target,"catalog transition")
+        k=sampled(global_key(q,w))
+        need(k not in seen and expected.get(k)==w,"nonminimal or duplicate representative",word)
+        seen.add(k)
+    need(seen==expected.keys(),"sample coordinate deletion")
+
+
 def machine(s, folder, r, text):
     """Check the finite simulation relation against the actual registry and generated equations."""
     data = read(folder/"machine.json")
@@ -841,6 +924,7 @@ def machine(s, folder, r, text):
             line = f"all a: active | a.lab = T{labels.index(op)}{suffix} implies a.state = Q{q}"
             if set(args)<=operands:
                 need(line in equations,"model transition",line)
+    catalog(s,r,table,data)
     height = {table[ap,()]:1 for ap in s.ap}
     for depth in range(2,s.B+1):
         old = set(height)
