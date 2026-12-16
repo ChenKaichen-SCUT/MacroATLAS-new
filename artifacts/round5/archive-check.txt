@@ -1,0 +1,32 @@
++ dst=/home/research/.cache/macro-r5-export-05
++ cd artifacts/round5
++ sha256sum -c SHA256SUMS
+MANIFEST.json: OK
+MacroATLAS-round5-changes.zip: OK
+MacroATLAS-round5-clean-evidence.zip: OK
+MacroATLAS-round5-legacy-evidence.zip: OK
+MacroATLAS-round5-release-evidence.zip: OK
+MacroATLAS-round5-source.zip: OK
+MacroATLAS-round5-support-evidence.zip: OK
++ python3 -uB verify_exports.py /home/research/.cache/macro-r5-export-05/unpacked-02 /home/research/.cache/macro-r5-export-05/source-base.zip
+MacroATLAS-round5-changes.zip 146 entries checked
+MacroATLAS-round5-clean-evidence.zip 32859 entries checked
+MacroATLAS-round5-legacy-evidence.zip 54497 entries checked
+MacroATLAS-round5-release-evidence.zip 29037 entries checked
+MacroATLAS-round5-source.zip 2709 entries checked
+MacroATLAS-round5-support-evidence.zip 535 entries checked
+unique extracted files 119783
+source 2708 measured 2589 changed 112 documents and checks 26 kit 108
+MacroATLAS-round5.patch 2589 hashes checked on separate base
+through-paper.patch 2708 hashes checked on separate base
+5efcd86192264320db795d7a2848b2268fecf938 accounted 2027 8908
+allocation {'requests': 36, 'checked': 577}
+rewrites {'positionChecks': 60680}
+deletions {}
+reproof {'calls': 4642, 'models': 4233, 'replayed': 4238, 'configurations': 2027}
+prefixes05 {'actualCalls': 27, 'additional': 8, 'coverage': 364, 'models': 25, 'replayed': 25}
+clean-prefixes05 {'actualCalls': 27, 'additional': 8, 'coverage': 364, 'models': 25, 'replayed': 25}
+release mutations rejected 30
+rejected 56
+L4 detached finite proofs rechecked 2157
+Verified published archive members, certificates, model journals, numeric ceilings and attacks.

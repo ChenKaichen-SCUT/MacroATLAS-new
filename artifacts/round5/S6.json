@@ -1,0 +1,46 @@
+{
+  "phase": "S6",
+  "recordedUTC": "2026-12-16T16:19:44.200385+00:00",
+  "implementation": "5efcd86192264320db795d7a2848b2268fecf938",
+  "baseline": "137287101a9e0a77581067509cf84cad17229735",
+  "documents": "a9fefd10e5947b75cb834c8cb7025917be6fcaca",
+  "branch": "main",
+  "remote": "ChenKaichen-SCUT/MacroATLAS-new",
+  "gates": {
+    "R0": "PASS",
+    "R1": "PASS",
+    "R2": "PASS",
+    "R3": "PASS",
+    "R4": "PASS",
+    "R5": "PASS",
+    "R6": "PASS",
+    "R7": "PASS",
+    "R8": "PASS",
+    "R9": "PASS"
+  },
+  "details": "../../acceptance-round5.json",
+  "profile": "correctness-constrained",
+  "joint": "joint-05",
+  "jointExit": 0,
+  "cleanExit": 0,
+  "supplementalExit": 0,
+  "distributionExit": 0,
+  "volumes": 6,
+  "members": 119783,
+  "measured": 2589,
+  "publishedSourceFiles": 2708,
+  "checkedPatches": [
+    "MacroATLAS-round5.patch",
+    "through-paper.patch"
+  ],
+  "publication": "The next commit adds only artifacts/round5. Its hash is identified by the commit containing this file.",
+  "sha256": {
+    "MANIFEST.json": "d837bd52c16416b865e090ed90eb7a8fad040d4b0b418f4c1ab1f428da0365ee",
+    "SHA256SUMS": "bd7b2686e6f66d7b1c1bc00d441b776d061ca04286bd364aaff5f46a63342cd6",
+    "verify_exports.py": "9405faafe0027c6a46b3977c4415fbf98ffe2ccaa94fc00775a4461bf19cde8d",
+    "archive-check.txt": "783434acdf7705a576c25ca7c7c5fedd32b0684b3a946531cdd527be026ca65b",
+    "prepare.py": "f3569715c0c3fcc09144db697d0baf990c3399ae314ecdf02926aeaee956e2e6",
+    "rebuild.sh": "f4fa8309564f0fa663d80f7576143bccf6d6156d75f74c8362c784ed3032d2cf",
+    "../../acceptance-round5.json": "18a0365b9efc9f405f9a2f484920110ab760cfdc5495c95bf984e024495e3fc1"
+  }
+}

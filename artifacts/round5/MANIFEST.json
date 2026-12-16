@@ -1,0 +1,49 @@
+{
+  "archives": {
+    "MacroATLAS-round5-clean-evidence.zip": {
+      "bytes": 25192219,
+      "files": 32859,
+      "sha256": "fe5ed5873647332c05c349874e25654b44301c5e89e9a43395a8c36e99a13617",
+      "portableMetadata": 233
+    },
+    "MacroATLAS-round5-legacy-evidence.zip": {
+      "bytes": 56672222,
+      "files": 54497,
+      "sha256": "f31fe5798a14d674ed8ed250da77e382b8667de7861f19d1226f3220314f3371",
+      "portableMetadata": 4145
+    },
+    "MacroATLAS-round5-release-evidence.zip": {
+      "bytes": 21698320,
+      "files": 29037,
+      "sha256": "fed1738946cdde552ae1725e90ab362138084d7a7369e88e5171a1fd68263536",
+      "portableMetadata": 75
+    },
+    "MacroATLAS-round5-support-evidence.zip": {
+      "bytes": 858912,
+      "files": 535,
+      "sha256": "4b92c83eabf03dfcca21cd2efb4842ee7519006dec5bc16675c93e9162938363",
+      "portableMetadata": 22
+    },
+    "MacroATLAS-round5-changes.zip": {
+      "bytes": 1721941,
+      "files": 146,
+      "sha256": "ff359561d2a6f8e5fc0b60ee261e1c0213d4a5b398c76c785bcf7d19ae5d8042",
+      "portableMetadata": 0
+    },
+    "MacroATLAS-round5-source.zip": {
+      "bytes": 23532707,
+      "files": 2709,
+      "sha256": "544ec12d96ff26cd6e1451da2d71d5c89fae419f17c9fd19b93a126c90d2a8a0",
+      "portableMetadata": 0
+    }
+  },
+  "implementation": "5efcd86192264320db795d7a2848b2268fecf938",
+  "baseline": "137287101a9e0a77581067509cf84cad17229735",
+  "joint": "joint-05",
+  "patchSHA256": "3bf83523e6facc41bf74e6edb27f31d3fa20438a01d2744735db38e1c6806a40",
+  "sourceManifestSHA256": "56e707fd264c9f49823e677f434d3a056107bb41715b4f7a90daf2c8252092db",
+  "changed": 112,
+  "documentRevision": "a9fefd10e5947b75cb834c8cb7025917be6fcaca",
+  "measured": 2589,
+  "publication": "Paths in diagnostic metadata are portable. See the per-volume original digests. Prior distributions and two machine-specific old acceptance JSON stay in Git."
+}
