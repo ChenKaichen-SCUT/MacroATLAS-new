@@ -161,7 +161,7 @@ class Run:
                 witness,projection=recover(m,a,selected)
                 if self.engine!="smt":
                     bits=m.c.evaluate(selected)
-                    declared={int(x[1:]) for x in text.split("{")[1].partition(":")[0].replace(","," ").split()}
+                    declared={int(x[1:]) for x in text.split("{")[1].partition("}")[0].partition(":")[0].replace(","," ").split()}
                     if {i for i in declared if bits(i)}!=set(raw["assignment"]):
                         raise ValueError("Alloy definitions do not match assignment")
             values=verify(p,a,witness,self.mode,self.default)
@@ -219,8 +219,13 @@ class Run:
     def fixed_scope(self,s):
         self.a=a=allocate(self.p,s)
         o,p=self.o,self.p
-        if a["effective"]>256:
-            raise MissingDecision("CAPACITY","finite circuit allocation exceeds 256 slots")
+        if self.engine!="tiny":
+            # Size of just one dense relation, before any circuit nodes.
+            # Guard host addressability and a caller's optional memory budget.
+            import sys
+            limit=int(os.environ.get("MACROATLAS_MATRIX_BYTES",sys.maxsize))
+            if a["effective"]**2*8>limit:
+                raise MissingDecision("CAPACITY","matrix storage exceeds addressable/configured bytes")
         self.time_check()
         self.sd=self.out/f"scope-{s}"
         self.sd.mkdir()

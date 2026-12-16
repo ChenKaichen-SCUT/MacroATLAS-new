@@ -10,6 +10,14 @@ import itertools
 import json
 import operator
 from pathlib import Path
+import sys
+
+# The detached L4 reader establishes source truth independently. When run
+# from a built checkout also attribute all commands to the closed templates.
+_schema = None
+if (Path(__file__).resolve().parent/"audit5/legacy.py").is_file():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from audit5 import legacy as _schema
 import re
 
 
@@ -1015,6 +1023,8 @@ def machine(s, folder, r, text):
         need(header and {int(x) for x in re.findall(r"Q(\d+)",header)}==accept,"root acceptance")
         if not any(z[1] in ("nnf","prop","cnf","dnf","body") for z in s.atoms):
             roots={a[0] for _,k,d,*a in s.atoms if k=="root_kind" and trigger(d)=="ALWAYS"}
+            if "f" in required and any(t[1]=="root" and s.hard.get(t[3])=="G" for t in s.atoms):
+                roots.add("G")
             for (op,args),v in table.items():
                 # Root label and the redundant complete outer template are
                 # the only other regular profiles in this sublanguage.
@@ -1243,6 +1253,7 @@ def optimize(s,eng,qs,r,prev):
 
 def search(s, run, res, a, facts, pool):
     eng,mode,rr = res["engine"],res["search"],res["rounds"]
+    original = (run/"request.json").read_bytes(),(run/"input.trace").read_bytes()
     fixed = mode=="fixed"
     guided = mode=="guided"
     need(mode in ("full","guided","fixed","adaptive") and (not guided or eng=="macro"),"strategy")
@@ -1310,6 +1321,8 @@ def search(s, run, res, a, facts, pool):
             text = (rd/q["model"]).read_bytes().decode().replace("\r\n","\n")
             if eng=="smt":
                 need(text.strip().endswith("(check-sat)") and "(assert" in text,"SMT query")
+                if _schema:
+                    need(_schema.smt(*original,q,res["smtSession"],text),"complete SMT model")
                 continue
             extra = [f"fact {{ score{j} = {value} }}" for j,value in enumerate(q["locks"])]
             if q["probe"]:
@@ -1327,6 +1340,8 @@ def search(s, run, res, a, facts, pool):
             main = text.removesuffix(ending)
             if base is None:
                 base = main
+                if _schema:
+                    same(sha(base.encode()),_schema.alloy(*original,eng,b,res["sampleQuotient"]),"complete Alloy model")
                 need(base.rstrip().endswith("}") and base.count("fun score")==len(s.goals),"score functions")
                 if eng=="macro":
                     machine(s,rd,r,base)
@@ -1372,6 +1387,9 @@ def signature(s,r):
 
 def verify(request,run,exhaustive=False,payload=None,pool=None):
     r = read(run/"result.json")
+    if r.get("semantics") in ("atlas-release","atlas-paper-cost"):
+        from audit5.certificate import verify as release_verify
+        return release_verify(request,run,exhaustive=exhaustive,payload=payload)
     try:
         s = Source(request,payload)
     except (ValueError,TypeError,KeyError,IndexError):
@@ -1404,6 +1422,7 @@ def verify(request,run,exhaustive=False,payload=None,pool=None):
              if p.suffix in (".als",".smt2",".json",".jsonl",".txt")}
     same(proof["files"],files,"file linkage")
     return dict(sourceTransformation=True,witness=bool(r["dag"]),decisions=models,
+                modelAttribution="reconstructed" if _schema is not None else "unverified-detached",
                 modelReplay="separate",conditionalOptimum=True,exhaustiveOptimum=pool is not None,
                 enumerated=None if pool is None else len(pool),prefixes=len(r["rounds"]),steps=len(facts))
 

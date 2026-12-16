@@ -207,6 +207,7 @@ class Grammar:
     def binary(self, child, ops):
         x = child()
         while self.at() in ops:
+            if self.at() in ("!","not") and self.at(1)!="in": break
             i = self.i
             op = self.take()
             if op in ("!", "not"):
