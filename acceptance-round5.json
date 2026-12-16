@@ -1,0 +1,518 @@
+{
+  "profile": "correctness-constrained",
+  "baseline": "137287101a9e0a77581067509cf84cad17229735",
+  "upstream": "e0cd7f88b309126421103d858617a0042138e39c",
+  "joint": "joint-05",
+  "measured": "5efcd86192264320db795d7a2848b2268fecf938",
+  "ledger": {
+    "clean": {
+      "agreement": 2027,
+      "graphs": 220,
+      "junit": 139,
+      "legacySubset": {
+        "calls": 127,
+        "complete": false,
+        "engines": {
+          "atlas-b": 15,
+          "macro": 82,
+          "smt": 15,
+          "tiny": 15
+        },
+        "failed": 0,
+        "passed": 127,
+        "status": {
+          "OPTIMAL": 95,
+          "UNSAT": 32
+        }
+      },
+      "mutations": 56,
+      "release": {
+        "bySemantics": {
+          "atlas-paper-cost": 8,
+          "atlas-release": 2019
+        },
+        "delta": {
+          "IMPROVE": 9,
+          "INHERIT": 61
+        },
+        "failureTests": 6,
+        "faultReplays": 5,
+        "faultStatus": {
+          "expired": [
+            "TIMEOUT",
+            1,
+            0
+          ],
+          "injected-decode": [
+            "INVALID_MODEL",
+            1,
+            1
+          ],
+          "injected-stack": [
+            "BACKEND_ERROR",
+            1,
+            0
+          ],
+          "memory": [
+            "CAPACITY",
+            0,
+            0
+          ],
+          "missing-file": [
+            "BACKEND_ERROR",
+            1,
+            0
+          ],
+          "resource": [
+            "UNKNOWN",
+            1,
+            0
+          ]
+        },
+        "fixedPairs": 33,
+        "generated": 186,
+        "graphs": 46444,
+        "mutations": 30,
+        "roles": {
+          "adaptive": 106,
+          "fixed": 840,
+          "full": 749,
+          "guided": 332
+        },
+        "runs": 2027,
+        "seed": 550192,
+        "status": {
+          "INVALID_INPUT": 160,
+          "OPTIMAL": 1416,
+          "SAT": 16,
+          "UNSAT": 423,
+          "UNSUPPORTED": 12
+        },
+        "tasks": 172,
+        "totals": {
+          "actualCalls": 4642,
+          "atlas-b": 446,
+          "completedCalls": 4642,
+          "controlCalls": 8,
+          "lastRoundCalls": 3921,
+          "macro": 691,
+          "models": 4233,
+          "replayed": 4233,
+          "smt": 448,
+          "tiny": 442
+        }
+      },
+      "replays": [
+        {
+          "files": 217,
+          "kinds": {
+            "decision": 217
+          }
+        },
+        {
+          "files": 121,
+          "kinds": {
+            "decision": 89,
+            "diagnostic export": 2,
+            "legacy scope": 30
+          }
+        }
+      ]
+    },
+    "coverage": {
+      "formal": 0,
+      "learned": 0,
+      "negative": 2735,
+      "originals": 623,
+      "plain": 0,
+      "positive": 2921,
+      "static": 138
+    },
+    "directed": {
+      "graphs": 23590,
+      "prefixes": 91,
+      "total": 29
+    },
+    "implementation": "5efcd86192264320db795d7a2848b2268fecf938",
+    "measuredFiles": 2589,
+    "migration": {
+      "INVALID_INPUT": 4,
+      "OPTIMAL": 12
+    },
+    "native": {
+      "outcomes": {
+        "ErrorSyntax": 1,
+        "SAT": 26,
+        "UNSAT": 10
+      },
+      "phase": {
+        "after-stop": 3,
+        "cli": 34
+      },
+      "rows": 37
+    },
+    "original": {
+      "allReplayFiles": 8908,
+      "audit": {
+        "calls": {
+          "legacy/new": 370,
+          "legacy/r2": 327,
+          "legacy/v1": 241,
+          "r4/run": 385,
+          "study/run": 516
+        },
+        "distinctSources": 362,
+        "engines": {
+          "atlas-b": 311,
+          "macro": 1214,
+          "smt": 375,
+          "tiny": 383
+        },
+        "extraGuided": {
+          "B01-cli": {
+            "decisions": 0,
+            "objective": null,
+            "status": "UNSAT"
+          },
+          "B01-experiment": {
+            "decisions": 0,
+            "objective": null,
+            "status": "UNSAT"
+          },
+          "B01-tiny-main": {
+            "decisions": 0,
+            "objective": null,
+            "status": "UNSAT"
+          },
+          "K02-cli": {
+            "decisions": 6,
+            "objective": [
+              4
+            ],
+            "status": "OPTIMAL"
+          },
+          "K02-experiment": {
+            "decisions": 6,
+            "objective": [
+              4
+            ],
+            "status": "OPTIMAL"
+          },
+          "K02-tiny-main": {
+            "decisions": 9,
+            "objective": [
+              1,
+              4
+            ],
+            "status": "OPTIMAL"
+          }
+        },
+        "failures": 0,
+        "status": {
+          "INVALID_INPUT": 85,
+          "OPTIMAL": 1655,
+          "TIMEOUT": 3,
+          "UNSAT": 502,
+          "UNSUPPORTED": 38
+        },
+        "totals": {
+          "conditionalOptimum": 2157,
+          "decisions": 8606,
+          "enumerated": 1519928,
+          "exhaustiveOptimum": 2157,
+          "inputRejected": 116,
+          "prefixes": 2700,
+          "sourceTransformation": 2157,
+          "steps": 19285,
+          "witness": 1655
+        }
+      },
+      "failures": {
+        "faults/before_decode": "VERIFICATION_FAILED",
+        "faults/before_dispatch": "TIMEOUT",
+        "faults/before_lock": "ERROR",
+        "faults/delta": "UNKNOWN",
+        "legacy/faults/jvm-before_decode": "VERIFICATION_FAILED",
+        "legacy/faults/jvm-before_dispatch": "UNKNOWN",
+        "legacy/faults/jvm-before_lock": "UNKNOWN",
+        "legacy/faults/jvm-delta": "UNKNOWN",
+        "legacy/faults/jvm-second_round": "UNKNOWN",
+        "legacy/faults/test_failures/before_decode": "VERIFICATION_FAILED",
+        "legacy/faults/test_failures/before_dispatch": "ERROR",
+        "legacy/faults/test_failures/before_lock": "ERROR",
+        "legacy/faults/test_failures/before_pop": "ERROR",
+        "legacy/faults/test_forced_timeout_and_recovery/loss": "TIMEOUT",
+        "legacy/project/boundaries/macro-timeout": "TIMEOUT",
+        "legacy/project/boundaries/smt-timeout": "TIMEOUT"
+      },
+      "graphControls": [
+        85,
+        316,
+        145,
+        220
+      ],
+      "groups": {
+        "legacy/new": {
+          "configurations": 370,
+          "models": 610,
+          "status": {
+            "INVALID_INPUT": 20,
+            "OPTIMAL": 238,
+            "UNSAT": 100,
+            "UNSUPPORTED": 12
+          }
+        },
+        "legacy/r2": {
+          "configurations": 327,
+          "models": 2186,
+          "status": {
+            "INVALID_INPUT": 8,
+            "OPTIMAL": 234,
+            "UNSAT": 81,
+            "UNSUPPORTED": 4
+          }
+        },
+        "legacy/v1": {
+          "configurations": 241,
+          "models": 1134,
+          "status": {
+            "INVALID_INPUT": 10,
+            "OPTIMAL": 195,
+            "UNSAT": 34,
+            "UNSUPPORTED": 2
+          }
+        },
+        "r4/run": {
+          "configurations": 385,
+          "models": 773,
+          "status": {
+            "OPTIMAL": 301,
+            "UNSAT": 84
+          }
+        },
+        "study/run": {
+          "configurations": 516,
+          "models": 1922,
+          "status": {
+            "INVALID_INPUT": 20,
+            "OPTIMAL": 418,
+            "UNSAT": 70,
+            "UNSUPPORTED": 8
+          }
+        }
+      },
+      "hiddenConditions": 6,
+      "mutations": 56,
+      "replayLedger": {
+        "migration-replay": {
+          "files": 50,
+          "kinds": {
+            "decision": 50
+          }
+        },
+        "previous/fault-replay": {
+          "files": 9,
+          "kinds": {
+            "decision": 8,
+            "diagnostic export": 1
+          }
+        },
+        "previous/legacy/aux-replay": {
+          "files": 2224,
+          "kinds": {
+            "decision": 2184,
+            "diagnostic export": 1,
+            "emission": 8,
+            "injected failure": 1,
+            "legacy scope": 30
+          }
+        },
+        "previous/legacy/new/replay-G": {
+          "files": 133,
+          "kinds": {
+            "decision": 133
+          }
+        },
+        "previous/legacy/new/replay-P": {
+          "files": 72,
+          "kinds": {
+            "decision": 72
+          }
+        },
+        "previous/legacy/new/replay-TZ": {
+          "files": 405,
+          "kinds": {
+            "decision": 405
+          }
+        },
+        "previous/legacy/r2-replay": {
+          "files": 2186,
+          "kinds": {
+            "decision": 2186
+          }
+        },
+        "previous/legacy/v1-replay": {
+          "files": 1134,
+          "kinds": {
+            "decision": 1134
+          }
+        },
+        "previous/r4/replay": {
+          "files": 773,
+          "kinds": {
+            "decision": 773
+          }
+        },
+        "previous/study-replay": {
+          "files": 1922,
+          "kinds": {
+            "decision": 1922
+          }
+        }
+      }
+    },
+    "release": {
+      "bySemantics": {
+        "atlas-paper-cost": 8,
+        "atlas-release": 2019
+      },
+      "delta": {
+        "IMPROVE": 9,
+        "INHERIT": 61
+      },
+      "failureTests": 6,
+      "faultReplays": 5,
+      "faultStatus": {
+        "expired": [
+          "TIMEOUT",
+          1,
+          0
+        ],
+        "injected-decode": [
+          "INVALID_MODEL",
+          1,
+          1
+        ],
+        "injected-stack": [
+          "BACKEND_ERROR",
+          1,
+          0
+        ],
+        "memory": [
+          "CAPACITY",
+          0,
+          0
+        ],
+        "missing-file": [
+          "BACKEND_ERROR",
+          1,
+          0
+        ],
+        "resource": [
+          "UNKNOWN",
+          1,
+          0
+        ]
+      },
+      "fixedPairs": 33,
+      "generated": 186,
+      "graphs": 46444,
+      "mutations": 30,
+      "roles": {
+        "adaptive": 106,
+        "fixed": 840,
+        "full": 749,
+        "guided": 332
+      },
+      "runs": 2027,
+      "seed": 550192,
+      "status": {
+        "INVALID_INPUT": 160,
+        "OPTIMAL": 1416,
+        "SAT": 16,
+        "UNSAT": 423,
+        "UNSUPPORTED": 12
+      },
+      "tasks": 172,
+      "totals": {
+        "actualCalls": 4642,
+        "atlas-b": 446,
+        "completedCalls": 4642,
+        "controlCalls": 8,
+        "lastRoundCalls": 3921,
+        "macro": 691,
+        "models": 4233,
+        "replayed": 4233,
+        "smt": 448,
+        "tiny": 442
+      }
+    }
+  },
+  "obligations": 65,
+  "proofs": 14,
+  "proofPages": 14,
+  "manuscriptPages": 12,
+  "supplementalPrefixes": {
+    "actualCalls": 27,
+    "additional": 8,
+    "coverage": 364,
+    "models": 25,
+    "replayed": 25
+  },
+  "allocation": 577,
+  "rewrites": 60680,
+  "proofScope": "Independent exhaustive source comparison on the recorded microdomains. Canonical schema and solver trusted outside them. No general UNSAT proof trace.",
+  "regressionsSkipped": 0,
+  "unexpectedFinalFailures": 0,
+  "discardedAttempts": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "gates": {
+    "R0": {
+      "verdict": "PASS",
+      "evidence": "joint-05/before.json and after.json, inventory"
+    },
+    "R1": {
+      "verdict": "PASS",
+      "evidence": "spec/round5/stages, theory/round5, clean05/history.txt"
+    },
+    "R2": {
+      "verdict": "PASS",
+      "evidence": "spec/round5/coverage.md, release/fixed.json, cross.json"
+    },
+    "R3": {
+      "verdict": "PASS",
+      "evidence": "native, grades.log, independent05/allocation.json"
+    },
+    "R4": {
+      "verdict": "PASS",
+      "evidence": "representative-proof.json, observation-plan.json, independent05/deletions.json"
+    },
+    "R5": {
+      "verdict": "PASS",
+      "evidence": "release/verified.jsonl and prefixes05"
+    },
+    "R6": {
+      "verdict": "PASS",
+      "evidence": "migration, independent.json, release/inputs, release/entries"
+    },
+    "R7": {
+      "verdict": "PASS",
+      "evidence": "release/mutations, release/failure, legacy-attacks, previous/attacks"
+    },
+    "R8": {
+      "verdict": "PASS",
+      "evidence": "previous/joint.json, attribution, recompiled.json, replay journals"
+    },
+    "R9": {
+      "cleanRebuild": "PASS",
+      "papers": "PASS",
+      "archiveVerdictFile": "artifacts/round5/S6.json",
+      "archiveLog": "artifacts/round5/archive-check.txt",
+      "note": "The verdict on the immutable volumes is recorded outside those volumes."
+    }
+  }
+}

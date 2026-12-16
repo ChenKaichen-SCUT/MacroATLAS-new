@@ -1,3 +1,30 @@
+# Round five proof and implementation index
+
+Read the [source grammar](spec/round5/language.md) and [mathematical semantics](spec/round5/semantics.md) before the [stand-alone English proof](theory/round5/extensions.pdf). The [obligations](spec/round5/obligations.tsv) and [implementation map](spec/round5/implementation.tsv) join on the rule column. Every row has a consumer, dependencies, a distinguishing case, a treatment of uncertainty and named production and checking functions. The [dependency table](spec/round5/dependencies.md) explains what survives of T01–T14. The [review](spec/round5/review.md) and the [EQ revisit](spec/round5/collision/before.json) record why temporal equivalence alone cannot justify a deletion.
+
+| Statement | Claim at the stated boundary | Executed evidence in joint-05 |
+|---|---|---|
+| P01 | Unique lexical binding, spans and graph types | native.log, edge.log, release/pairs and bad inputs |
+| P02 | Filling a scope, choosing a root, allocating identities and projecting reach | native pre-SAT tables, B0/B1, E1, R0, S07–S12, inventory |
+| P03 | Structural induction over arbitrary nesting and function environments | fixed.json, cross.json, S13–S16 under release |
+| P04 | Only grounded nonemptiness and reached lower bounds may reduce a domain | G0/G1, S13/S14, cases with isolated literals, bounds.json |
+| P05 | Tuple sets, hard activation, signed levels, Boolean credits, ranks and orders | M0/M1, ports, rank-a–d, dense, grades.log and the OpenWBO probe |
+| P06 | All label consumers covered or explicitly retained | observation-plan.json, equality, neq, eq-guard, eq-outside |
+| P07 | Complete blocks before deletion, first-layer substitution | macro, frequency, representative-proof.json |
+| P08 | Whole-vector sample action, all entry times, simultaneous replacement | word1–5, shape9 and both switches |
+| P09 | Addressable boundaries and interleaving of reached and external components | hybrid, adjacency, u-block, S07–S10, explicit-regions.json |
+| P10 | Bidirectional decision equivalence, including strong Until | ordered witness queries and independent simultaneous equations, until-prefix and nested |
+| P11 | Nested domains and one optimistic vector for every unseen suffix | stop, isolate, fixed across all engines, adaptive and full |
+| P12 | Feasibility, thresholds, locks, DELTA and scope isolation | improve, inherit, empty-prefix, S04/S05, incremental and expected operations |
+| P13 | Separate proof of source, witness, complete command and answer | verified.jsonl, replay.jsonl, mutations, recompiled.json and legacy-attacks |
+| P14 | Final-domain optimum or exclusion conditional on exact decisions | independent.json, release/cross.json and previous/certificates |
+
+The trusted grounding programs are identified in [coverage](spec/round5/coverage.md). The independent graph interpreter does not use any of them. It verifies semantic values and all requested microdomain optima directly. The certificate checker uses the grounded schema as a whitelist and a second serialisation procedure. This architecture detects changes to submitted commands. Errors shared by the schema remain a risk outside the finite independent checks. A ledger alone is never a proof of UNSAT.
+
+The R5 packing rule avoids the older single-root cardinality argument. It assigns one position per actual operator, including each member of a private block. A width of four limits one block only. Arbitrary legal lengths split at successive heads. The graph budget controls the number of positions. A position outside the root cone may point to any exposed member, so CONTEXT is disabled. HEIGHT is the interval-fit test. Unrecognised incidence uses width one. There is no instance-side obligation to prove closure.
+
+The following older entries refer to the versions stated in their headings.
+
 # Round four proof and implementation index
 
 The [independent statements and proofs](theory/round4/extensions.tex) use the [source definition](spec/round4/language.md). The [implementation ledger](spec/round4/implementation.csv) instantiates every row of the original [proof obligations](spec/round4/obligations.csv) with the actual functions, invariant, independent procedure and both test directions. The [reverse map](spec/round4/reviewed-files.json) binds reviewed branches and template literals to those theorem groups. scripts/round4_map.py compares both inventories, enums, enabled domains, adapters, theorem identifiers and code digests. A change requires a fresh review. A matching digest is an identity check only. Evidence paths start at the joint run.

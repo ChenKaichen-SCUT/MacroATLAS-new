@@ -1,0 +1,15 @@
+{
+  "phase": "S6",
+  "parent": "5efcd86192264320db795d7a2848b2268fecf938",
+  "utc": "2026-12-16T16:16:33.067700+00:00",
+  "priorTrees": {
+    "method": "75e0bac0782390624830bc754cb61ad283526d59",
+    "baselines": "4362856104a4183c2472752fa922820898615f08",
+    "scripts": "7b55f4c9915a2d3494be708ed0bc39d8871d94d3",
+    "datasets": "b97690206f5040e61f8be27542090dd13a688c00",
+    "lib": "c8de9bd84dd29a789d191d437af986196b77ddba",
+    "theory": "ee1dec2b5ee3fcf509ebde86e7b09e46d990e262",
+    "spec": "bc978189e3fbdea9fde409f90645832774365060"
+  },
+  "record": "Joint-05 exit 0 at 5efcd86. Two independent L4 audit passes, 2027 new configurations, 8 extra numeric ceilings, constrained clean rebuild and joint ledger reconciled. Immutable archive and publication checks follow in artifacts/round5."
+}

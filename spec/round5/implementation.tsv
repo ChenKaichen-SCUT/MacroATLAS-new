@@ -1,0 +1,66 @@
+rule	proof	production	checker	evidenceIds	consumer	ifUncertain
+BYTES	P01	method/release/frontend.py#compile_bytes@404	scripts/audit5/source.py#inputs@54	json-repeat,json-tail,utf,unicode	diagnostics proof	reject
+TRACE	P01	method/release/frontend.py#split@53	scripts/audit5/source.py#scan@100	short,positive,negative,raw-space	sample reader	reject
+BUDGET	P01	method/release/frontend.py#number@45	scripts/audit5/source.py#decimal@42	json-neg,B0,B1	scope generation	reject or capacity
+LEX	P01	method/release/frontend.py#name@131	scripts/audit5/source.py#name@140	K0,K1,raw-varroot,raw-varx0,raw-varF0	binder indices	reject
+GROUP	P01	method/release/frontend.py#block@225	scripts/audit5/source.py#implies@190	S13,S14,ast-00	compiler	reject
+BIND	P01	method/release/frontend.py#domains@315	scripts/audit5/source.py#group@383	ast-03,ast-04,ast-12	grounding	reject
+TYPES	P01	method/release/frontend.py#visit@345	scripts/audit5/source.py#infer@411	bad-05,bad-06,bad-07	output and expansion	reject
+FUNCTION	P01	method/release/frontend.py#signature@331	scripts/audit5/source.py#function@399	defs,outside-0	compiler	unsupported
+SCOPE	P02	method/release/domain.py#allocate@15	scripts/audit5/source.py#scope@500	B0,B1,B2,R0	activation	diagnose
+OBJECT	P02	method/release/encoding.py#skeleton@8	scripts/audit5/source.py#enumerate_graphs@759	E0,E1,S12	decoders	full allocation
+NAMES	P02	method/release/encoding.py#bind@16	scripts/audit5/source.py#declaration_types@336	alias,siblings,optional,named	counting	keep identity
+REACH	P02	method/release/relations.py#closure@30	scripts/audit5/source.py#close@508	S07,S11,S12	macro	full graph
+PORTS	P02	method/release/relations.py#union@21	scripts/audit5/source.py#interpret@529	S08,S09,S10,ports	edge charge	withhold
+CLOCK	P02	method/release/domain.py#normalize@97	scripts/audit5/model.py#normalize@34	word1,word2,word3,raw-vary	temporal	raw orbit
+BOOL	P03	method/release/relations.py#eval@157	scripts/audit5/source.py#evaluate@578	ast-06,ast-07,ast-08	guards	use exact AST
+REL	P03	method/release/relations.py#combine@14	scripts/audit5/source.py#evaluate@578	ast-15,ast-16,S16	hard and scores	full tuples
+JOIN	P03	method/release/relations.py#product_join@25	scripts/audit5/source.py#evaluate@578	ast-18,ast-19,S15	hard and scores	full tuples
+PATH	P03	method/release/relations.py#closure@30	scripts/audit5/source.py#close@508	ast-20,ast-21,holes	paths	full closure
+NUM	P03	method/release/gates.py#count4@82	scripts/audit5/source.py#within@517	ast-22,ast-23,ast-24	counts	exact bits
+QNT	P03	method/release/relations.py#bindings@144	scripts/audit5/source.py#choices@567	ast-09,ast-12,ast-13	conditions	enumerate
+SET	P03	method/release/relations.py#eval@157	scripts/audit5/source.py#evaluate@578	ast-17,ast-18,S16	goal	enumerate
+CALL	P03	method/release/relations.py#eval@157	scripts/audit5/source.py#evaluate@578	defs,S15	value	formals
+PROFILE	P03	method/release/relations.py#operands@45	scripts/audit5/source.py#conjuncts@521	G0,G1,holes,body	legacy	evaluate source
+ROOT	P04	method/release/domain.py#bound@49	scripts/audit5/model.py#allocation@48	G0,G1,K1	recognition	keep guard
+INFER	P04	method/release/domain.py#bound@49	scripts/audit5/model.py#allocation@48	optional,named,ast-09	planner	skip strengthening
+ACTIVE	P04	method/release/relations.py#register@132	scripts/audit5/source.py#terms@558	ast-10,ast-11,ast-26	optimiser	keep conditional
+CONFLICT	P04	method/release/domain.py#bound@49	scripts/audit5/model.py#allocation@48	siblings,ast-28	static stop	decide
+HARD	P05	method/release/relations.py#eval@157	scripts/audit5/source.py#interpret@529	M0,M1,ast-35	hard	guard explicitly
+SOFT	P05	method/release/relations.py#credit@118	scripts/audit5/source.py#conjuncts@521	rank-a,rank-b,rank-c,multi-owner	level measures	keep group
+RANK	P05	method/release/relations.py#measures@240	scripts/audit5/source.py#gains@789	signed,ast-30,ast-31,hier	order	exact range
+HIT	P05	method/release/relations.py#credit@118	scripts/audit5/source.py#interpret@529	R0,R1,ports,optional-zero	repair	actual membership
+COST	P05	method/release/domain.py#metrics@173	scripts/audit5/source.py#interpret@529	S08,S09,S10,dense	account	count actual pairs
+POINT	P05	method/release/encoding.py#construct@86	scripts/audit5/cases.py#cross@150	M0,S13,S14	plan	diagnose
+DEMAND	P06	method/release/blocks.py#analyze@10	scripts/audit5/model.py#directory@117	macro,frequency,adjacency	kernel	explicit region
+EQUALITY	P06	method/release/blocks.py#walk@27	scripts/audit5/model.py#directory@117	equality,neq,eq-guard,eq-outside	guards scores compression	exact incidence
+MOORE	P06	method/release/blocks.py#analyze@10	scripts/audit5/model.py#directory@117	S02,S03,adjacency	state	identity
+PRIVATE	P06	method/release/blocks.py#protect@165	scripts/audit5/model.py#validate_model@211	hybrid,S07,S09	split	anchor
+WORDS	P07	method/release/blocks.py#catalog@100	scripts/audit5/model.py#directory@117	macro,frequency	catalog	enumerate
+GLOBAL	P07	method/release/blocks.py#normal@77	scripts/audit5/model.py#reduced@107	macro,frequency	layer one	refine key
+MULTI	P07	method/release/blocks.py#catalog@100	scripts/audit5/model.py#directory@117	frequency,S04,S06	queries	all costs
+SAMPLE	P08	method/release/blocks.py#action@87	scripts/audit5/model.py#action@90	word1,word2,word3,word4,word5,shape9	layer two	no merge
+CONTEXTS	P08	method/release/blocks.py#regions@186	scripts/audit5/model.py#validate_model@211	hybrid,S07,u-block	expansion	full graph
+SLOTS	P09	method/release/blocks.py#tile@122	scripts/audit5/model.py#validate_model@211	S07,S10,hybrid	skeleton	full budget
+CONTRACT	P09	method/release/blocks.py#protect@165	scripts/audit5/model.py#validate_model@211	hybrid,u-block	coverage	anchor
+EXPAND	P09	method/release/encoding.py#recover@114	scripts/audit5/source.py#verify_graph@727	E1,S07,S12	decoder	withhold
+DISTANCE	P09	method/release/blocks.py#tile@122	scripts/audit5/model.py#directory@117	S12,shape9,hybrid	filter	disable
+UNTIL	P10	method/release/encoding.py#operation@39	scripts/audit5/source.py#samples@682	until-now,until-never,until-prefix,nested,u-block	time encoding	explicit orbit
+EXPLICIT	P10	method/release/domain.py#tiny@196	scripts/audit5/source.py#enumerate_graphs@759	R0,S07,dense	Tiny and SMT	withhold
+QUERY	P10	method/release/relations.py#request@247	scripts/audit5/certificate.py#matches@27	improve,inherit,empty-prefix	search	withhold
+BOUNDS	P11	method/release/domain.py#bound@49	scripts/audit5/model.py#allocation@48	B0,B1,ast-28	plan	zero to ceiling
+RESIDUAL	P11	method/release/search.py#optimism@61	scripts/audit5/certificate.py#verify@44	stop,isolate,E1	stop	weaker bound
+EXTREME	P11	method/release/relations.py#measures@240	scripts/audit5/source.py#optimum@805	signed,rank-d	search	continue
+POLICY	P11	method/release/search.py#fixed_scope@219	scripts/audit5/certificate.py#verify@44	S04,S05,B2	top level	continue
+UNCERTAIN	P11	method/release/search.py#solve@326	scripts/audit5/attacks.py#failure@100	M1	error handler	withhold
+LOCK	P12	method/release/search.py#lex@188	scripts/audit5/certificate.py#consume@129	M0,M1,improve,ports	optimizer	withhold
+DELTA	P12	method/release/search.py#lex@188	scripts/audit5/certificate.py#matches@27	improve,inherit,empty-prefix	reuse	restart
+CACHE	P12	method/release/search.py#decide@94	scripts/audit5/certificate.py#consume@129	word2,word4,word5,improve	catalog SMT	destroy
+SEQUENCE	P12	method/release/domain.py#scopes@10	scripts/audit5/certificate.py#sequence@20	S04,S05,display,display-miss	CLI	independent rounds
+SOURCE	P13	method/release/frontend.py#compile_bytes@404	scripts/audit5/source.py#read_bytes@487	K0,unicode,short	checker	reject
+WITNESS	P13	method/release/domain.py#verify@142	scripts/audit5/source.py#verify_graph@727	S07,E1,G0	checker	reject
+MODEL	P13	method/release/gates.py#descriptor@169	scripts/audit5/model.py#validate_model@211	M1,S01,improve	checker	reject
+EVENT	P13	method/release/search.py#event@90	scripts/audit5/certificate.py#consume@129	improve,inherit	account	withhold
+CERT	P13	method/release/search.py#execute@284	scripts/audit5/certificate.py#verify@44	B0,stop,S04	release	downgrade
+ENTRY	P13	method/release/search.py#validate@44	scripts/audit5/joint.py#via@78	M0,M1,hybrid	CLI	reject
+TOTAL	P14	method/release/search.py#solve@326	scripts/audit5/joint.py#rollup@103	S04,R0,equality,inherit	result	no certification

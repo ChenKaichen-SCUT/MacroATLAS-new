@@ -1,3 +1,88 @@
+# Reproducing the fifth round
+
+Run on Linux x86-64 or WSL2. Use JDK 21, Maven 3.9.9 with its normal Kotlin dependencies, Git, CPython 3.14 for the project, CPython 3.12 for the independent kit, and TeX Live with pdfLaTeX, XeLaTeX, latexmk, ACM styles and BibTeX. Use a fresh virtual environment. Set PATH so that `python3` and `mvn` resolve to these tools. Maven must honour MAVEN_ARGS to select the historical constrained profile. The application uses the pinned AlloyMax JAR in lib. The paper build has its own bibliography and class. The new proof has no bibliography dependency.
+
+Start in a full Git clone of the published repository. Keep the output outside the clone. The archive check below uses a Git archive of the fixed baseline, verifies both patches in separate directories, re-enumerates the new certificates, recounts actual calls, checks model digests and rechecks the historical independent records. Use the joint command below to run the actual solvers again.
+
+~~~bash
+set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m pip install z3-solver==4.14.1.0
+export PYTHON312="$(command -v python3.12)"
+export LIBZ3="$(python3 -B -c 'import pathlib,z3;print(next((pathlib.Path(z3.__file__).parent/"lib").glob("libz3.so*")))')"
+PUB=$PWD
+W=$(mktemp -d)
+BASE=137287101a9e0a77581067509cf84cad17229735
+MEASURED=5efcd86192264320db795d7a2848b2268fecf938
+(cd artifacts/round5 && sha256sum -c SHA256SUMS)
+git archive --format=zip --output="$W/base.zip" "$BASE" -- . ':(exclude)artifacts'
+python3 -uB artifacts/round5/verify_exports.py "$W/checked" "$W/base.zip"
+E5=$W/checked/round5-evidence
+KIT5=$E5/kit
+# Extract a separate, unchanged R4 source for the prior checker.
+mkdir "$W/r4"
+python3 -B -m zipfile -e "$W/base.zip" "$W/r4"
+R4=$W/r4
+(cd artifacts/round4 && sha256sum -c SHA256SUMS)
+python3 -B -m zipfile -e artifacts/round4/MacroATLAS-round4-evidence.zip "$W"
+E4=$W/round4-evidence
+OLD=$E4/old
+V1=$OLD/baseline/archive/extension-evidence/kit
+R2=$OLD/kit/MacroATLAS-round2-kit
+R3=$OLD/kit/MacroATLAS-round3-kit
+KIT4=$E4/kit/MacroATLAS-round4-kit
+ATLAS=$W/atlas
+git clone https://github.com/cmu-soda/ATLAS.git "$ATLAS"
+git -C "$ATLAS" checkout --detach e0cd7f88b309126421103d858617a0042138e39c
+git clone --no-hardlinks "$PUB" "$W/measured"
+cd "$W/measured"
+git checkout --detach "$MEASURED"
+OUT=$W/joint
+python3 -uB scripts/validate_round5.py \
+  --profile correctness-constrained --reference-kit "$KIT5" \
+  --atlas-root "$ATLAS" --r4-root "$R4" --python312 "$PYTHON312" \
+  --v1 "$V1" --r2 "$R2" --r3 "$R3" --r4 "$KIT4" \
+  --before "$OLD/baseline" --baseline "$E4/before" --output "$OUT"
+~~~
+
+This command requires Git history for ancestry and blob checks. The released source ZIP is also suitable for a stand-alone build. On WSL with Windows TeX the test used the two wrapper names pdflatex and latexmk for the included tex-wsl script with E exported as a writable Windows-mounted staging directory. Native Linux TeX can run directly. The environment logs contain the actual tool identities. The before/after checks cover versioned paths, the upstream Kotlin and library blobs, the complete test kit and runtime digests. The upstream build and pre-SAT probes need the Kotlin Maven dependencies installed by the constrained build.
+
+For a single production invocation after building, keep the engine and semantics explicit. The second command checks the same source independently, including the entire tiny domain. The output directories must be new. L4 is the default for a bare schema-1 request.
+
+~~~bash
+for case in M0 M1; do
+  f="$KIT5/frozen13/cases/$case.json"
+  python3 -B scripts/solve_extensions.py --request "$f" --engine macro \
+    --semantics atlas-release --scope-policy final-scope --search guided \
+    --reuse both --stop-rule enhanced --sample-quotient on --output "$W/$case"
+  python3 -B scripts/verify_source_certificate.py --request "$f" \
+    --run "$W/$case" --exhaustive --out "$W/verify-$case"
+  python3 -B scripts/solve_extensions.py --request "$f" --engine macro \
+    --semantics l4 --search full --output "$W/l4-$case"
+done
+~~~
+
+Expected final-scope outputs are UNSAT and [1,1]. The historical outputs are [0,2] and [1,2]. Set `--semantics atlas-paper-cost` to isolate the default zero-legal edge cost. Use `--scope-policy first-sat` to inspect the native stopping rule. `--findAny` removes the implicit occurrence and `--expected` requests a separate check among optimal rendered texts. Set `--search fixed --b N` for a prefix. `--search guided` applies only to Macro. The ablation switches are `--first-quotient` and `--sample-quotient`, `--reuse off|catalog|delta|both`, `--stride N` and `--stop-rule classic|enhanced`. The SMT session switch is `--smt-session fresh|incremental`. Consult [the language](spec/round5/language.md) before interpreting a negative input.
+
+The additional programs use fresh subdirectories. The clean script runs 139 explicit JUnit methods, the legacy subset, replay, attacks and the entire new suite. It never invokes the dataset scheduler in solve mode. The mathematical result of the larger original inputs is checked from supplied witnesses and independent bounds only.
+
+~~~bash
+CHECK=$PUB/spec/round5/recheck
+python3 -uB "$CHECK/independent.py" "$PWD" "$KIT5" "$OUT" "$W/independent"
+python3 -uB "$CHECK/prefixes.py" "$PWD" "$KIT5" "$OUT/release" "$W/extra"
+java -Djava.library.path=./lib -cp lib/AlloyMax-1.0.3.jar "$CHECK/Soft.java"
+CLEAN=$W/checked/applied-MacroATLAS-round5.patch
+bash "$E5/rebuild.sh" "$CLEAN" "$KIT4" "$R3" "$W/proof" "$KIT5"
+(cd "$CLEAN" && python3 -B "$CHECK/prefixes.py" "$PWD" "$KIT5" "$W/proof/release" "$W/clean-extra")
+python3 -B "$CHECK/ledger.py" "$OUT" "$W/proof" "$W/ledger.json"
+cp -r "$PUB/theory/round5" "$W/theory"
+cp -r "$PUB/paper-round5" "$W/paper"
+(cd "$W/theory" && for i in 1 2; do pdflatex -halt-on-error -interaction=nonstopmode extensions.tex; done)
+(cd "$W/paper" && latexmk -g -xelatex -interaction=nonstopmode -halt-on-error main.tex)
+~~~
+
+The joint-run logs and commands are in joint-05.log, joint-05/commands.jsonl, joint-05/previous/commands, its legacy/commands and each run's event records. Replay is separate from search. Timings and a choice between equal optima can differ. Use objective vectors, complete verified witnesses and individual statuses. The earlier reproduction sections below apply to the corresponding historical commits.
+
 # Reproducing the fourth round
 
 Use a clean Git checkout on x86-64 Linux or WSL2 with JDK 21, Maven 3.9.9, Python 3.14, Git and TeX Live including pdfLaTeX, XeLaTeX, latexmk, BibTeX and the ACM reference style. Maven 3.9 reads MAVEN_ARGS. On WSL with Windows TeX set `PDFLATEX=pdflatex.exe` and `LATEXMK=latexmk.exe`. Use a sibling directory visible to the TeX tools.

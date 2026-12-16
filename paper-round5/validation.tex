@@ -1,0 +1,47 @@
+\section{Correctness evidence and limits}
+\label{sec:validation}
+
+\subsection{Checks with distinct failure modes}
+
+\paragraph{Source and witnesses.}
+A second recursive-descent reader starts from the original bytes, rebinds variables and compares the syntax trees, scope calculations and byte, scalar and UTF-16 intervals. It interprets finite sets and successor orbits directly. For each small problem a separate enumeration starts with all propositions, appends each possible operator with ordered earlier children and selects every allowed root and binding. This procedure overcounts isomorphic graphs harmlessly. It includes unused literals, extra components, equal port targets and distinct isomorphic children. We compare structural truth, each sample label and each score component on the same graph before optimising. For each positive decision the checker reconstructs the solver's entire assigned graph and verifies both the deciding witness and the final attainer.
+
+\paragraph{The submitted model.}
+Replaying a decision does not expose a common error in all its assertions. We found that an earlier check accepted the same additional hard condition in every decision after the ordinary hashes were updated. At the new boundary, a trusted versioned grounding schema is instantiated from the separately parsed program, the checked dictionary and the independently reconstructed query. A separate serialiser enforces the entire allowed sequence of declarations, gates, assertions and commands. Every solver assignment is checked against the circuit and decoded graph. The SMT session has an empty parent outside a single frame. Any abnormal stack terminates that session. We mutate copies of the models and their linked metadata, including consistent and contradictory extra facts, deleted assertions, wrong guards, altered priorities and false search records.
+
+\paragraph{Global coverage.}
+The small-domain checker answers \emph{every} query by filtering its independently enumerated pool. An optimiser can reach a correct final objective despite an incorrect intermediate decision, so the checker also validates thresholds, locks, intervals, improvement queries and uncovered-domain bounds. The decision logs distinguish compilation, translation, solving and checking, and record a dispatch before entering the solver. Timeouts, exhaustion of resources and unsuccessful decoding carry no optimality certificate. We use no solver proof trace for general negative results. Outside the enumerated domains these results remain conditional on the translation and backend. The shared grounding library belongs to the trusted implementation. The separate interpreter and enumeration check its consequences on finite domains.
+
+\subsection{Separating cases}
+
+\begin{table}[t]
+\centering
+\caption{Selected full-domain judgements. Scores within a row list the maximised repair or count followed by the minimised edge cost, or the edge cost alone.}
+\label{tab:separating}
+\begin{tabular}{@{}llp{.56\linewidth}@{}}
+\toprule
+Case & Result & Reason\\
+\midrule
+B0 & 2 & Mandatory names raise the effective total from three to four.\\
+B1 & infeasible & Two literals leave room for only one of two required $F$ objects.\\
+E0, E1 & infeasible, 1 & Only E1 admits an edge outside a literal root.\\
+M0, M1 & infeasible, $(1,1)$ & Only M1 hits the required nonempty repair set.\\
+R0 & $(2,4)$ & One of two named $F$ objects lies outside the cone. Its edge remains charged.\\
+S04 & $(3,3)$ & The first positive scope gives only $(2,2)$.\\
+S07 & 3 & The outer component refers to the second $F$ on the root path.\\
+S08--S10 & 1, 2, 4 & Equal targets, a shared operator, then two distinct operator objects.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We compare the generated models of the frozen ATLAS release at individual requests with their actual stopping points. For the 29 supplied constrained inputs, the independent reference includes one lexical rejection. The remaining 28 inputs yield 23,590 topologically numbered graph assignments and 91 requested prefix checks, including repeated ceilings. We keep fixed-prefix conclusions separate from full results. Table~\ref{tab:separating} highlights distinctions that the displayed formula alone would miss. In R0 the historical score also reads $(2,4)$, but its second entry counts reached vertices.
+
+A dedicated private-chain check uses one-state loops, letters $F,G$ and width four. Its raw catalogue has 31 entries including the empty connector. Infinite descriptors leave 21 entries and sample actions leave nine. Requiring three occurrences of $F$ leaves 21 entries after both layers. Adding a constraint on the root's child triggers literal incidence. A separate test retains two private objects alongside an externally addressable target. These are representation checks on fixed inputs. They give no estimate of a typical speedup.
+
+During review the equality example in the introduction separated two implementations of the observation analysis. A head-only rule removed $FG$ in favour of $FF$ and incorrectly reported infeasibility. The independent graph checker retained $FG$. The repaired analysis requires exact global multiplicity for equality and inequality to a type, including under guards and in preferences. A regression checks the recovered classification with either layer disabled and with both enabled.
+
+\paragraph{Scope of the evidence.}
+The four historical matrices cover 1,323 configurations under their recorded semantics. The release matrix executes 2,027 configurations, comprising 691 macro, 446 explicit, 448 SMT and 442 enumeration runs. These include 172 early rejections. Across the remaining configurations we checked 4,642 decisions, including 4,233 re-executed symbolic models. The global graph comparison visited 46,444 assignments on 172 legal inputs. We kept 33 pairs of fixed graphs and six failure-path tests separate. The latter include a genuine SMT resource limit. None supplies an optimality judgement. We inspected the hashes of the 623 original tasks. For the 138 constrained originals we additionally checked their inputs, given witnesses and the premises of their analytical lower bounds. These checks dispatch no original learning task. The industrial adapter checks alternating events along cycles on a synthetic example and a small public training automaton. Separate weak-until and release rewrites agree with greatest-fixed-point iteration on 60,680 positions, counting each operation separately, over all two-proposition lassos of length at most five. These checks make no claim about industrial learning accuracy.
+
+\paragraph{Compatibility limits.}
+Our semantics specifies well-formed graph programs over local lasso time. We retain the raw upstream diagnostics separately. A single-time-point command can fail to parse in the native generator. With unequal sample lengths, a global successor relation can permit a spurious next value beyond a shorter word. The reference optimisation backend can also reject a non-unit soft clause or share repeated objective occurrences. We use the mathematical occurrence sum and explicit threshold decisions. A historical tool error is therefore neither an infeasibility label nor a reference score. Arbitrary imported Alloy modules, recursion, additional fields on traces and higher-order quantification are outside the graph interface. Worst-case explicit regions, long shapes and independent enumeration all carry substantial finite costs.

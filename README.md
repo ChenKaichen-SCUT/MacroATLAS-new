@@ -1,5 +1,11 @@
 # MacroATLAS with strong Until and lexicographic repair
 
+## Round 5 · ATLAS-compatible constrained learning
+
+[Validation](VALIDATION-ROUND5.md) · [Archives](artifacts/round5/README.md) · [Reproduce](REPRODUCING.md) · [Language](spec/round5/language.md) · [Semantics](spec/round5/semantics.md) · [Proof map](proof-map.md) · [English paper](paper-round5/main.pdf) · [Supplement](theory/round5/extensions.pdf) · [Counterexamples](docs/round5-counterexamples.md)
+
+Use explicit `--semantics atlas-release --scope-policy final-scope` for the public-tool comparison. The default for historical schema-1 inputs is still `l4`. The release compiler reasons over all declared objects, including components outside the root. It keeps crossing endpoints addressable and replaces private unary words only after proving compatibility with every demanded observation. An uncertain observation causes exact expansion. All evaluation here is constrained correctness work. There is no benchmark dispatch or new runtime comparison.
+
 ## Round 4 · Guarded subtree constraints
 
 [Validation](VALIDATION-ROUND4.md) · [Release and archives](artifacts/round4/README.md) · [Reproduce](REPRODUCING.md) · [Semantics](spec/round4/language.md) · [Proof map](proof-map.md) · [English paper](paper-round4/main.pdf) · [Independent supplement](theory/round4/extensions.pdf)
