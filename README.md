@@ -1,5 +1,16 @@
 # MacroATLAS with strong Until and lexicographic repair
 
+## Round 2
+
+Use a single total-object budget and let hard constraints select the binary interval. For the new mode run the following command after building.
+
+```sh
+python3 -B scripts/solve_extensions.py --engine macro --search guided \
+  --request examples/extensions/C15.json --output "$(mktemp -d)/guided"
+```
+
+Guided search defaults to catalog reuse, strict improvement probes and enhanced stopping. The existing adaptive default and the full and fixed comparators remain available. The independent SMT backend supports `--smt-session incremental`. [CLI and logs](docs/extensions.md) · [Proof map](proof-map.md) · [Joint validation](VALIDATION-ROUND2.md) · [Round 2 manuscript](paper-round2/main.pdf) · [Theory](theory/extensions.pdf)
+
 ## Complete bounded search
 
 Build with `sh scripts/build.sh` on x86-64 Linux. For the independent oracle
@@ -25,7 +36,7 @@ size is always the last priority.
 
 [Input language and examples](docs/extensions.md) · [Proof](theory/extensions.pdf) · [Validation](VALIDATION-EXTENSIONS.md) · [Reproduction](REPRODUCING.md)
 
-### Research artifacts
+### Earlier research artifacts
 
 - [Full manuscript preview](paper-extensions-draft/main.pdf) and [editable TeX](paper-extensions-draft/main.tex)
 - [Acceptance matrix](acceptance-summary.json) and [archived evidence and verification instructions](artifacts/abc/README.md)

@@ -11,3 +11,10 @@ __pycache__/
 /theory/*.fls
 /theory/*.fdb_latexmk
 /theory/main.pdf
+/paper-round2/*.aux
+/paper-round2/*.bbl
+/paper-round2/*.blg
+/paper-round2/*.fls
+/paper-round2/*.out
+/paper-round2/*.fdb_latexmk
+/paper-round2/*.xdv

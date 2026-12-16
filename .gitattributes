@@ -6,6 +6,10 @@
 *.zip binary
 artifacts/abc/joint-01/** -text -whitespace
 paper-extensions-draft/** -text -whitespace
+# Byte-for-byte resources inherited from the original ACM template.
+paper-round2/acmart.* -text
+paper-round2/acmart.cls -whitespace
+paper-round2/main.tex -text
 lib/open-wbo binary
 # Frozen inputs and evidence retain exact bytes, including line endings.
 *.trace -text -whitespace

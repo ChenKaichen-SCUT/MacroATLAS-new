@@ -1,0 +1,410 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,xcolor,fancyhdr}
+\usepackage[margin=26mm,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{153D55}
+\definecolor{accent}{HTML}{12685B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textbf{MacroATLAS}\quad Technical supplement}
+\fancyhead[R]{\small\color{ink}Bounded LTL learning}
+\fancyfoot[L]{\small\color{accent}Ordered DAGs \enspace / \enspace Compositional constraints \enspace / \enspace Lexicographic repair}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\newcommand{\heading}[2]{\section*{\color{ink}#1\enspace #2}}
+\newcommand{\topic}[1]{\par\smallskip\textcolor{accent}{\textbf{#1}}\quad}
+\newcommand{\N}{\mathbb N}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\cnt}{\operatorname{cnt}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\bn}{\operatorname{bin}}
+\newcommand{\reach}{\operatorname{Reach}}
+\newcommand{\act}{\operatorname{act}}
+\newcommand{\lex}{\preceq_{\rm lex}}
+\newcommand{\Dom}{\mathcal D}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\ports}{\operatorname{Ports}}
+\newcommand{\pairs}{\operatorname{Pairs}}
+\begin{document}
+{\color{ink}\huge\bfseries Exact search with one size bound\par}
+{\large Compositional constraints and ordered repair for MacroATLAS\par}
+\medskip
+The result is an optimal vector and one realizing formula, or a proof of bounded
+infeasibility. The quotient may discard other tied formulas. We extend the
+macro-skeleton lemma, fiber replacement argument and optimality theorem of
+the base manuscript, including its strong Until extension.
+
+\heading{1}{The search domain and stopping certificates}
+A candidate $H$ is a nonempty finite acyclic syntax graph with exactly one
+root, every vertex reachable, and labels in the declared alphabet. An atomic
+proposition (AP) has at most one vertex. Equal operator labels and equal
+children do not identify two vertices. Unary nodes have one port $C$ and
+binary nodes have ordered ports $L,R$, possibly sharing their target.
+The binary alphabet is a subset of $\{\land,\lor,\to,U\}$ and the unary
+alphabet a subset of $\{\neg,X,F,G\}$. Let $\size(H)$ count real vertices
+and $\bn(H)$ count binary vertices, each once. A binding is part of the
+candidate. Section 2 specifies its domain.
+
+Fix the samples, hard predicates, objectives and $B\ge1$. Let $\Dom_k$ be
+the feasible candidates with $\size(H)\le B$ and $\bn(H)\le k$. Compare
+vectors in the specified directions, ending with exactly one size minimum.
+Write $h=0$ if no binary operator is available and $h=B-1$ otherwise.
+
+\begin{theorem}[Coverage and early stopping]
+$\Dom_k\subseteq\Dom_{k+1}$ and $\Dom_h$ is the whole size-bounded domain.
+Let $H$ be optimal in $\Dom_k$, with $k<h$. If $\size(H)\le k+2$ and each
+earlier coordinate attains its optimistic bound, $H$ is globally optimal.
+\end{theorem}
+\begin{proof}
+Increasing the binary limit preserves every candidate and score. Following
+children must reach a leaf. This distinct nonbinary vertex proves the bound
+$h$ and gives $\size(H')\ge k+2$ for any $H'\in\Dom_h\setminus\Dom_k$.
+A retention maximum is bounded by the number of distinct requested items,
+a count maximum by $B$, and a count minimum by zero. No outside candidate
+can improve the first differing prefix coordinate. Tied prefixes leave only
+size, where equality suffices. Inside the subdomain exactness is assumed.
+\end{proof}
+An empty prefix yields \texttt{SIZE\_BOUND}, a nonempty one
+\texttt{PREFIX\_BOUND}. At $h$ the certificate is always \texttt{EXHAUSTED}
+in complete modes. Infeasibility at $k<h$ only advances the search.
+A fixed request uses $\min(b,h)$ and remains labeled \texttt{FIXED} even at
+$h$. Non-decisions never certify a domain.
+
+\topic{Why the prefix matters}
+Let $B=4$ and retain the four ports of $a(c(x,x),x)$ where $a,c$ are
+distinct named conjunctions and $c$ is optional. At $k=1$ the graph
+$a(x,x)$ has size two but retains only the right port. At $k=2$ the
+three-vertex graph retains all four ports. Stopping on size alone would
+therefore lose the optimal score.
+
+\newpage
+\heading{2}{What a constraint can observe}
+\topic{Typed fragment}
+The compiler consumes complete declarations and facts, allowing conjunction,
+comments and reordering. Operator identities are a declared type followed by
+decimal digits. It checks signature availability, AP range and arity before
+simplification. Roots can be restricted by type or identity. A child equality
+specifies an immediate edge. Strict descent allows any nonempty path. Root
+reachability includes the root. The fragment also tests distinct immediate
+children, at most one distinct parent (optionally excluding APs), literal
+negations and conjunctions of operator count thresholds. Standard Boolean,
+normal form, response and historical shape restrictions use their complete
+profiles. A type excluded by the alphabet cannot serve as a declared signature.
+
+\topic{Binding}
+Hard declarations denote distinct reachable nodes. Start from named root
+equalities and explicit root reachability and close under required edges and
+descents. An unproved hard identity has no supported outside-root semantics.
+A soft identity can be absent or bind injectively to an additional correctly
+typed reachable node. It cannot discharge a hard reference. The two historical
+Robot repair profiles lower their otherwise external declarations to optional
+identities. An AP in a score binds precisely when used. No score forces an
+endpoint to exist. Active endpoints are protected throughout contraction.
+
+\begin{lemma}[Ownership, counts and slots]
+Let $P$ be the reserved identities, $P_r$ the required ones and $P_a$ the
+active ones. The number of active anchors is at most $|P_a|+2k+2$.
+The following total slot count suffices even with inactive reservations.
+\[
+ K=\max\{|P|,\min(B+|P|-|P_r|,\ |P|+3k+2)\}.
+\]
+\end{lemma}
+\begin{proof}
+Retain every AP, binary vertex, active protected vertex and vertex receiving
+two or more incoming ports. A virtual root port absorbs any private unary
+prefix. With $d$ binaries, $u$ unaries and $\ell$ leaves the excess of
+incoming ports over one per nonroot is
+$u+2d-(u+d+\ell-1)=d-\ell+1$.
+At most this many vertices have multiple incoming ports. Even reserving
+one extra real root gives $|P_a|+d+\ell+d-\ell+1+1$.
+Anonymous anchors number at most both $2k+2$ and $B-|P_r|$ on any feasible
+input. Adding all reservations proves sufficiency, with slack in $3k+2$.
+When $|P_r|>B$ the required anchor costs alone imply infeasibility.
+
+Every remaining vertex is unary with exactly one incoming port. Tracing
+back to the first retained source, or to the virtual port, assigns it to a
+unique chain. Conversely, expansion allocates fresh internal vertices for
+each use, including repeated uses of the same table entry.
+\end{proof}
+
+For active anchors $A$ and used ports $E$ including the virtual port,
+\[
+ \size(H)=|A|+\sum_{e\in E}|w_e|,\qquad
+ \cnt_o(H)=\sum_{a\in A}[\mathrm{lab}(a)=o]+\sum_{e\in E}\#_o(w_e).
+\]
+The virtual source and inactive slots cost zero. A shared $F$ anchor costs
+one, whereas two private copies of $F$ each cost one.
+
+\newpage
+\heading{3}{Global fibers with count observations}
+\topic{Structural states}
+Combine deterministic bottom-up automata for root tests, NNF and the
+recognized finite profiles by product and root acceptance by conjunction.
+The registry closes AP states under every allowed unary and ordered binary
+transition, including $U$. Structural induction puts every candidate state
+in this finite closure. Equivalent states may be identified only by a
+congruence respecting these transitions and acceptance. NNF constrains
+negation children. Propositional, CNF and DNF regions constrain their
+alphabets as well. Named and sharing predicates are tested on the skeleton.
+
+\topic{Thresholds}
+For $o$ with a count objective set $c_o=B$. For a unary hard-only count use
+$c_o=\min(B,1+\max T_o)$ where $T_o$ contains its remaining thresholds
+after simplifying comparisons over $[0,B]$. Omit an unobserved coordinate.
+Arbitrarily large decimal bounds may first be clamped to $B+1$ since
+all five comparisons agree throughout $[0,B]$. Binary counts require no word
+coordinate. Put $\sat_c(x)=\min(c,x)$.
+
+\begin{lemma}[Prefix closure and exact BFS]
+For an input state $q$, the global key
+\[
+ K_q(w)=\big(q,\sigma(w),\delta_w(q),[w\ne\varepsilon],
+                   (\sat_{c_o}(\#_o(w)))_o\big)
+\]
+is closed under adding any common outer letter. Breadth-first extension
+from the empty word through length $B$ recovers a shortest representative
+of every realizable key, with a lexical tie break.
+\end{lemma}
+\begin{proof}
+The action $\sigma$ has normal form $X^j T$ applied to the input or its
+complement, with $T\in\{1,F,G,FG,GF\}$. On infinite words $X$ commutes
+with these modalities. Negation dualizes $F,G$ and flips the sign.
+Idempotence and $FGF=GF$, $GFG=FG$ reduce further prefixing. The latter
+identities hold because infinitely many future successes and eventual
+permanent truth are invariant under deleting finite prefixes. These rules
+preserve the global action and compute the next key deterministically.
+The state applies one transition, the word becomes nonempty and counts
+use $\sat_c(\sat_c(x)+y)=\sat_c(x+y)$ for $y\ge0$.
+
+A discarded suffix can therefore be replaced under any prefix by its
+shortest retained witness. Length decreases, or at equal length the common
+prefix preserves lexical order. Induction over layers, deciding all ties
+before advancing, proves coverage and minimality. Only lengths below $B$
+can be used because a target anchor costs at least one.
+\end{proof}
+
+For a hard comparison, combining equal saturated contributions with all
+other nonnegative counts gives equal saturated totals. Below the cap the
+totals agree exactly. At the cap they either equal $B$ or exceed every
+remaining threshold. Hence every comparison is preserved. An optimized
+count retains full precision on all feasible expansions.
+
+\newpage
+\heading{4}{Sample shapes and strong Until}
+A trace has positions $0,\ldots,n-1$ with consecutive successor $s$ and
+$s(n-1)=\lambda$. A finite trace stutters at its last state. Pad missing APs
+with false and remove columns beyond the declared alphabet. Replacing a loop
+by its primitive period and rotating an equal last prefix symbol into the
+loop leave the infinite word unchanged. Thus the canonical traces suffice
+for classification. Distinct shapes are the canonical pairs $(n,\lambda)$.
+
+\topic{Second quotient}
+For each shape $S$ and word $w$ let
+$T_{S,w}\colon\{0,1\}^n\to\{0,1\}^n$ act on an arbitrary target row.
+Replace the global action component of the completed table by
+$(T_{S,w})_{S}$, retaining the two states, nonemptiness and count vector.
+Keep the shortest witness per group. With no shapes, or with grouping
+disabled, use the global table directly.
+
+The descriptor at position $i$ is a signed projection at $s^j(i)$ for the
+identity tail. For $F$ and $G$ it is a signed disjunction or conjunction
+over the distinct future of $s^j(i)$. For $FG$ and $GF$ it is a conjunction
+or disjunction over the loop. The sign is applied to each input bit.
+Sort the sets, remove repetitions and reduce singletons to projections.
+Equality of these descriptors at every position implies function equality
+for every row. In particular $F$ and $G$ coincide on a singleton loop.
+On the trace with prefix $0$ and loop $1$ they differ at position zero.
+A nonempty identity word remains distinct from the empty word.
+
+\begin{lemma}[Port semantics]
+Replacing any private chain by its selected representative preserves the
+canonical sample rows of all anchors, including shared and nested $U$.
+With only the first quotient this also holds on arbitrary infinite traces.
+\end{lemma}
+\begin{proof}
+Induct from children to parents. Leaves are unchanged. On an incoming
+port the target row is unchanged by induction and the two actions agree
+on that row at every position. Unary anchors and Boolean parents follow
+pointwise or by their temporal row operators. At an Until anchor use the
+ordered post-chain rows $L,R$. With $E_i=\bigvee_{j\in\reach_s(i)}R_j$
+including $i$, the model requires
+\[
+ Y_i=R_i\lor (L_i\land Y_{s(i)}\land E_i).
+\]
+If no future $R$ exists then $Y_i$ is forced false. Otherwise let $t$ be
+the distance to the first $R$, strictly below the number of distinct
+future positions. At distance zero the equation forces true. Unrolling
+backward yields exactly $\bigwedge_{a<t}L_{s^a(i)}$. This is the unique
+strong Until solution. In particular a cycle of true left operands cannot
+witness itself. Shared targets supply one row to every use. The same
+induction applies up to the virtual port and final root.
+\end{proof}
+The second quotient guarantees equivalence on the given samples only.
+New shapes require a new grouping.
+
+\newpage
+\heading{5}{Repair and the optimal vector}
+\topic{Direct relations}
+$\ports(H)$ contains $(u,p,v)$ precisely for a real immediate child on
+port $p$. Projecting away $p$ gives $\pairs(H)$. Retention is the
+cardinality of the intersection of either relation with its corresponding
+old set. Deduplicate exact repeats and reject conflicting old targets on
+one ordered role. The legacy objective denotes pairs. An unbound endpoint
+scores zero. Direction matters even for commutative connectives.
+
+\begin{lemma}[Preservation of observations]
+Replacement within either admissible group preserves all hard observations
+and all scores before the final size coordinate.
+\end{lemma}
+\begin{proof}
+Input and output states are invariant, hence so are root-type and profile
+acceptance. Protected endpoints cannot lie inside a chain. Their reachability
+and strict descent use the unchanged directed skeleton. A named root requires
+an empty root port. A direct hit is equivalent to active endpoints, the
+specified target and an empty source port. A pair takes the disjunction over
+legal roles exactly once. These tests preserve both scores even when two
+ports have the same child.
+
+Direct children coincide exactly when both ports are empty and have the
+same target. The parents of a target consist of distinct real sources on
+empty ports and one fresh last vertex per incident nonempty chain. An empty
+virtual port contributes no parent. Every private vertex has at most one
+parent. Thus both versions of the parent restriction and the child inequality
+are preserved. Branch AP sets are determined by skeleton paths. Counts follow
+from Lemmas 2 and 3. All representatives have length at most the replaced
+length, preserving the size upper bound and the binary count.
+\end{proof}
+
+\begin{theorem}[Exactness for every fixed subdomain]
+Assume the typed fragment above, a domain closed under these replacements,
+complete tables, sufficient slots, exact bounded arithmetic and a complete
+decision solver. The macro and expanded problems have identical feasibility
+and lexicographically optimal vectors.
+\end{theorem}
+\begin{proof}
+Contract a feasible expanded graph by Lemma 2. Choose representatives at
+the actual input states, then apply optional shape grouping. Lemmas 3--5
+preserve acceptance, scores and samples. Size cannot increase. Reserve
+named slots, number anonymous anchors in topological order, and assign
+disjoint consecutive cost units by carrier. This fits the model and yields
+a vector at least as good as the original one.
+
+Conversely, expand each used port with fresh private nodes. The rooted
+acyclic skeleton and typed slots yield a legal DAG and injection. State and
+truth equations give its real rows. The count tags partition the observed
+contributions within each carrier, and the direct tests give its exact
+scores. Expansion realizes the same vector. These two inequalities give
+equality of the optima and both implications for feasibility.
+\end{proof}
+
+\newpage
+\heading{6}{Exact decisions and cost}
+\begin{theorem}[Priority locks and total search]
+The procedure below returns an exact result whenever it concludes with
+optimality or bounded infeasibility.
+\end{theorem}
+\begin{proof}
+First decide feasibility over the entire current domain. After level $i$,
+the locked values form the optimal prefix and at least one witness realizes
+it. This holds initially for the empty prefix. Under those equalities,
+$\mathrm{score}_i\ge t$ is downward closed in $t$ for a maximum and
+$\mathrm{score}_i\le t$ upward closed for a minimum. Binary search uses the
+upper midpoint for a maximum and the lower midpoint for a minimum. A
+verified positive answer tightens the attainable side. A negative answer
+excludes the probed threshold and all stricter thresholds. The final value
+is attainable and the next better integer is excluded or outside its range.
+Locking equality proves the invariant. The last level minimizes size only
+after all earlier locks. Theorems 1 and 6 then establish the claim.
+\end{proof}
+\begin{small}
+\begin{verbatim}
+p = compile(problem)                      # no binary cap in the IR
+obs = planObservations(p)
+for k in [min(b,h)] or [h] or 0..h:       # fixed, full or adaptive
+    plan = instantiate(p, obs, k, B)       # reserve fresh slots
+    F = buildGlobalFibers(plan, B)
+    if enabled and shapes:
+        F = quotientBySampleShapes(F, shapes, obs)
+    result = solveFixedLex(plan, F, costScope=B, deadline)
+    if incomplete(result): return failure(result)
+    if feasible(result): verifyExpanded(result, p, k)
+    recordRound(k, result)
+    if fixed: return FIXED(result)
+    if k == h: return EXHAUSTED(result)
+    if feasible(result) and size(result) <= k+2:
+        if noPrefix: return SIZE_BOUND(result)
+        if allPrefixBoundsMet: return PREFIX_BOUND(result)
+\end{verbatim}
+\end{small}
+Any failed verification, unknown answer, nonmonotone round, failure to
+decode or exhausted total deadline aborts the proof. A witness alone proves
+feasibility. No incomplete prefix certifies an optimal vector.
+
+\topic{Cost}
+For $q$ reachable states, at most $10(B+1)$ global actions and two emptiness
+values, the table has at most
+$20(B+1)q^2\prod_o(c_o+1)$ entries. Reachable product states may themselves
+grow exponentially in the number of independent profiles. Each discovered
+key extends by at most four letters. Shape descriptors use at most
+$O(\sum_S |S|^2)$ indices per entry. For coordinate range widths $r_i$
+in integers, each round needs at most $1+\sum_i\lceil\log_2 r_i\rceil$
+decision probes. Adaptive search uses at most $h+1$ rounds. No runtime
+improvement is implied.
+
+\newpage
+\heading{7}{Implementation and independent checks}
+\topic{MacroATLAS}
+The Alloy model assigns a unique unit to each active anchor and exactly
+$|w_e|$ units to each used port. Distinct carriers have disjoint unit sets.
+For every observed operator the model tags exactly the corresponding
+anchors and exactly $\#_o(w_e)$ units on that port. Tags for different
+operators are disjoint. This uses the actual chosen word even for a
+saturated key. A score uses one distinct mark per old item. Cardinality
+bit widths cover the largest counted domain and score. No scalar weighting
+is used. The feasibility problem contains no implicit size objective.
+Verification replays fibers and recomputes actual DAG constraints,
+identities, labels, sample semantics and scores.
+
+\topic{ATLAS-B}
+This matched explicit baseline uses the same typed JVM problem. Its
+reachable set is the reflexive closure from the root along the actual left
+and right child relations. Only that set counts toward $B$ and $k$.
+Unused AP atoms may exist outside it. Optional bindings are partial and
+injective. Scores and constraints use these relations directly. Selecting
+the original input suite restores its operator lists. It does not change
+the matched problem into the unrestricted original ATLAS search.
+
+\topic{Tiny}
+Stream every nonempty used AP subset in a fixed order, then operator
+vertices in topological order, with every earlier unary child or ordered
+pair allowed. Any DAG admits this ordering. Repetition permits sharing
+and distinct copies. If $a$ partial vertices still have no parent, one
+binary insertion reduces $a$ by at most one. A unary insertion cannot
+decrease it. Thus $a>1+\min(k-d,B-n)$ prunes safely at partial size $n$
+and binary count $d$. A complete acyclic graph with a unique parentless
+vertex is rooted there. At every eligible size enumerate all typed
+injections, including optional absence. Checking the counts before
+binding is safe because binding does not change labels. The search
+continues past count-incompatible prefixes.
+
+\topic{Independent SMT}
+Python parses the raw request separately. For each exact size it uses
+integer child indices below the parent index and an acyclic disjunction
+over right witnesses for Until. A negative priority probe requires
+exclusion at \emph{every} size $1,\ldots,B$ under the earlier locks. A
+positive model is evaluated on the expanded graph. The JVM methods share
+a front end. The external checker separately interprets the supplied
+small cases.
+
+\topic{Limits}
+The proofs assume finite alphabets, nonempty traces and the supported
+grammar. Arbitrary Alloy predicates, observations of anonymous interior
+identities, lower bounds on total size, enumeration of all tied witnesses
+and guarantees on unseen samples after shape grouping are outside the
+claim. Small exact comparisons provide correctness evidence only.
+\end{document}

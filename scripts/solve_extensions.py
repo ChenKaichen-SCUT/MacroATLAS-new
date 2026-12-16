@@ -13,12 +13,56 @@ ROOT = Path(__file__).resolve().parents[1]
 COMPLETE = {"OPTIMAL", "UNSAT", "INVALID_INPUT", "UNSUPPORTED"}
 
 
+def aggregate(record):
+    """Round fields are authoritative even in the version-one archives."""
+    seq = record.get("rounds")
+    if not isinstance(seq,list) or record.get("metricsComplete") is False:
+        return None
+    calls = sum(r["solverCalls"] for r in seq)
+    duration = sum(r["elapsedMs"] for r in seq)
+    last = seq[-1] if seq else {}
+    return dict(solverCalls=calls,totalSolverCalls=calls,elapsedMs=duration,sumRoundElapsedMs=duration,
+                lastRoundSolverCalls=last.get("solverCalls",0),lastRoundElapsedMs=last.get("elapsedMs",0),
+                **{k:sum(r.get(k,0) for r in seq) for k in ("solverMs","compileMs","verifyMs")})
+
+
+def recover(folder):
+    """The dispatch journal may end mid-write. A START alone is an upper bound."""
+    rounds,progress=[],[]
+    for d in sorted(folder.glob("round-*"), key=lambda f: int(f.name[6:])):
+        if (d/"result.json").exists():
+            try:
+                rounds.append(json.loads((d/"result.json").read_bytes()))
+            except ValueError:
+                pass
+        ids,processed=set(),set()
+        for name in ("events.jsonl","queries.jsonl"):
+            if not (d/name).exists():
+                continue
+            for raw in (d/name).read_bytes().splitlines():
+                try:
+                    event=json.loads(raw)
+                    ids.add(event["callId"])
+                    if event.get("event")!="START":
+                        processed.add(event["callId"])
+                except (KeyError, ValueError):
+                    pass
+        progress.append(dict(b=int(d.name[6:]),known=len(processed),dispatched=len(ids)))
+    return dict(metricsComplete=False,rounds=rounds,progress=progress,
+                knownSolverCalls=sum(x["known"] for x in progress),solverCalls=None,totalSolverCalls=None,
+                sumRoundElapsedMs=None,elapsedMs=None,lastRoundSolverCalls=None,lastRoundElapsedMs=None,
+                compileMs=None,solverMs=None,verifyMs=None)
+
+
 def main():
     start = time.monotonic()
     p = argparse.ArgumentParser(description="Solve a bounded rooted LTL DAG problem. Omit b for complete adaptive search.")
     p.add_argument("--request", type=Path, required=True, help="v1 JSON with trace relative to the JSON file")
     p.add_argument("--engine", choices=["macro", "atlas-b", "tiny", "smt"], default="macro")
-    p.add_argument("--search", choices=["adaptive", "full", "fixed"])
+    p.add_argument("--search", choices=["adaptive", "full", "fixed","guided"])
+    p.add_argument("--reuse", choices=["off","catalog","delta","both"])
+    p.add_argument("--stop-rule", choices=["classic","enhanced"])
+    p.add_argument("--smt-session", choices=["fresh","incremental"])
     p.add_argument("--b", type=int, help="optional upper bound on reachable binary nodes, implies fixed")
     p.add_argument("--sample-quotient", choices=["on", "off"], help="second macro quotient only (default on)")
     p.add_argument("--timeout-ms", type=int, default=120000, help="one wall-clock deadline, including process start")
@@ -35,6 +79,13 @@ def main():
     request = a.request.resolve()
     result = dict(engine=a.engine, search=search, sampleQuotient=sample, fallback=False,
                   status="ERROR", objective=None, dag=None, bindings={}, verified=False)
+    result.update(metricsVersion=2,rounds=[],metricsComplete=True,
+                  callUnit={"tiny":"ENUMERATION","smt":"Z3_CHECK"}.get(a.engine,"ALLOY_DECISION"))
+    if search=="guided":
+        result.update(reuse=a.reuse or "both",stopRule=a.stop_rule or "enhanced")
+    if a.engine=="smt":
+        result["smtSession"]=a.smt_session or "fresh"
+    launched = False
     deadline = start + a.timeout_ms / 1000
     try:
         raw = request.read_bytes()
@@ -53,6 +104,9 @@ def main():
             raise ValueError("use --b with fixed only, in 0..2147483647")
         if a.engine != "macro" and sample != "off":
             raise ValueError("sample quotient only applies to macro")
+        if (search=="guided" and a.engine!="macro" or
+                search!="guided" and (a.reuse or a.stop_rule) or a.engine!="smt" and a.smt_session):
+            raise ValueError("guided/reuse/stop-rule require guided macro, smt-session requires SMT")
         if a.timeout_ms < 1:
             raise ValueError("positive timeout required")
         if a.engine == "smt":
@@ -63,8 +117,13 @@ def main():
             cmd = ["java", "-Djava.library.path=./lib", "-cp", cp, "cmu.s3d.ltl.extensions.ExtensionMain"]
         cmd += [str(request), a.engine, search, str(a.b) if a.b is not None else "-", sample,
                 str(max(1, int((deadline-time.monotonic())*1000))), str(out)]
+        if a.engine=="smt":
+            cmd += [result["smtSession"]]
+        elif search=="guided":
+            cmd += [result["reuse"],result["stopRule"]]
         (out / "command.json").write_text(json.dumps(cmd, indent=2))
         with (out / "backend.log").open("wb") as log:
+            launched=True
             proc = subprocess.run(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
                                   timeout=max(0, deadline-time.monotonic()))
         if not (out / "engine.json").exists():
@@ -79,12 +138,25 @@ def main():
         if time.monotonic() >= deadline:
             raise subprocess.TimeoutExpired(cmd, a.timeout_ms / 1000)
     except subprocess.TimeoutExpired:
+        result.update(recover(out))
         result.update(status="TIMEOUT", diagnostic="total request deadline expired", objective=None,
                       bindings={}, dag=None, verified=False, certificate=None)
     except (ValueError, UnicodeError) as exc:
         result.update(status="INVALID_INPUT", diagnostic=str(exc))
     except Exception as exc:
+        if launched:
+            result.update(recover(out))
         result.update(status="ERROR", diagnostic=str(exc))
+    if result["status"] not in ("OPTIMAL","UNSAT"):
+        result.update(objective=None,dag=None,verified=False,certificate=None,bindings={},levels=[])
+    if result["metricsComplete"]:
+        counters=aggregate(result)
+        if any(key in result and result[key]!=value for key,value in counters.items()):
+            result.update(status="ERROR",diagnostic="backend accounting mismatch",objective=None,dag=None,
+                          verified=False,certificate=None,bindings={},levels=[])
+            result.update(recover(out))
+        else:
+            result.update(counters)
     result["totalMs"] = int((time.monotonic() - start)*1000)
     (out / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
     print(json.dumps({k: result.get(k) for k in ("engine","search","status","objective","certificate","diagnostic")}))

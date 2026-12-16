@@ -19,10 +19,13 @@ object Rq1TinyMain {
         val a = args.toList().chunked(2).associate { it[0].removePrefix("--") to it[1] }
         if ("request" in a) {
             val engine=when (val s=a.getValue("mode")) { "oracle" -> "tiny"; else -> s }
+            require(a["search"]=="guided" || "reuse" !in a && "stop-rule" !in a)
+            val flags = if(a["search"]=="guided") arrayOf(a["reuse"] ?: "both",a["stop-rule"] ?: "enhanced")
+                else emptyArray()
             cmu.s3d.ltl.extensions.ExtensionMain.main(arrayOf(a.getValue("request"),engine,
                 a["search"] ?: if("b" in a) "fixed" else "adaptive",a["b"] ?: "-",
                 a["sample-quotient"] ?: if(engine=="macro") "on" else "off",a["timeout-ms"] ?: "120000",
-                a.getValue("output")))
+                a.getValue("output"),*flags))
             return
         }
         val output = File(a.getValue("output")).apply { mkdirs() }

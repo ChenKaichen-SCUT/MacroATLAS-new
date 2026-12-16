@@ -6,7 +6,7 @@ from rq1_exact_smt import evaluate_witness, BINARY
 from extension_spec import OP, CMP
 
 
-def verify(spec, k, result):
+def verify(spec, k, result, *, structural_only=False):
     dag, names = result["dag"], result["bindings"]
     if not isinstance(dag,list) or not dag or not isinstance(names,dict):
         return False
@@ -30,6 +30,8 @@ def verify(spec, k, result):
     root = len(dag)-1
     witness = dict(nodes=nodes,binaryNodes=result.get("binaryUsed",sum(n["label"] in BINARY for n in nodes)))
     plain = replace(spec.task,b=k,category="plain",custom="")
+    if structural_only:
+        plain = replace(plain,positive=(),negative=())
     if not evaluate_witness(plain,witness):
         return False
     if not spec.hard.keys() <= names.keys() <= spec.names.keys():
@@ -52,6 +54,10 @@ def verify(spec, k, result):
         return tree is not None and all(labels[d] in spec.aps | {"Neg","And","Or","Imply"} for d in {tree}|below[tree])
 
     for kind,*a in spec.rules:
+        if kind.startswith("guard_"):
+            if counts["Neg"] == 0:
+                continue
+            kind = kind[6:]
         if kind == "root":
             ok = ids.get(a[0])==root
         elif kind == "root_kind":

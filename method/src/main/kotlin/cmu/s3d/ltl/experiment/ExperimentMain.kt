@@ -16,7 +16,10 @@ object ExperimentMain {
         val a=args.toList().chunked(2).associate { it[0].removePrefix("--") to it[1] }
         val requested=a["b"]?.toInt()
         val search = a["search"] ?: if(requested==null) "adaptive" else "fixed"
-        require(search in listOf("adaptive","full","fixed") && (search=="fixed")== (requested!=null) &&
+        require(if(search=="guided") a["mode"] in setOf("macro","auto") else "reuse" !in a && "stop-rule" !in a)
+        require(a["sample-quotient"] in listOf(null,"on","off") && "smt-session" !in a)
+        require(a["sample-quotient"]!="on" || a["mode"] in setOf("macro","auto"))
+        require(search in listOf("adaptive","full","fixed","guided") && (search=="fixed")== (requested!=null) &&
             (requested==null || requested>=0)) { "Invalid --search/--b combination" }
         fun effective(task:Task):Int {
             val B = a["B"]?.toInt() ?: task.maxNumOfOP+task.literals.size
@@ -83,10 +86,12 @@ object ExperimentMain {
             val options=AlloyMaxBase.defaultAlloyOptions().apply { solver=A4Options.SatSolver.OpenWBOWeighted }
             val mode=a.getValue("mode")
             require(mode in listOf("original","atlas-b","macro","auto"))
-            if (mode!="original" && (requested==null || a["search"]!=null)) {
+            if (mode!="original" && (requested==null || a["search"]!=null || "sample-quotient" in a)) {
                 val parsed=RecognizedConstraintAnalyzer.compile(task,data.getValue("nodeBudget") as Int)
                 val engine=if (mode=="atlas-b") "atlas-b" else "macro"
-                val solved=cmu.s3d.ltl.extensions.LegacyBridge.solve(parsed,engine,requested,search,directory,engine=="macro")
+                val solved=cmu.s3d.ltl.extensions.LegacyBridge.solve(parsed,engine,requested,search,directory,
+                    engine=="macro" && a["sample-quotient"]!="off",false,a["reuse"],a["stop-rule"],
+                    cmu.s3d.ltl.extensions.Deadline(a["timeout-ms"]?.toLong() ?: Long.MAX_VALUE))
                 data.putAll(solved.metadata)
                 data["status"]=if (data["solverStatus"]=="OPTIMAL") "SAT" else data.getValue("solverStatus")
                 println("${a.getValue("file")},${task.toCSVString()},${data["solverSec"]},\"${solved.formula}\"")
@@ -107,7 +112,8 @@ object ExperimentMain {
                 data["nodeBudget"]=task.maxNumOfOP+task.literals.size
                 data["binaryBudget"]="UNRESTRICTED"
                 data["fallbackUsed"]=reason!=null
-                write("metadata.json",data);write("analysis.json",data)
+                write("metadata.json",data)
+            if (!directory.resolve("analysis.json").exists()) write("analysis.json",data)
                 write("input-diagnostics.json",ArtifactVerifier.inputDiagnostics(task))
                 val learner=task.buildLearner(options)
                 directory.resolve("original_model_template.als").writeText(learner.generateAlloyModel())

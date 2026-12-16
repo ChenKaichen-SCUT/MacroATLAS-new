@@ -3,6 +3,52 @@
 All commands run from the artifact root. Stored evidence is read-only input to
 analysis. Fresh solver runs go to a new directory and never update `results/raw/`.
 
+## Round 2 joint validation
+
+Use Linux or WSL2 with JDK 21, Maven, Python 3.10 or later, Git, the pinned Z3 package, pdfLaTeX, XeLaTeX, BibTeX and latexmk. Build from the repository root on a filesystem accessible to the selected TeX binaries. Use a fresh output path outside the checkout and both kits. The external runner names and reference inputs are unchanged. The historical unit tests also need access to their pinned upstream source. The default runner does not launch the 623-input performance study.
+
+```bash
+set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1
+export R2=/absolute/path/to/MacroATLAS-round2-kit
+export WORK="$(mktemp -d)"
+export REPO="$PWD"
+export JAR="$REPO/lib/AlloyMax-1.0.3.jar"
+python3 -m pip install z3-solver==4.14.1.0
+(cd artifacts/abc && sha256sum -c SHA256SUMS)
+python3 -B -m zipfile -e artifacts/abc/MacroATLAS-ABC-evidence.zip "$WORK/archive"
+export V1="$WORK/archive/extension-evidence/kit"
+export LIBZ3="$(python3 -c 'import pathlib,z3; print(next((pathlib.Path(z3.__file__).parent/"lib").glob("libz3.so*")))')"
+export OUT="$WORK/joint"
+python3 -B scripts/validate_round2.py --kit "$R2" --v1 "$V1" --output "$OUT" 2>&1 | tee "$WORK/joint.log"
+```
+
+This run used a checkout on a Windows drive through WSL2, with `export PDFLATEX=pdflatex.exe LATEXMK=latexmk.exe` before the last command. On Linux those variables default to the native commands. Keep the extracted directory structure intact. The historical aggregate test reads the sibling `joint-01/blackbox` under the archived extension-evidence directory. New R2 solvers use only their request, never that history or an answer file.
+
+The driver takes a source snapshot including untracked executable sources, both kits, the original manuscript, dependencies and protected trees. It runs the original validator, waits for the actual build, runs the new external matrix in a separate output and repeats both checks. It records the command, directory and exit code for each step in `commands/`. The earlier runner also stores a JSON record per step in `v1/`. Per-request commands and solver input files are retained. A run is valid only if both source/dependency snapshots agree, every check exits successfully and the final `joint.json` is present. The manuscript build product is compared through the checked-in TeX and separate PDF checks because TeX output metadata may vary.
+
+To check the saved decisions without starting a new learning campaign, set OUT to the expanded joint directory. Choose unused names for replay outputs.
+
+```bash
+python3 -B "$V1/checks/accept.py" verify --out "$OUT/v1/blackbox"
+python3 -B "$R2/checks/accept.py" verify --out "$OUT/r2"
+python3 -B scripts/round2_audit.py "$OUT/r2" "$R2/cases" "$V1/../joint-01/blackbox"
+python3 -B "$R2/checks/replay.py" --run "$OUT/r2" --jar "$JAR" --out "$WORK/recheck"
+```
+
+The following commands run individual checks after a build. The native models combine raw constraint sections with fixed DAGs. Full replay checks the emitted solver models separately. The Z3 reset checks reuse across shrinking as well as growing limits.
+
+```bash
+sh scripts/build.sh
+python3 -B baselines/oracle/test_round2.py
+python3 -B "$R2/checks/native.py" --jar "$JAR" --out "$WORK/graphs-raw"
+python3 -B scripts/round2_native.py --kit "$R2" --native "$WORK/graphs-raw" --out "$WORK/graphs"
+python3 -B scripts/round2_random.py "$WORK/random"
+python3 -B scripts/round2_study.py "$OUT/r2" "$R2/cases" "$WORK/study"
+```
+
+See [incremental interfaces](docs/incremental-study.md), [proof map](proof-map.md) and [CLI](docs/extensions.md) for interpretation. Older releases and the archived ABC validator remain documented below.
+
 ## Compositional constraints, complete search and repair
 
 The [archived run](artifacts/abc/README.md) includes the external kit, the
@@ -59,16 +105,15 @@ validation. The historical fixed-budget experiments below are separate.
 See [v1 usage](docs/extensions.md) and the [joint report](VALIDATION-EXTENSIONS.md).
 
 To rebuild only the standalone supplement run `sh scripts/build_theory.sh`.
-The PDF is written under `target/theory/`. The manuscript insert
-`theory/manuscript-extension.tex` replaces the original algorithm block in
-the strong-Until revision. If that editable ACM manuscript is available,
-the following optional command copies the required sources into a **new**
-sibling folder and builds the preview. The original sources remain unchanged.
+The PDF is written under `target/theory/`. The earlier theory source is archived in `theory/round1/`. To rebuild the English manuscript from the preserved in-repository draft, run
 
 ```sh
-python3 -B theory/prepare_draft.py --source ../paper --output ../paper-extensions-preview
-(cd ../paper-extensions-preview && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex)
+python3 -B theory/prepare_draft.py
+python3 -B theory/prepare_draft.py --check
+(cd paper-round2 && "${LATEXMK:-latexmk}" -xelatex -interaction=nonstopmode -halt-on-error main.tex)
 ```
+
+Edit the English method in `theory/manuscript-extension.tex` and the opening and validation sections in `theory/article-{opening,evidence}.tex`. The generator always starts from `paper-extensions-draft/main.tex`, copies the original class, bibliography and historical figures, and inserts the current method once.
 
 ## Strong Until
 

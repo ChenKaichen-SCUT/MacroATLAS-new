@@ -71,7 +71,8 @@ class Expanded(val p: Problem, val dag: FormulaDag) {
             (c.rule==Rule.OUTER || prop(at(root,0,0)) && prop(at(root,0,1,0)))
         Rule.WEAK_A, Rule.WEAK_C -> weak(c.rule==Rule.WEAK_C)
     }
-    fun feasible(k: Int): Boolean {
+    fun feasible(k: Int) = structural(k) && samples()
+    fun structural(k: Int): Boolean {
         if (dag.size()>p.B || binaryUsed>k || aps.size!=nodes.values.count { it is LiteralNode }) return false
         if (nodes.values.any { when (it) {
                 is LiteralNode -> it.proposition !in p.task.literals
@@ -79,10 +80,11 @@ class Expanded(val p: Problem, val dag: FormulaDag) {
                 is BinaryNode -> it.operator !in p.binary
             } }) return false
         if (p.hard.keys.any { it !in ids } || p.names.any { (s,label) -> s in ids && op(ids[s])!=label }) return false
-        return p.clauses.all(::accepts) &&
+        return p.clauses.all { it.guard && "Neg" !in counts || accepts(it) }
+    }
+    fun samples() =
             p.task.positiveExamples.all { ConcreteLassoEvaluator.values(dag,it).getValue(root)[0] } &&
             p.task.negativeExamples.none { ConcreteLassoEvaluator.values(dag,it).getValue(root)[0] }
-    }
     private fun hit(item: Item): Boolean {
         val u = ids[item.source] ?: return false
         val v = ids[item.target] ?: return false

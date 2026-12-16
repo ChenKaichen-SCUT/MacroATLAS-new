@@ -12,5 +12,6 @@ data class FiberKey<Q : Any>(
     val semanticType: SemanticType,
     val nonEmpty: Boolean,
     val qOut: Q,
-    val observedCounts: List<Int> = emptyList()
+    val observedCounts: List<Int> = emptyList(),
+    val first: cmu.s3d.ltl.macro.unary.UnaryOperator? = null
 )

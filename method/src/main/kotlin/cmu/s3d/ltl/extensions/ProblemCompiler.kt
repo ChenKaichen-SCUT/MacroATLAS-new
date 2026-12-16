@@ -16,7 +16,11 @@ private fun lex(s: String) = token.findAll(s).filterNot {
     it.value.isBlank() || it.value.startsWith("//") || it.value.startsWith("--") || it.value.startsWith("/*")
 }.toList()
 
-/** A consuming, non-backtracking parser. Complete quantified formulas are atoms in the grammar. */
+/** Half-open offsets in the trimmed constraint section. Blocks preserve implicit adjacency. */
+data class Syntax(val kind: String, val start: Int, val end: Int,
+                  val parts: List<Syntax> = emptyList(), val binder: String? = null,
+                  val references: List<String> = emptyList(), val atom: Clause? = null)
+
 class ProblemCompiler(private val task: Task, private val B: Int) {
     private val ts = lex(task.customConstraints.orEmpty())
     private var cursor = 0
@@ -57,15 +61,96 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
     private var old: Set<Item>? = null
     private val weak = mutableSetOf<String>()
     private val fragments = mutableSetOf<String>()
-    private fun clause() {
+    private val syntax = mutableListOf<Syntax>()
+    private val declarations = linkedMapOf<String,Int>()
+    private val end get() = ts[cursor-1].range.last+1
+
+    // An explicit conjunction belongs to the innermost unparenthesized quantifier.
+    // Juxtaposition is a production of a block only.
+    private fun expression(env: List<String>): Syntax {
+        val parts = mutableListOf(primary(env))
+        while (eat("and") || eat("&&")) parts.add(primary(env))
+        if (peek=="or" || peek=="||") unsupported("general disjunction")
+        return if (parts.size==1) parts.single() else Syntax("and",parts.first().start,end,parts)
+    }
+    private fun primary(env: List<String>): Syntax {
+        val start = at
+        if (peek==null || peek in setOf("}",")","and","&&")) invalid("missing conjunct")
+        if (peek=="(" && ts.getOrNull(cursor+2)?.value!="->") {
+            cursor++
+            val inner = expression(env)
+            expect(")")
+            return Syntax("group",start,end,listOf(inner))
+        }
+        if (peek=="all" && ts.getOrNull(cursor+2)?.value==":" && ts.getOrNull(cursor+3)?.value=="Neg" &&
+            ts.getOrNull(cursor+4)?.value=="|") {
+            cursor++
+            val v = name()
+            cursor+=3
+            val body = expression(env+v)
+            return Syntax("forall Neg",start,end,listOf(body),v)
+        }
+        if (env.isNotEmpty()) {
+            if (peek in env && ts.getOrNull(cursor+1)?.value==".") {
+                val v = name()
+                expect(".")
+                val port=name()
+                if (port!="l") invalid("Neg has only l")
+                expect("in")
+                val target=name()
+                return Syntax("child type",start,end,binder=v,references=listOf(v,target))
+            }
+            if (peek!="root" && peek!="#") unsupported("unsupported quantified atom")
+        }
+        val index = cursor
+        val atom = clause()
+        val refs = ts.subList(index,cursor).map { it.value }.filter { nameToken.matches(it) }
+        return Syntax(atom?.rule?.name ?: "profile",start,end,references=refs,atom=atom?.copy(end=end))
+    }
+    private fun lower(t: Syntax, env: List<String>) {
+        fun bad(reason: String): Nothing = throw IllegalArgumentException("offset ${t.start}: $reason")
+        fun reject(reason: String): Nothing = throw Unsupported("offset ${t.start}: $reason")
+        when (t.kind) {
+            "forall Neg" -> {
+                if ("Neg" in task.excludedOperators) bad("excluded signature Neg")
+                if (env.isNotEmpty()) reject("nested quantifier outside supported profiles")
+                val before = clauses.size
+                lower(t.parts.single(),env+t.binder!!)
+                if (clauses.drop(before).none { it.rule==Rule.NNF }) reject("missing bound Literal restriction")
+            }
+            "block","and","group" -> t.parts.forEach { lower(it,env) }
+            else -> {
+                for (n in t.references.filterNot { it in env }) {
+                    if (n in operators && n in task.excludedOperators) bad("excluded signature $n")
+                    if (n.matches(Regex("x[0-9]+")) && n !in task.literals) bad("out of range AP $n")
+                }
+                if (t.kind=="child type") {
+                    val target=t.references.last()
+                    if (target!="Literal" || target in env) {
+                        if (target !in operators && target !in env && target !in hard && target !in task.literals &&
+                            target!="DAGNode") bad("undeclared target $target")
+                        reject("extra relation on bound variable ${t.binder}")
+                    }
+                    clauses.add(Clause(Rule.NNF,offset=t.start,end=t.end,binder=t.binder))
+                } else if (t.atom!=null) {
+                    val a=t.atom
+                    if (env.isNotEmpty() && (a.rule !in setOf(Rule.ROOT_LABEL,Rule.COUNT) ||
+                        t.references.any { it in env })) reject("conjunct depends on a bound variable or has unsupported shape")
+                    if (a.rule in setOf(Rule.ROOT_LABEL,Rule.COUNT) && a.a !in operators) bad("unknown operator ${a.a}")
+                    clauses.add(a.copy(guard=env.isNotEmpty(),binder=env.lastOrNull()))
+                } else if (env.isNotEmpty()) reject("legacy template in quantified body")
+            }
+        }
+    }
+    private fun clause(): Clause? {
+        var parsed: Clause? = null
         val start = at
         fun add(rule: Rule, a: String = "", b: String = "", p: String = "") {
-            clauses.add(Clause(rule, a, b, p, offset = start))
+            parsed=Clause(rule, a, b, p, offset = start)
         }
         when {
             pattern("all n: DAGNode | lone n.~(l+r)") -> add(Rule.NO_REUSE)
             pattern("all n: DAGNode - Literal | lone n.~(l+r)") -> add(Rule.NO_REUSE_OP)
-            pattern(Legacy.NNF) -> add(Rule.NNF)
             pattern("no l & r") -> add(Rule.DISTINCT)
             pattern(Legacy.PROPOSITIONAL) -> add(Rule.PROP)
             pattern("all n: DAGNode | n in (Literal + Neg + And + Or)") -> fragments.add("bool")
@@ -86,12 +171,12 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
             pattern("Imply0.r = x1 or (Imply0.r in Or and Imply0.r.l = x1)") -> weak.add("right")
             pattern("Imply0.r = And0 or (Imply0.r in Or and Imply0.r.l = And0)") -> weak.add("rightAnd")
             pattern("(And0->x1 + And0->x2) in subDAG[Imply0.r]") -> weak.add("and12")
-            pattern("root in") -> add(Rule.ROOT_LABEL, op(name()))
+            pattern("root in") -> add(Rule.ROOT_LABEL, name())
             pattern("root =") -> add(Rule.ROOT, name())
             eat("#") -> {
                 if (peek != "(") unsupported("only operator counts on childrenAndSelfOf[root] are supported")
                 expect("(")
-                val label = op(name())
+                val label = name()
                 if (!pattern("& childrenAndSelfOf[root])")) unsupported("unsupported count scope")
                 val cmp = peek
                 if (cmp == null || cmp !in listOf("=","<",">","<=",">=")) invalid("bad count comparator")
@@ -100,7 +185,7 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
                 if (!n.matches(Regex("[0-9]+"))) invalid("expected a nonnegative decimal threshold")
                 cursor++
                 val v = (n.trimStart('0').ifEmpty { "0" }.toLongOrNull() ?: Long.MAX_VALUE).coerceAtMost(B.toLong()+1)
-                clauses.add(Clause(Rule.COUNT, label, comparison=cmp, limit=v, offset=start))
+                parsed=Clause(Rule.COUNT, label, comparison=cmp, limit=v, offset=start)
             }
             pattern("maxsome[2] subDAG[root] & (") -> {
                 if (old != null) invalid("multiple legacy objectives")
@@ -132,42 +217,52 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
                 }
             }
         }
+        return parsed
     }
 
     private fun program() {
+        val source=task.customConstraints.orEmpty()
+        val stack=mutableListOf<String>()
+        for (t in ts) {
+            val pos=t.range.first
+            if (t.value=="/" && source.startsWith("/*",pos))
+                throw IllegalArgumentException("offset $pos: unclosed comment")
+            when(t.value) {
+                "(" -> stack.add(")")
+                "{" -> stack.add("}")
+                "[" -> stack.add("]")
+                ")", "}", "]" -> require(stack.removeLastOrNull()==t.value) { "offset $pos: mismatched delimiter" }
+            }
+        }
+        require(stack.isEmpty()) { "offset ${source.length}: expected ${stack.last()}" }
         while (peek != null) {
             when {
                 eat("one") -> {
+                    val decl=ts[cursor-1].range.first
                     expect("sig")
                     val n = name()
                     expect("extends")
                     val label = name()
+                    declarations[n]=decl
                     declared(n,label)
                     if (hard.put(n,label) != null) invalid("duplicate declaration $n")
                     expect("{"); expect("}")
                     if (n=="G0" && pattern("{ l = Imply0 }")) weak.add("link")
                 }
                 eat("fact") -> {
+                    val start=ts[cursor-1].range.first
                     expect("{")
                     if (peek == "}") invalid("empty fact")
-                    do {
-                        clause()
-                        if (eat("and") || eat("&&")) {
-                            if (peek == "}") invalid("dangling conjunction")
-                        }
-                    } while (!eat("}"))
+                    val block=mutableListOf<Syntax>()
+                    while (!eat("}")) block.add(expression(emptyList()))
+                    syntax.add(Syntax("block",start,end,block))
                 }
                 peek in setOf("pred","sig","fun","abstract","assert","open") -> unsupported("outside v1")
                 else -> invalid("expected declaration or fact, got $peek")
             }
         }
-        for (t in ts) {
-            if (t.value in operators && t.value in task.excludedOperators)
-                throw IllegalArgumentException("offset ${t.range.first}: excluded signature ${t.value}")
-            if (t.value.matches(Regex("x[0-9]+")) && t.value !in task.literals)
-                throw IllegalArgumentException("offset ${t.range.first}: out of range AP ${t.value}")
-        }
-        val g = clauses.any { it.rule == Rule.ROOT_LABEL && it.a=="G" }
+        syntax.forEach { lower(it,emptyList()) }
+        val g = clauses.any { !it.guard && it.rule == Rule.ROOT_LABEL && it.a=="G" }
         if (fragments.any { it in setOf("bool","cnf","dnf") }) {
             if ("bool" !in fragments || !clauses.any { it.rule == Rule.NNF } ||
                 fragments.none { it=="cnf" || it=="dnf" }) unsupported("incomplete CNF/DNF shape")
@@ -198,7 +293,7 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
         val rr = setOf("And0->F0","F0->x0","And0->F1","F1->x1")
         val edges = old?.map { "${it.source}->${it.target}" }?.toSet()
         if ((edges == ra || edges == rr) && clauses.any { it.rule == Rule.NO_REUSE_OP } &&
-            clauses.any { it.rule == Rule.DISTINCT } && clauses.any { it.rule==Rule.ROOT_LABEL && it.a=="And" } &&
+            clauses.any { it.rule == Rule.DISTINCT } && clauses.any { !it.guard && it.rule==Rule.ROOT_LABEL && it.a=="And" } &&
             (edges!=rr || clauses.any { it.rule==Rule.NNF })) {
             for (s in edges.map { it.substringBefore("->") }.toSet()) {
                 optional[s] = hard.remove(s) ?: invalid("missing Robot declaration $s")
@@ -283,7 +378,7 @@ class ProblemCompiler(private val task: Task, private val B: Int) {
             typed.filter { it.rule in setOf(Rule.DIRECT,Rule.BELOW) && it.a in reach }.forEach { reach.add(it.b) }
         } while (reach.size != before)
         if (!reach.containsAll(hard.keys)) unsupported("no proof of root reachability for ${hard.keys-reach}")
-        return Problem(task,B,hard.toMap(),optional.toMap(),typed,goals)
+        return Problem(task,B,hard.toMap(),optional.toMap(),typed,goals,syntax,declarations)
     }
 
     companion object {

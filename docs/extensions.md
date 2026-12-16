@@ -1,14 +1,16 @@
-# MacroATLAS v1 使用说明
+# MacroATLAS 使用说明（schema 1，第二轮）
 
 从仓库根目录运行。构建和完整核验步骤见 [REPRODUCING.md](../REPRODUCING.md)。四个引擎读取同一个 JSON 和同一个原始 trace。以下本地示例与外部验收包独立，文件名相同也可能含不同的轨迹、目标或预算。验收结果须用外部包中的原始请求重放。
 
-## 三种搜索方式
+## 四种搜索方式
 
 ```sh
 sh scripts/build.sh
 RUN="$(mktemp -d)"
 solve() { python3 scripts/solve_extensions.py --timeout-ms 120000 "$@"; }
 solve --request examples/extensions/A04.json --output "$RUN/complete"
+solve --request examples/extensions/C15.json --search guided --reuse both --stop-rule enhanced --output "$RUN/guided"
+solve --request examples/extensions/C15.json --engine smt --search adaptive --smt-session incremental --output "$RUN/incremental"
 solve --request examples/extensions/A04.json --search fixed --b 2 --output "$RUN/local"
 solve --request examples/extensions/A06.json --engine macro --output "$RUN/ports"
 solve --request examples/extensions/C15.json --engine macro --search full --sample-quotient off --output "$RUN/lex"
@@ -19,6 +21,16 @@ done
 
 仅给总体规模上限 B 即可。省略策略和 b 时从 k=0 开始逐轮增加。二元字母表为空时 h=0，否则 h=B−1。full 一次求解 k=h。fixed 的有效上限是 min(b,h)，输出中保留 requestedBinaries，实际用量为 binaryUsed。只传 --b 隐含 fixed。fixed 必须给非负整数，其他模式禁止同时给 --b。规模只数不同的真实可达节点。即使两个节点的公式文本相同，仍然可以各占一个节点。
 
+guided 仅用于 macro，拒绝 --b。先从硬计数、根类型、必需身份及 AP 闭包得出区间。STATIC_UNSAT 表示静态冲突，b 为 null，轮次为空。否则从 kMin 到 kMax 逐个求含端点前缀。到达上界时优先给 GUIDED_EXHAUSTED。提前停止给 GUIDED_SIZE_BOUND 或 GUIDED_PREFIX_BOUND，取决于有无高于规模的目标。只有所有高优先级都达到全局乐观极界，且规模不大于尚未覆盖图的下界，才能提前停止。
+
+| 选项 | 作用和默认值 |
+|---|---|
+| `--reuse off/catalog/delta/both` | 仅 guided。依次为不复用、目录、严格改进证据、两者。默认 both |
+| `--stop-rule classic/enhanced` | 仅 guided。静态区间相同。classic 用 0、B 和 b+2。默认 enhanced 用硬计数端点和 b+1+L+U* |
+| `--sample-quotient on/off` | 独立控制第二层，macro 默认 on，其他引擎只允许 off |
+| `--smt-session fresh/incremental` | 仅 smt。默认 fresh。后者在同一请求按 n 保留求解器 |
+| `--timeout-ms N` | 适配器单请求总期限，正整数，默认 120000 |
+
 对于旧的 trace 界面，以下调用也会在不提供 b 时启动完整宏搜索。
 
 ```sh
@@ -27,7 +39,7 @@ java -cp "$CP" cmu.s3d.ltl.app.CLIKt --macro force --macro-debug "$RUN/cli" -f e
 java -cp "$CP" cmu.s3d.ltl.experiment.ExperimentMain --mode macro --file examples/extensions/A04.trace --output "$RUN/experiment"
 ```
 
-前者支持 --macro-search 和 --macro-max-binary，后者使用 --search 和 --b。旧清单的显式固定上限继续生效。旧的 analyze(task,b) 重载仍是固定域接口。程序化新入口用 RecognizedConstraintAnalyzer.compile(task) 构造预算无关的问题，再由 Search.run 实例化各轮。需要新 JSON 优先级时使用 solve_extensions.py。原始 CLI 的 off 与旧式 auto 兼容行为独立于本次验证，验证使用强制宏求解。
+前者支持 --macro-search（别名 --search）和 --macro-max-binary，后者使用 --search 和 --b。两者的 guided 模式均传递 --reuse、--stop-rule、--sample-quotient。旧清单的显式固定上限继续生效。旧的 analyze(task,b) 重载仍是固定域接口。程序化新入口用 RecognizedConstraintAnalyzer.compile(task) 构造预算无关的问题，再由 Search.run 实例化各轮。需要新 JSON 优先级时使用 solve_extensions.py。原始 CLI 的 off 与旧式 auto 兼容行为独立于本次验证，验证使用强制宏求解。
 
 ## 输入样例
 
@@ -78,7 +90,7 @@ fact { #(F & childrenAndSelfOf[root]) = 1 }
 | all n: Neg &#124; n.l in Literal | NNF 只约束否定的孩子 |
 | #(F & childrenAndSelfOf[root]) >= 2 | 真实可达 F 的个数，支持 =、<、>、<=、>= 和非负十进制整数 |
 
-上述子句可以分块或用 and、&&、隐式合取连接，支持 //、-- 和块注释。固定量化式作为整体解析，保留 CNF、DNF、命题和旧的 Peterson、Voting、Robot、Weakening 与固定外形模板。NNF 可以包含 U。命题、CNF、DNF 及指定布尔子树的字母表仍排除时序算子。被任务排除的签名无法引用。声明必须由根等式、显式根可达及已知可达节点的直边或后代闭包证明可达。仅历史 Robot 的两套修复声明按既定可选身份降级。其他没有可达性依据的声明返回 UNSUPPORTED。硬约束矛盾由求解器判定。
+上述子句可以分块或用 and、&&、隐式合取连接，支持 //、-- 和块注释。按作用域解析量词和显式合取，保留 CNF、DNF、命题和旧的 Peterson、Voting、Robot、Weakening 与固定外形模板。NNF 可以包含 U。命题、CNF、DNF 及指定布尔子树的字母表仍排除时序算子。被任务排除的签名无法引用。声明必须由根等式、显式根可达及已知可达节点的直边或后代闭包证明可达。仅历史 Robot 的两套修复声明按既定可选身份降级。其他没有可达性依据的声明返回 UNSUPPORTED。硬约束矛盾由求解器判定。
 
 ### 可选身份与优化
 
@@ -98,3 +110,18 @@ fact { #(F & childrenAndSelfOf[root]) = 1 }
 | TIMEOUT、UNKNOWN、ERROR、VERIFICATION_FAILED | 非零退出，未证明最优或无解。超时涵盖整个请求 |
 
 宏求解的第二层默认开，其他引擎传 off。关闭第二层仍构造全局 fiber 表。等价保证、停止条件、强 Until 见证及状态数量上界见 [理论补充](../theory/extensions.tex)。任意 Alloy 函数、谓词、可观察私有节点的附加关系和枚举全部并列最优公式均不在保证范围内。
+
+## 量词作用域与观察
+
+```alloy
+fact { all t: Neg | t.l in Literal and root in F }
+```
+
+上式在 Neg 为空时不限制根。若改写成两个独立 fact 或在量词表达式外先闭合括号再合取，根条件无条件生效。显式 and 或 && 把下一项接入当前表达式。换行只是空白，块中相邻的独立公式由语法区分。量词体支持绑定变量的 Literal 孩子约束以及与该变量无关的根标签、计数合取。一般析取和额外依赖绑定变量的关系不在此片段。输入位置以去除首尾空白的第六段为基准，使用左闭右开区间。analysis.json 记录作用域、条件和来源。guard 后件不参与静态剪枝。全局和样本键按需保存非空性、首算子和计数，私有链及虚根链上的 Neg 都能激活条件。
+
+## 成本与证书
+
+- `bound-proof.json` 提供 K0、各标签区间、冲突或最终 b、乐观极界、剩余规模下界及局部证明路径。最终结果与每轮的 `levels` 保留阈值排除证据。若第一条查询为 DELTA 且 UNSAT，仅有一次调用，`priorProof` 指向较小 b，`originB` 标示最初见证。当 DELTA 为 SAT，必须检查严格改善，然后在当前完整域重新优化。
+- `metricsVersion=2`。solverCalls 与 totalSolverCalls 都为各轮实际调用之和。elapsedMs 和 sumRoundElapsedMs 是逐轮取整的毫秒数之和。最后一轮单列 lastRoundSolverCalls 与 lastRoundElapsedMs。totalMs 由最外层适配器单调时钟测量，包括进程启动和返回前的处理。
+- 每轮 solverMs 为 execute_command、Z3 check 或 Tiny 枚举内部的累计时间。verifyMs 包含单列的见证解码和检查。compileMs 为该轮剩余时间，包括准备、建模、翻译前解析、调度、证据 I/O 及取整余量。三者互斥，合计等于该轮 elapsedMs。请求读取和轮外开销体现在 totalMs 内。prepareNanos 是准备子项，不能再次相加。
+- events.jsonl 记录 START 和 RETURN，queries.jsonl 每次实际调用仅一行。callId 跨轮递增。ALLOY_DECISION 统计 Alloy 决策，Z3_CHECK 统计每个精确规模的 check，ENUMERATION 表示每轮一次枚举并附图与绑定数。这些单位不能直接比较。硬超时恢复有确定记录的已知进度，metricsComplete=false、总数为 null，只有开始事件的调用单独保留。失败不产生最终证书。旧日志用 scripts/solve_extensions.py 的 aggregate 按 rounds 恢复，缺少逐轮信息时返回不可恢复。

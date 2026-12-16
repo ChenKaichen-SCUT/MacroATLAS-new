@@ -12,7 +12,6 @@ CMP = {"=": operator.eq, "<=": operator.le, ">=": operator.ge, "<": operator.lt,
 ID = r"[a-zA-Z_][a-zA-Z_0-9]*"
 TOKEN = re.compile(r"//[^\n]*|--[^\n]*|/\*.*?\*/|" + ID + r"|\d+|->|&&|<=|>=|[^\s]", re.S)
 FIXED = {
-    "nnf": "all n: Neg | n.l in Literal",
     "tree": "all n: DAGNode | lone n.~(l+r)",
     "tree_ops": "all n: DAGNode - Literal | lone n.~(l+r)",
     "different": "no l & r",
@@ -111,56 +110,142 @@ class Spec:
         target[key] = label
 
     def _parse(self):
-        words = [w for w in TOKEN.findall(self.task.custom) if not w.startswith(("//", "--", "/*"))]
-        for w in words:
-            if w in OP:
-                self._operator(w)
-            if re.fullmatch(r"x[0-9]+", w):
-                need(w in self.aps, f"AP {w} out of range")
-        text = " ".join(words)
-        original = len(text)
-        link = False
-        while text:
-            decl = re.match(rf"one sig ({ID}) extends ({ID}) \{{ \}}( \{{ l = Imply0 \}})?(?= |$)", text)
-            if decl:
-                key, label, body = decl.groups()
-                self._decl(key, label, self.hard)
-                if body:
-                    need(key == "G0", "unsupported signature body")
-                    link = True
-                text = text[decl.end():].lstrip()
-                continue
-            if text.startswith(("pred ", "fun ", "open ", "abstract ", "sig ")):
-                raise Unsupported(f"unsupported statement at {original-len(text)}")
-            need(text.startswith("fact { "), f"expected fact at {original-len(text)}")
-            text = text[7:]
-            while True:
-                offset = original-len(text)
-                for kind, regex in GRAMMAR:
-                    m = re.match(regex + "(?= |$)", text)
-                    if not m:
-                        continue
-                    args = m.groups()
-                    if kind == "old":
-                        need(self.old is None, "more than one legacy objective")
-                        self.old = [x.split(" -> ") for x in args[0].split(" + ")]
-                    else:
-                        if kind == "count":
-                            n = args[2].lstrip("0") or "0"
-                            args = (self._operator(args[0]), args[1], min(self.B+1, int(n) if len(n)<=10 else self.B+1))
-                        if kind == "root_kind":
-                            self._operator(args[0])
-                        self.rules.append((kind, *args))
-                    text = text[m.end():].lstrip()
-                    break
+        src = self.task.custom
+        toks = [t for t in TOKEN.finditer(src) if not t[0].startswith(("//","--","/*"))]
+        words = [t[0] for t in toks]
+        stack = []
+        pairs = {"(":")","{":"}","[":"]"}
+        for t in toks:
+            w = t[0]
+            need(not (w == "/" and src.startswith("/*",t.start())), f"unclosed comment at offset {t.start()}")
+            if w in pairs:
+                stack.append(pairs[w])
+            if w in pairs.values():
+                need(stack and w==stack.pop(), f"unmatched {w} at offset {t.start()}")
+        need(not stack, f"missing delimiter at offset {len(src)}")
+        self.syntax, self.declarations = [], {}
+        self.origins = []
+        i = 0
+
+        def pos():
+            return toks[i].start() if i<len(toks) else len(src)
+
+        def peek():
+            return words[i] if i<len(words) else ""
+
+        def match(pattern):
+            nonlocal i
+            m = re.match(pattern+r"(?= |$)", " ".join(words[i:]))
+            if m:
+                i += 1+m[0].count(" ")
+            return m
+
+        def expect(w):
+            nonlocal i
+            need(peek()==w, f"expected {w} at offset {pos()}")
+            i += 1
+
+        def expression():
+            nonlocal i
+            # Explicit conjunction is right associative. Only the enclosing
+            # block may consume an unconnected formula.
+            start = pos()
+            if q := match(rf"all ({ID}) : Neg \|"):
+                node = dict(kind="forall",name=q[1],children=[expression()])
+            elif peek()=="(" and words[i+2:i+3]!=["->"]:
+                i+=1
+                node = dict(kind="group",children=[expression()])
+                expect(")")
+            else:
+                for kind, regex in [*GRAMMAR,("member",rf"({ID}) \. (l|r) in ({ID})")]:
+                    if m := match(regex):
+                        refs = re.findall(ID,m[0])
+                        node = dict(kind=kind,args=m.groups(),references=refs)
+                        break
                 else:
-                    if text.startswith(("all ", "some ", "no ", "lone ", "one ", "let ", "not ", "(", "or ", "root .", "# DAGNode")) or re.match(rf"{ID} (?:in |\. [lr] (?:\.|in))", text):
-                        raise Unsupported(f"unsupported relation at {offset}: {text[:70]}")
-                    raise ValueError(f"invalid clause at {offset}: {text[:70]}")
-                if text.startswith("}"):
-                    text = text[1:].lstrip()
-                    break
-                text = re.sub(r"^(?:and|&&) ", "", text)
+                    rest = " ".join(words[i:i+12])
+                    if re.match(rf"(?:(?:all|some|no|lone|one|let|not|or) |root \.|# DAGNode|{ID} (?:in |\. [lr] (?:\.|in)))",rest):
+                        raise Unsupported(f"unsupported relation at offset {start}: {rest}")
+                    raise ValueError(f"missing or invalid clause at offset {start}: {rest}")
+            node.update(start=start,end=toks[i-1].end())
+            if peek()=="or":
+                raise Unsupported(f"disjunction at offset {pos()}")
+            if peek() in ("and","&&"):
+                i+=1
+                rhs=expression()
+                return dict(kind="and",start=start,end=rhs["end"],children=[node,rhs])
+            return node
+
+        def lower(node, env=()):
+            kind = node["kind"]
+            where = f' at offset {node["start"]}'
+            if kind=="forall":
+                need("!" in self.task.operators, "excluded Neg"+where)
+                if env:
+                    raise Unsupported("nested binding"+where)
+                before = len(self.rules)
+                lower(node["children"][0],env+(node["name"],))
+                if ("nnf",) not in self.rules[before:]:
+                    raise Unsupported("missing Literal restriction"+where)
+                return
+            if "children" in node:
+                for child in node["children"]:
+                    lower(child,env)
+                return
+            args = node["args"]
+            refs = set(node["references"])
+            for name in refs-set(env):
+                if name in OP:
+                    need(OP[name] in self.task.operators, "excluded "+name+where)
+                if re.fullmatch(r"x[0-9]+",name):
+                    need(name in self.aps, "out of range "+name+where)
+            if kind=="member":
+                v,port,target = args
+                if v not in env:
+                    raise Unsupported("unrecognized member test"+where)
+                need(port=="l" and target in (set(OP)|set(env)|self.aps|self.hard.keys()|{"Literal","DAGNode"}),
+                     "invalid Neg port or target"+where)
+                if target!="Literal" or target in env:
+                    raise Unsupported("extra bound relation"+where)
+                kind,args = "nnf",()
+            elif env and (kind not in ("count","root_kind") or refs.intersection(env)):
+                raise Unsupported("non-closed consequent"+where)
+            if kind=="old":
+                need(self.old is None, "multiple legacy objectives"+where)
+                self.old = [x.split(" -> ") for x in args[0].split(" + ")]
+                return
+            if kind in ("count","root_kind"):
+                need(args[0] in OP,"unknown operator"+where)
+                if kind=="count":
+                    n = args[2].lstrip("0") or "0"
+                    args = (*args[:2],min(self.B+1,int(n) if len(n)<=10 else self.B+1))
+                if env:
+                    kind = "guard_"+kind
+            self.rules.append((kind,*args))
+            self.origins.append(dict(start=node["start"],end=node["end"],scope=env))
+        link = False
+        while i<len(toks):
+            start = pos()
+            decl = match(rf"one sig ({ID}) extends ({ID}) \{{ \}}( \{{ l = Imply0 \}})?")
+            if decl:
+                key,label,body = decl.groups()
+                self._decl(key,label,self.hard)
+                self.declarations[key]=start
+                if body:
+                    need(key=="G0","unsupported signature body")
+                    link=True
+                continue
+            if peek() in ("pred","fun","open","abstract","sig"):
+                raise Unsupported(f"unsupported statement at offset {pos()}")
+            expect("fact")
+            expect("{")
+            children = [expression()]
+            while peek()!="}":
+                children.append(expression())
+            expect("}")
+            self.syntax.append(dict(kind="block",start=start,end=toks[i-1].end(),children=children))
+        for node in self.syntax:
+            lower(node)
         kinds = {rule[0] for rule in self.rules}
         if kinds & {"cnf","dnf","bool"} and not ({"bool","nnf"} <= kinds and kinds & {"cnf","dnf"}):
             raise Unsupported("incomplete normal form at program end")

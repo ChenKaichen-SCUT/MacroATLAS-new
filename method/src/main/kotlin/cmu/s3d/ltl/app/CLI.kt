@@ -33,12 +33,18 @@ class CLI : CliktCommand(
     private val macroMode by option("--macro", help = "Opt-in macro search: off, auto (safe fallback), force (unsupported is an error).")
         .choice("off", "auto", "force").default("off")
     private val macroBinaryBudget by option("--macro-max-binary", help = "Optional upper bound on binary nodes. Without it search is complete for B.").int()
-    private val macroSearch by option("--macro-search", help = "Default adaptive without b, fixed with b.")
-        .choice("adaptive","full","fixed")
+    private val macroSearch by option("--macro-search","--search", help = "Default adaptive without b, fixed with b.")
+        .choice("adaptive","full","fixed","guided")
+    private val reuse by option("--reuse").choice("off","both","catalog","delta")
+    private val stopRule by option("--stop-rule").choice("classic","enhanced")
+    private val sampleQuotient by option("--sample-quotient").choice("on","off")
     private val macroNodeBudget by option("--macro-max-nodes", help = "Expanded node bound; default maxNumOfOP + number of propositions.").int()
     private val macroDebug by option("--macro-debug", help = "Directory for macro model, domains, assignment and verification artifacts.")
 
     override fun run() {
+        require(macroMode!="off" || listOf(macroSearch,reuse,stopRule,sampleQuotient).all { it==null })
+        require(macroSearch=="guided" || reuse==null && stopRule==null)
+        require(macroSearch!="guided" || macroBinaryBudget==null)
         val options = AlloyMaxBase.defaultAlloyOptions()
         options.solver = when (solver) {
             "SAT4JMax" -> A4Options.SatSolver.SAT4JMax
@@ -58,12 +64,13 @@ class CLI : CliktCommand(
                 val task = TaskParser.parseTask(f.readText())
                 try {
                     if (macroMode != "off") {
-                        if (macroBinaryBudget==null || macroSearch!=null) {
+                        if (macroBinaryBudget==null || macroSearch!=null || sampleQuotient!=null) {
                             require(!findAny && !expected) { "Complete search requires an optimization task" }
-                            val strategy = macroSearch ?: "adaptive"
+                            val strategy = macroSearch ?: if(macroBinaryBudget==null) "adaptive" else "fixed"
                             val p = RecognizedConstraintAnalyzer.compile(task,macroNodeBudget ?: task.maxNumOfOP + task.literals.size)
                             val result = cmu.s3d.ltl.extensions.LegacyBridge.solve(p,"macro",macroBinaryBudget,
-                                strategy,macroDebug?.let(::File),true,model)
+                                strategy,macroDebug?.let(::File),sampleQuotient!="off",model,reuse,stopRule,
+                                cmu.s3d.ltl.extensions.Deadline(if(timeout>0) timeout*1000L else Long.MAX_VALUE))
                             System.err.println(metadataJson(result.metadata))
                             println("$_run,${task.toCSVString()},${result.metadata["solverSec"]},\"${result.formula}\"")
                             return
@@ -187,6 +194,9 @@ class CLI : CliktCommand(
         if (expected) cmd.add("-e")
         if (macroMode != "off") {
             cmd.addAll(listOf("--macro", macroMode))
+            reuse?.let { cmd.addAll(listOf("--reuse",it)) }
+            stopRule?.let { cmd.addAll(listOf("--stop-rule",it)) }
+            sampleQuotient?.let { cmd.addAll(listOf("--sample-quotient",it)) }
             macroSearch?.let { cmd.addAll(listOf("--macro-search",it)) }
             macroBinaryBudget?.let { cmd.addAll(listOf("--macro-max-binary", it.toString())) }
             macroNodeBudget?.let { cmd.addAll(listOf("--macro-max-nodes", it.toString())) }

@@ -3,15 +3,43 @@ package cmu.s3d.ltl.macro.search
 import cmu.s3d.ltl.extensions.*
 import cmu.s3d.ltl.macro.dag.NodeId
 
+/** The owner cannot change between views. Digest is evidence, never a cache key. */
+class MacroSession(private val owner:Problem,private val sample:Boolean) {
+    private var prepared:PreparedMacroData<Int>?=null
+    private var digest=""
+    fun view(r:Round):MacroCompilationContext<Int> {
+        require(r.p===owner)
+        val plan=owner.instantiate(r.k)
+        val cache=r.state.options.reuse in setOf("both","catalog")
+        val data=prepared?.also { r.state.hits++ } ?: run {
+            val start=System.nanoTime()
+            val value=PreparedMacroData(plan,owner.task.positiveExamples,owner.task.negativeExamples,sample)
+            r.state.builds++
+            r.state.prepareNanos+=System.nanoTime()-start
+            val md=java.security.MessageDigest.getInstance("SHA-256")
+            md.update(json.writeValueAsBytes(listOf(owner.analysis(),sample,
+                value.positions.map { listOf(it.loopStart,it.trace.getTrace().map { row ->
+                    owner.task.literals.map { row.values[it] == true }
+                }) },value.positives.size)))
+            value.catalog.entries.forEach { md.update(it.toString().toByteArray()) }
+            digest=md.digest().joinToString("") { "%02x".format(it) }
+            if (cache) prepared=value
+            value
+        }
+        r.info["catalogSha256"]=digest
+        return MacroCompilationContext(plan,data)
+    }
+}
+
 /** Lexicographic, full-cost-scope macro decisions using the native skeleton and edge encoding. */
-class MacroDecisions(r: Round, sample: Boolean): AlloyDecisions(r) {
+class MacroDecisions(r: Round, sample: Boolean, session:MacroSession=MacroSession(r.p,sample)): AlloyDecisions(r) {
     var assignment: MacroAssignment? = null
         private set
-    private val plan = p.instantiate(r.k)
-    private val context = MacroCompilationContext(plan,p.task.positiveExamples,p.task.negativeExamples,sample)
+    private val context = session.view(r)
+    private val plan = context.plan
     private val builder = MacroAlloyModelBuilder(context)
-    private val observed = (p.counts.filter { it.constant(p.B)==null }.map { it.a } +
-        p.goals.map { it.op }.filter { it.isNotEmpty() }).distinct()
+    private val observed = (p.observedCounts.filter { it.constant(p.B)==null }.map { it.a } +
+        (if (p.guards.isEmpty()) emptyList() else listOf("Neg")) + p.goals.map { it.op }.filter { it.isNotEmpty() }).distinct()
 
     private fun slot(s: String) = plan.protectedIdentities.indexOfFirst { it.id==NodeId(s) }.also { check(it>=0) }
     override fun hit(item: Item): String {
@@ -26,6 +54,17 @@ class MacroDecisions(r: Round, sample: Boolean): AlloyDecisions(r) {
         return "A$src in active and A$dst in active and ($hit)"
     }
     override fun count(op: String) = "#(Tags.of$op)"
+    override fun rootIs(op: String): String {
+        val nonempty = builder.fibers.filter { it.key.first?.atlasName==op }
+            .joinToString(" + ") { "E${it.id}" }.ifEmpty { "none" }
+        val label = plan.labels.indexOfFirst { when(it) {
+            is MacroLabel.Unary -> it.operator.atlasName==op
+            is MacroLabel.Binary -> it.operator.atlasName==op
+            else -> false
+        } }
+        check(label>=0)
+        return "R.fiber in ($nonempty) or (R.fiber not in nonempty and R.target.lab=T$label)"
+    }
     override fun size() = "#(Carrier.cost)"
 
     override fun model(): String = buildString {
@@ -82,7 +121,7 @@ class MacroDecisions(r: Round, sample: Boolean): AlloyDecisions(r) {
             } }.toSet(),context.positions.indices.flatMap { i -> solution.tuples("ev$i").map {
                 it[0].substringBefore('$') to builder.offsets[i]+index(it[1])
             } }.toSet())
-        round.dir.resolve("assignment-${round.queries.size}.txt").writeText(a.toString())
+        round.dir.resolve("assignment-${round.calls-1}.txt").writeText(a.toString())
         assignment = a
         val decoded = MacroAssignmentDecoder.decode(context,a)
         return Expanded(p,FinalSolutionVerifier.verify(context,a,decoded))

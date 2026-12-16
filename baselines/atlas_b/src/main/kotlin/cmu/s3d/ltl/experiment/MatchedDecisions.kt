@@ -74,7 +74,7 @@ class MatchedDecisions(r: Round): AlloyDecisions(r) {
             appendLine("fact { DAGNode = reach + Literal\n#reach <= ${p.B} }")
             if (p.binary.isNotEmpty())
                 appendLine("fact { #(reach & (${p.binary.joinToString(" + ") { it.atlasName }})) <= ${round.k} }")
-            for (c in p.clauses) if (c.rule!=Rule.COUNT) appendLine("fact { ${rule(c)} }")
+            for (c in p.clauses) if (!c.guard && c.rule!=Rule.COUNT) appendLine("fact { ${rule(c)} }")
         }
     }
 

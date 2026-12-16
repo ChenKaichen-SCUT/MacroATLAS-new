@@ -27,7 +27,8 @@ enum class Rule {
     COUNT, PROP, CNF, DNF, GLOBAL_PROP, RESPONSE, OUTER, DISJOINT_AP, WEAK_A, WEAK_C
 }
 data class Clause(val rule: Rule, val a: String = "", val b: String = "", val port: String = "",
-                  val comparison: String = "", val limit: Long = 0, val offset: Int = 0) {
+                  val comparison: String = "", val limit: Long = 0, val offset: Int = 0, val end: Int = offset,
+                  val guard: Boolean = false, val binder: String? = null) {
     fun admits(n: Int) = when (comparison) {
         "=" -> n.toLong() == limit
         ">" -> n > limit
@@ -55,18 +56,22 @@ val sizeGoal = Goal("min-size")
 
 /** No binary budget or solver state in this IR. Names are only materialized when active. */
 class Problem(val task: Task, val B: Int, val hard: Map<String,String>, val optional: Map<String,String>,
-              val clauses: List<Clause>, val goals: List<Goal>) {
+              val clauses: List<Clause>, val goals: List<Goal>, val syntax: List<Syntax> = emptyList(),
+              val declarations: Map<String,Int> = emptyMap()) {
     val names = hard + optional
     val unary = UnaryOperator.LEXICAL_ORDER.filter { it.atlasName !in task.excludedOperators }
     val binary = BinaryOperator.values().filter { it.atlasName !in task.excludedOperators }
     val hi = if (binary.isEmpty()) 0 else B-1
-    val counts = clauses.filter { it.rule == Rule.COUNT }
+    val guards = clauses.filter { it.guard }
+    val observedCounts = clauses.filter { it.rule == Rule.COUNT }
+    val counts = observedCounts.filterNot { it.guard }
     val observation = CountObservation(unary.mapNotNull { op ->
-        val cap = if (goals.any { it.op == op.atlasName }) B else counts
+        val cap = if (goals.any { it.op == op.atlasName }) B else observedCounts
             .filter { it.a == op.atlasName && it.constant(B) == null }
             .maxOfOrNull { minOf(B.toLong(), it.limit + 1).toInt() } ?: 0
-        if (cap == 0) null else op to cap
-    }.toMap())
+        val needed = if (guards.isNotEmpty() && op.atlasName=="Neg") maxOf(cap,1) else cap
+        if (needed == 0) null else op to needed
+    }.toMap(), guards.any { it.rule==Rule.ROOT_LABEL })
     fun compare(x: List<Int>, y: List<Int>): Int {
         require(x.size == goals.size && y.size == goals.size)
         for (i in goals.indices) if (x[i] != y[i])
@@ -74,7 +79,7 @@ class Problem(val task: Task, val B: Int, val hard: Map<String,String>, val opti
         return 0
     }
     private val automaton by lazy {
-        val profiles = clauses.mapNotNull { c -> when(c.rule) {
+        val profiles = clauses.filterNot { it.guard }.mapNotNull { c -> when(c.rule) {
             Rule.ROOT_LABEL -> RootOperatorAutomaton(c.a)
             Rule.NNF -> NnfAutomaton()
             Rule.PROP -> PropositionalAutomaton()
@@ -122,7 +127,9 @@ class Problem(val task: Task, val B: Int, val hard: Map<String,String>, val opti
     }
     fun analysis() = mapOf("B" to B, "bMax" to hi, "AP" to task.literals, "hard" to hard, "optional" to optional,
         "unary" to unary, "binary" to binary, "goals" to goals, "caps" to observation.caps.mapKeys { it.key.atlasName },
-        "clauses" to clauses.map { c -> mapOf("clause" to c, "encoding" to when (c.rule) {
+        "syntax" to syntax, "observeFirst" to observation.observeFirst,
+        "guards" to guards.map { mapOf("when" to "#Neg > 0","then" to it,"by" to "universal over Neg with closed conjunct") },
+        "clauses" to clauses.map { c -> mapOf("clause" to c, "encoding" to if (c.guard) "nonempty Neg implies expanded root/count" else when (c.rule) {
             Rule.COUNT -> "active anchors + private chains (including root)"
             Rule.DIRECT, Rule.ROOT -> "protected endpoints + empty port"
             Rule.DISTINCT, Rule.NO_REUSE, Rule.NO_REUSE_OP -> "port ownership"

@@ -7,7 +7,11 @@ import cmu.s3d.ltl.macro.fiber.*
 import cmu.s3d.ltl.macro.unary.*
 
 /** Reachable saturation, not a Cartesian product. The plan's automaton instance is never replaced. */
-class ConstraintStateRegistry<Q : Any>(val plan: MacroConstraintPlan<Q>) {
+class ConstraintStateRegistry<Q : Any>(plan: MacroConstraintPlan<Q>) {
+    val automaton=plan.automaton
+    val nodeBudget=plan.nodeBudget
+    val allowedUnaryOperators=plan.allowedUnaryOperators
+    val observation=plan.observation
     val states: List<Q>
     private val ids: Map<Q, Int>
     init {
@@ -23,10 +27,10 @@ class ConstraintStateRegistry<Q : Any>(val plan: MacroConstraintPlan<Q>) {
         ids = states.withIndex().associate { it.value to it.index }
     }
     fun stateId(q: Q): Int = ids.getValue(q)
-    fun literalTransition(p: String): Int = stateId(plan.automaton.literalState(p))
-    fun unaryTransition(op: UnaryOperator, q: Int): Int = stateId(plan.automaton.unaryState(op, states[q]))
+    fun literalTransition(p: String): Int = stateId(automaton.literalState(p))
+    fun unaryTransition(op: UnaryOperator, q: Int): Int = stateId(automaton.unaryState(op, states[q]))
     fun binaryTransition(op: cmu.s3d.ltl.macro.constraint.BinaryOperator, l: Int, r: Int): Int =
-        stateId(plan.automaton.binaryState(op, states[l], states[r]))
+        stateId(automaton.binaryState(op, states[l], states[r]))
 }
 
 data class CatalogEntry<Q : Any>(val id: Int, val key: FiberKey<Q>, val qIn: Int, val qOut: Int, val word: UnaryWord) {
@@ -36,12 +40,11 @@ class FiberCatalog<Q : Any>(registry: ConstraintStateRegistry<Q>, positions: Lis
     val entries: List<CatalogEntry<Q>>
     val unquotientedSize: Int
     init {
-        val plan = registry.plan
-        val table = FiberTable(plan.automaton, registry.states, plan.nodeBudget, plan.allowedUnaryOperators, plan.observation)
+        val table = FiberTable(registry.automaton, registry.states, registry.nodeBudget, registry.allowedUnaryOperators, registry.observation)
         val ordered = table.entries.entries.sortedWith(compareBy(
             { registry.stateId(it.key.qIn) }, { it.key.semanticType.xCount },
             { it.key.semanticType.tail.ordinal }, { it.key.semanticType.negated },
-            { it.key.nonEmpty }, { registry.stateId(it.key.qOut) }, { it.key.observedCounts.joinToString(",") }
+            { it.key.nonEmpty }, { registry.stateId(it.key.qOut) }, { it.key.observedCounts.joinToString(",") }, { it.key.first?.lexicalRank }
         ))
         unquotientedSize = ordered.size
         // On a fixed sample, different normalized unary words can induce exactly the
@@ -51,14 +54,14 @@ class FiberCatalog<Q : Any>(registry: ConstraintStateRegistry<Q>, positions: Lis
         // separate because identity/sharing constraints observe that distinction.
         val shapes = positions.distinctBy { it.successor to it.loopStart }
         val selected = if (shapes.isEmpty()) ordered else ordered.groupBy { e ->
-            listOf(registry.stateId(e.key.qIn), registry.stateId(e.key.qOut), e.key.nonEmpty, e.key.observedCounts) +
+            listOf(registry.stateId(e.key.qIn), registry.stateId(e.key.qOut), e.key.nonEmpty, e.key.first, e.key.observedCounts) +
                 shapes.map { it.semanticFunctionKey(e.key.semanticType) }
         }.values.map { group ->
             group.minWith(compareBy<Map.Entry<FiberKey<Q>, FiberRepresentative>>({ it.value.length }, { it.value.word }))
         }.sortedWith(compareBy(
             { registry.stateId(it.key.qIn) }, { it.key.semanticType.xCount },
             { it.key.semanticType.tail.ordinal }, { it.key.semanticType.negated },
-            { it.key.nonEmpty }, { registry.stateId(it.key.qOut) }, { it.key.observedCounts.joinToString(",") }
+            { it.key.nonEmpty }, { registry.stateId(it.key.qOut) }, { it.key.observedCounts.joinToString(",") }, { it.key.first?.lexicalRank }
         ))
         entries = immutableList(selected.mapIndexed { i, e ->
             CatalogEntry(i, e.key, registry.stateId(e.key.qIn), registry.stateId(e.key.qOut), e.value.word)
@@ -123,8 +126,10 @@ class LassoPositions(val trace: LassoTrace, maxShift: Int) {
     }
 }
 
-class MacroCompilationContext<Q : Any>(val plan: MacroConstraintPlan<Q>, positives: List<LassoTrace>, negatives: List<LassoTrace>,
+/** No binary limit, slots, identities of backend atoms, or query state. */
+class PreparedMacroData<Q : Any>(plan: MacroConstraintPlan<Q>, positives: List<LassoTrace>, negatives: List<LassoTrace>,
                                          val sampleQuotient: Boolean = true) {
+    private val propositions=plan.propositions
     val originalPositives = immutableList(positives)
     val originalNegatives = immutableList(negatives)
     /** Exact ultimately-periodic-word canonicalization; samples with the same infinite
@@ -132,7 +137,7 @@ class MacroCompilationContext<Q : Any>(val plan: MacroConstraintPlan<Q>, positiv
     private fun canonical(trace: LassoTrace): LassoTrace {
         require(trace.length() > 0)
         val word = trace.getTrace().map { state ->
-            State(plan.propositions.associateWith { state.values[it] == true })
+            State(propositions.associateWith { state.values[it] == true })
         }
         val loopStart = if (trace.loop.isEmpty()) word.size - 1 else trace.prefix.size
         val prefix = word.take(loopStart).toMutableList()
@@ -151,10 +156,26 @@ class MacroCompilationContext<Q : Any>(val plan: MacroConstraintPlan<Q>, positiv
     private val registryStart = System.nanoTime()
     val registry = ConstraintStateRegistry(plan)
     val registryNanoseconds = System.nanoTime() - registryStart
-    val positions = (this.positives + this.negatives).map { LassoPositions(it, plan.nodeBudget) }
+    val positions = immutableList((this.positives + this.negatives).map { LassoPositions(it, plan.nodeBudget) })
     private val fiberStart = System.nanoTime()
     val catalog = FiberCatalog(registry, if (sampleQuotient) positions else emptyList())
     val fiberNanoseconds = System.nanoTime() - fiberStart
     // Match Original ATLAS input semantics: omitted declared values are false and
     // undeclared columns do not participate in the learned formula.
+}
+
+class MacroCompilationContext<Q : Any>(val plan: MacroConstraintPlan<Q>, val data: PreparedMacroData<Q>) {
+    constructor(plan:MacroConstraintPlan<Q>, positives:List<LassoTrace>, negatives:List<LassoTrace>,
+                sampleQuotient:Boolean=true):this(plan,PreparedMacroData(plan,positives,negatives,sampleQuotient))
+    init { require(data.registry.automaton===plan.automaton && data.registry.nodeBudget==plan.nodeBudget) }
+    val sampleQuotient=data.sampleQuotient
+    val originalPositives=data.originalPositives
+    val originalNegatives=data.originalNegatives
+    val positives=data.positives
+    val negatives=data.negatives
+    val registry=data.registry
+    val registryNanoseconds=data.registryNanoseconds
+    val positions=data.positions
+    val catalog=data.catalog
+    val fiberNanoseconds=data.fiberNanoseconds
 }

@@ -50,7 +50,11 @@ class Encoding(ExactEncoding):
 
         kinds = {r[0] for r in t.rules}
         for kind,*a in t.rules:
-            if kind=="root_kind":
+            if kind=="guard_root_kind":
+                s.add(z3.Implies(count("Neg") > 0, K(root,a[0])))
+            elif kind=="guard_count":
+                s.add(z3.Implies(count("Neg") > 0, CMP[a[1]](count(a[0]),a[2])))
+            elif kind=="root_kind":
                 s.add(K(root,a[0]))
             elif kind=="root":
                 s.add(ids[a[0]]==root)

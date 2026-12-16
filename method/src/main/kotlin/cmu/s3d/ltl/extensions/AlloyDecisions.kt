@@ -18,6 +18,7 @@ abstract class AlloyDecisions(val round: Round) {
     val p = round.p
     protected abstract fun model(): String
     protected abstract fun count(op: String): String
+    protected open fun rootIs(op: String) = "root in $op"
     protected abstract fun size(): String
     protected abstract fun hit(item: Item): String
     protected abstract fun decode(solution: AlloyRead): Expanded
@@ -41,6 +42,14 @@ abstract class AlloyDecisions(val round: Round) {
                 null -> appendLine("fact { (${count(c.a)}) ${c.comparison} ${c.limit} }")
             }
         }
+        for (c in p.guards) {
+            val rhs = if (c.rule==Rule.ROOT_LABEL) rootIs(c.a) else when(c.constant(p.B)) {
+                true -> "no none"
+                false -> "some none"
+                null -> "(${count(c.a)}) ${c.comparison} ${c.limit}"
+            }
+            appendLine("fact { (${count("Neg")} = 0) or ($rhs) }")
+        }
         p.goals.forEachIndexed { i,g ->
             val expr = when (g.kind) {
                 "min-size" -> size()
@@ -60,25 +69,64 @@ abstract class AlloyDecisions(val round: Round) {
         round.info["strategy"] = "EXACT_LEX_DECISIONS"
         val base = decisionModel()
         val options = AlloyMaxBase.defaultAlloyOptions().apply { solver=A4Options.SatSolver.SAT4J }
-        return solveFixedLex(round) { locks,bound ->
-            val source = buildString {
+        fun decide(locks:List<Int>, bound:Bound?, prior:Expanded?=null):Expanded? {
+            val a=round.k-1
+            val source=buildString {
                 append(base)
                 locks.forEachIndexed { i,v -> appendLine("fact { score$i = $v }") }
                 if (bound!=null) appendLine("fact { score${bound.level} ${bound.relation} ${bound.value} }")
+                if (prior!=null) {
+                    check(locks.isEmpty() && bound==null)
+                    val better=p.goals.indices.joinToString(" or ") { i ->
+                        val prefix=(0 until i).map { j -> "score$j = ${prior.vector[j]}" }
+                        val sign=if (p.goals[i].maximize) ">" else "<"
+                        (prefix+"score$i $sign ${prior.vector[i]}").joinToString(" and ","(",")")
+                    }
+                    appendLine("fact { #(lab.bin) > $a and ($better) }")
+                }
             }
-            round.dir.resolve("query-${round.queries.size}.als").writeText(source)
-            val world = CompUtil.parseEverything_fromString(A4Reporter.NOP,source)
+            val name="query-${round.calls}.als"
+            round.dir.resolve(name).writeText(source)
+            val world=CompUtil.parseEverything_fromString(A4Reporter.NOP,source)
+            val command=world.allCommands.single()
+            val sigs=world.allReachableSigs
+            val meta=mapOf("locks" to locks,"probe" to bound,"model" to name) +
+                if (prior==null) mapOf("kind" to "DECISION")
+                else mapOf("kind" to "DELTA","previousB" to a,"incumbent" to prior.vector)
+            return round.dispatch(meta,{
+                TranslateAlloyToKodkod.execute_command(A4Reporter.NOP,sigs,command,options)
+            },{ if(it.satisfiable()) "SAT" else "UNSAT" },{ sol ->
+                if (!sol.satisfiable()) null else try {
+                    val read=AlloyRead { e -> sol.eval(CompUtil.parseOneExpression_fromString(world,e)) }
+                    val w=decode(read)
+                    w.verify(round.k,p.goals.indices.map { read.single("score$it")!!.toInt() })
+                    check(w.vector.take(locks.size)==locks)
+                    if (bound!=null) {
+                        val value=w.vector[bound.level]
+                        check(if(bound.relation==">=") value>=bound.value else value<=bound.value)
+                    }
+                    if (prior!=null) check(w.binaryUsed>a && p.compare(w.vector,prior.vector)<0)
+                    w
+                } catch (e:Exception) {
+                    throw Incomplete(Status.VERIFICATION_FAILED,"decode/verification: $e")
+                }
+            })
+        }
+        val old=round.state.previous?.takeIf { round.state.options.reuse in setOf("delta","both") }
+        val seed=if (old==null) null else {
+            val next=decide(emptyList(),null,old)
             round.deadline.check()
-            val sol = TranslateAlloyToKodkod.execute_command(A4Reporter.NOP,world.allReachableSigs,world.allCommands.single(),options)
-            if (!sol.satisfiable()) Decision.No else try {
-                val read = AlloyRead { e -> sol.eval(CompUtil.parseOneExpression_fromString(world,e)) }
-                val witness = decode(read)
-                witness.verify(round.k,p.goals.indices.map { read.single("score$it")!!.toInt() })
-                Decision.Yes(witness)
-            } catch (e: Exception) {
-                e.printStackTrace()
-                throw Incomplete(Status.VERIFICATION_FAILED,"decode/verification: $e")
+            if (next==null) {
+                round.verified { old.verify(round.k,old.vector) }
+                return Fixed(Status.OPTIMAL,old,listOf(mapOf("kind" to "DELTA_EXCLUSION",
+                    "priorProof" to "round-${round.k-1}/result.json","originB" to round.state.origin,
+                    "exclusion" to "round-${round.k}/query-0.als","incumbent" to old.vector)))
             }
+            next
+        }
+        // Only the verified seed survives. Every new lock is proved in D_b.
+        return solveFixedLex(round,seed) { locks,bound ->
+            decide(locks,bound)?.let { Decision.Yes(it) } ?: Decision.No
         }
     }
 }

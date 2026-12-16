@@ -1,0 +1,389 @@
+\documentclass[acmsmall,screen,review,anonymous,nonacm]{acmart}
+% Based on the supplied acmart-primary/samples/acmsmall-conf.tex.
+% Source-block markers refer to the supplied Chinese manuscript.
+\usepackage{float}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\algtext*{EndIf}
+\newtheorem{paperlemma}{Lemma}
+\newtheorem{papertheorem}[paperlemma]{Theorem}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\setlength{\emergencystretch}{1em}
+
+\begin{CCSXML}
+	<ccs2012>
+	<concept>
+	<concept_id>10011007.10011006.10011060.10011690</concept_id>
+	<concept_desc>Software and its engineering~Specification languages</concept_desc>
+	<concept_significance>500</concept_significance>
+	</concept>
+	<concept>
+	<concept_id>10003752.10003790.10003793</concept_id>
+	<concept_desc>Theory of computation~Modal and temporal logics</concept_desc>
+	<concept_significance>500</concept_significance>
+	</concept>
+	<concept>
+	<concept_id>10011007.10010940.10010992.10010998</concept_id>
+	<concept_desc>Software and its engineering~Formal methods</concept_desc>
+	<concept_significance>500</concept_significance>
+	</concept>
+
+	</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Specification languages}
+\ccsdesc[500]{Theory of computation~Modal and temporal logics}
+\ccsdesc[300]{Software and its engineering~Formal methods}
+
+\renewcommand{\shortauthors}{Anonymous Author(s)}
+
+\begin{document}
+
+\title[MacroATLAS: Exact Search with One Size Bound]{MacroATLAS: Compiling Constraints for Semantic Quotients and Certified Search in LTL Learning}
+\begin{abstract}
+Learning a temporal specification from traces often requires preserving selected parts of an existing specification. Replacing equivalent subformulas can then change feasibility or repair quality. We present MacroATLAS, a bounded learner for rooted, ordered syntax DAGs. Its compiler extracts two kinds of information from each constraint. Observations determine which unary chains can share a representative. Necessary conditions bound the number of binary objects that any feasible graph can use. A single bound on reachable objects suffices for complete search. We give conditions for early stopping under mixed lexicographic objectives and for inheriting a verified solution after a strict improvement query. Strong Until retains ordered operands and an eventual witness on infinite lassos. Our evaluation separates native constraint interpretation, bounded differential checks and small paired studies of reuse from historical performance measurements.
+\end{abstract}
+\keywords{Linear temporal logic, specification learning, semantic quotients, ordered repair, bounded synthesis}
+\maketitle
+
+\section{Introduction}
+A specification engineer may need a classifier for positive and negative executions that also preserves an existing specification's structure. For example, replacing $FFp$ by $Fp$ preserves every infinite trace. It violates a requirement for exactly two occurrences of $F$. Reversing the ports of $p\,U\,q$ leaves the operator multiset intact, yet if $p$ is always false and $q$ always true, the first formula holds immediately and the reversal fails. A repair score that counts only unordered adjacency misses this distinction.
+
+Exact LTL learning by bounded satisfiability search~\cite{NeiderGavran2018LTL} and relational constraints on syntax DAGs in ATLAS~\cite{ZhangEtAl2025ATLAS} motivate a joint question. \emph{Which syntax must a learner remember to merge equivalent unary chains, and which parts of the resulting search can the same constraints prove unnecessary?} Consider a requirement for two distinct APs, two $F$ objects and one Until. The $F$ count refines the equivalence classes of chains. The five required objects simultaneously exclude every solution of size at most four. At size five exactly one binary object is possible.
+
+This paper develops that connection for a typed fragment of structural and repair constraints. We give a compiler with two outputs, an identity-preserving representation with two successive quotients, and a search procedure with checkable bounds on every skipped interval. The algorithm minimizes size after the specified retention and operator-count priorities. A smaller formula may therefore lose. The guarantee is an optimal vector with one concrete witness, or an infeasibility decision within the supplied bound. We separate the mathematical argument from finite checks against native Alloy, direct DAG enumeration, a matched explicit solver and an independent SMT implementation.
+
+\input{manuscript-extension}
+
+\section{Related Work}
+\label{sec:related}
+% SOURCE 139
+\subsection{Exact and Constrained LTL Learning}
+\label{sec:related-constraints}
+% SOURCE 140
+Neider and Gavran encode LTL learning as a sequence of SAT problems to generate formulas that are consistent with positive and negative examples and minimize the number of distinct subformulas~\cite{NeiderGavran2018LTL}. Gaglione et al. use MaxSAT to learn concise LTL formulas over finite traces from noisy examples, seeking a smallest formula whose classification loss is within a given threshold~\cite{GaglioneEtAl2021MaxSAT}. SCARLET combines fragment-specific enumeration with Boolean combination in an anytime learner for $U$-free LTL over finite traces, refining separating formulas without guaranteeing minimality~\cite{RahaEtAl2026SCARLET}. Template- and sketch-based methods guide learning through user-supplied syntax: Texada mines temporal specifications through templates~\cite{LemieuxEtAl2015Texada}, while LTLSketcher completes partial formulas with placeholders~\cite{LutzEtAl2023LTLSketcher}.
+
+% SOURCE 141
+ATLAS expresses structural requirements as relational logic constraints and supports prioritized optimization over candidate syntax DAGs for specification mining, repair, and weakening~\cite{ZhangEtAl2025ATLAS}. Its candidate language includes $U$, and its constraint language permits relational requirements over candidate syntax~\cite{ZhangEtAl2025ATLAS}. ATLAS also identifies eliminating redundant, equivalent LTL expressions as a direction for reducing its search space~\cite{ZhangEtAl2025ATLAS}. ATLAS supports a broader constraint and objective language, whereas MacroATLAS targets a bounded specialization with ordered $U$ anchors in which semantic redundancy in unary chains can be quotient-compressed while preserving the structural information required by the supported constraints and objectives.
+
+Related software engineering applications include mining and specification adaptation. PURLTL uses positive and unlabeled learning to mine LTL specifications from imperfect traces~\cite{PengEtAl2023PURLTL}. Buckworth et al. adapt reactive-controller specifications through assumption weakening and goal degradation in response to runtime assumption violations~\cite{BuckworthEtAl2023Adapting}. These works address mining and adaptation tasks. MacroATLAS contributes an exact representation and compilation technique for its supported constrained-learning domain.
+
+% SOURCE 142
+\subsection{Semantic Enumeration and Unary-Structure Reduction}
+\label{sec:related-semantic}
+% SOURCE 143
+Valizadeh et al. represent candidate formulas by their behavior on the nonempty suffix closure of the finite sample, merging candidates that are indistinguishable on those suffixes and exploiting GPU parallelism~\cite{ValizadehEtAl2024GPU}. Bordais and Neider establish formula-size bounds and enumeration stopping conditions through compositional semantic values, and give a general algorithm that enumerates such values, including applications to LTL over finite and lasso traces~\cite{BordaisNeider2026Bounds}. Bordais et al. use unary temporal equivalence reductions in their complexity analysis of learning formulas with restricted binary structure~\cite{BordaisEtAl2025Complexity}.
+
+Our first grouping acts on arbitrary infinite words. A second grouping compares actions on arbitrary child vectors on the normalized lassos in the sample. Both preserve state endpoints, emptiness, required root information and saturated counts. This permits substitution deep inside an identity-sensitive DAG.
+
+% SOURCE 145
+\subsection{Redundancy Elimination and Constraint Preservation}
+\label{sec:related-equivalence}
+% SOURCE 146
+Redundancy can also be reduced within syntax-based search. CVC4SY uses theory rewriting to detect equivalent candidate terms and structural generalization to block classes of redundant terms during syntax-guided enumeration~\cite{ReynoldsEtAl2019CVC4Sy}. SYSLITE learns past-time LTL formulas from finite traces through a bit-vector synthesis encoding, using an enhanced CVC4SY engine with rewriting and equivalence checks on examples~\cite{ArifEtAl2020SysLite}. More generally, e-graphs and equality saturation compactly represent equivalent expressions~\cite{TateEtAl2009EqualitySaturation,WillseyEtAl2021Egg}, and egg supports domain analyses and cost-based expression extraction~\cite{WillseyEtAl2021Egg}.
+
+MacroATLAS compiles task-indistinguishable unary chains into explicit macro-edge choices while retaining an identity-sensitive skeleton. Its preservation argument connects local replacement to global DAG feasibility and objective values under the conditions of Theorem~\ref{thm:exactness}. The focus is therefore on eliminating unary redundancy inside a bounded constrained-learning encoding while preserving structural information that hard constraints and repair objectives still observe.
+
+
+% SOURCE 149
+
+\section{Validation strategy and scope}
+\label{sec:validation}
+We separate three sources of evidence. First, a fixed graph isolates the input translation from optimization. The native check appends each original fact block to an Alloy model that fixes the complete object domain, root and port relations. We compare its decision with structural evaluation in Kotlin and Python. Sample classification is checked separately even when the constraint fails. On 58 unary graphs from 16 inputs and 27 further graphs and scope transformations, the three structural judgments agreed. The additional tests include reversed Until ports, coincident children, private versus shared copies, and a nonempty root word. This comparison concerns the stated grammar.
+
+Second, we enumerate small ordered DAGs, including bindings, and compare every executed prefix against the full bounded domain. Three independent seeds generate 60 constrained problems of sizes one through five. Each starts with a feasible construction or a local mutation of one. Exhaustive evaluation yields 36 feasible problems and 24 infeasible ones. We check the bounds on each feasible graph and verify each returned witness. The accompanying validation record separates the earlier 241 adapter invocations from the 327 invocations covering the new configurations. These counts include repeated inputs, comparator runs and expected rejections. Replaying the saved decision models tests solver decisions on those models. It cannot establish that a source constraint was translated correctly.
+
+Third, we vary catalog reuse and improvement probes independently, vary the stopping rule at a fixed planned interval and compare fresh and incremental SMT on identical prefixes. We record the cost of each actual call, constructed catalogs, model bytes, solver frames and elapsed time. Repetition includes a warm-up and covers both continual improvement and inheritance. On K03 the incumbent improves at every expansion. On K14 a single exclusion suffices at the second bound. These mechanisms can save work, yet compilation, a more complex probe, or an already short search can outweigh the savings. The small experiments address mechanism behavior and correctness. We draw no population-level speedup from them.
+
+\subsection{Limits and next evaluation}
+A large product of profile states or count thresholds may leave almost every unary word distinct. Dense binary structure offers few private paths and more anchor and port choices. Optional identities can increase the encoded universe even when they are absent from the witness. The second quotient is specific to a normalized sample. Adding traces requires recomputation. We have not evaluated this version for throughput on the full benchmark. A subsequent study should stratify constrained tasks by sharing and profile, ablate each observation and pruning rule under a common budget, and measure accepted downstream specifications and repair effort in mining and maintenance workflows.
+
+\section{Conclusion}
+The same source condition can require a finer unary equivalence while reducing the range of binary structures that must be searched. MacroATLAS makes these effects explicit. It preserves every observed identity and high-priority score under representative substitution, proves safe stopping with a size lower bound, and checks newly available improvements without carrying old optimization locks into a larger domain. These guarantees hold for bounded, well-typed instances and conclusive solver decisions.
+
+\section{Artifact organization}
+The artifact includes a standalone proof supplement, the method source used to build this manuscript, the two verification implementations and a command-level reproduction record. The original operator alphabets and historical inputs remain separate. The following appendices preserve the previous experimental record for context.
+
+\clearpage
+
+\appendix
+
+\section{Historical experimental design}
+\noindent\textbf{Version boundary.} Appendices A--C archive the earlier fixed-binary-budget study, its original weighted MaxSAT configuration and the separately identified strong-Until checks. The 623 inputs, RQ1--RQ4 and discussion figures here describe that historical implementation. The current decision procedure and reuse mechanisms have not been evaluated in that performance campaign.
+
+\label{sec:design}
+% SOURCE 082
+\subsection{Comparison Method}
+\label{sec:comparison}
+% SOURCE 083
+We use ATLAS~\cite{ZhangEtAl2025ATLAS} as the comparison method. ATLAS is a constrained LTL learning method based on syntax DAGs and constraint solving. It represents candidate LTL formulas as syntax DAGs and jointly encodes sample consistency, structural constraints, and optimization objectives to search for an optimal formula. To ensure the same candidate domain as MacroATLAS, we construct an adapted version of ATLAS, denoted ATLAS-B: we retain its original DAG search and solving procedure, use the same task-specific operator set, and impose the same root-reachable node bound $B$, binary-node bound $b$, and objective. Both methods count each shared $U$ node once. The original comparison below used a $U$-free operator set.
+
+\subsection{Benchmarks}
+\label{sec:benchmarks}
+% SOURCE 085
+We use the benchmark introduced in~\cite{ZhangEtAl2025ATLAS}, which contains 623 instances: 485 unconstrained and 138 constrained. The unconstrained portion is based on the LTL-learning benchmark of Neider and Gavran~\cite{NeiderGavran2018LTL} and is generated from common LTL specification patterns~\cite{DwyerEtAl1998Patterns,NeiderGavran2018LTL}. The constrained portion comprises instances from several application scenarios: Peterson instances generated from a TLA+ model, Voting instances generated from an abstract voting-machine model, specification repair instances generated by a robotic-arm simulator, and randomly generated invariant weakening instances~\cite{ZhangEtAl2025ATLAS}. These instances use binary-node budgets $b\in\{2,3\}$.
+
+% SOURCE 086
+The original experiment removed $U$ from the candidate alphabet while retaining the traces and structural constraints. The RQ1--RQ4 tables and figures report this historical evaluation. We keep those inputs separate from a replay mode that reads the original task bytes, checks their digests, and uses the same per-task bounds. Of 623 original inputs, 525 permit $U$ (485 unconstrained, 30 Peterson, and 10 Voting). The 20 Robot and 78 Weakening inputs keep their original alphabets without $U$.
+
+% SOURCE 087
+\subsection{Experimental Setup}
+\label{sec:questions}
+% SOURCE 088
+We investigate the following research questions:
+
+% SOURCE 089
+\phantomsection\label{rq:1}
+\noindent\textbf{RQ1:} Does MacroATLAS agree with an independent oracle on feasibility and optimal objective values?
+
+% SOURCE 090
+\phantomsection\label{rq:2}
+\noindent\textbf{RQ2:} How does the semantic quotient representation affect solver encoding size?
+
+% SOURCE 091
+\phantomsection\label{rq:3}
+\noindent\textbf{RQ3:} How does MacroATLAS compare with ATLAS-B in solving performance?
+
+% SOURCE 092
+\phantomsection\label{rq:4}
+\noindent\textbf{RQ4:} Can MacroATLAS scale to greater required unary depth under the same resource budget?
+
+% SOURCE 093
+To answer RQ1, we compare MacroATLAS with an independent SMT oracle on two groups of instances. The first group contains 1,000 small-scale $U$-free instances spanning eight categories: ordinary learning, NNF, CNF, DNF, required propositions, no DAG reuse, global propositional templates, and repair, with 125 instances per category. Instances in the seven non-repair categories minimize formula size subject to the corresponding constraints. Instances in the repair category use a lexicographic objective that first maximizes the number of retained direct parent-child pairs from the old specification and then minimizes DAG-node size. For the second group, we use the benchmark in Section~\ref{sec:benchmarks} to further examine agreement on larger instances. MacroATLAS is given 180 seconds per instance, while the SMT oracle is given 1500 seconds per instance to obtain as many definitive results as possible. The SMT oracle independently searches the same adapted $U$-free candidate domain over syntax DAGs, without using MacroATLAS's macro representation or fiber construction. We compare SAT/UNSAT statuses when both return definitive results and, when both return SAT, compare their optimal objective values.
+
+% SOURCE 094
+To answer RQ2, we compare the encoding sizes of ATLAS-B and MacroATLAS using the same per-instance translation bound $s$, which limits the number of nodes in the fully expanded syntax DAG. For each instance, $s$ is selected from $\{3,5,7,9,11,15\}$ subject to $s\le B$; the per-instance values and selection script are included in the artifact. We measure encoding size after AlloyMax generates the weighted MaxSAT instance but before Open-WBO starts solving it. We terminate the run once the Boolean-variable and clause counts are available, thereby excluding MaxSAT solving from the measurement. For repair instances, both methods retain only the hard constraints and size objective. For each method, a translation is counted as successful only if it completes within 180 seconds and passes output validation; otherwise, it is treated as a translation failure. For successful translations, we record the numbers of Boolean variables and clauses generated.
+
+% SOURCE 095
+To answer RQ3, we run ATLAS-B and MacroATLAS on each instance using the same candidate domain and optimization objectives, with a time limit of 180 seconds per run. We record runtime and execution status (SAT, UNSAT, TIMEOUT, or ERROR) for both methods. An instance is counted as solved only when the method returns an optimal solution or definitive UNSAT result within the time limit. PAR-2 assigns the measured runtime to solved instances and a 360-second penalty to TIMEOUT or ERROR cases, and averages over all instances. ERROR denotes abnormal termination before producing a definitive result.
+
+% SOURCE 096
+To answer RQ4, we construct a series of instances with increasing required unary depth. Formulas are restricted to $X$ and a single atomic proposition $p$, unary depth $d$ takes preset values in the range 4--40, and $b=0$ is fixed. The samples are constructed so that distinguishing them requires observing the $d$th successor position. Thus, $X^d p$ satisfies the samples, whereas no shorter unary chain does, giving an optimal formula size of $\operatorname{OPT}=d+1$. We set $B=\operatorname{OPT}$ so that the search bound grows with the formula size actually required. ATLAS-B and MacroATLAS run on the same instances with a time limit of 180 seconds per run.
+
+% SOURCE 097
+The original experiments ran on Ubuntu 22.04 on a machine equipped with a 13th Gen Intel(R) Core(TM) i7-13700F CPU and 96 GB of memory. Both MacroATLAS and ATLAS-B use AlloyMax 1.0.3 and Open-WBO 2.1. The independent SMT oracle uses Z3 version 4.14.1. The original MacroATLAS implementation conservatively allocated $K=\min\{B,n_P+3b+2\}$ anchor slots, while Lemma~\ref{lem:macro-size} shows that $n_P+2b+2$ anchor slots suffice theoretically.
+
+% SOURCE 098
+\section{Historical results and separate Until checks}
+\label{sec:results}
+% SOURCE 099
+\subsection{RQ1: Feasibility and Optimality}
+\label{sec:rq1}
+% SOURCE 100
+Table~\ref{tab:oracle} reports agreement between MacroATLAS and the independent SMT oracle on SAT/UNSAT status and optimal objective values as the number of agreeing instances divided by the number of comparable instances. Among the 1,000 small-scale instances, the independent SMT oracle determines 819 to be SAT and 181 to be UNSAT. MacroATLAS agrees with the oracle on status for every instance and obtains exactly the same optimal objective values on all 819 SAT instances.
+
+% SOURCE 101--102
+\begin{table}[!htbp]
+\caption{Verification of MacroATLAS feasibility and optimality against the independent SMT oracle}
+\label{tab:oracle}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Setting & Status agreements & Optimum agreements \\
+\midrule
+Small-scale instances & 1,000/1,000 & 819/819 \\
+Benchmark instances & 393/393 & 384/384 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% SOURCE 104
+Among the 623 benchmark instances, the independent SMT oracle returns definitive results for 489 instances: it obtains optimal solutions for 457 and determines 32 to be UNSAT within the fixed search bound $B$. MacroATLAS solves 393 of these instances and agrees with the oracle on status for all of them. The optimal objective values also agree for all 384 SAT instances. The remaining 134 instances on which the oracle times out are excluded from correctness assessment. Together, the two groups show that MacroATLAS agrees with the independent oracle on every instance for which both return definitive results.
+
+
+\begin{center}\fbox{\begin{minipage}{0.98\linewidth}
+\textbf{Answer (RQ1):} Yes. MacroATLAS agrees with the independent SMT oracle on all instances for which both return definitive results: SAT/UNSAT statuses agree on all comparable instances, and the optimal objective values agree on all instances where both return SAT.
+\end{minipage}}\end{center}
+
+% SOURCE 107
+\subsection{RQ2: Encoding Compactness}
+\label{sec:rq2}
+% SOURCE 108
+Table~\ref{tab:encoding} shows translation success and encoding size for MacroATLAS and ATLAS-B. For instances successfully translated by both methods, the variable ratio $C_V$ and clause ratio $C_C$ are defined as the ratios of the respective numbers of Boolean variables and clauses in ATLAS-B to those in MacroATLAS. A ratio greater than 1 therefore indicates a smaller encoding for MacroATLAS. It also reports the number of paired instances in each group, the translation-success count for each method, the number of instances with a smaller MacroATLAS encoding, and the median variable and clause ratios over paired instances. Bold values indicate the better result in each method comparison.
+
+% SOURCE 109--110
+\begin{table}[!htbp]
+\caption{Translation success and encoding size of MacroATLAS and ATLAS-B}
+\label{tab:encoding}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\raisebox{-1.6ex}[0pt][0pt]{Group} & \raisebox{-1.6ex}[0pt][0pt]{Paired/$N$} & \multicolumn{2}{c}{Translation success} & \multicolumn{2}{c}{Macro smaller} & \multicolumn{2}{c}{Median ratio} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+& & ATLAS-B & MacroATLAS & Variables & Clauses & $C_V$ & $C_C$ \\
+\midrule
+Unconstrained & 459/485 & 459 & \textbf{480} & 213 & 458 & 0.98 & 1.53 \\
+Constrained & 114/138 & 114 & \textbf{138} & 98 & 105 & 4.92 & 6.88 \\
+\addlinespace[3pt]
+\quad Peterson & 30/30 & \textbf{30} & \textbf{30} & 30 & 30 & 11.30 & 12.86 \\
+\quad Robot & 20/20 & \textbf{20} & \textbf{20} & 20 & 20 & 9.52 & 13.52 \\
+\quad Voting & 10/10 & \textbf{10} & \textbf{10} & 10 & 10 & 2.82 & 3.76 \\
+\quad Weakening & 54/78 & 54 & \textbf{78} & 38 & 45 & 1.15 & 1.63 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% SOURCE 111
+Translation succeeds for 618 of the 623 instances with MacroATLAS and 573 with ATLAS-B. Among the 573 instances successfully translated by both methods, MacroATLAS produces fewer Boolean variables on 311 instances and fewer clauses on 563 instances.
+
+% SOURCE 112
+Fig.~\ref{fig:encoding-ratios} shows the distributions of $\log_2 C_V$ and $\log_2 C_C$ across benchmark categories for instances successfully translated by both methods. Positive values indicate smaller encodings for MacroATLAS, and negative values indicate smaller encodings for ATLAS-B.
+
+% SOURCE 113--114
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/rq2-encoding-ratios.pdf}
+\caption{Distributions of variable and clause ratios across benchmark categories}
+\label{fig:encoding-ratios}
+\Description{Boxplots of the log base two variable and clause ratios for unconstrained and constrained groups and the Peterson, Robot, Voting, and Weakening families. Both panels have labeled vertical axes. Outlier markers are shown; box, median, and whisker statistics are unchanged.}
+\end{figure}
+
+% SOURCE 115
+In the unconstrained group, the median variable ratio is 0.98, indicating broadly similar variable counts between the two methods, whereas the median clause ratio is 1.53, indicating fewer clauses for MacroATLAS. The constrained group has median variable and clause ratios of 4.92 and 6.88, respectively, indicating that MacroATLAS achieves substantially greater encoding compression. Across all four constrained families, the median variable and clause ratios are greater than 1, indicating that the encoding reduction is not limited to a single constraint family. Overall, MacroATLAS reduces clause counts on 563 of the 573 complete pairs, and the reduction is more pronounced on constrained instances.
+
+
+\begin{center}\fbox{\begin{minipage}{0.98\linewidth}
+\textbf{Answer (RQ2):} The MacroATLAS representation generally reduces encoding size, particularly on constrained instances, and increases the number of instances successfully translated.
+\end{minipage}}\end{center}
+
+% SOURCE 118
+\subsection{RQ3: Solving Performance}
+\label{sec:rq3}
+% SOURCE 119
+Table~\ref{tab:performance} presents solving performance for the $b=2$ and $b=3$ subsets and overall. Specifically, all 14 errors observed for ATLAS-B were translation-capacity failures: the model's atom universe was too large to represent the required ternary relations during translation. The independent SMT oracle confirms the status of every instance solved by at least one method and, for SAT instances, their optimal objective values. Bold values indicate better results.
+
+% SOURCE 120--121
+\begin{table}[!htbp]
+\caption{Solving performance of MacroATLAS and ATLAS-B on the 623 benchmark instances. Higher Total Solved is better; lower TIMEOUT, ERROR, and PAR-2 are better.}
+\label{tab:performance}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\raisebox{-1.6ex}[0pt][0pt]{Subset} & \raisebox{-1.6ex}[0pt][0pt]{Method} & \multicolumn{3}{c}{Solved} & \raisebox{-1.6ex}[0pt][0pt]{Timeout} & \raisebox{-1.6ex}[0pt][0pt]{Error} & \raisebox{-1.6ex}[0pt][0pt]{PAR-2 (s)} \\
+\cmidrule(lr){3-5}
+& & SAT & UNSAT & Total & & & \\
+\midrule
+\raisebox{-1.2ex}[0pt][0pt]{$b=2$} & ATLAS-B & 316 & 3 & 319 & 251 & 14 & 177.59 \\
+& MacroATLAS & 345 & 9 & \textbf{354} & \textbf{230} & \textbf{0} & \textbf{158.64} \\
+\midrule
+\raisebox{-1.2ex}[0pt][0pt]{$b=3$} & ATLAS-B & 27 & 0 & 27 & 12 & \textbf{0} & 120.10 \\
+& MacroATLAS & 39 & 0 & \textbf{39} & \textbf{0} & \textbf{0} & \textbf{23.97} \\
+\midrule
+\raisebox{-1.2ex}[0pt][0pt]{Overall} & ATLAS-B & 343 & 3 & 346 & 263 & 14 & 173.99 \\
+& MacroATLAS & 384 & 9 & \textbf{393} & \textbf{230} & \textbf{0} & \textbf{150.21} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The results show that MacroATLAS solves more instances and obtains a lower PAR-2 on both the $b=2$ and $b=3$ subsets. In particular, MacroATLAS solves all 39 instances in the $b=3$ subset, whereas ATLAS-B reaches the time limit on 12 instances. Of the 623 instances, 331 are solved by both methods, 62 only by MacroATLAS, 15 only by ATLAS-B, and 215 by neither. On the 331 instances solved by both methods, the per-instance runtime ratio of ATLAS-B to MacroATLAS has a median of 1.25 and a mean of 1.22. MacroATLAS solves 47 more instances overall and has lower typical runtime on instances solved by both methods.
+
+% SOURCE 123
+
+\begin{center}\fbox{\begin{minipage}{0.95\linewidth}
+\textbf{Answer (RQ3):} Compared with ATLAS-B, MacroATLAS solves more instances, achieves a lower PAR-2, and has lower typical runtime on instances solved by both methods.
+\end{minipage}}\end{center}
+
+% SOURCE 125
+\subsection{RQ4: Scalability under Unary Structural Growth}
+\label{sec:rq4}
+% SOURCE 126--127
+Fig.~\ref{fig:scalability} shows the runtimes of ATLAS-B and MacroATLAS as unary depth increases. ATLAS-B solves the five instances with the smallest tested depths, reaching a maximum unary depth of 12 and a corresponding optimal formula size of $\operatorname{OPT}=13$, but reaches the time limit on all tested instances starting from depth $d=14$. By comparison, MacroATLAS solves all tested instances and still obtains a formula of optimal size 41 at the maximum tested depth $d=40$. On the five instances solved by both methods, the median per-instance runtime ratio of ATLAS-B to MacroATLAS is 4.38. PAR-2 over the entire series is 220.00 seconds for ATLAS-B and 3.52 seconds for MacroATLAS. These results show that MacroATLAS scales to substantially greater unary depth on this controlled family, consistent with the macro-edge representation mitigating the growth associated with explicit unary chains.
+
+% SOURCE 128
+% Author-requested numbering: reserve Figure 3 for the Discussion controls.
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figures/rq4-scalability.pdf}
+	\caption{Scalability of ATLAS-B and MacroATLAS under unary structural growth}
+\label{fig:scalability}
+	\Description{Runtime versus unary depth, with ATLAS-B timeouts marked at 180 seconds and MacroATLAS results extending to depth 40.}
+\end{figure}
+
+% SOURCE 130
+\begin{center}\fbox{\begin{minipage}{0.98\linewidth}
+\textbf{Answer (RQ4):} Yes. MacroATLAS handles greater unary depth than ATLAS-B within the same time limit on the tested instances.
+\end{minipage}}\end{center}
+
+% SOURCE 132
+\subsection{Separate validation of strong Until}
+\label{sec:until-validation}
+We checked the extension separately from the historical evaluation.
+For the two propositions $p,q$, there are $\sum_{n=1}^3 n4^n=228$
+stored lassos of length at most three when all loop entries are included.
+We fixed $p\,U\,q$ and checked the complete truth vectors against a direct
+witness search. Z3 found the expected assignment satisfiable and the
+disjunction of all possible single-position disagreements unsatisfiable.
+On 63 bounded tasks, macro search, ATLAS-B, and exhaustive ordered DAG
+enumeration agreed on 23 SAT and 40 UNSAT outcomes and on every SAT
+objective. The three methods shared the task alphabet, both bounds and
+the objective. Cases included nested and shared $U$ anchors, nonempty
+unary words on both ports, and repair with full, partial, and zero
+retention. A separate check on 12 partly overlapping cases also included
+Z3. All four methods agreed on seven SAT and five UNSAT outcomes.
+In one repair pair with $b=1$, increasing $B$ from four to five changed
+the optimum $(\operatorname{retain},\operatorname{size})$ from $(0,4)$
+to $(1,5)$. The larger formula wins because retention has priority.
+
+As a concrete example, the benchmark task
+\texttt{5to10Traces/0154.trace} has $B=6$ and $b=2$.
+MacroATLAS, ATLAS-B, and the independent SMT oracle all obtained minimum
+size five on the adapted input and size three on its original version.
+The latter admits $x_0\,U\,x_1$. The SMT queries excluded every smaller
+size separately. This paired check demonstrates why an optimal value
+from the adapted domain cannot serve as a reference for a restored
+alphabet. It supplies no estimate of overall solving performance.
+
+\subsection{Threats to Validity}
+\label{sec:threats}
+% SOURCE 133
+\noindent\textbf{Internal Validity.} Independent oracle results are unavailable for some larger benchmark instances within the verification budget. We therefore restrict independent correctness and optimality claims to the instances for which the oracle returns a definitive result.
+
+% SOURCE 134
+\noindent\textbf{Construct Validity.} Fewer nodes in the macro representation do not directly imply a proportional reduction in the actual encoding, nor do they directly imply faster solving. We therefore measure the numbers of Boolean variables and clauses in the generated encoding and actual solving performance directly, instead of using macro-skeleton size as a proxy for implementation effectiveness.
+
+% SOURCE 135
+\noindent\textbf{External Validity.} The historical performance study concerns bounded $U$-free LTL learning with given node and binary-node bounds. The observed performance and scalability results therefore do not directly generalize to candidate domains containing $U$ or to other distributions of structural constraints. The adapted ATLAS benchmark broadens the evaluation within the bounded $U$-free setting but does not remove this limitation. We therefore restrict our conclusions to the candidate domain and constraint types studied in the experiments.
+
+% SOURCE 136
+\noindent\textbf{Conclusion Validity.} The experiments count definitive solves, TIMEOUT, and ERROR separately; failure to finish within 180 seconds is not interpreted as UNSAT. Performance conclusions are based primarily on per-instance pairing, solved-instance counts, PAR-2, and performance differences observed across multiple instances, rather than small wall-clock time differences. Furthermore, the maximum instance size reached in the experiments represents only the tractable range observed under the current implementation and experimental budget. It is not interpreted as the algorithm's actual scalability frontier, nor does it imply general asymptotic complexity conclusions.
+
+% AUTHOR ADDITION: Discussion
+\section{Discussion of the historical measurements}
+\label{sec:discussion}
+\subsection{Applicability of the Exactness Guarantee}
+\label{sec:discussion-exactness}
+Theorem~\ref{thm:exactness} establishes exactness under explicit candidate-domain conditions, the finite-state, identity, and connectivity mechanisms of Lemma~\ref{lem:same-fiber}, and the supported optimization objectives. We next characterize how the adapted $U$-free benchmark tasks evaluated in Section~\ref{sec:results} fall within this exactness regime. As established by the per-instance audit in Section~\ref{sec:benchmarks}, all benchmark constraints are captured by the implemented specialization considered here. Their hard structural requirements are handled by the specialized mechanisms described in Section~\ref{sec:reconstruction}: syntax- and template-dependent properties are checked using compositional finite-state summaries, while sharing, protected identities, and connectivity requirements are represented in the macro skeleton. Repair differs in that retaining direct parent-child pairs from the original specification is an optimization objective rather than a hard constraint; the retention score is computed by the direct-pair retention accounting of Section~\ref{sec:preservation} and independently recomputed on the reconstructed DAG.
+
+Consequently, the adapted $U$-free benchmark tasks in Sections~\ref{sec:rq1}--\ref{sec:rq3} lie within the implemented specialization covered by Theorem~\ref{thm:exactness}. Theorem~\ref{thm:until-extension} also covers the corresponding domains with $U$ when the task permits it. The ATLAS negation-normal-form predicate checks only the children of negations, so $U$ is admissible with valid operands. Propositional, CNF and DNF subtrees exclude $U$ syntactically. The same restriction applies to the propositional arguments of fixed templates and to the Boolean bodies of the weakening templates. An outer-shape restriction alone imposes no such condition on its holes. The present guarantee is limited to the compiled fragment.
+
+\subsection{Structural Conditions for Performance Gains}
+\label{sec:discussion-structure}
+To better understand the sources of MacroATLAS's performance gains, we further analyze how they change under different forms of structural growth. RQ4 considers an $X$-only family in which formula size grows through increasingly long unary chains. Because distinct $X^k$ words have distinct behavioral summaries and are not semantically merged, the observed advantage in this setting reflects the benefit of representing unary growth compactly rather than semantic quotienting alone. To complement this case, we consider conjunction instances whose optimal formula sizes grow through additional binary branching and therefore offer little opportunity for unary-chain compression. As shown in Fig.~\ref{fig:discussion-controls}(a), ATLAS-B solves all six instances whereas MacroATLAS solves five; at the largest tested branching point, MacroATLAS reaches the time limit while ATLAS-B still completes. Together, these observations indicate that MacroATLAS benefits when formula growth can be absorbed into compressed unary structure, whereas growth that remains explicit in the macro skeleton can expose the overhead of the macro representation.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/discussion-controls.pdf}
+\caption{Controlled analysis of structural compression and constraint-profile overhead.}
+\label{fig:discussion-controls}
+\Description{The first panel varies binary branching. The second varies a neutral constraint profile at fixed formula size.}
+\end{figure}
+
+\subsection{Overhead of Constraint Profiles}
+\label{sec:discussion-profiles}
+Constraint awareness also introduces representation overhead because the fiber key records con\-straint-profile states (i.e., states in $Q$) in addition to behavioral information. To isolate this overhead, we use a controlled setting in which the learning task and optimal formula remain fixed while $n_Q$ increases from 1 to 16. We vary $n_Q$ with a neutral auxiliary automaton whose states impose no additional restriction on feasible formulas. As shown in Fig.~\ref{fig:discussion-controls}(b), the fiber catalog grows by $72\times$, and the generated encoding grows markedly, while runtime increases by only $1.91\times$. Thus, richer constraint profiles can substantially enlarge MacroATLAS's internal representation and encoding, although this growth does not result in a proportional increase in runtime over the tested range. The number of profile states is therefore an important source of overhead that should be considered as constraint profiles grow.
+% SOURCE 138
+
+\clearpage
+
+\bibliographystyle{ACM-Reference-Format}
+
+\bibliography{acmart}
+
+\end{document}

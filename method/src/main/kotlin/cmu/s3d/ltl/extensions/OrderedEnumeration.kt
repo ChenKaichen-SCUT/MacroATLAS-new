@@ -63,9 +63,16 @@ class OrderedEnumeration(private val r: Round) {
     }
     fun solve(): Fixed {
         r.info["backend"] = "Kotlin ordered DAG enumeration"
-        for (s in p.task.literals) append(s,emptyList(),0)
-        r.query(mapOf("complete" to true,"connectedCountCompatibleDags" to graphs,"bindings" to assignments))
-        val w = best ?: return Fixed(Status.UNSAT)
+        var complete=false
+        val w=r.dispatch(mapOf("kind" to "ENUMERATION","locks" to emptyList<Int>()),{
+            for (s in p.task.literals) append(s,emptyList(),0)
+            complete=true
+            best
+        },{ if (it==null) "UNSAT" else "SAT" },{ it },{
+            mapOf("complete" to complete,"connectedCountCompatibleDags" to graphs,"bindings" to assignments)
+        }) ?: return Fixed(Status.UNSAT)
+        r.info["graphs"]=graphs
+        r.info["bindingsTried"]=assignments
         return Fixed(Status.OPTIMAL,w,p.goals.mapIndexed { i,g ->
             mapOf("level" to i,"goal" to g,"locked" to w.vector[i],"exclusion" to "EXHAUSTIVE",
                 "previous" to w.vector.take(i),"direction" to if(g.maximize) "MAX" else "MIN",

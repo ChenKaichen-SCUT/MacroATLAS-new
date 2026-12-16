@@ -46,12 +46,18 @@ CASES = [
 ]
 
 
-def smt(task):
+def smt(task, evidence=None):
     for kept in range(maximum_retention(task), -1, -1):
         for size in range(1, task.B + 1):
             enc = ExactEncoding(task, size, kept)
             enc.solver.set(timeout=30000)
+            if evidence is not None:
+                name=f"keep-{kept}-size-{size}.smt2"
+                (evidence/name).write_text(enc.solver.to_smt2())
             status = enc.solver.check()
+            if evidence is not None:
+                with (evidence/"smt.jsonl").open("a") as log:
+                    print(json.dumps(dict(model=name,status=str(status))),file=log)
             if status == z3.unknown:
                 raise RuntimeError(enc.solver.reason_unknown())
             if status == z3.sat:
@@ -86,11 +92,15 @@ def main():
     if os.name != 'posix' or z3.get_version_string() != '4.14.1':
         raise SystemExit('Use Linux with the pinned Z3 4.14.1 and run sh scripts/build.sh first.')
     for name, pos, neg, ops, size, binaries, facts, expected in CASES:
-        with TemporaryDirectory(prefix='macro-until-') as temp:
+        from contextlib import nullcontext
+        root = os.environ.get("ROUND2_UNTIL")
+        if root:
+            (Path(root)/name).mkdir(parents=True)
+        with (nullcontext(Path(root)/name) if root else TemporaryDirectory(prefix='macro-until-')) as temp:
             path = Path(temp)/'input.trace'
             path.write_text(f'{pos}\n---\n{neg}\n---\n{ops}\n---\n[{size-2}]\n---\n\n---\n{facts}\n')
             task = parse_task(path, size, binaries, 'named' if facts else 'plain')
-            values = {'z3': smt(task)}
+            values = {'z3': smt(task,path.parent if root else None)}
             for mode in ('oracle', 'atlas-b', 'macro'):
                 values[mode] = jvm(mode, path, size, binaries)
             if any(value != expected for value in values.values()):

@@ -60,7 +60,8 @@ class FiberTable<Q : Any>(
             qOut = automaton.unaryState(operator, qOut)
             counts = observation.prefix(operator, counts)
         }
-        return FiberKey(qIn, UnaryNormalizer.normalize(word), !word.isEmpty(), qOut, counts)
+        return FiberKey(qIn, UnaryNormalizer.normalize(word), !word.isEmpty(), qOut, counts,
+            if (observation.observeFirst) word.operators.firstOrNull() else null)
     }
 
     private fun build(): LinkedHashMap<FiberKey<Q>, FiberRepresentative> {
@@ -80,7 +81,8 @@ class FiberTable<Q : Any>(
                             UnaryNormalizer.prefix(operator, key.semanticType),
                             true,
                             automaton.unaryState(operator, key.qOut),
-                            observation.prefix(operator, key.observedCounts)
+                            observation.prefix(operator, key.observedCounts),
+                            if (observation.observeFirst) operator else null
                         )
                         // Already completed layers have strictly shorter witnesses.
                         if (successor in result) continue
