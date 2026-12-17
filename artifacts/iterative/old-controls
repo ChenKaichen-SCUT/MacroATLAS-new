@@ -1,0 +1,34 @@
+{"engine": "tiny", "semantics": "atlas-release", "scopePolicy": "final-scope", "search": "adaptive", "status": "UNSAT", "objective": null, "certificate": "EXHAUSTED", "diagnostic": null}
+rejected requested options
+rejected requested timeout
+rejected unsupported evidence version, use the pinned historical verifier
+rejected duplicate key
+rejected journal
+rejected accounting
+rejected unterminated enumeration.jsonl
+rejected unattributed or missing artifact
+rejected unattributed file
+rejected start fields
+rejected decision layout
+rejected region correspondence
+rejected source proof label
+rejected outcome fields
+rejected consumer plan
+rejected scope and inference
+rejected incomplete call
+rejected graph schema
+rejected complete decision correspondence
+rejected attainer objective
+rejected source rejection fields
+rejected outcome fields
+rejected incomplete UNKNOWN
+rejected incomplete BACKEND_ERROR
+rejected incomplete TIMEOUT
+rejected unterminated events.jsonl
+rejected incomplete CAPACITY
+rejected incomplete CAPACITY
+JVM rejected conflicting values for --timeout-ms
+SMT rejected conflicting values for --engine
+short rejected unrecognized arguments
+other rejected conflicting values for --request
+JVM caller cwd, aliases, repeated equivalent forms and units OK

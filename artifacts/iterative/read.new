@@ -1,0 +1,14 @@
+b'1::0---0::0---F,G---[1]------fact { foo[univ] }' b'{"schema": 1, "B": 2, "trace": "tx.trace"}' ('INVALID_INPUT', 'INVALID_INPUT')
+b'1::0---0::0---F,G---[1]------fact { subNodes[x0,univ]=none }' b'{"schema": 1, "B": 2, "trace": "tx.trace"}' ('INVALID_INPUT', 'INVALID_INPUT')
+b'1::0---0::0---F,G---[1]------fact { some univ }' b'{"schema": 1, "B": 2, "trace": "tx.trace", "objectives": []}' ('INVALID_INPUT', 'INVALID_INPUT')
+b'1::0---0::0---F,G---[1]------fact { all u:set F | true }' b'{"schema": 1, "B": 2, "trace": "tx.trace", "optional": {"U": "U"}}' ('INVALID_INPUT', 'INVALID_INPUT')
+b'1::0---0::0---F,G---[1]------pred p[u:F] {true} fact {p[univ]}' b'{"schema": 1, "B": 2, "trace": "tx.trace"}' ('UNSUPPORTED', 'UNSUPPORTED')
+b'1::0---0::0---F,G---[1]------fact { all u:set F | true }' b'{"schema": 1, "B": 2, "trace": "tx.trace"}' ('UNSUPPORTED', 'UNSUPPORTED')
+b'1::0---0::0---F,G---[1]------fact { all root:root | some root }' b'{"schema": 1, "B": 2, "trace": "tx.trace"}' ('OK', 'OK')
+binding {'10': 3, '12': 8, '14': 8} span [42, 46, 37, 41, 38, 42]
+read pairs 38
+rejection 0 source-rejection
+missing envelope direct envelope presence
+rejection 1 source-rejection
+rejection 2 source-rejection
+missing file BACKEND_ERROR

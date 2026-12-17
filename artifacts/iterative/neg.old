@@ -1,0 +1,8 @@
+n0.trace (some F) = not (some G) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 ('reference', 'not') reject
+n0.json (some F) = not (some G) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 ('reference', 'not') reject
+n1.trace (some F) = ! (some G) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 ('atom', '!') reject
+n1.json (some F) = ! (some G) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 ('atom', '!') reject
+n2.trace (some F) = (not (some G)) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 None source-enumerated
+n2.json (some F) = (not (some G)) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 None source-enumerated
+n3.trace (some F) iff not (some G) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 None source-enumerated
+n3.json (some F) iff not (some G) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 None source-enumerated

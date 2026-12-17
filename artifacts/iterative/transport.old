@@ -1,0 +1,10 @@
+lost tags True
+integer replay accepted
+pipe 'UNSAT 0 0 2\n' accepted
+pipe 'SAT 0 0 2 2\n' accepted
+pipe 'UNSAT 0 0' accepted
+pipe 'UNSAT 0 -1\n' accepted
+pipe 'UNSAT 0 0\n' accepted
+pipe 'SAT 1 2 3 2\n' accepted
+interrupt ['START']
+cleanup transport cleanup failed has result False

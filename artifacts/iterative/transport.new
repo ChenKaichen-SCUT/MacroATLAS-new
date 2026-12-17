@@ -1,0 +1,10 @@
+lost tags rejected
+integer replay replay disagreement
+pipe 'UNSAT 0 0 2\n' BACKEND_ERROR
+pipe 'SAT 0 0 2 2\n' BACKEND_ERROR
+pipe 'UNSAT 0 0' BACKEND_ERROR
+pipe 'UNSAT 0 -1\n' BACKEND_ERROR
+pipe 'UNSAT 0 0\n' accepted
+pipe 'SAT 1 2 3 2\n' accepted
+interrupt ['START', 'FAILURE']
+cleanup BACKEND_ERROR 1

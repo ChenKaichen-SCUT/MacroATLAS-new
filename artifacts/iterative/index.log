@@ -1,0 +1,2 @@
+R6 253 added 8 removed 0 moved 0 current 261 rules 77
+added: ['certificate._pool', 'certificate.external_path', 'certificate.schedule', 'frontend.envelope_object', 'frontend.envelope_object.integer', 'search.validate_return', 'source.envelope_fields', 'verify_source_certificate.versioned']

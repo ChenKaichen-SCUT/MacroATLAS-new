@@ -1,0 +1,11 @@
+all u:set F | true {'optional': {'U': 'U'}} UNSUPPORTED INVALID_INPUT
+all u:set F | true {'objectives': []} UNSUPPORTED INVALID_INPUT
+foo[univ] {} INVALID_INPUT UNSUPPORTED
+some univ {'optional': {'U': 'U'}} UNSUPPORTED INVALID_INPUT
+some univ {'objectives': []} UNSUPPORTED INVALID_INPUT
+some (all v:set F | false) {'optional': {'U': 'U'}} UNSUPPORTED INVALID_INPUT
+some (all v:set F | false) {'objectives': []} UNSUPPORTED INVALID_INPUT
+true= not minsome F {'optional': {'U': 'U'}} UNSUPPORTED INVALID_INPUT
+true= not minsome F {'objectives': []} UNSUPPORTED INVALID_INPUT
+not minsome F {'optional': {'U': 'U'}} UNSUPPORTED INVALID_INPUT
+not minsome F {'objectives': []} UNSUPPORTED INVALID_INPUT

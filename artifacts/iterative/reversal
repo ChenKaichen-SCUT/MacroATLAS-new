@@ -1,0 +1,8 @@
+neg | valid operand | wrong rejection at not
+direct | direct envelope presence | rejection without envelope
+ownership | external request | self commissioned
+pool | isolated | enumeration
+clock | round time span | impossible clock
+frame | INVALID_MODEL | UNSAT
+tag | BACKEND_ERROR | OPTIMAL
+options | rejected | silently enabled

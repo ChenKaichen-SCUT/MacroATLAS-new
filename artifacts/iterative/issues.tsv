@@ -1,0 +1,27 @@
+id	state	root	evidence
+R6-NEG	VERIFIED	P01/GROUP + P13/SOURCE	neg.new
+P-SORT	REFUTED	G1/LEX TYPES NONE 源词法及匹配、空关系、分类	read.new
+P-IO	VERIFIED	G1 G8 G9 SOURCE 传输失败被当成语法错误	read.new
+OBS	REFUTED	G2–G4 ROOT DEMAND PRIVATE 位置、空域与外界	laws
+TIME	REFUTED	G5 PROFILE8 UNTIL 轨道与X	points
+ENC	REFUTED	G6 POINT QUERY SYMBOLIC 赋值投影	points
+COVER	REFUTED	G7 BOUNDS DELTA CACHE SEQUENCE	mech.jsonl
+BIND-LOG	VERIFIED	G8 SCHEMA DIRECT 证据与外部身份、容器及缓存	faults.new
+CLOCK-LOG	VERIFIED	G8 EVENT 时限及计费可行性	faults.new
+FRAME	VERIFIED	G9 UNCERTAIN 事件写入前缺少完整性验证	faults.new
+OPTS	VERIFIED	G9 ENTRY INVOKE 选项缺省覆盖错误值	faults.new
+ORDER	VERIFIED	G1 P01/P13 read_bytes.validate versus Types.__init__ 不同的错误优先级	read.new
+DIRECT-R	VERIFIED	G8 P01/P13 direct envelope 在语法错误时可漏	read.new
+CARRY	VERIFIED	G9 P12/P13 部分轮及 expected 中断未结计费	mech.jsonl
+POOL	VERIFIED	G8 P13 all_graphs 返回可变缓存污染后续委托	faults.new
+ARRAY	VERIFIED	P13 SCHEMA 空映射冒充轮列表	faults.new
+EMPTY	VERIFIED	P11 UNCERTAIN Tiny 空层无时限轮询	faults.new
+FAIL-TAG	VERIFIED	P13 EVENT MissingDecision 携带 UNSAT 泄露为结论	faults.new
+PREFIX	VERIFIED	G1 P01 非布尔右项前缀和不支持项叠加，二轮差分	cross.new
+TRANSFER	VERIFIED	G9 传输复用、半行、失败清理与绕过模式	transport.fixed
+CLOSE	VERIFIED	G9 P13 自有工作进程关闭异常时可能遗失全部结果	transport.fixed
+ROUTE	VERIFIED	G9 P13 Versioned 首诊被强制交给 L4 或空命令	transport.fixed
+REPLAY	VERIFIED	G8 P13 回放返回整数 1 冒充成功，委托边界	transport.fixed
+BORROW	VERIFIED	G9 关闭路径类型判断在构造器替换时覆盖原 UNKNOWN；transport.new 最末借用控制失败	transport.fixed
+DURATION	VERIFIED	G8 G9 P13 search.Run.decide 接受正耗时大于派发跨度，checker 拒绝	duration.new
+OVERLAP	VERIFIED	G8 P13 verify 多轮计费总量正确但中间轮不可能放入相邻事件间隙	overlap.new

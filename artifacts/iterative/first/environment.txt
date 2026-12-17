@@ -1,0 +1,41 @@
+R6-CORRECTNESS WSL Ubuntu, UTF-8, assertions enabled
+Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43 3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0] 4.14.1
+python3 52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41
+libz3.so.4.14 ee65b1e3d8d631eb7d1342babed100bbab90717c98239421c65d2865a4539682
+__init__.py 53c4529a01f38e7c0d593b7548c79e0d7398aa09f7d7cbd1773470859ee2febd
+jackson-databind-2.15.2.jar 0eb2fdad6e40ab8832a78c9b22f58196dd970594e8d3d5a26ead87847c4f3a96
+jackson-annotations-2.15.2.jar 04e21f94dcfee4b078fa5a5f53047b785aaba69d19de392f616e7a7fe5d3882f
+jackson-core-2.15.2.jar 303c99e82b1faa91a0bae5d8fbeb56f7e2adf9b526a900dd723bf140d62bd4b4
+AlloyMax-1.0.3.jar 724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22
+kotlin-test-junit5-1.7.0.jar 0aff265f5e11c5db221e92649fe6807f5f9538d677db66a0e12cec56416f6de0
+kotlin-test-1.7.0.jar afb0df65d9ea44eab7913445edc8a8178157b71a7deb0f03552007ffb3963f6f
+junit-jupiter-api-5.8.2.jar 1808ee87e0f718cd6e25f3b75afc17956ac8a3edc48c7e9bab9f19f9a79e3801
+opentest4j-1.2.0.jar 58812de60898d976fb81ef3b62da05c6604c18fd4a249f5044282479fc286af2
+junit-platform-commons-1.8.2.jar d2e015fca7130e79af2f4608dc54415e4b10b592d77333decb4b1a274c185050
+apiguardian-api-1.1.2.jar b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38
+junit-jupiter-engine-5.8.2.jar 753b7726cdd158bb34cedb94c161e2291896f47832a1e9eda53d970020a8184e
+junit-platform-engine-1.8.2.jar 0b7d000f8c3e8e5f7d6b819649936e7b9938314e87c8f983805218ea57567e59
+kotlin-stdlib-jdk8-1.7.0.jar cf058e11db1dfc9944680c8c61b95ac689aaaa8a3eb30bced028100f038f030b
+kotlin-stdlib-1.7.0.jar aa88e9625577957f3249a46cb6e166ee09b369e600f7a11d148d16b0a6d87f05
+annotations-13.0.jar ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478
+kotlin-stdlib-jdk7-1.7.0.jar 07e91be9b2ca20672d2bdb7e181b766e73453a2da13492b5ddaee8fa47aea239
+clikt-jvm-3.5.0.jar 6a1320d9b150a84546c0cef10a85d5bb296828c58f96ceb4c390c7c62216e995
+kotlin-stdlib-common-1.6.20.jar 8da40a2520d30dcb1012176fe93d24e82d08a3e346c37e0343b0fb6f64f6be01
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-26.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)
+javac 21.0.13.1
+Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+Maven home: <maven>
+Java version: 21.0.13.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.6.87.2-microsoft-standard-wsl2", arch: "amd64", family: "unix"
+java 4e9bda430f9aed3ba504878bd02c55e2c364390f7cd020efa12c7b01936cd263
+javac aff3b5c1010664ae6c1591a80d12d4dfee6bfbf6164a771701b7f4eba5431dae
+35fb3239508f991d5ab0686ef18eecbdb596362cf229e4baf1be93b454ae3ce5  target/classes/ReleaseSolver$Timing.class
+be5fbcb19d978e780e87d81d86e3d1d79d61f66e93f349af216969de91c5b706  target/classes/ReleaseSolver.class
+AlloyMax 1.0.3 SAT4J, symmetry=0, JVM Xmx3g Xss16m. Z3 new or empty parent + one active frame.
+Paths relative to archive root. KIT/ is the supplied immutable archive extracted outside that tree.
+Release defaults: final-scope, atlas-release, adaptive, Macro, on/on, narrow, classic circuit, no reuse, stride 1. Overrides fixed by the scripts. Guided both/enhanced stop. 120000 ms, replay 60 s/model. Matrix 33554432 B ports 1000000 gates 2000000, explicit local failure injections only.
+B seed = first 12 hex of SHA256(snapshot + /B/ + decimal category), categories 1 through 8. Generator tests/iterative/challenge.py. C tests/iterative/clean.sh and destroy.py.
+Source origin and OS clock trusted. Isolated git archive, no old import roots or historical binaries in clean build.

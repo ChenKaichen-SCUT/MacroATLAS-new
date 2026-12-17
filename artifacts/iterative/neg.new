@@ -1,0 +1,13 @@
+n0.trace (some F) = not (some G) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 None source-enumerated
+n0.json (some F) = not (some G) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 None source-enumerated
+n1.trace (some F) = ! (some G) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 None source-enumerated
+n1.json (some F) = ! (some G) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 None source-enumerated
+n2.trace (some F) = (not (some G)) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 None source-enumerated
+n2.json (some F) = (not (some G)) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 None source-enumerated
+n3.trace (some F) iff not (some G) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 None source-enumerated
+n3.json (some F) iff not (some G) {'nodes': [['x0', []], ['F', [0]]], 'names': {}, 'root': 0} [1] 1 None source-enumerated
+some F = not some G and some G [[0, None, '', ['and', 8, ['=', 4, ['some', 2, ['id', 3, 'F']], ['not', 5, ['some', 6, ['id', 7, 'G']]]], ['some', 9, ['id', 10, 'G']]]]] False
+some F = not (some G and some G) [[0, None, '', ['=', 4, ['some', 2, ['id', 3, 'F']], ['not', 5, ['and', 9, ['some', 7, ['id', 8, 'G']], ['some', 10, ['id', 11, 'G']]]]]]] True
+some F = !/*文*/!not some G some G [[0, None, '', ['and', 10, ['=', 4, ['some', 2, ['id', 3, 'F']], ['not', 5, ['not', 6, ['not', 7, ['some', 8, ['id', 9, 'G']]]]]], ['some', 10, ['id', 11, 'G']]]]] False
+all notin:F | some F != ! not notin !in G [[0, None, '', ['qall', 2, [[[3], False, '', ['id', 5, 'F']]], ['!=', 9, ['some', 7, ['id', 8, 'F']], ['not', 10, ['not', 11, ['notin', 13, ['id', 12, 'notin'], ['id', 15, 'G']]]]]]]] False
+some F = not all v:G | v in F and some G [[0, None, '', ['=', 4, ['some', 2, ['id', 3, 'F']], ['not', 5, ['qall', 6, [[[7], False, '', ['id', 9, 'G']]], ['and', 14, ['in', 12, ['id', 11, 'v'], ['id', 13, 'F']], ['some', 15, ['id', 16, 'G']]]]]]]] False

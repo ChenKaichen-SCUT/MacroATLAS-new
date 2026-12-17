@@ -1,0 +1,9 @@
+{
+  "reference_commit": "5f3d225d041a2b0c19ce4da66c4cfe9cd4df0153",
+  "start_commit": "5f3d225d041a2b0c19ce4da66c4cfe9cd4df0153",
+  "candidate_tree": "92da6a28542998f3a7fa6026a558b6a076341860",
+  "contract_sha256": "ae07f2a1bec1f84e1e93a6251e9ae0bbfe9d27f4933e07b7b4b47518fb306f73",
+  "checks_sha256": "dd09cd00023fd11f7dbbd4beb075bb84dde25c9692f831f10c1cea895e87d618",
+  "environment_sha256": "f4e2355134926ec016da8b0afaf7d3dae79f5105c2ac6860bb5e2da881698b67",
+  "track": "R6-CORRECTNESS"
+}

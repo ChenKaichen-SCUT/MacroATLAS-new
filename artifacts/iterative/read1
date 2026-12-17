@@ -1,0 +1,7 @@
+b'1::0---0::0---F,G---[1]------fact { foo[univ] }' b'{"schema": 1, "B": 2, "trace": "tx.trace"}' ('INVALID_INPUT', 'UNSUPPORTED')
+b'1::0---0::0---F,G---[1]------fact { subNodes[x0,univ]=none }' b'{"schema": 1, "B": 2, "trace": "tx.trace"}' ('INVALID_INPUT', 'UNSUPPORTED')
+b'1::0---0::0---F,G---[1]------fact { some univ }' b'{"schema": 1, "B": 2, "trace": "tx.trace", "objectives": []}' ('UNSUPPORTED', 'INVALID_INPUT')
+b'1::0---0::0---F,G---[1]------fact { all u:set F | true }' b'{"schema": 1, "B": 2, "trace": "tx.trace", "optional": {"U": "U"}}' ('UNSUPPORTED', 'INVALID_INPUT')
+b'1::0---0::0---F,G---[1]------pred p[u:F] {true} fact {p[univ]}' b'{"schema": 1, "B": 2, "trace": "tx.trace"}' ('UNSUPPORTED', 'UNSUPPORTED')
+b'1::0---0::0---F,G---[1]------fact { all u:set F | true }' b'{"schema": 1, "B": 2, "trace": "tx.trace"}' ('UNSUPPORTED', 'UNSUPPORTED')
+b'1::0---0::0---F,G---[1]------fact { all root:root | some root }' b'{"schema": 1, "B": 2, "trace": "tx.trace"}' ('OK', 'OK')

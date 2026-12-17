@@ -1,0 +1,28 @@
+e746235c61e584f6ffbfd7ed685e2cabe489bcdefb53e1c34701895952985025
+changed ['method/release/backends.py', 'method/release/domain.py', 'method/release/frontend.py', 'method/release/search.py', 'scripts/audit5/certificate.py', 'scripts/audit5/source.py', 'scripts/verify_source_certificate.py']
+reverse locations 260 classified 77
+R6-NEG VERIFIED neg.new
+P-SORT REFUTED read.new
+P-IO VERIFIED read.new
+OBS REFUTED laws
+TIME REFUTED points
+ENC REFUTED points
+COVER REFUTED mech.jsonl
+BIND-LOG VERIFIED faults.new
+CLOCK-LOG VERIFIED faults.new
+FRAME VERIFIED faults.new
+OPTS VERIFIED faults.new
+ORDER VERIFIED read.new
+DIRECT-R VERIFIED read.new
+CARRY VERIFIED mech.jsonl
+POOL VERIFIED faults.new
+ARRAY VERIFIED faults.new
+EMPTY VERIFIED faults.new
+FAIL-TAG VERIFIED faults.new
+PREFIX VERIFIED cross.new
+TRANSFER VERIFIED transport.fixed
+CLOSE VERIFIED transport.fixed
+ROUTE VERIFIED transport.fixed
+REPLAY VERIFIED transport.fixed
+BORROW VERIFIED transport.fixed
+DURATION VERIFIED duration.new

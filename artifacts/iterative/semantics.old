@@ -1,0 +1,15 @@
+production valid 15 invalid 4 failures 0
+checker named-not FAIL ('reference', 'not')
+checker bang FAIL ('atom', '!')
+checker neq FAIL ('atom', '!')
+checker and FAIL ('reference', 'not')
+checker adjacent FAIL ('reference', 'not')
+checker or FAIL ('atom', '!')
+checker implies FAIL ('reference', 'not')
+checker branch FAIL ('atom', '!')
+checker nested FAIL ('reference', 'not')
+checker double FAIL ('reference', 'not')
+checker trivia FAIL ('reference', 'not')
+checker inner-and FAIL ('reference', 'not')
+checker outer-and FAIL ('reference', 'not')
+checker valid 15 invalid 4 failures 13

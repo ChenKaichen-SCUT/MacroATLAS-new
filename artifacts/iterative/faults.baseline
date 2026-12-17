@@ -1,0 +1,24 @@
+control tiny 1
+base external request accepted
+second independent enumeration enumeration
+clock round time span accepted
+round elapsed time coverage accepted
+budget decision deadline accepted
+shape rounds array accepted
+negative UNSAT 1 1 1 ['START', 'RETURN']
+cost UNSAT 1 1 1 ['START', 'RETURN']
+bool UNSAT 1 1 1 ['START', 'RETURN']
+frame UNSAT 1 1 1 ['START', 'RETURN']
+short BACKEND_ERROR 1 0 0 ['START', 'RETURN', 'FAILURE']
+unknown UNKNOWN 1 1 0 ['START', 'RETURN']
+spoof UNSAT 1 0 0 ['START', 'FAILURE']
+timeout TIMEOUT 1 0 0 ['START', 'FAILURE']
+explicit empty firstQuotient True
+explicit empty sampleQuotient True
+explicit empty reuse True
+explicit empty stopRule True
+explicit empty smtSession True
+option exception KeyError
+option exception KeyError
+option exception TypeError
+empty tail deadline False

@@ -1,0 +1,4 @@
+neg | valid operand | wrong rejection at not
+direct | direct envelope presence | rejection without envelope
+ownership | external request | self commissioned
+pool | isolated | enumeration

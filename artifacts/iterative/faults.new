@@ -1,0 +1,21 @@
+control tiny 1
+base external request external request
+second independent enumeration accepted
+clock round time span round time span
+round elapsed time coverage elapsed time coverage
+budget decision deadline decision deadline
+shape rounds array rounds array
+negative INVALID_MODEL 1 0 1 ['START', 'FAILURE']
+cost INVALID_MODEL 1 0 1 ['START', 'FAILURE']
+bool INVALID_MODEL 1 0 1 ['START', 'FAILURE']
+frame INVALID_MODEL 1 0 1 ['START', 'FAILURE']
+short INVALID_MODEL 1 0 1 ['START', 'FAILURE']
+unknown UNKNOWN 1 0 1 ['START', 'FAILURE']
+spoof BACKEND_ERROR 1 0 1 ['START', 'FAILURE']
+timeout TIMEOUT 1 0 1 ['START', 'FAILURE']
+explicit empty firstQuotient False
+explicit empty sampleQuotient False
+explicit empty reuse False
+explicit empty stopRule False
+explicit empty smtSession False
+empty tail deadline True
