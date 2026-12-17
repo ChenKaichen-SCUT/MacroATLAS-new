@@ -8,11 +8,22 @@ The checker begins with external request bytes. For a direct trace it reconstruc
 
 A second recursive-descent reader starts from the original bytes, rebinds variables and compares the syntax trees, scope calculations and byte, scalar and UTF-16 intervals. It interprets finite sets and successor orbits directly. For each small problem a separate enumeration starts with all propositions, appends each possible operator with ordered earlier children and selects every allowed root and binding. This procedure overcounts isomorphic graphs harmlessly. It includes unused literals, extra components, equal port targets and distinct isomorphic children. We compare structural truth, each sample label and each score component on the same graph before optimising. For each positive decision the checker reconstructs the solver's entire assigned graph and verifies both the deciding witness and the final attainer.
 
+A comparison against a negated Boolean illustrates a boundary of this claim.
+The earlier checker rejected a bare negation after equality even though the learner accepted it.
+At that operand position the checker now reads the comparison inside the negation and stops before the enclosing conjunction.
+We bind even rejected direct inputs to the envelope produced after a successful header and lexical scan.
+An unreadable input supplies no source judgement.
+
 \paragraph{The submitted model.}
 Replaying a decision does not expose a common error in all its assertions. We found that an earlier check accepted the same additional hard condition in every decision after the ordinary hashes were updated. At the new boundary, a trusted versioned grounding schema is instantiated from the separately parsed program, the checked dictionary and the independently reconstructed query. A separate serialiser enforces the entire allowed sequence of declarations, gates, assertions and commands. Every solver assignment is checked against the circuit and decoded graph. The SMT session has an empty parent outside a single frame. Any abnormal stack terminates that session. We mutate copies of the models and their linked metadata, including consistent and contradictory extra facts, deleted assertions, wrong guards, altered priorities and false search records.
 
 \paragraph{Global coverage.}
 The small-domain checker answers \emph{every} query by filtering its independently enumerated pool. An optimiser can reach a correct final objective despite an incorrect intermediate decision, so the checker also validates thresholds, locks, intervals, improvement queries and uncovered-domain bounds. The decision logs distinguish compilation, translation, solving and checking, and record a dispatch before entering the solver. Timeouts, exhaustion of resources and unsuccessful decoding carry no optimality certificate. We use no solver proof trace for general negative results. Outside the enumerated domains these results remain conditional on the translation and backend. The shared grounding library belongs to the trusted implementation. The separate interpreter and enumeration check its consequences on finite domains.
+
+The verifier checks that the charged intervals fit inside their enclosing calls and rounds.
+Only the search through its last deadline check is time limited, so process cleanup may extend the total elapsed time.
+A failed transport, incomplete frame or cleanup error cannot supply an exclusion.
+These are consistency checks. Authenticating a physical execution would require an independent trusted recorder.
 
 \subsection{Separating cases}
 
