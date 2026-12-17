@@ -11,6 +11,51 @@ from .backends import Alloy, SMT, MissingDecision
 from .blocks import analyze,catalog,regions
 from .domain import scopes,allocate,bound,render,verify,tiny,normalize
 from .encoding import construct,recover
+from .frontend import UNARY,BINARY
+from collections import Counter
+
+
+PROTOCOL="release-r6.2"
+
+
+def layout(p,a,engine):
+    """Closed-form counts. No rows, slots or model are allocated here."""
+    n,B=p["n"],a["effective"]
+    m=B-n
+    series=(n+B-1)*m//2
+    roles=int(bool(p["ops"]))+int(bool(set(p["ops"])&set(BINARY)))
+    ports={"macro":roles*series,"atlas-b":2*series,"smt":2*m*(B-1),"tiny":0}[engine]
+    return dict(scope=a["request"],effective=B,slots=m,portInputs=ports,matrixBytes=B*B*8)
+
+
+def capacity(p,a,engine):
+    z=layout(p,a,engine)
+    limit=int(os.getenv("MACROATLAS_MATRIX_BYTES",str(32*1024**2)))
+    ports=int(os.getenv("MACROATLAS_PORT_BITS","1000000"))
+    if engine!="tiny" and (z["matrixBytes"]>limit or z["portInputs"]>ports):
+        raise MissingDecision("CAPACITY",f"preflight {z}, limits bytes={limit}, ports={ports}")
+    return z
+
+
+def metrics(p,a,engine,b,plan,book,m,byte_count):
+    z=layout(p,a,engine)
+    z.update(prefix=b,bytes=byte_count,inputs=len(m.c.inputs),width=None)
+    if engine=="macro":
+        by_length=Counter(len(w) for w in book["words"] if w)
+        positions=sum(count*max(0,z["slots"]-d+1) for d,count in by_length.items())
+        extra=len(book["exterior"])*z["slots"]
+        keys=m.c.inputs.keys()
+        actual=sum(k.startswith("block/") and k.split("/")[-1].split(",")[0] in UNARY for k in keys)
+        if positions+extra!=actual or sum(k.startswith("port/") for k in keys)!=z["portInputs"]:
+            raise ValueError("inconsistent layout")
+        z.update(width=plan["width"],raw=book["raw"],first=book["globalCount"],
+                 allEight=book["allEightCount"],remaining=book["sampleCount"],
+                 perLength={str(d):by_length[d] for d in range(1,plan["width"]+1)},
+                 representativeInputs=positions,exteriorInputs=extra,unaryInputs=actual,
+                 internalIncidences=sum((d-1)*count*max(0,z["slots"]-d+1) for d,count in by_length.items()),
+                 blockGuards=sum(k.endswith(("/packed","/private","/exterior")) for k,_ in m.c.facts),
+                 temporalAssertions=sum(k.startswith("sample/") for k,_ in m.c.facts))
+    return z
 
 
 def dump(path,obj):
@@ -31,18 +76,24 @@ def digest(v):
 
 def config(engine="macro",search="adaptive",semantics="atlas-release",scopePolicy="final-scope",
            b=None,firstQuotient=None,sampleQuotient=None,reuse=None,stopRule=None,smtSession=None,
-           findAny=False,expected=False,stride=1):
+           findAny=False,expected=False,stride=1,blockWidth="narrow",timeCircuit="classic"):
     macro=engine=="macro"
     on="on" if macro else "off"
     return dict(engine=engine,semantics=semantics,scopePolicy=scopePolicy,search=search,b=b,
                 firstQuotient=firstQuotient or on,sampleQuotient=sampleQuotient or on,
                 reuse=reuse or ("both" if search=="guided" else "off"),
                 stopRule=stopRule or ("enhanced" if search=="guided" else "classic"),
-                smtSession=smtSession or "fresh",findAny=findAny,expected=expected,stride=stride)
+                smtSession=smtSession or "fresh",findAny=findAny,expected=expected,stride=stride,
+                blockWidth=blockWidth,timeCircuit=timeCircuit)
 
 
 def validate(o):
     valid=frontend.require
+    valid(type(o) is dict and o.keys()==config().keys(),"configuration fields")
+    valid(type(o["expected"]) is bool and type(o["findAny"]) is bool,"operation")
+    valid(o["blockWidth"] in ("narrow","enhanced","1","2","3","4") and
+          o["timeCircuit"] in ("classic","profile") and
+          (o["engine"]=="macro" or (o["blockWidth"],o["timeCircuit"])==("narrow","classic")),"block options")
     valid(o["engine"] in ("macro","atlas-b","smt","tiny"),"engine")
     valid(o["semantics"] in ("atlas-release","atlas-paper-cost"),"semantics")
     valid(o["search"] in ("full","adaptive","guided","fixed") and
@@ -88,7 +139,7 @@ class Run:
             raise MissingDecision("TIMEOUT","end-to-end deadline")
 
     def event(self,kind,**data):
-        append(self.out/"events.jsonl",dict(event=kind,call=self.calls,atNs=time.monotonic_ns(),
+        append(self.out/"events.jsonl",dict(protocol=PROTOCOL,event=kind,call=self.calls,atNs=time.monotonic_ns(),
                                           request=self.a["request"],engine=self.engine,**data))
 
     def decide(self,kind,locks=(),threshold=None,after=None,incumbent=None):
@@ -114,8 +165,11 @@ class Run:
             if not (self.sd/"representative-proof.json").exists():
                 dump(self.sd/"representative-proof.json",book)
         if self.engine!="tiny":
-            m=construct(p,a,o,self.plan,book)
+            self.time_check()
+            m=construct(p,a,o,self.plan,book,self.time_check,int(os.getenv("MACROATLAS_GATE_LIMIT","2000000")))
             m.request(q)
+            m.c.poll()
+            self.time_check()
             if self.levels is None:
                 self.levels=m.levels
                 self.terms=list(m.terms.values())
@@ -126,15 +180,16 @@ class Run:
             file=folder/f"decision-{self.calls+1}.{ext}"
             text=m.c.smt() if ext=="smt2" else m.c.alloy()
             file.write_bytes(text.encode())
+        report=metrics(p,a,self.engine,self.b,self.plan,book,m,len(text.encode())) if m else None
         duration=time.monotonic_ns()-t
         self.counters["compileNs"]+=duration
         self.time_check()
         self.calls+=1
-        start=dict(call=self.calls,query=q,model=file.relative_to(self.out).as_posix() if file else None,
+        start=dict(protocol=PROTOCOL,layout=report,call=self.calls,query=q,model=file.relative_to(self.out).as_posix() if file else None,
                    modelHash=sha256(text.encode()).hexdigest() if file else None,catalogHit=reused,
                    compileNs=duration,circuit=digest(m.c.descriptor()) if m else None)
         self.pending=start
-        self.event("START",**{k:v for k,v in start.items() if k!="call"})
+        self.event("START",**{k:v for k,v in start.items() if k not in ("call","protocol")})
         witness=None
         projection=None
         info=None
@@ -164,7 +219,7 @@ class Run:
                     declared={int(x[1:]) for x in text.split("{")[1].partition("}")[0].partition(":")[0].replace(","," ").split()}
                     if {i for i in declared if bits(i)}!=set(raw["assignment"]):
                         raise ValueError("Alloy definitions do not match assignment")
-            values=verify(p,a,witness,self.mode,self.default)
+            values=verify(p,a,witness,self.mode,self.default,checkpoint=self.time_check)
             if any(values[k]!=v for k,v in projection.items()):
                 raise ValueError("projection disagreement")
             scores=values["gains"]
@@ -173,12 +228,13 @@ class Run:
                 after is not None and (values["binaryReach"]<=after or scores<=incumbent)):
                 raise ValueError("decision mismatch")
             if self.engine=="macro":
-                info=regions(witness,values,[k for k,b in m.c.inputs.items() if b in selected],self.plan)
+                info=regions(witness,values,[k for k,b in m.c.inputs.items() if b in selected],self.plan,book)
             candidate=dict(witness=witness,values=values,fromCall=self.calls,regions=info)
         elif raw["status"]=="UNSAT":
             candidate=None
         else:
             raise MissingDecision("UNKNOWN",raw["status"])
+        self.time_check()
         elapsed=time.monotonic_ns()-t
         self.counters["verifyNs"]+=elapsed
         record=dict(**start,**raw,verifyNs=elapsed,candidate=candidate)
@@ -219,13 +275,7 @@ class Run:
     def fixed_scope(self,s):
         self.a=a=allocate(self.p,s)
         o,p=self.o,self.p
-        if self.engine!="tiny":
-            # Size of just one dense relation, before any circuit nodes.
-            # Guard host addressability and a caller's optional memory budget.
-            import sys
-            limit=int(os.environ.get("MACROATLAS_MATRIX_BYTES",sys.maxsize))
-            if a["effective"]**2*8>limit:
-                raise MissingDecision("CAPACITY","matrix storage exceeds addressable/configured bytes")
+        capacity(p,a,self.engine)
         self.time_check()
         self.sd=self.out/f"scope-{s}"
         self.sd.mkdir()
@@ -237,7 +287,8 @@ class Run:
             dump(self.sd/"observation-plan.json",self.plan)
         dump(self.sd/"bounds.json",dict(allocation=a,bounds=bd))
         strategy=o["search"]
-        record=dict(request=s,effectiveScope=a["effective"],firstCall=self.calls+1,rounds=[])
+        record=dict(request=s,effectiveScope=a["effective"],firstCall=self.calls+1,rounds=[],
+                    width=self.plan["width"] if self.plan else None)
         self.records.append(record)
         if strategy=="guided" and bd["conflict"]:
             record.update(status="UNSAT",certificate="STATIC_UNSAT",lastCall=self.calls)
@@ -301,20 +352,21 @@ class Run:
                 dump(self.out/"explicit-regions.json",winner["regions"])
         if self.o["expected"]:
             # A separate deterministic enumeration. No expected text enters decisions.
-            targets={s.strip() for s in data.decode().split("---",5)[4].split(";") if s.strip()}
+            fields=data.decode().split("---",5)
+            targets={s.strip() for s in (fields[4] if len(fields)>4 else "").split(";") if s.strip()}
             attempt=dict(status="EXHAUSTED",results=[])
             result["expectation"]=attempt
-            for s in scopes_to_try:
+            for s in scopes(p,self.o["scopePolicy"]):
                 self.controls+=1
                 a=allocate(p,s)
                 cap=self.o["b"] if self.o["search"]=="fixed" else a["effective"]
                 ret=dict(request=s,b=cap)
-                append(self.out/"enumeration.jsonl",dict(ret,event="START"))
+                append(self.out/"enumeration.jsonl",dict(ret,event="START",protocol=PROTOCOL))
                 count,pool=tiny(p,a,self.mode,self.default,cap,self.deadline)
                 best=max((z["gains"] for _,z in pool),default=None)
                 found=next((g for g,z in pool if z["gains"]==best and render(g) in targets),None)
                 ret.update(visited=count,gains=best,match=found)
-                append(self.out/"enumeration.jsonl",dict(ret,event="RETURN"))
+                append(self.out/"enumeration.jsonl",dict(ret,event="RETURN",protocol=PROTOCOL))
                 attempt["results"].append(ret)
                 if found:
                     attempt["status"]="HIT"
@@ -330,9 +382,11 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
     if any(out.iterdir()): raise FileExistsError(out)
     own=worker is None
     worker=worker or Alloy(out/"alloy.log")
-    run=Run(out,options,time.monotonic()+timeout_ms/1000,worker)
+    deadline=start/1e9+min(timeout_ms,2**53)/1000
+    run=Run(out,options,deadline,worker)
     engine=options["engine"]
-    record=dict(caseId=request.stem,options=options,semantics=options["semantics"],
+    model="macro-profile-v2" if options["timeCircuit"]=="profile" else "classic-v2"
+    record=dict(protocol=PROTOCOL,modelVersion=model,caseId=request.stem,options=options,semantics=options["semantics"],
                 scopePolicy=options["scopePolicy"],engine=engine,search=options["search"],
                 backend={"smt":"Z3","tiny":"ordered-enumeration"}.get(engine,"AlloyMax-1.0.3/SAT4J"),
                 representation={"smt":"adjacency","tiny":"ordered","atlas-b":"explicit","macro":"blocks"}[engine],
@@ -341,7 +395,8 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
     try:
         try:
             validate(options)
-            frontend.require(timeout_ms>0,"timeout")
+            frontend.require(type(timeout_ms) is int and timeout_ms>0,"timeout")
+            if timeout_ms>2**53: raise OverflowError("timeout capacity")
             if request.suffix==".trace":
                 data=request.read_bytes()
                 (out/"input.trace").write_bytes(data)

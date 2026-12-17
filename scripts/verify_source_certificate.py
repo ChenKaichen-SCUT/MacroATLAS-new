@@ -1388,11 +1388,11 @@ def signature(s,r):
                 coordinates=["byteStart","byteEnd","scalarStart","scalarEnd","utf16Start","utf16End"])
 
 
-def verify(request,run,exhaustive=False,payload=None,pool=None):
+def verify(request,run,exhaustive=False,payload=None,pool=None,config=None,timeout_ms=None):
     r = read(run/"result.json")
-    if r.get("semantics") in ("atlas-release","atlas-paper-cost"):
+    if config is not None or timeout_ms is not None or r.get("protocol") or r.get("semantics") in ("atlas-release","atlas-paper-cost"):
         from audit5.certificate import verify as release_verify
-        return release_verify(request,run,exhaustive=exhaustive,payload=payload)
+        return release_verify(request,run,exhaustive=exhaustive,payload=payload,config=config,timeout_ms=timeout_ms)
     try:
         s = Source(request,payload)
     except (ValueError,TypeError,KeyError,IndexError):
@@ -1431,19 +1431,31 @@ def verify(request,run,exhaustive=False,payload=None,pool=None):
 
 
 def main():
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     cli.add_argument("--request",type=Path,required=True)
     cli.add_argument("--run",type=Path,required=True)
     cli.add_argument("--out",type=Path,required=True)
+    cli.add_argument("--config",type=Path,help="external release options JSON")
+    cli.add_argument("--timeout-ms",type=int,help="external original timeout")
     cli.add_argument("--history",action="store_true")
     cli.add_argument("--exhaustive",action="store_true")
     cli.add_argument("--archived-trace",type=Path)
     args = cli.parse_args()
+    seen={}
+    for i,token in enumerate(sys.argv[1:],1):
+        key,eq,value=token.partition("=")
+        if key not in ("--config","--request","--run","--timeout-ms","--archived-trace","--out"): continue
+        if not eq: value=sys.argv[i+1]
+        if seen.setdefault(key,value)!=value: cli.error("conflicting values for "+key)
+    if args.history and (args.config or args.timeout_ms is not None):
+        cli.error("release options cannot verify L4 history")
     args.out.mkdir(parents=True,exist_ok=False)
     payload = args.archived_trace.read_bytes() if args.archived_trace else None
     try:
+        options=read(args.config) if args.config else None
+        if args.config: need(type(options) is dict,"external configuration must be an object")
         value = history(Source(args.request,payload),args.run) if args.history else verify(
-            args.request,args.run,args.exhaustive,payload)
+            args.request,args.run,args.exhaustive,payload,config=options,timeout_ms=args.timeout_ms)
     except Exception as exc:
         (args.out/"rejected.txt").write_text(str(exc)+"\n")
         raise

@@ -7,13 +7,24 @@ from collections import Counter
 
 
 class Circuit:
-    def __init__(self):
+    def __init__(self,checkpoint=None,gate_limit=None):
+        self.checkpoint=checkpoint
+        self.gate_limit=gate_limit
+        self.ticks=0
         self.defs = [None, ("true", ())]
         self.memo = {}
         self.inputs = {}
         self.facts = []
 
+    def poll(self):
+        if self.gate_limit is not None and len(self.defs)-2>self.gate_limit:
+            raise MemoryError("configured circuit limit")
+        if self.checkpoint is not None:
+            self.ticks+=1
+            if self.ticks%1024==1: self.checkpoint()
+
     def variable(self, name):
+        self.poll()
         if name in self.inputs:
             raise ValueError(name)
         i = self.inputs[name] = len(self.defs)
@@ -21,6 +32,7 @@ class Circuit:
         return i
 
     def gate(self, op, args):
+        self.poll()
         key = op, tuple(args)
         if key not in self.memo:
             self.memo[key] = len(self.defs)
@@ -28,6 +40,7 @@ class Circuit:
         return self.memo[key]
 
     def all(self, xs):
+        self.poll()
         vals = set(xs)
         if -1 in vals or any(-x in vals for x in vals):
             return -1
@@ -108,6 +121,7 @@ class Circuit:
         def bit(x):
             return values[abs(x)] == (x>0)
         for i,(op,args) in enumerate(self.defs[2:],2):
+            self.poll()
             if op=="var": value=i in active
             elif op=="and": value=all(map(bit,args))
             elif op=="iff": value=bit(args[0])==bit(args[1])
@@ -133,6 +147,7 @@ class Circuit:
         expr = {1:"(some Cell)"}
         declared, req = [], []
         for i,(op,args) in enumerate(self.defs[2:],2):
+            self.poll()
             name = f"b{i}"
             if op!="var" and i not in used:
                 continue
@@ -158,6 +173,7 @@ class Circuit:
             return f"b{x}" if x>0 else f"(not b{-x})"
         lines = ["(set-logic QF_UF)"]
         for i,(op,args) in enumerate(self.defs[2:],2):
+            self.poll()
             if op=="var":
                 lines.append(f"(declare-fun b{i} () Bool)")
             elif i in used:

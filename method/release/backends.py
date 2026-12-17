@@ -28,6 +28,9 @@ class Alloy:
             self.worker=None
 
     def execute(self,path,deadline):
+        if any(k in str(path.absolute()) for k in ("\n","\r")):
+            raise MissingDecision("BACKEND_ERROR","line break in Alloy transport path")
+        if time.monotonic()>=deadline: raise MissingDecision("TIMEOUT","dispatch deadline")
         if self.worker is None:
             cp=os.pathsep.join(map(str,[ROOT/"target/classes",JAR]))
             with Path(self.log).open("ab") as err:
@@ -37,12 +40,12 @@ class Alloy:
             self.worker.stdin.write(str(path.absolute())+"\n")
             self.worker.stdin.flush()
             # Use a timed read even on platforms without selectable pipes.
-            from concurrent.futures import ThreadPoolExecutor
+            from concurrent.futures import ThreadPoolExecutor, TimeoutError as ReadTimeout
             with ThreadPoolExecutor(1) as pool:
                 task=pool.submit(self.worker.stdout.readline)
                 try:
                     line=task.result(timeout=max(0,deadline-time.monotonic()))
-                except TimeoutError:
+                except ReadTimeout:
                     self.worker.kill()
                     raise MissingDecision("TIMEOUT","Alloy decision timed out")
             fields=line.split()
@@ -80,7 +83,9 @@ class SMT:
             # Only the empty parent frame can persist.
             assertions=z3.parse_smt2_string(text.removesuffix("(check-sat)\n"))
             s.add(assertions)
-            s.set(timeout=max(1,int((deadline-time.monotonic())*1000)))
+            ms=int((deadline-time.monotonic())*1000)
+            if ms<=0: raise MissingDecision("TIMEOUT","SMT deadline")
+            s.set(timeout=min(ms,2**32-2))
             ready=time.monotonic_ns()
             result=s.check()
             end=time.monotonic_ns()

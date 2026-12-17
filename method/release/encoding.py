@@ -1,4 +1,5 @@
 """Checked finite decision schema. P02, P03, P09 and P10."""
+from functools import lru_cache
 from .gates import Circuit
 from .relations import Program,rel
 from .domain import normalize
@@ -57,7 +58,40 @@ def operation(c,op,l,r,j):
     return [c.any((-x,y)) for x,y in zip(l,r)]
 
 
-def temporal(c,p,a,v,blocks=None):
+@lru_cache(maxsize=512)
+def action_kind(word):
+    """Five Boolean suffix tests or their complements, selected on all eight types."""
+    from .blocks import reachable_types,profile_action
+    types=reachable_types([(4,2)])
+    table=profile_action(word,types)
+    for i,col in enumerate(zip(*[(b,int(s>=2),int(s==2),int(k>=2),int(k==2))
+                                 for b,s,k in types])):
+        if table==col: return i,False
+        if table==tuple(1-v for v in col): return i,True
+    raise ValueError("unrepresented temporal profile")
+
+
+def closed_time(c,word,child,j):
+    """Compile to signed circuit literals. j is the first loop position."""
+    kind,invert=action_kind(tuple(word))
+    if kind==0:
+        values=child
+    else:
+        fold=c.any if kind in (1,3) else c.all
+        ring=fold(child[j:])
+        values=[ring]*len(child)
+        if kind in (1,2):
+            # Identical literal ids in a suffix are idempotent. Sharing by
+            # current truth value would be unsound for symbolic children.
+            seen=set(child[j:])
+            for t in range(j-1,-1,-1):
+                literal=child[t]
+                values[t]=values[t+1] if literal in seen else fold((literal,values[t+1]))
+                seen.add(literal)
+    return [-v for v in values] if invert else values
+
+
+def temporal(c,p,a,v,blocks=None,profile=False):
     for sample,(sign,j,rows) in enumerate(normalize(p["traces"])):
         ticks=range(len(rows))
         result=[[1 if s[i]=="1" else -1 for s in rows] for i in range(p["n"])]
@@ -70,6 +104,8 @@ def temporal(c,p,a,v,blocks=None):
                     left=child("l",start)
                     if len(word)==1 and word[0] in BINARY:
                         values=operation(c,word[0],left,child("r",start),j)
+                    elif profile and "X" not in p["ops"]:
+                        values=closed_time(c,word,left,j)
                     else:
                         values=left
                         for op in reversed(word):
@@ -83,9 +119,9 @@ def temporal(c,p,a,v,blocks=None):
         c.add("sample/"+str(sample),hit if sign else -hit)
 
 
-def construct(p,a,options,plan,catalog):
+def construct(p,a,options,plan,catalog,checkpoint=None,gate_limit=None):
     engine=options["engine"]
-    c=Circuit()
+    c=Circuit(checkpoint,gate_limit)
     v=skeleton(c,p,a)
     blocks=None
     if engine=="smt":
@@ -106,8 +142,8 @@ def construct(p,a,options,plan,catalog):
     else:
         if engine=="macro":
             from .blocks import protect
-            protect(c,p,a,v,program,blocks,plan)
-        temporal(c,p,a,v,blocks)
+            protect(c,p,a,v,program,blocks,plan,catalog)
+        temporal(c,p,a,v,blocks,options.get("timeCircuit")=="profile")
     return program
 
 

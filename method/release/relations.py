@@ -4,7 +4,7 @@ A relation maps its possible tuples to membership literals, with false as
 the missing value. A formula is a literal and an integer a four-bit list.
 """
 from itertools import product
-from .frontend import OBJECTIVE, UNARY, BINARY
+from .frontend import OBJECTIVE, UNARY, BINARY, identities
 
 
 def rel(pairs):
@@ -98,7 +98,13 @@ class Program:
                 bits = list(self.v[goal["op"]].values())
             else:
                 bits = []
-                for item in sorted(set(map(tuple,goal["items"]))):
+                # A singleton child denotes its parent's atom. Other base
+                # names are injectively bound, absent handles score zero.
+                # Do not rewrite a role even if a node is itself named 'L'.
+                aliases=identities(p)[1]
+                keys={(aliases.get(x[0],x[0]),*x[1:-1],aliases.get(x[-1],x[-1]))
+                      for x in goal["items"]}
+                for item in sorted(keys):
                     links = self.edge if len(item)==2 else self.v["r" if item[1]=="R" else "l"]
                     src,dst = self.v[item[0]],self.v[item[-1]]
                     bits.append(c.any(c.all((e,src.get((u,),-1),dst.get((v,),-1),self.reach.get((u,),-1)))

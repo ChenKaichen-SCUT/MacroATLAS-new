@@ -3,7 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 import json
 from .source import (read_bytes, truth, verify_graph, gains, optimum, Invalid, Outside,
-                     check, sha, unique, scope)
+                     check, sha, unique, scope, decimal, WS)
 from .model import allocation, directory, validate_model, read, normalize, same
 
 
@@ -14,14 +14,19 @@ def all_graphs(raw,data,s,mode,implicit):
 
 
 def lines(path):
-    return [json.loads(l,object_pairs_hook=unique) for l in path.read_bytes().splitlines()]
+    data=path.read_bytes()
+    check(data.endswith(b"\n"),"unterminated "+path.name)
+    rows=[json.loads(l.decode(),object_pairs_hook=unique,parse_constant=lambda k:check(False,"JSON constant"))
+          for l in data[:-1].split(b"\n")]
+    check(all(type(z) is dict for z in rows),"invalid journal row")
+    return rows
 
 
-def sequence(p,o):
-    if o["scopePolicy"]=="final-scope": return [p["B"]]
-    check(o["scopePolicy"]=="first-sat","policy")
-    s=max(3,min(p["q"]//2,6))
-    return [*range(s,p["B"],2),p["B"]]
+def sequence(p,o,i):
+    B=p["B"]
+    start=max(3,min(p["q"]//2,6))
+    count=max(0,(B-start+1)//2) if o["scopePolicy"]=="first-sat" else 0
+    return start+2*i if i<count else B if i==count else None
 
 
 def matches(row,query):
@@ -41,47 +46,178 @@ def formula(graph):
     return show(graph["root"])
 
 
-def verify(request,run,exhaustive=False,payload=None,config=None,replay=None):
+def direct_bytes(request, data):
+    """Rebuild the direct-input envelope from trusted bytes, never the run."""
+    fields = data.decode("utf8").split("---",5)
+    check(len(fields)>=4, "direct header")
+    first = next((line for group in fields[:2] for line in
+                  group.replace("\r","\n").split("\n") if line.strip(WS)),None)
+    check(first is not None,"no samples")
+    n = len(first.split("::",1)[0].split(";",1)[0].split(","))
+    budget = fields[3].strip(WS)
+    bracketed = budget.startswith("[") and budget.endswith("]")
+    digits = budget[1:-1] if bracketed else budget
+    if len(digits.lstrip("0"))>4096: raise OverflowError("budget capacity")
+    v = decimal(digits)
+    if not bracketed and v>4096: raise OverflowError("depth")
+    q = v if bracketed else 2**v-1
+    return json.dumps(dict(schema=1,trace=request.name,B=n+q)).encode()
+
+
+PROTOCOL="release-r6.2"
+BASE={"protocol","modelVersion","caseId","options","semantics","scopePolicy","engine","search",
+      "backend","representation","fallback","timeoutMs"}
+COST={"translateNs","solveNs","verifyNs","compileNs"}
+COMMON=BASE|COST|{"status","objective","witness","proofLevel","certificate","actualCalls","completedCalls",
+                  "controlCalls","lastRoundCalls","scopes","elapsedNs"}
+IDENTITY={"sourceHash","requestHash","budget","B","alphabet","normalization"}
+CLAIM={"scopeSequence","effectiveScope","b","domain"}
+START={"call","query","model","modelHash","circuit","compileNs","catalogHit","layout","protocol"}
+EVENT={"request","engine","event","atNs","call","protocol"}
+
+
+def fields(row,keys,what):
+    check(type(row) is dict and row.keys()==keys,what+" fields")
+
+
+def natural(v):
+    return type(v) is int and v>=0
+
+
+def invocation(cmd,r,config,timeout_ms):
+    check(cmd.get("protocol")==PROTOCOL,"unsupported evidence version, use the pinned historical verifier")
+    fields(cmd,BASE,"command")
+    for key,v in cmd.items(): same(r[key],v,"option "+key)
+    o=cmd["options"]
+    fields(o,{"semantics","engine","search","scopePolicy","b","firstQuotient","sampleQuotient",
+              "reuse","stopRule","smtSession","expected","findAny","stride","blockWidth","timeCircuit"},"configuration")
+    if config is not None: same(o,config,"requested options")
+    if timeout_ms is not None: same(timeout_ms,cmd["timeoutMs"],"requested timeout")
+    check(natural(cmd["timeoutMs"]) and 0<cmd["timeoutMs"]<=2**53,"timeout")
+    check(r["fallback"] is False and type(o["findAny"]) is bool and type(o["expected"]) is bool,"operation")
+    macro=o["engine"]=="macro"
+    check(o["engine"] in ("tiny","macro","atlas-b","smt") and o["search"] in ("adaptive","guided","full","fixed")
+          and o["scopePolicy"] in ("first-sat","final-scope") and o["semantics"] in
+          ("atlas-release","atlas-paper-cost"),"release route")
+    check(natural(o["b"]) if o["search"]=="fixed" else o["b"] is None,"prefix configuration")
+    check(natural(o["stride"]) and o["stride"]>0 and o["stopRule"] in ("classic","enhanced")
+          and o["reuse"] in ("off","catalog","delta","both"),"stride or reuse")
+    check(macro if o["search"]=="guided" else (o["stride"],o["stopRule"],o["reuse"])==(1,"classic","off"),"guided mode")
+    check(o["smtSession"] in (("fresh","incremental") if o["engine"]=="smt" else ("fresh",)),"session")
+    check(all(o[k] in (("on","off") if macro else ("off",)) for k in ("firstQuotient","sampleQuotient")),"quotient")
+    check(o["blockWidth"] in (("narrow","enhanced","1","2","3","4") if macro else ("narrow",)) and
+          o["timeCircuit"] in (("classic","profile") if macro else ("classic",)),"encoding options")
+    same(cmd["modelVersion"],"macro-profile-v2" if o["timeCircuit"]=="profile" else "classic-v2","model version")
+    for k in COST|{"actualCalls","completedCalls","controlCalls","lastRoundCalls","elapsedNs"}:
+        check(natural(r[k]),"invalid counter "+k)
+    return dict(externalConfigChecked=config is not None,timeoutChecked=timeout_ms is not None,
+                verificationScope="internal-only" if config is None else
+                "external-options" if timeout_ms is None else "external-invocation")
+
+
+def inventory(run,allowed):
+    expected={run/name for name in allowed}
+    files=set()
+    folders=set()
+    for f in run.rglob("*"):
+        check(not f.is_symlink(),"linked evidence")
+        (files if f.is_file() else folders).add(f)
+    parents={p for f in expected for p in f.parents if run in p.parents}
+    check(files==expected and folders==parents,"unattributed or missing artifact")
+
+
+def incomplete(r,run):
+    """No incomplete state can establish either truth value or a bound."""
+    fields(r,COMMON|{"diagnostic"}|(IDENTITY if "sourceHash" in r else set()),"failed result")
+    same([r[k] for k in ("witness","objective","certificate","proofLevel")],[None,None,None,"none"],"failed claim")
+    check(isinstance(r["diagnostic"],str) and (run/"failure.txt").is_file(),"failure diagnostic")
+    journal=run/"events.jsonl"
+    records=lines(journal) if journal.exists() else []
+    for i,h in enumerate(records):
+        same((h["protocol"],h["call"],h["engine"]),(PROTOCOL,1+i//2,r["engine"]),"failed call")
+        if i%2==0:
+            check(h["event"]=="START","failed start")
+            fields(h,EVENT|START,"failed start")
+        elif h["event"]=="FAILURE":
+            fields(h,EVENT|{"status","diagnostic"},"failure")
+            check(i==len(records)-1 and h["status"]==r["status"] and h["diagnostic"]==r["diagnostic"],"failure link")
+        else:
+            check(h["event"]=="RETURN","failed return")
+    check(len(records)==2*r["actualCalls"] and r["completedCalls"]==sum(e["event"]=="RETURN" for e in records),
+          "failed accounting")
+    raise Invalid("incomplete "+r["status"])
+
+
+def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,timeout_ms=None):
+    request,run=Path(request),Path(run)
+    check(not run.is_symlink() and not any(f.is_symlink() for f in run.rglob("*")),"linked evidence")
     r=read(run/"result.json")
     cmd=read(run/"command.json")
+    identity=invocation(cmd,r,config,timeout_ms)
     same(cmd["caseId"],request.stem,"case")
-    for k,value in cmd.items(): same(r[k],value,"option "+k)
     o=cmd["options"]
-    if config is not None: same(o,config,"requested options")
-    mode=o["semantics"]
-    engine=o["engine"]
-    check(mode in ("atlas-release","atlas-paper-cost") and not r["fallback"],"mode")
-    check((o["search"]=="fixed")== (o["b"] is not None) and o["stride"]>=1,"prefix configuration")
-    check(engine=="macro" or o["search"]!="guided" and o["firstQuotient"]==o["sampleQuotient"]=="off","engine config")
-    same([o[k] for k in ("engine","search","scopePolicy","semantics")],
-         [r[k] for k in ("engine","search","scopePolicy","semantics")],"invocation")
+    engine,mode=o["engine"],o["semantics"]
+    for k in ("engine","search","scopePolicy","semantics"): same(r[k],o[k],"invocation "+k)
     same(r["backend"],{"tiny":"ordered-enumeration","smt":"Z3"}.get(engine,"AlloyMax-1.0.3/SAT4J"),"backend")
     same(r["representation"],{"tiny":"ordered","smt":"adjacency","macro":"blocks","atlas-b":"explicit"}[engine],"route")
-    if request.suffix==".trace":
-        raw=(run/"request.json").read_bytes()
-        payload=request.read_bytes()
-    else:
-        raw=request.read_bytes()
-        same((run/"request.json").read_bytes().hex(),raw.hex(),"envelope")
+    if r["status"] in ("CAPACITY","TIMEOUT","UNKNOWN","BACKEND_ERROR","INVALID_MODEL"): incomplete(r,run)
+    direct=request.suffix==".trace"
+    allowed={"command.json","result.json"}
+    external=request.read_bytes()
+    raw=None if direct else external
+    if not direct:
+        check((run/"request.json").read_bytes()==raw,"envelope")
+        allowed.add("request.json")
+    # Never count an evidence mismatch as a source error, even on invalid input.
+    error=None
+    original=None
     try:
-        if payload is None: payload=(request.parent/read(request)["trace"]).read_bytes()
+        if direct: original=external
+        else:
+            doc=json.loads(raw.decode(),object_pairs_hook=unique)
+            check(isinstance(doc,dict) and type(doc.get("trace")) is str,"trace path")
+            original=(request.parent/doc["trace"]).read_bytes()
+    except (ValueError,TypeError,KeyError) as exc:
+        error=exc
+    if payload is not None: check(original==payload,"payload mismatch")
+    if original is not None:
+        payload=original
         check((run/"input.trace").read_bytes()==payload,"trace")
-        p=read_bytes(raw,payload)
-    except (ValueError,KeyError,TypeError,IndexError) as err:
-        if isinstance(err,Invalid) and str(err)=="trace":
-            raise
-        same(r["status"],"UNSUPPORTED" if isinstance(err,Outside) else "INVALID_INPUT","reject")
-        check(not r["actualCalls"] and r["certificate"] is None and r["witness"] is None
-              and not list(run.glob("scope-*")) and not (run/"events.jsonl").exists(),"invalid dispatch")
-        return dict(status=r["status"],calls=0,proofLevel="source-rejection")
+        allowed.add("input.trace")
+        try:
+            if direct: raw=direct_bytes(request,payload)
+            p=read_bytes(raw,payload)
+        except (ValueError,KeyError,TypeError,IndexError) as exc:
+            error=exc
+        if direct and (run/"request.json").exists():
+            check((run/"request.json").read_bytes()==raw,"direct envelope mismatch")
+            allowed.add("request.json")
+    if error is not None:
+        same(r["status"],"UNSUPPORTED" if isinstance(error,Outside) else "INVALID_INPUT","reject")
+        fields(r,COMMON|{"diagnostic"},"source rejection")
+        same([r[k] for k in ("actualCalls","completedCalls","controlCalls","lastRoundCalls",
+                              "certificate","objective","witness","proofLevel","scopes")],
+             [0,0,0,0,None,None,None,"none",[]],"invalid dispatch")
+        check(all(r[k]==0 for k in COST) and type(r["diagnostic"]) is str,"source diagnostic")
+        inventory(run,allowed)
+        return dict(status=r["status"],calls=0,proofLevel="source-rejection",**identity)
+    allowed.update(("source.json","sample.json","request.json"))
+    if (run/"alloy.log").exists():
+        check(engine in ("macro","atlas-b") and r["actualCalls"]>0,"unexpected worker log")
+        allowed.add("alloy.log")
+    check((run/"request.json").is_file() and (run/"source.json").is_file(),"missing accepted source")
     same(read(run/"source.json"),p,"independent source, bindings and offsets")
+    same(r["proofLevel"],"pending-independent-check","source proof label")
     same(read(run/"sample.json"),normalize(p),"normalization")
     same([r[k] for k in ("sourceHash","requestHash","B","alphabet","budget")],
          [sha(payload),sha(raw),p["B"],p["ops"],p["budget"]],"identity")
     check(r["status"] in ("SAT","OPTIMAL","UNSAT") and r["scopes"],"incomplete outcome")
-    seq=sequence(p,o)
+    same(r["normalization"],"primitive-rotate-1","normalizer")
+    def at(i): return sequence(p,o,i)
     implicit=not o["findAny"]
     events=lines(run/"events.jsonl") if (run/"events.jsonl").exists() else []
+    if events: allowed.add("events.jsonl")
+    check(all(natural(h["atNs"]) for h in events),"invalid clock")
     check([e["atNs"] for e in events]==sorted(e["atNs"] for e in events),"clock")
     call=0
     models=set()
@@ -93,8 +229,9 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None):
     stats=[]
     deltas=[]
     for step,stage in enumerate(r["scopes"]):
-        check(not final and step<len(seq),"past first sat")
-        s=seq[step]
+        fields(stage,{"request","effectiveScope","firstCall","lastCall","status","rounds","certificate","width"},"scope")
+        s=at(step)
+        check(not final and s is not None,"past first sat")
         sd=run/f"scope-{s}"
         tested.append(s)
         a,bd=allocation(p,s,o,sd)
@@ -105,6 +242,12 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None):
             stats.append(hist)
         else: pool=None
         plan,book=directory(p,a,o,sd,bool(stage["rounds"])) if engine=="macro" else (None,None)
+        same(stage["width"],plan["width"] if plan else None,"scope width")
+        allowed.add(sd.name+"/bounds.json")
+        if plan:
+            allowed.add(sd.name+"/observation-plan.json")
+            if stage["rounds"]: allowed.add(sd.name+"/representative-proof.json")
+        if stage["rounds"] and engine!="tiny": allowed.add(sd.name+"/goals.json")
         search=o["search"]
         high=bd["high"] if search=="guided" else bd["ceiling"]
         low=bd["low"] if search=="guided" else 0
@@ -119,7 +262,11 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None):
         for summary in stage["rounds"]:
             check(stop=="CONTINUE" and b<=high and summary["b"]==b,"prefix order")
             rd=sd/f"round-{b}"
+            fields(summary,COST|{"b","request","candidate","locked","method","actualCalls","firstCall",
+                                 "lastCall","certificate","optimistic","elapsedNs"},"round")
+            check(all(natural(summary[k]) for k in COST|{"elapsedNs","b","firstCall","lastCall","actualCalls"}),"round counters")
             planned.add(rd.name)
+            for path in ("result.json","queries.jsonl"): allowed.add((rd/path).relative_to(run).as_posix())
             same(read(rd/"result.json"),summary,"round linkage")
             same((summary["request"],summary["firstCall"]),(s,call+1),"round start")
             queries=lines(rd/"queries.jsonl")
@@ -134,7 +281,15 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None):
                 same(z["query"],q,"exact lock, threshold or slice")
                 call+=1
                 same(z["call"],call,"query serial")
+                check(len(events)>=2*call,"incomplete call")
                 start,end=events[2*call-2:2*call]
+                returned={"status","solveNs","translateNs"}|({"enumerated","feasible"} if engine=="tiny"
+                        else {"assignment","frames","session"})
+                fields(start,START|EVENT,"start")
+                fields(end,returned|EVENT,"return")
+                fields(z,START|returned|{"candidate","verifyNs"},"decision")
+                same(z["protocol"],PROTOCOL,"journal version")
+                check(all(natural(z[k]) for k in COST),"negative time")
                 for item,tag in ((start,"START"),(end,"RETURN")):
                     same([item[k] for k in ("request","engine","call","event")],[s,engine,call,tag],"journal")
                     for field in set(item)-{"request","atNs","engine","event"}:
@@ -144,11 +299,12 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None):
                 status=z["status"]
                 check(status in ("SAT","UNSAT"),"decision status")
                 if engine=="tiny":
-                    check(not z["model"] and z["enumerated"]==sum(hist.values()) and
-                          z["feasible"]==sum(v[0]<=b for v in pool),"enumeration")
+                    same([z[k] for k in ("model","modelHash","circuit","layout","catalogHit","enumerated","feasible")],
+                         [None,None,None,None,False,sum(hist.values()),sum(v[0]<=b for v in pool)],"enumeration")
                 else:
                     file=rd/(f"decision-{call}."+("smt2" if engine=="smt" else "als"))
                     models.add(file)
+                    allowed.add(file.relative_to(run).as_posix())
                     same(z["model"],file.relative_to(run).as_posix(),"decision path")
                     same(z["catalogHit"],engine=="macro" and o["reuse"] in ("both","catalog") and
                          call>before_scope+1,"cache identity")
@@ -157,16 +313,21 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None):
                     check("assignment" in end,"missing valuation")
                     template=validate_model(p,a,o,plan,book,q,file.read_bytes(),z,sd)
                     if replay:
-                        replay(file,status)
+                        check(replay(file,status) in (None,True),"replay disagreement")
                         replayed+=1
                 if pool is not None:
                     same(status=="SAT",any(matches(u,q) for u in pool),"independent query truth")
                 candidate=z["candidate"]
                 same(candidate is not None,status=="SAT","decode status")
-                if candidate:
-                    check(candidate["fromCall"]==call,"witness origin")
+                if candidate is not None:
+                    fields(candidate,{"fromCall","values","regions","witness"},"candidate")
+                    if engine!="macro": same(candidate["regions"],None,"non-macro regions")
+                    same(candidate["fromCall"],call,"witness origin")
                     g=candidate["witness"]
                     values=verify_graph(p,s,g,mode,implicit)
+                    if engine=="tiny":
+                        check(all(k<i for i,(_,args) in enumerate(g["nodes"]) for k in args),
+                              "unordered enumeration witness")
                     v=list(gains(values["objective"],values["directions"]))
                     same(candidate["values"],dict(values,gains=v),"graph and measures")
                     check(values["structural"] and all(values["samples"]) and
@@ -223,12 +384,13 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None):
             last=summary
             final=winner
             b=min(high,b+o["stride"])
-        check(stop!="CONTINUE" and stage["certificate"]==stop and stage["lastCall"]==call,"truncated scope")
+        check(stop!="CONTINUE" and stage["certificate"]==stop,"truncated scope")
+        same(stage["lastCall"],call,"scope end")
         same(stage["status"],"SAT" if final else "UNSAT","step outcome")
         same(sorted(planned),sorted(v.name for v in sd.glob("round-*")),"round folders")
         if pool is not None:
             same(final and final["values"]["objective"],optimum(pool,high),"covering optimum")
-    check(final or tested==seq,"scope coverage")
+    check(final or at(len(tested)) is None,"scope coverage")
     check(r["elapsedNs"]>=sum(total.values()) and
           all(v["elapsedNs"]>=sum(v[k] for k in total) for z in r["scopes"] for v in z["rounds"]),
           "elapsed time coverage")
@@ -240,29 +402,58 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None):
     same((r["actualCalls"],r["completedCalls"],len(events),r["lastRoundCalls"]),
          (call,call,2*call,last["actualCalls"] if last else 0),"accounting")
     for k,n in total.items(): same(r[k],n,"total "+k)
+    keys=COMMON|IDENTITY|CLAIM
     if final:
+        keys.update(final,final["values"],{"formula"})
+        if engine=="macro": allowed.add("explicit-regions.json")
         for k,v in (final|final["values"]).items(): same(r[k],v,"attainer "+k)
         same(r["formula"],formula(final["witness"]),"presentation")
         if engine=="macro": same(read(run/"explicit-regions.json"),r["regions"],"interfaces")
         same(r["status"],"OPTIMAL" if r["objective"] else "SAT","label")
     else:
         check(r["status"]=="UNSAT" and r["objective"] is None and r["witness"] is None,"negative outcome")
+        attainer_fields={
+            "formula","fromCall","regions","values","mask","samples","structural",
+            "components","directions","gains","Vall","Vreach","Eall","Ereach",
+            "APdeclared","APused","operatorAll","operatorReach","binaryAll","binaryReach"}
+        check(attainer_fields.isdisjoint(r) and not (run/"explicit-regions.json").exists(),
+              "attainer fields on UNSAT")
+    # Only the primary loop compares each query with the source enumeration.
+    # The optional expected-text scan below cannot upgrade this verdict.
+    primary_enumerated=len(stats)==len(tested)
+    journal=run/"enumeration.jsonl"
     if o["expected"]:
-        names={x.strip() for x in payload.decode().split("---",5)[4].split(";")}
+        check(journal.is_file(),"missing enumeration journal")
+        allowed.add("enumeration.jsonl")
+        keys.add("expectation")
+        fields(r["expectation"],{"results","status"},"expectation")
+        transcript=[]
+        parts=payload.decode().split("---",5)
+        names={x.strip() for x in parts[4].split(";")} if len(parts)>4 else set()
         found=False
         for i,row in enumerate(r["expectation"]["results"]):
-            check(not found and row["request"]==seq[i],"expectation scope")
-            pool,hist=all_graphs(raw,payload,seq[i],mode,implicit)
-            limit=o["b"] if search=="fixed" else scope(p,seq[i])[0]
+            fields(row,{"request","b","visited","gains","match"},"expected result")
+            check(not found and at(i) is not None,"expectation scope")
+            same(row["request"],at(i),"expectation request")
+            pool,hist=all_graphs(raw,payload,at(i),mode,implicit)
+            limit=o["b"] if search=="fixed" else scope(p,at(i))[0]
             best=max((v[1] for v in pool if v[0]<=limit),default=None)
             matches_text=[g for k,score,_,g in pool if k<=limit and score==best and formula(g) in names]
             same((row["visited"],row["gains"],row["b"]),(sum(hist.values()),best,limit),"text enumeration")
+            transcript.extend([dict(request=at(i),b=limit,event="START",protocol=PROTOCOL),dict(row,event="RETURN",protocol=PROTOCOL)])
             found=bool(matches_text)
-            check(row["match"] in matches_text if found else row["match"] is None,"text match")
+            check(any(json.dumps(row["match"],sort_keys=True)==json.dumps(g,sort_keys=True)
+                      for g in matches_text) if found else row["match"] is None,"text match")
             controls+=1
-        check(found or controls==len(seq),"incomplete text enumeration")
+        check(found or at(controls) is None,"incomplete text enumeration")
         same(r["expectation"]["status"],"HIT" if found else "EXHAUSTED","match status")
+        same(lines(journal),transcript,"enumeration journal")
+    else:
+        check("expectation" not in r and not journal.exists(),"unexpected enumeration")
     same(r["controlCalls"],controls,"control calls")
+    fields(r,keys,"outcome")
+    inventory(run,allowed)
     return dict(status=r["status"],calls=call,models=len(models),replayed=replayed,histograms=stats,
-                proofLevel="source-enumerated" if pool is not None else "conditional-on-decisions",
+                proofLevel="source-enumerated" if primary_enumerated else "conditional-on-decisions",
+                **identity,
                 correspondence="complete canonical schema",deltas=deltas,scopeSequence=tested)

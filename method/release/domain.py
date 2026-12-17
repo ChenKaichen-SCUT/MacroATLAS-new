@@ -1,7 +1,7 @@
 """Primitive hierarchy, monotone evidence, real graph checks and Tiny (P02/P04/P10)."""
 from collections import Counter
 import time
-from itertools import product
+from itertools import product,chain
 from .frontend import BINARY,UNARY,identities
 from .relations import Program,atoms,operands
 from .gates import Circuit
@@ -9,7 +9,7 @@ from .gates import Circuit
 
 def scopes(p,policy):
     s = p["B"]
-    return [s] if policy=="final-scope" else list(range(min(6,max(p["q"]//2,3)),s,2))+[s]
+    return [s] if policy=="final-scope" else chain(range(min(6,max(p["q"]//2,3)),s,2),(s,))
 
 
 def allocate(p,s):
@@ -28,8 +28,10 @@ def allocate(p,s):
     put("Literal",n,n,0)
     for op in p["ops"]:
         put(op,roots[op],initial,B-minimum)
-    for k in [*types,*(f"x{i}" for i in range(n))]:
-        put(k,1,1,0,True)
+    for k in types:
+        put("user/"+k,1,1,0,True)
+    for i in range(n):
+        put(f"x{i}",1,1,0,True)
     h = max(len(z[2]) for z in p["traces"])
     put("SeqIdx",h,h,0,True)
     cnt = Counter(x[0] for x in p["traces"])
@@ -139,7 +141,7 @@ def classify(p,nodes,root):
     return result
 
 
-def verify(p,a,g,mode,default,diagnostic=False):
+def verify(p,a,g,mode,default,diagnostic=False,checkpoint=None):
     nodes,root,names = g["nodes"],g["root"],g["names"]
     n=p["n"]
     def check(ok):
@@ -163,7 +165,7 @@ def verify(p,a,g,mode,default,diagnostic=False):
         check(type(u) is int and u in range(n,len(nodes)) and nodes[u][0]==op)
         key=a["aliases"].get(name,name)
         check(used.setdefault(u,key)==key and names[key]==u)
-    c=Circuit()
+    c=Circuit(checkpoint)
     pr=Program(c,p,atoms(nodes,root,names,p["ops"]),mode,default)
     check(all(i!=j for i,j in pr.plus))
     check(len(c.defs)==2)
@@ -200,6 +202,8 @@ def tiny(p,a,mode,default,maximum,deadline=float("inf")):
     ids={k:t for k,t in a["types"].items() if a["aliases"][k]==k}|p["optional"]
     tests,ok = 0,[]
     if a["impossible"]: return 0,[]
+    def check_deadline():
+        if time.monotonic()>=deadline: raise TimeoutError("enumeration deadline")
     options=[]
     for length in range(n,a["effective"]+1):
         if length>n:
@@ -212,6 +216,7 @@ def tiny(p,a,mode,default,maximum,deadline=float("inf")):
             nodes=base+list(tail)
             choices=[[i for i in range(n,length) if nodes[i][0]==t]+([None] if k in p["optional"] else []) for k,t in ids.items()]
             for chosen in product(*choices):
+                if time.monotonic()>=deadline: raise TimeoutError("binding deadline")
                 taken=[u for u in chosen if u is not None]
                 if len(set(taken))!=len(taken): continue
                 names=dict(zip(ids,chosen))
@@ -220,7 +225,7 @@ def tiny(p,a,mode,default,maximum,deadline=float("inf")):
                     g=dict(nodes=nodes,names=names,root=root)
                     tests+=1
                     if tests%64==0 and time.monotonic()>=deadline: raise TimeoutError("enumeration deadline")
-                    values=verify(p,a,g,mode,default,True)
+                    values=verify(p,a,g,mode,default,True,check_deadline)
                     if values["structural"] and all(values["samples"]) and values["binaryReach"]<=maximum:
                         ok.append((g,values))
     return tests,ok

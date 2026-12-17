@@ -376,15 +376,34 @@ def validate(p):
                 check(ty and b in set(types)|set(optional)|aps, "endpoint")
                 if k=="retain-ports":
                     role = item[1]
+                    physical = (bases.get(a,a),role)
+                    target = bases.get(b,b)
                     check(role in (["C"] if ty in UNARY else ["L","R"]) and
-                          ports.setdefault((a,role),b)==b, "port")
+                          ports.setdefault(physical,target)==target, "port")
     visiting, functions, bindings = set(), {}, {}
+
+    # A missing upper endpoint denotes a family of admissible empty
+    # relation sorts. Intersect it with each matching occurrence.
+    def interval(t):
+        return (t,t) if type(t) is int else t
+
+    def least(t):
+        return interval(t)[0]
+
+    def intersect(x,y):
+        a,b=interval(x)
+        u,v=interval(y)
+        low=max(a,u)
+        ends=[i for i in (b,v) if i is not None]
+        if not ends: return (low,None)
+        check(low==min(ends),"incompatible sorts")
+        return low
 
     def group(gs, ctx, formal=False):
         env = ctx.copy()
         seen, args = set(), []
         for ids, _, mod, dom in gs:
-            a = infer(dom, env)
+            a = least(infer(dom, env))
             check(a>0, "domain")
             if not formal and (a!=1 or mod=="set"):
                 raise Outside("relation quantifier")
@@ -403,7 +422,7 @@ def validate(p):
             visiting.add(k)
             _, gs, res, body = p["defs"][k]
             env, args = group(gs, {}, True)
-            check(set(res) <= (labels|types.keys()) and infer(body,env)==len(res), "return type")
+            check(set(res) <= (labels|types.keys()) and intersect(len(res),infer(body,env))==len(res), "return type")
             functions[k] = (args, len(res))
             visiting.remove(k)
         return functions[k]
@@ -412,7 +431,8 @@ def validate(p):
         op, i, a, *tail = x
         if op=="id":
             if a in ctx:
-                bindings[str(i)] = ctx[a][0]
+                key=str(i) if a!="this" else "/".join(("this",str(ctx[a][0]),str(i)))
+                bindings[key] = ctx[a][0]
                 return ctx[a][1]
             if a in ("true","false"):
                 return 0
@@ -420,7 +440,8 @@ def validate(p):
                 return 1
             if a in ("l","r","iden"):
                 return 2
-            if a in ("Trace","valuation","lasso","univ","LearnedLTL","SeqIdx"):
+            if a=="none": return (1,None)
+            if a not in types and a in ("Trace","valuation","lasso","univ","LearnedLTL","SeqIdx"):
                 raise Outside(a)
             check(a in labels|aps|types.keys()|{"root","none"}, "reference", a)
             return 1
@@ -429,9 +450,10 @@ def validate(p):
         if op=="call":
             args = [infer(v, ctx) for v in x[3]]
             if a in BUILTIN:
-                check(args==[1], "helper")
+                check(len(args)==1 and intersect(1,args[0])==1,"helper")
                 return 2 if a=="subDAG" else 1
-            check(a in p["defs"] and args == function(a)[0], "call")
+            check(a in p["defs"] and len(args)==len(function(a)[0]),"call")
+            for x,y in zip(function(a)[0],args): intersect(x,y)
             return function(a)[1]
         if op=="set" or op.startswith("q"):
             env, args = group(a,ctx)
@@ -440,22 +462,21 @@ def validate(p):
         if op in GOALS:
             if not enabled:
                 raise Outside("unguarded score")
-            check(infer(x[3],ctx)>0, "objective")
+            check(least(infer(x[3],ctx))>0, "objective")
             return 0
         l = infer(a,ctx,enabled and op=="and")
         if op in MULT|{"#"}:
-            check(l>0, op)
+            check(least(l)>0, op)
             return -1 if op=="#" else 0
         if op=="not":
             check(l==0, op)
             return 0
         if op in ("^","*","~"):
-            check(l==2, op)
-            return 2
+            return intersect(2,l)
         r = infer(x[3],{k:v for k,v in ctx.items() if k!="this"} if op=="." and x[3][0]=="id" and x[3][2] in ("l","r") else ctx,enabled and op in ("and","if","implies"))
         if op=="if":
-            check(l==0 and r==infer(x[4],ctx,enabled), op)
-            return r
+            check(l==0,op)
+            return intersect(infer(x[4],ctx,enabled),r)
         if op in ("and","or","iff","implies"):
             check(l==r==0, op)
             return 0
@@ -463,18 +484,16 @@ def validate(p):
             check(l==r==-1, op)
             return 0
         if op in ("<:",":>"):
-            check((l==1 and r>=2) if op=="<:" else (l>=2 and r==1), op)
-            return max(l,r)
+            dom,relation=(l,r) if op=="<:" else (r,l)
+            intersect(1,dom)
+            return intersect(relation,(2,None))
         if op in ("->","."):
+            l,r=least(l),least(r)
             check(l>0 and r>0 and (op!="." or l+r>2), op)
             return l+r-2*(op==".")
-        if l!=r and min(l,r)>0:
-            if a[0]=="id" and a[2]=="none":
-                l=r
-            if x[3][0]=="id" and x[3][2]=="none":
-                r=l
-        check(l==r and (l>0 or op in ("=","!=")), "sort", i)
-        return l if op in ("+","-","&") else 0
+        sort=intersect(l,r)
+        check(least(sort)>0 or op in ("=","!="), "sort", i)
+        return sort if op in ("+","-","&") else 0
 
     for f in p["defs"]:
         function(f)
@@ -589,7 +608,9 @@ def interpret(p, nodes, root, names, mode="atlas-release", default=True):
                     return {(j,) for u,j in values[a] if (u,) in values[owner]}
             return values[a]
         if op=="num":
-            return within(decimal(a))
+            residue=0
+            for digit in a: residue=(10*residue+int(digit))%16
+            return within(residue)
         if op in GOALS:
             count = len(go(x[3]))
             credit(("source",i,owner),a,1 if op=="maxsome" else -1,count)
@@ -660,11 +681,16 @@ def interpret(p, nodes, root, names, mode="atlas-release", default=True):
         if kind=="min-size": m=size
         elif kind.endswith("count"): m=len(values[goal["op"]])
         else:
-            m=0
-            for z in set(map(tuple,goal["items"])):
+            # Deliberately use *concrete node ids*, independently of the
+            # symbolic compiler's syntactic singleton normalisation.
+            hits=set()
+            for z in goal["items"]:
                 src = names.get(z[0])
                 dst = names.get(z[-1],int(z[-1][1:]) if re.fullmatch(r"x\d+",z[-1]) else None)
-                m+=int((src,dst) in edges and (len(z)==2 or (src,dst) in (r if z[1]=="R" else l)))
+                if (src,dst) not in edges: continue
+                if len(z)==2: hits.add((src,dst))
+                elif (src,dst) in (r if z[1]=="R" else l): hits.add((src,z[1],dst))
+            m=len(hits)
         credit(("json",k),high+k,-1 if kind.startswith("min") else 1,m)
     vector, directions = [], []
     for pr in sorted({v[0] for v in scores.values()},reverse=True):
@@ -725,7 +751,10 @@ def samples(p, nodes, root):
 
 
 def verify_graph(p, s, graph, mode="atlas-release", default=True):
+    check(type(graph) is dict and set(graph)=={"nodes","root","names"},"graph schema")
     nodes, root, eta = graph["nodes"],graph["root"],graph["names"]
+    check(type(nodes) is list and type(eta) is dict and
+          all(type(u) is list and len(u)==2 and type(u[1]) is list for u in nodes),"node schema")
     types, bases = declaration_types(p)
     n = p["n"]
     B, caps = scope(p,s)

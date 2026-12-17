@@ -149,7 +149,10 @@ class Parser:
         return 0
 
     def begins(self):
-        return self.t in ("disj","disjoint") or self.stream[self.pos+1] in (":",",")
+        i=self.pos+int(self.t in ("disj","disjoint"))
+        while self.stream[i+1]==",":
+            i+=2
+        return self.stream[i+1]==":"
 
     def bind(self):
         seq = []
@@ -206,15 +209,21 @@ class Parser:
             raise Rejected(f"expression at token {i}")
         while True:
             op = ALIASES.get(self.t,self.t)
+            # 'notin' is an internal tag, never a surface infix. The
+            # identifier may begin the next implicit conjunct.
+            if self.t=="notin":
+                return left
+            consumed=1
             if op in ("!","not"):
                 if self.stream[self.pos+1]!="in":
                     break
                 op="notin"
+                consumed=2
             prec = 0 if op=="#" else PRECEDENCE.get(op,0)
             if prec<minimum:
                 return left
             i = self.pos
-            self.pos+=1+(op=="notin")
+            self.pos+=consumed
             right = self.expr(prec+int(op not in ("->","implies")))
             if op=="implies" and self.match("else"):
                 left = ["if",i,left,right,self.expr(prec)]
@@ -290,6 +299,25 @@ def identities(p):
     return types,direct
 
 
+class Empty:
+    """Unresolved positive arity. A restriction needs at least two columns."""
+    def __init__(self, minimum=1):
+        self.minimum=minimum
+
+
+def arity(t):
+    return t.minimum if isinstance(t,Empty) else t
+
+
+def match_sort(a,b):
+    if isinstance(a,Empty) and isinstance(b,Empty):
+        return Empty(max(a.minimum,b.minimum))
+    if isinstance(b,Empty):
+        a,b=b,a
+    require(b>=a.minimum if isinstance(a,Empty) else a==b,"type mismatch")
+    return b
+
+
 class Types:
     def __init__(self,p):
         self.p = p
@@ -316,7 +344,7 @@ class Types:
         sub = ctx.copy()
         used,ts = set(),[]
         for names,_,mode,domain in groups:
-            sort = self.visit(domain,sub)
+            sort = arity(self.visit(domain,sub))
             require(sort>0,"set domain")
             if not formal and (sort!=1 or mode=="set"):
                 raise Rejected("higher order binding",True)
@@ -337,7 +365,7 @@ class Types:
             _,groups,types,expr = self.p["defs"][key]
             sub,params = self.domains(groups,{},True)
             require(set(types)<=self.labels|self.p["names"].keys() and
-                    self.visit(expr,sub)==len(types),"function result type")
+                    match_sort(self.visit(expr,sub),len(types))==len(types),"function result type")
             self.calls[key] = params,len(types)
             self.pending.remove(key)
         return self.calls[key]
@@ -347,9 +375,13 @@ class Types:
         if op=="id":
             if y in env:
                 t,idx = env[y]
-                self.refs[str(i)] = idx
+                # A grouped signature fact reuses a token interval once per
+                # owner. Its implicit self must not overwrite another binding.
+                ref=f"this/{idx}/{i}" if y=="this" else str(i)
+                self.refs[ref] = idx
                 return t
-            if y in self.ids or y=="none": return 1
+            if y=="none": return Empty()
+            if y in self.ids: return 1
             if y in ("l","r"): return 1 if "this" in env and not qualified else 2
             if y=="iden": return 2
             if y in ("true","false"): return 0
@@ -357,12 +389,14 @@ class Types:
         if op=="num": return -1
         if op=="call":
             sig = ([1],HELPERS[y]) if y in HELPERS else self.signature(y)
-            require(sig[0]==[self.visit(z,env) for z in x[3]],"argument sorts")
+            require(len(x[3])==len(sig[0]),"argument count")
+            for arg,t in zip(x[3],sig[0]):
+                match_sort(self.visit(arg,env),t)
             return sig[1]
         if op in OBJECTIVE:
             if not scoring:
                 raise Rejected("non-deterministic score environment",True)
-            require(self.visit(x[3],env)>0,"set score")
+            require(arity(self.visit(x[3],env))>0,"set score")
             return 0
         if op=="set" or op.startswith("q"):
             sub,types = self.domains(y,env)
@@ -373,15 +407,14 @@ class Types:
             require(a==0,"negation")
             return 0
         if op=="#" or op in QUANT:
-            require(a>0,"multiplicity")
+            require(arity(a)>0,"multiplicity")
             return -1 if op=="#" else 0
         if op in ("^","*","~"):
-            require(a==2,"binary relation")
-            return a
+            return match_sort(a,2)
         b = self.visit(x[3],env,scoring and op in ("and","implies","if"),op==".")
         if op=="if":
-            require(a==0 and b==self.visit(x[4],env,scoring),"branch sort")
-            return b
+            require(a==0,"guard sort")
+            return match_sort(b,self.visit(x[4],env,scoring))
         if op in ("and","or","implies","iff"):
             require(a==b==0,"Boolean arguments")
             return 0
@@ -390,15 +423,18 @@ class Types:
             return 0
         if op in ("<:",":>"):
             domain,rel = (a,b) if op=="<:" else (b,a)
-            require(domain==1 and rel>=2,"restriction")
+            match_sort(domain,1)
+            if isinstance(rel,Empty): return Empty(2)
+            require(rel>=2,"restriction")
             return rel
         if op in (".","->"):
-            arity = a+b-(2 if op=="." else 0)
-            require(min(a,b,arity)>0,"relational arguments")
-            return arity
-        require((a==b or min(a,b)>0 and any(t[0]=="id" and t[2]=="none" for t in (y,x[3])))
-                and (a>0 or op in ("=","!=")),"type mismatch")
-        return max(a,b) if op in ("+","-","&") else 0
+            a,b=arity(a),arity(b)
+            result=a+b-(2 if op=="." else 0)
+            require(min(a,b,result)>0,"relational arguments")
+            return result
+        t=match_sort(a,b)
+        require(arity(t)>0 or op in ("=","!="),"type mismatch")
+        return t if op in ("+","-","&") else 0
 
 
 def compile_bytes(envelope,data):
@@ -414,10 +450,12 @@ def compile_bytes(envelope,data):
         p.update(Parser(p["tokens"]).parse(),requestHash=sha256(envelope).hexdigest(),
                  optional=obj.get("optional",{}),objectives=obj.get("objectives",[]))
         p["bindings"] = Types(p).refs
-        typed = identities(p)[0] | p["optional"]
+        types,bases = identities(p)
+        typed = types | p["optional"]
         require(all(x in p["ops"] for x in typed.values()),"identity type")
         require(type(p["objectives"]) is list and ("objectives" not in obj or p["objectives"]),"objective array")
         for g in p["objectives"]:
+            require(type(g) is dict,"objective")
             kind = g["kind"]
             if kind=="min-size":
                 require(len(g)==1,"size")
@@ -433,8 +471,10 @@ def compile_bytes(envelope,data):
                     require(u in typed and (v in typed or v in {f"x{i}" for i in range(p["n"])}),"endpoint")
                     if len(pair)==3:
                         r = pair[1]
+                        addr=(bases.get(u,u),r)
+                        dest=bases.get(v,v)
                         require(r in (("C",) if typed[u] in UNARY else ("L","R")) and
-                                ports.setdefault((u,r),v)==v,"role")
+                                ports.setdefault(addr,dest)==dest,"role")
         return p
     except (KeyError,UnicodeError,IndexError,TypeError,json.JSONDecodeError) as err:
         raise Rejected(str(err)) from err

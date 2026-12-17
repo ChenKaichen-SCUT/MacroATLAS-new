@@ -7,6 +7,42 @@ from .domain import normalize,pulse
 from .relations import combine
 
 
+def reachable_types(shapes):
+    """Bit masks 1={false}, 2={true}, 3={false,true}.  No X in the alphabet."""
+    types=set()
+    for n,j in shapes:
+        if not 0<=j<n: raise ValueError("invalid shape")
+        for loop in ((1,2) if n-j==1 else (1,2,3)):
+            for bit in (0,1):
+                if loop & (1<<bit):
+                    types.add((bit,loop,loop))
+                if j>=1:
+                    types.add((bit,loop | (1<<bit),loop))
+                if j>=2:
+                    types.add((bit,3,loop))
+    return tuple(sorted(types))
+
+
+def profile_action(word,types):
+    """Exact pointwise F/G/Neg action including all possible child vectors."""
+    result=[]
+    for bit,future,loop in types:
+        for op in reversed(word):
+            if op=="Neg":
+                bit=1-bit
+                future=(0,2,1,3)[future]
+                loop=(0,2,1,3)[loop]
+            elif op in ("F","G"):
+                bit=int(future>=2 if op=="F" else future==2)
+                ring=int(loop>=2 if op=="F" else loop==2)
+                loop=1<<ring
+                future=loop | (1<<bit)
+            else:
+                raise ValueError("not a profile operator")
+        result.append(bit)
+    return tuple(result)
+
+
 def analyze(p,a,opts):
     """Topology and binding observations are free because replacements are positional.
 
@@ -62,16 +98,30 @@ def analyze(p,a,opts):
             watched.add(g["op"])
             consumers.append(dict(json=i,label=g["op"],domain="V",observation="frequency"))
     shapes=sorted({(len(ys),j) for _,j,ys in normalize(p["traces"])})
-    width=1 if exact else max(1,min(4,a["effective"]-p["n"]))
-    key=dict(version="R5.1-private-4-eq",source=p["sourceHash"],request=p["requestHash"],
+    # Keep each unclassified label's membership at every position. This need
+    # not expose every other label, e.g. an NNF test observes Neg, not F/G.
+    points=sorted({x["label"] for x in consumers if x["observation"]=="incidence"})
+    heads=sorted({x["label"] for x in consumers if x["observation"]=="head"})
+    free=set(UNARY).intersection(p["ops"]).difference(points)
+    policy=opts.get("blockWidth","narrow")
+    if policy=="enhanced":
+        ceiling=1 if exact and len(free)<2 else 4
+    elif policy in ("narrow","1","2","3","4"):
+        ceiling=1 if policy=="narrow" else int(policy)
+    else:
+        raise ValueError("unknown width policy")
+    width=min(ceiling,max(1,a["effective"]-p["n"]))
+    types=reachable_types(shapes) if "X" not in p["ops"] else ()
+    key=dict(version="R6-private-v2",source=p["sourceHash"],request=p["requestHash"],
+             positional=points,headTests=heads,types=types,
              shapes=shapes,config=opts,allocation=a,consumers=consumers,
              normalizer="primitive-rotate-1",width=width,frequencies=sorted(watched))
     return dict(**key,keyHash=sha256(json.dumps(key,sort_keys=True).encode()).hexdigest(),
                 protected=["Z","identity","crossing","port-in-degree!=1","binary","literal"],
                 filters={"HEIGHT":"interval must fit below head","CONTEXT":"disabled: no root obligation for Z"},
-                observers=["length","head","nonempty","topology","identity","all scores and locks"],
-                state="head Moore output, constant parent transitions",explicitTokens=exact,
-                reason="unclassified unary incidence" if exact else "exact interface, private chains")
+                observers=["length","tested head predicates","positional labels","nonempty","topology","identity","all scores and locks"],
+                state="specified head predicates and positional incidence",explicitTokens=exact,
+                reason="positional unary observations" if exact else "exact interface, private chains")
 
 
 def normal(word):
@@ -103,19 +153,32 @@ def catalog(p,plan):
     unary=sorted(set(p["ops"])&set(UNARY))
     # Generate all blocks before applying either filter. Never prune a suffix.
     first,second,mapping={},{},[]
+    full=set()
+    universal=reachable_types([(4,2)]) if plan["types"] else ()
     for length in range(plan["width"]+1):
         for word in product(unary,repeat=length):
             freq=tuple(word.count(x) for x in plan["frequencies"])
-            obs=(len(word),bool(word),word[:1],freq)
+            head=tuple(bool(word) and word[0]==x for x in plan["headTests"])
+            pos=tuple(tuple(j for j,v in enumerate(word) if v==x) for x in plan["positional"])
+            obs=(len(word),bool(word),head,freq,pos)
             descriptor=normal(word)
+            if universal: full.add((obs,profile_action(word,universal)))
             gkey=(obs,descriptor if opts["firstQuotient"]=="on" else word)
             global_word=first.setdefault(gkey,word)
-            table=action(global_word,shape) if opts["sampleQuotient"]=="on" else global_word
+            table=global_word
+            if opts["sampleQuotient"]=="on":
+                table=(profile_action(global_word,plan["types"]) if plan["types"]
+                       else action(global_word,shape))
             final=second.setdefault((obs,table),global_word)
             mapping.append(dict(word=word,globalWord=global_word,representative=final,
                                 observations=obs,normal=descriptor,
                                 tableHash=sha256(json.dumps(table).encode()).hexdigest()))
+    # Only *private* positions may use the equivalence relation. On a
+    # singleton ring F and G coincide, even if an exterior identity needs G.
+    kept=set(second.values())
+    exterior=[(x,) for x in unary if (x,) not in kept]
     return dict(raw=len(mapping),globalCount=len(first),sampleCount=len(second),
+                allEightCount=len(full) if universal else None,exterior=exterior,
                 records=mapping,words=list(second.values()))
 
 
@@ -125,7 +188,7 @@ def tile(c,p,a,v,plan,book):
     internal=[]
     labels={o:[] for o in p["ops"]}
     left,right=[],[]
-    vocabulary=[tuple(w) for w in book["words"] if w]+[(o,) for o in p["ops"] if o in BINARY]
+    vocabulary=[tuple(w) for w in book["words"]+book["exterior"] if w]+[(o,) for o in p["ops"] if o in BINARY]
     for i in range(n,capacity):
         blocks[i]=[]
         for word in vocabulary:
@@ -162,7 +225,7 @@ def tile(c,p,a,v,plan,book):
     return blocks
 
 
-def protect(c,p,a,v,pr,blocks,plan):
+def protect(c,p,a,v,pr,blocks,plan,book):
     eligible={}
     for i in blocks:
         root=v["root"][i,]
@@ -175,6 +238,8 @@ def protect(c,p,a,v,pr,blocks,plan):
         c.add(f"entry/{i}",c.any([-root]+[bits for _,_,bits,_ in blocks[i]]))
     for top,choices in blocks.items():
         for key,word,bit,bottom in choices:
+            if word in map(tuple,book["exterior"]):
+                c.add(key+"/exterior",c.any((-bit,-eligible[top])))
             if len(word)>1:
                 c.add(key+"/private",c.any((-bit,c.all(eligible[j] for j in range(bottom,top+1)))))
             if len(word)<plan["width"] and word[0] in UNARY:
@@ -183,7 +248,7 @@ def protect(c,p,a,v,pr,blocks,plan):
                 c.add(key+"/packed",-c.all((bit,eligible[top],more)))
 
 
-def regions(g,result,chosen,plan):
+def regions(g,result,chosen,plan,book):
     nodes=g["nodes"]
     incidence=[0]*len(nodes)
     incidence[g["root"]]+=1
@@ -194,18 +259,25 @@ def regions(g,result,chosen,plan):
             if not result["mask"][i] and result["mask"][j]:
                 cross.add(j)
     compressed=[]
+    unary=[]
+    names=set(g["names"].values())
     for name in chosen:
         if name.startswith("block/"):
             _,top,word=name.split("/")
             word=word.split(",")
             top=int(top)
+            slots=list(range(top,top-len(word),-1))
+            if word[0] in UNARY:
+                free=all(i not in names and result["mask"][i] and i not in cross and incidence[i]==1 for i in slots)
+                others=[r["word"] for r in book["records"] if list(r["representative"])==word
+                        and list(r["word"])!=word] if free else []
+                unary.append(dict(slots=slots,length=len(word),word=word,private=free,alternatives=others))
             if len(word)>1:
-                slots=list(range(top,top-len(word),-1))
                 for d,i in enumerate(slots):
                     if (i in cross or incidence[i]!=1 or i in g["names"].values() or not result["mask"][i]
                             or word[d]!=nodes[i][0] or d and nodes[i+1][1]!=[i]):
                         raise ValueError("block round trip")
                 compressed.append(dict(slots=slots,word=word))
     private={i for b in compressed for i in b["slots"]}
-    return dict(blocks=compressed,private=len(private),crossings=sorted(cross),
+    return dict(blocks=compressed,unary=unary,private=len(private),crossings=sorted(cross),
                 explicit=sorted(set(range(len(nodes)))-private),reason=plan["reason"])
