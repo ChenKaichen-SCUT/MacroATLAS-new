@@ -3,7 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 import json
 from .source import (read_bytes, truth, verify_graph, gains, optimum, Invalid, Outside,
-                     check, sha, unique, scope, decimal, WS)
+                     check, sha, unique, scope, decimal, WS, envelope_fields, inputs, scan)
 from .model import allocation, directory, validate_model, read, normalize, same
 
 
@@ -57,7 +57,6 @@ def direct_bytes(request, data):
     budget = fields[3].strip(WS)
     bracketed = budget.startswith("[") and budget.endswith("]")
     digits = budget[1:-1] if bracketed else budget
-    if len(digits.lstrip("0"))>4096: raise OverflowError("budget capacity")
     v = decimal(digits)
     if not bracketed and v>4096: raise OverflowError("depth")
     q = v if bracketed else 2**v-1
@@ -174,8 +173,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
     try:
         if direct: original=external
         else:
-            doc=json.loads(raw.decode(),object_pairs_hook=unique)
-            check(isinstance(doc,dict) and type(doc.get("trace")) is str,"trace path")
+            doc=envelope_fields(raw)
             original=(request.parent/doc["trace"]).read_bytes()
     except (ValueError,TypeError,KeyError) as exc:
         error=exc
@@ -184,12 +182,19 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
         payload=original
         check((run/"input.trace").read_bytes()==payload,"trace")
         allowed.add("input.trace")
+        formed=False
         try:
-            if direct: raw=direct_bytes(request,payload)
+            if direct:
+                raw=direct_bytes(request,payload)
+                _,expr=inputs(raw,payload)
+                scan(payload,expr)
+                formed=True
             p=read_bytes(raw,payload)
         except (ValueError,KeyError,TypeError,IndexError) as exc:
             error=exc
-        if direct and (run/"request.json").exists():
+        if direct:
+            check((run/"request.json").is_file()==formed,"direct envelope presence")
+        if formed:
             check((run/"request.json").read_bytes()==raw,"direct envelope mismatch")
             allowed.add("request.json")
     if error is not None:

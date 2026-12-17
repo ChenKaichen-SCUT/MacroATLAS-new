@@ -41,6 +41,7 @@ def unique(items):
 
 def decimal(s):
     check(re.fullmatch("[0-9]+", s), "natural", s)
+    if len(s.lstrip("0"))>4096: raise OverflowError("decimal capacity")
     n = 0
     for c in s:
         n = n * 10 + ord(c) - 48
@@ -51,15 +52,22 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def inputs(envelope, data):
+def envelope_fields(envelope):
     a = json.loads(envelope.decode("utf8"), object_pairs_hook=unique,
+                   parse_int=lambda t: -decimal(t[1:]) if t[0]=="-" else decimal(t),
                    parse_constant=lambda x: check(False, x))
     json.dumps(a, ensure_ascii=False).encode()
     check(type(a) is dict and {"trace", "schema", "B"} <= a.keys() <=
           {"schema", "B", "trace", "optional", "objectives"}, "keys")
-    check("objectives" not in a or a["objectives"],"objectives")
+    check("objectives" not in a or type(a["objectives"]) is list and a["objectives"],"objectives")
     check(type(a["schema"]) is int and a["schema"] == 1 and type(a["B"]) is int and
           a["B"] >= 1 and type(a["trace"]) is str, "envelope")
+    check("\x00" not in a["trace"],"trace path")
+    return a
+
+
+def inputs(envelope, data):
+    a = envelope_fields(envelope)
     parts = data.decode().split("---", 5)
     check(len(parts) >= 4, "fields")
     traces, n = [], None
@@ -451,13 +459,16 @@ def validate(p):
         if op=="num":
             return -1
         if op=="call":
-            args = [infer(v, ctx) for v in x[3]]
             if a in BUILTIN:
-                check(len(args)==1 and intersect(1,args[0])==1,"helper")
+                check(len(x[3])==1,"helper arity")
+                intersect(1,infer(x[3][0],ctx))
                 return 2 if a=="subDAG" else 1
-            check(a in p["defs"] and len(args)==len(function(a)[0]),"call")
-            for x,y in zip(function(a)[0],args): intersect(x,y)
-            return function(a)[1]
+            check(a in p["defs"],"call")
+            parameters,result = function(a)
+            check(len(x[3])==len(parameters),"call arity")
+            for expected,actual in zip(parameters,x[3]):
+                intersect(expected,infer(actual,ctx))
+            return result
         if op=="set" or op.startswith("q"):
             env, args = group(a,ctx)
             check(infer(x[3],env,enabled and op=="qall")==0, "predicate")
@@ -507,16 +518,19 @@ def validate(p):
 
 
 def read_bytes(envelope, data):
-    p, expr = inputs(envelope, data)
-    p["tokens"], p["spans"] = scan(data, expr)
-    p.update(Grammar(p["tokens"]).module())
-    p["bindings"] = validate(p)
-    return p
+    try:
+        p, expr = inputs(envelope, data)
+        p["tokens"], p["spans"] = scan(data, expr)
+        p.update(Grammar(p["tokens"]).module())
+        p["bindings"] = validate(p)
+        return p
+    except (KeyError,TypeError,UnicodeError,json.JSONDecodeError) as exc:
+        raise Invalid("malformed source",str(exc)) from exc
 
 
 def read(request):
     raw = Path(request).read_bytes()
-    return read_bytes(raw, (Path(request).parent/json.loads(raw.decode())["trace"]).read_bytes())
+    return read_bytes(raw, (Path(request).parent/envelope_fields(raw)["trace"]).read_bytes())
 
 
 def scope(p, s):

@@ -37,7 +37,7 @@ def require(ok, reason):
 def distinct(items):
     result = {}
     for key,value in items:
-        require(key not in result, "duplicate JSON member "+key)
+        require(key not in result, "duplicate JSON member "+ascii(key))
         result[key] = value
     return result
 
@@ -437,23 +437,33 @@ class Types:
         return t if op in ("+","-","&") else 0
 
 
-def compile_bytes(envelope,data):
+def envelope_object(envelope):
+    def integer(word):
+        return -number(word[1:]) if word.startswith("-") else number(word)
     try:
-        obj = json.loads(envelope.decode(),object_pairs_hook=distinct,
+        obj = json.loads(envelope.decode(),object_pairs_hook=distinct,parse_int=integer,
                          parse_constant=lambda v:require(False,v))
         json.dumps(obj,ensure_ascii=False).encode()
         require(type(obj) is dict and set(obj)<={"schema","B","trace","optional","objectives"}
                 and type(obj["schema"]) is int and obj["schema"]==1 and type(obj["trace"]) is str
-                and type(obj["B"]) is int,"schema")
+                and "\x00" not in obj["trace"] and type(obj["B"]) is int and obj["B"]>0,"schema")
+        require("objectives" not in obj or type(obj["objectives"]) is list and obj["objectives"],
+                "objective array")
+        return obj
+    except (KeyError,UnicodeError,TypeError,json.JSONDecodeError) as err:
+        raise Rejected(str(err)) from err
+
+
+def compile_bytes(envelope,data):
+    try:
+        obj = envelope_object(envelope)
         p = split(data)
         require(p["B"]==obj["B"],"B does not match the original operator budget")
         p.update(Parser(p["tokens"]).parse(),requestHash=sha256(envelope).hexdigest(),
                  optional=obj.get("optional",{}),objectives=obj.get("objectives",[]))
-        p["bindings"] = Types(p).refs
         types,bases = identities(p)
         typed = types | p["optional"]
         require(all(x in p["ops"] for x in typed.values()),"identity type")
-        require(type(p["objectives"]) is list and ("objectives" not in obj or p["objectives"]),"objective array")
         for g in p["objectives"]:
             require(type(g) is dict,"objective")
             kind = g["kind"]
@@ -475,6 +485,7 @@ def compile_bytes(envelope,data):
                         dest=bases.get(v,v)
                         require(r in (("C",) if typed[u] in UNARY else ("L","R")) and
                                 ports.setdefault(addr,dest)==dest,"role")
+        p["bindings"] = Types(p).refs
         return p
     except (KeyError,UnicodeError,IndexError,TypeError,json.JSONDecodeError) as err:
         raise Rejected(str(err)) from err
@@ -487,7 +498,6 @@ def load(request):
         raw = json.dumps(dict(schema=1,trace=path.name,B=split(data)["B"])).encode()
     else:
         raw = path.read_bytes()
-        doc = json.loads(raw.decode(),object_pairs_hook=distinct)
-        require(type(doc) is dict and type(doc.get("trace")) is str,"trace path")
+        doc = envelope_object(raw)
         data = (path.parent/doc["trace"]).read_bytes()
     return raw,data,compile_bytes(raw,data)

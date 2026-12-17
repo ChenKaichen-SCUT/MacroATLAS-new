@@ -404,15 +404,14 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
             else:
                 raw=request.read_bytes()
                 (out/"request.json").write_bytes(raw)
-                doc=json.loads(raw.decode(),object_pairs_hook=frontend.distinct)
-                frontend.require(isinstance(doc,dict) and type(doc.get("trace")) is str,"trace")
+                doc=frontend.envelope_object(raw)
                 data=(request.parent/doc["trace"]).read_bytes()
             (out/"request.json").write_bytes(raw)
             (out/"input.trace").write_bytes(data)
             p=frontend.compile_bytes(raw,data)
         except frontend.Rejected:
             raise
-        except (ValueError,TypeError,KeyError,UnicodeError,OSError) as exc:
+        except (ValueError,TypeError,KeyError,UnicodeError) as exc:
             raise frontend.Rejected(str(exc)) from exc
         record.update(sourceHash=p["sourceHash"],requestHash=p["requestHash"],budget=p["budget"],B=p["B"],
                       alphabet=p["ops"],normalization="primitive-rotate-1")
