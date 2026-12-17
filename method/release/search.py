@@ -420,7 +420,9 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
         return record
     options=options.copy()
     own=worker is None
-    worker=worker or Alloy(out/"alloy.log")
+    if own: worker=Alloy(out/"alloy.log")
+    interrupted=None
+    dispose=own
     deadline=start/1e9+min(timeout_ms,2**53)/1000
     run=Run(out,options,deadline,worker)
     engine=options["engine"]
@@ -454,25 +456,34 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
                       alphabet=p["ops"],normalization="primitive-rotate-1")
         dump(out/"source.json",p)
         dump(out/"sample.json",normalize(p["traces"]))
-        record.update(run.execute(p,data))
+        outcome=run.execute(p,data)
+        if own:
+            dispose=False
+            worker.close()
+        record.update(outcome)
     except BaseException as err:
-        if isinstance(err,(KeyboardInterrupt,SystemExit)): raise
+        if isinstance(err,(KeyboardInterrupt,SystemExit)): interrupted=err
         if isinstance(err,(OverflowError,MemoryError,RecursionError)): status="CAPACITY"
         elif isinstance(err,TimeoutError): status="TIMEOUT"
         elif isinstance(err,frontend.Rejected) and run.calls==0: status=err.status
         elif isinstance(err,MissingDecision):
             status=err.status if err.status in ("CAPACITY","TIMEOUT","UNKNOWN","BACKEND_ERROR","INVALID_MODEL") else "BACKEND_ERROR"
         else: status="INVALID_MODEL" if isinstance(err,ValueError) else "BACKEND_ERROR"
-        record.update(status=status,diagnostic=str(err),witness=None,objective=None,
+        diagnostic=str(err) or type(err).__name__
+        if dispose or (not own and run.pending and engine in ("atlas-b","macro")
+                       and callable(getattr(worker,"close",None))):
+            try: worker.close()
+            except Exception as cleanup:
+                diagnostic+=f" (cleanup failed: {cleanup})"
+        record.update(status=status,diagnostic=diagnostic,witness=None,objective=None,
                       certificate=None,proofLevel="none")
         if run.pending:
-            run.event("FAILURE",status=status,diagnostic=str(err))
+            run.event("FAILURE",status=status,diagnostic=diagnostic)
         if status not in ("INVALID_INPUT","UNSUPPORTED"):
             (out/"failure.txt").write_text(traceback.format_exc())
-    finally:
-        if own: worker.close()
     record.update(actualCalls=run.calls,completedCalls=run.completed,controlCalls=run.controls,
                   lastRoundCalls=run.calls-run.round_start,
                   scopes=run.records,elapsedNs=time.monotonic_ns()-start,**run.counters)
     dump(out/"result.json",record)
+    if interrupted is not None: raise interrupted
     return record

@@ -20,12 +20,18 @@ class Alloy:
         self.log=log
         self.worker=None
 
-    def close(self):
-        if self.worker is not None:
-            self.worker.stdin.close()
-            self.worker.stdout.close()
-            self.worker.wait()
-            self.worker=None
+    def close(self,aborting=False):
+        process,self.worker=self.worker,None
+        if process is None: return
+        try:
+            process.stdin.close()
+        finally:
+            try:
+                process.stdout.close()
+            finally:
+                code=process.wait()
+        if code and not aborting:
+            raise MissingDecision("BACKEND_ERROR",f"Alloy exit {code}")
 
     def execute(self,path,deadline):
         if any(k in str(path.absolute()) for k in ("\n","\r")):
@@ -51,10 +57,13 @@ class Alloy:
             fields=line.split()
             if not re.fullmatch(r"(?:SAT|UNSAT) [0-9]+ [0-9]+(?: [0-9]+)*\n",line):
                 raise MissingDecision("BACKEND_ERROR",line or "solver worker closed")
+            ids=sorted(map(int,fields[3:]))
+            if ((ids and fields[0]=="UNSAT") or len(set(ids))!=len(ids) or (ids and ids[0]<2)):
+                raise MissingDecision("BACKEND_ERROR","invalid Alloy valuation")
             return dict(status=fields[0],translateNs=int(fields[1]),solveNs=int(fields[2]),
-                        assignment=sorted(map(int,fields[3:])),session="fresh",frames=[0,0])
+                        assignment=ids,session="fresh",frames=[0,0])
         except BaseException:
-            self.close()
+            self.close(aborting=True)
             raise
 
 
