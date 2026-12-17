@@ -80,10 +80,10 @@ def config(engine="macro",search="adaptive",semantics="atlas-release",scopePolic
     macro=engine=="macro"
     on="on" if macro else "off"
     return dict(engine=engine,semantics=semantics,scopePolicy=scopePolicy,search=search,b=b,
-                firstQuotient=firstQuotient or on,sampleQuotient=sampleQuotient or on,
-                reuse=reuse or ("both" if search=="guided" else "off"),
-                stopRule=stopRule or ("enhanced" if search=="guided" else "classic"),
-                smtSession=smtSession or "fresh",findAny=findAny,expected=expected,stride=stride,
+                firstQuotient=on if firstQuotient is None else firstQuotient,sampleQuotient=on if sampleQuotient is None else sampleQuotient,
+                reuse=("both" if search=="guided" else "off") if reuse is None else reuse,
+                stopRule=("enhanced" if search=="guided" else "classic") if stopRule is None else stopRule,
+                smtSession="fresh" if smtSession is None else smtSession,findAny=findAny,expected=expected,stride=stride,
                 blockWidth=blockWidth,timeCircuit=timeCircuit)
 
 
@@ -109,6 +109,29 @@ def validate(o):
     valid(o["smtSession"]=="fresh" or o["smtSession"]=="incremental" and o["engine"]=="smt","SMT session")
 
 
+def validate_return(raw, model, options):
+    """Reject ill-formed transport data before RETURN or any exclusion."""
+    if type(raw) is not dict:
+        raise ValueError("decision frame")
+    status=raw.get("status")
+    if status in ("UNKNOWN","TIMEOUT"):
+        raise MissingDecision(status,"undecided backend")
+    if (raw.keys()!={"status","assignment","translateNs","solveNs","session","frames"} or
+            status not in ("SAT","UNSAT") or
+            any(type(raw[k]) is not int or raw[k]<0 for k in ("translateNs","solveNs"))):
+        raise ValueError("decision schema")
+    smt=options["engine"]=="smt"
+    if (raw["session"]!=(options["smtSession"] if smt else "fresh") or
+            raw["frames"]!=([0,1,0] if smt else [0,0]) or
+            any(type(x) is not int for x in raw["frames"])):
+        raise ValueError("decision session")
+    ids=raw["assignment"]
+    if (type(ids) is not list or any(type(i) is not int or not 2<=i<len(model.c.defs) for i in ids)
+            or ids!=sorted(set(ids)) or (status=="UNSAT" and ids)
+            or (smt and not set(ids)<=set(model.c.inputs.values()))):
+        raise ValueError("decision assignment")
+
+
 def optimism(levels,terms,b,limits,enhanced):
     result=[]
     for row in levels:
@@ -128,7 +151,7 @@ class Run:
         self.out,self.o,self.deadline,self.worker=folder,opts,deadline,worker
         self.engine,self.mode=opts["engine"],opts["semantics"]
         self.default=not opts["findAny"]
-        self.completed=self.calls=self.controls=0
+        self.completed=self.calls=self.controls=self.round_start=0
         self.rounds=[]
         self.records=[]
         self.counters={z:0 for z in ("compileNs","translateNs","solveNs","verifyNs")}
@@ -139,7 +162,7 @@ class Run:
             raise MissingDecision("TIMEOUT","end-to-end deadline")
 
     def event(self,kind,**data):
-        append(self.out/"events.jsonl",dict(protocol=PROTOCOL,event=kind,call=self.calls,atNs=time.monotonic_ns(),
+        append(self.out/"events.jsonl",dict(protocol=PROTOCOL,event=kind,call=self.calls+int(kind=="START"),atNs=time.monotonic_ns(),
                                           request=self.a["request"],engine=self.engine,**data))
 
     def decide(self,kind,locks=(),threshold=None,after=None,incumbent=None):
@@ -184,12 +207,12 @@ class Run:
         duration=time.monotonic_ns()-t
         self.counters["compileNs"]+=duration
         self.time_check()
-        self.calls+=1
-        start=dict(protocol=PROTOCOL,layout=report,call=self.calls,query=q,model=file.relative_to(self.out).as_posix() if file else None,
+        start=dict(protocol=PROTOCOL,layout=report,call=self.calls+1,query=q,model=file.relative_to(self.out).as_posix() if file else None,
                    modelHash=sha256(text.encode()).hexdigest() if file else None,catalogHit=reused,
                    compileNs=duration,circuit=digest(m.c.descriptor()) if m else None)
-        self.pending=start
         self.event("START",**{k:v for k,v in start.items() if k not in ("call","protocol")})
+        self.calls+=1
+        self.pending=start
         witness=None
         projection=None
         info=None
@@ -203,6 +226,7 @@ class Run:
                      enumerated=count,feasible=len(pool))
         else:
             raw=self.backend.execute(file,self.deadline)
+            validate_return(raw,m,o)
         self.event("RETURN",**raw)
         self.counters["translateNs"]+=raw["translateNs"]
         self.counters["solveNs"]+=raw["solveNs"]
@@ -304,7 +328,7 @@ class Run:
             while True:
                 self.time_check()
                 start=time.monotonic_ns()
-                before=self.calls
+                before=self.round_start=self.calls
                 spent=self.counters.copy()
                 self.current=self.sd/f"round-{self.b}"
                 self.current.mkdir()
@@ -357,11 +381,12 @@ class Run:
             attempt=dict(status="EXHAUSTED",results=[])
             result["expectation"]=attempt
             for s in scopes(p,self.o["scopePolicy"]):
-                self.controls+=1
+                self.time_check()
                 a=allocate(p,s)
                 cap=self.o["b"] if self.o["search"]=="fixed" else a["effective"]
                 ret=dict(request=s,b=cap)
                 append(self.out/"enumeration.jsonl",dict(ret,event="START",protocol=PROTOCOL))
+                self.controls+=1
                 count,pool=tiny(p,a,self.mode,self.default,cap,self.deadline)
                 best=max((z["gains"] for _,z in pool),default=None)
                 found=next((g for g,z in pool if z["gains"]==best and render(g) in targets),None)
@@ -380,6 +405,20 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
     start=time.monotonic_ns()
     out.mkdir(parents=True,exist_ok=True)
     if any(out.iterdir()): raise FileExistsError(out)
+    # Valid configurations contain only scalar values. Keep a private copy.
+    try:
+        validate(options)
+        frontend.require(type(timeout_ms) is int and timeout_ms>0,"timeout")
+    except frontend.Rejected as exc:
+        command=dict(protocol=PROTOCOL,options=options,timeoutMs=timeout_ms,caseId=request.stem)
+        record=dict(**command,status=exc.status,diagnostic=str(exc),actualCalls=0,
+                    completedCalls=0,controlCalls=0,lastRoundCalls=0,scopes=[],fallback=False,
+                    witness=None,objective=None,certificate=None,proofLevel="none",
+                    elapsedNs=time.monotonic_ns()-start,translateNs=0,solveNs=0,compileNs=0,verifyNs=0)
+        dump(out/"command.json",command)
+        dump(out/"result.json",record)
+        return record
+    options=options.copy()
     own=worker is None
     worker=worker or Alloy(out/"alloy.log")
     deadline=start/1e9+min(timeout_ms,2**53)/1000
@@ -394,8 +433,6 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
     dump(out/"command.json",record)
     try:
         try:
-            validate(options)
-            frontend.require(type(timeout_ms) is int and timeout_ms>0,"timeout")
             if timeout_ms>2**53: raise OverflowError("timeout capacity")
             if request.suffix==".trace":
                 data=request.read_bytes()
@@ -423,7 +460,8 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
         if isinstance(err,(OverflowError,MemoryError,RecursionError)): status="CAPACITY"
         elif isinstance(err,TimeoutError): status="TIMEOUT"
         elif isinstance(err,frontend.Rejected) and run.calls==0: status=err.status
-        elif isinstance(err,MissingDecision): status=err.status
+        elif isinstance(err,MissingDecision):
+            status=err.status if err.status in ("CAPACITY","TIMEOUT","UNKNOWN","BACKEND_ERROR","INVALID_MODEL") else "BACKEND_ERROR"
         else: status="INVALID_MODEL" if isinstance(err,ValueError) else "BACKEND_ERROR"
         record.update(status=status,diagnostic=str(err),witness=None,objective=None,
                       certificate=None,proofLevel="none")
@@ -434,7 +472,7 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
     finally:
         if own: worker.close()
     record.update(actualCalls=run.calls,completedCalls=run.completed,controlCalls=run.controls,
-                  lastRoundCalls=run.rounds[-1]["actualCalls"] if run.rounds else 0,
+                  lastRoundCalls=run.calls-run.round_start,
                   scopes=run.records,elapsedNs=time.monotonic_ns()-start,**run.counters)
     dump(out/"result.json",record)
     return record

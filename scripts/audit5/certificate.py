@@ -1,6 +1,7 @@
 """Verify inputs, all actual witnesses and whole decision files, then prove search."""
 from functools import lru_cache
 from pathlib import Path
+from copy import deepcopy
 import json
 from .source import (read_bytes, truth, verify_graph, gains, optimum, Invalid, Outside,
                      check, sha, unique, scope, decimal, WS, envelope_fields, inputs, scan)
@@ -8,9 +9,21 @@ from .model import allocation, directory, validate_model, read, normalize, same
 
 
 @lru_cache(24)
-def all_graphs(raw,data,s,mode,implicit):
+def _pool(raw,data,s,mode,implicit):
     p=read_bytes(raw,data)
     return truth(p,s,mode,implicit)
+
+
+def all_graphs(raw,data,s,mode,implicit):
+    # Public reports and graph consumers must not own any part of the cache.
+    return deepcopy(_pool(raw,data,s,mode,implicit))
+
+
+def external_path(path,run,role):
+    path=Path(path)
+    check(not path.resolve().is_relative_to(Path(run).resolve()),"external "+role)
+    if path.stat().st_nlink>1:
+        check(not any(f.is_file() and path.samefile(f) for f in Path(run).rglob("*")),"external "+role)
 
 
 def lines(path):
@@ -162,6 +175,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
     if r["status"] in ("CAPACITY","TIMEOUT","UNKNOWN","BACKEND_ERROR","INVALID_MODEL"): incomplete(r,run)
     direct=request.suffix==".trace"
     allowed={"command.json","result.json"}
+    external_path(request,run,"request")
     external=request.read_bytes()
     raw=None if direct else external
     if not direct:
@@ -174,9 +188,13 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
         if direct: original=external
         else:
             doc=envelope_fields(raw)
-            original=(request.parent/doc["trace"]).read_bytes()
+            target=request.parent/doc["trace"]
     except (ValueError,TypeError,KeyError) as exc:
         error=exc
+    if not direct and error is None:
+        # Evidence-identity failures must never count as source rejections.
+        external_path(target,run,"trace")
+        original=target.read_bytes()
     if payload is not None: check(original==payload,"payload mismatch")
     if original is not None:
         payload=original
@@ -233,7 +251,11 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
     tested=[]
     stats=[]
     deltas=[]
+    check(type(r["scopes"]) is list,"scopes array")
+    elapsed_rounds=0
+    prior_verify=0
     for step,stage in enumerate(r["scopes"]):
+        check(type(stage["rounds"]) is list,"rounds array")
         fields(stage,{"request","effectiveScope","firstCall","lastCall","status","rounds","certificate","width"},"scope")
         s=at(step)
         check(not final and s is not None,"past first sat")
@@ -279,7 +301,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
             cursor=iter(queries)
             template=None
             def consume(kind,locks=(),threshold=None,after=None,incumbent=None):
-                nonlocal call,template,replayed
+                nonlocal call,template,replayed,prior_verify
                 q=dict(kind=kind,b=b,locks=list(locks),threshold=threshold,after=after,incumbent=incumbent)
                 z=next(cursor,None)
                 check(z is not None,"missing decision")
@@ -301,6 +323,11 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
                         same(item[field],z[field],"event "+field)
                 check({"query","model","modelHash","circuit","compileNs","catalogHit"}<=start.keys() and
                       {"status","solveNs","translateNs"}<=end.keys(),"event fields")
+                check(end["atNs"]-start["atNs"]>=z["solveNs"]+z["translateNs"],"backend duration")
+                if call>1:
+                    check(start["atNs"]-events[2*call-3]["atNs"]>=prior_verify+z["compileNs"],
+                          "inter-call duration")
+                prior_verify=z["verifyNs"]
                 status=z["status"]
                 check(status in ("SAT","UNSAT"),"decision status")
                 if engine=="tiny":
@@ -318,7 +345,8 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
                     check("assignment" in end,"missing valuation")
                     template=validate_model(p,a,o,plan,book,q,file.read_bytes(),z,sd)
                     if replay:
-                        check(replay(file,status) in (None,True),"replay disagreement")
+                        verdict=replay(file,status)
+                        check(verdict is None or verdict is True,"replay disagreement")
                         replayed+=1
                 if pool is not None:
                     same(status=="SAT",any(matches(u,q) for u in pool),"independent query truth")
@@ -386,6 +414,9 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
                 amount=sum(q[field] for q in queries)
                 check(amount==summary[field] and amount>=0,"round costs")
                 total[field]+=amount
+            span=events[2*call-1]["atNs"]-events[2*base]["atNs"]
+            check(summary["elapsedNs"]>=span+queries[0]["compileNs"]+prior_verify,"round time span")
+            elapsed_rounds+=summary["elapsedNs"]
             last=summary
             final=winner
             b=min(high,b+o["stride"])
@@ -396,7 +427,10 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
         if pool is not None:
             same(final and final["values"]["objective"],optimum(pool,high),"covering optimum")
     check(final or at(len(tested)) is None,"scope coverage")
-    check(r["elapsedNs"]>=sum(total.values()) and
+    envelope=events[-1]["atNs"]-events[0]["atNs"]+events[0]["compileNs"]+prior_verify if call else 0
+    lower=max(elapsed_rounds,envelope)
+    check(lower<r["timeoutMs"]*1_000_000,"decision deadline")
+    check(r["elapsedNs"]>=lower and r["elapsedNs"]>=sum(total.values()) and
           all(v["elapsedNs"]>=sum(v[k] for k in total) for z in r["scopes"] for v in z["rounds"]),
           "elapsed time coverage")
     check({f.name for f in run.glob("scope-*")}=={f"scope-{s}" for s in tested},"scope folders")
@@ -432,6 +466,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
         allowed.add("enumeration.jsonl")
         keys.add("expectation")
         fields(r["expectation"],{"results","status"},"expectation")
+        check(type(r["expectation"]["results"]) is list,"expected array")
         transcript=[]
         parts=payload.decode().split("---",5)
         names={x.strip() for x in parts[4].split(";")} if len(parts)>4 else set()

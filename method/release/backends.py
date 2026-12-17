@@ -49,7 +49,7 @@ class Alloy:
                     self.worker.kill()
                     raise MissingDecision("TIMEOUT","Alloy decision timed out")
             fields=line.split()
-            if len(fields)<3 or fields[0] not in ("SAT","UNSAT"):
+            if not re.fullmatch(r"(?:SAT|UNSAT) [0-9]+ [0-9]+(?: [0-9]+)*\n",line):
                 raise MissingDecision("BACKEND_ERROR",line or "solver worker closed")
             return dict(status=fields[0],translateNs=int(fields[1]),solveNs=int(fields[2]),
                         assignment=sorted(map(int,fields[3:])),session="fresh",frames=[0,0])

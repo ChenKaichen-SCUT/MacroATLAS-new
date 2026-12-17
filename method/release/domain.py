@@ -206,6 +206,7 @@ def tiny(p,a,mode,default,maximum,deadline=float("inf")):
         if time.monotonic()>=deadline: raise TimeoutError("enumeration deadline")
     options=[]
     for length in range(n,a["effective"]+1):
+        check_deadline()
         if length>n:
             i=length-1
             options.append([[o,list(args)] for o in p["ops"] for args in product(range(i),repeat=1+(o in BINARY))])

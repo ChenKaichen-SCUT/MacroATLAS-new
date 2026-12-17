@@ -1388,9 +1388,18 @@ def signature(s,r):
                 coordinates=["byteStart","byteEnd","scalarStart","scalarEnd","utf16Start","utf16End"])
 
 
+def versioned(run, result):
+    if result.get("protocol") or result.get("semantics") in ("atlas-release","atlas-paper-cost"):
+        return True
+    # L4 commands are argv lists. A versioned command cannot be downgraded
+    # by deleting the tags on its result.
+    command=run/"command.json"
+    return command.is_file() and type(read(command)) is dict
+
+
 def verify(request,run,exhaustive=False,payload=None,pool=None,config=None,timeout_ms=None):
     r = read(run/"result.json")
-    if config is not None or timeout_ms is not None or r.get("protocol") or r.get("semantics") in ("atlas-release","atlas-paper-cost"):
+    if config is not None or timeout_ms is not None or versioned(run,r):
         from audit5.certificate import verify as release_verify
         return release_verify(request,run,exhaustive=exhaustive,payload=payload,config=config,timeout_ms=timeout_ms)
     try:
@@ -1452,6 +1461,11 @@ def main():
     args.out.mkdir(parents=True,exist_ok=False)
     payload = args.archived_trace.read_bytes() if args.archived_trace else None
     try:
+        if args.history:
+            need(not versioned(args.run,read(args.run/"result.json")),"release run is not L4 history")
+        if args.config:
+            from audit5.certificate import external_path
+            external_path(args.config,args.run,"configuration")
         options=read(args.config) if args.config else None
         if args.config: need(type(options) is dict,"external configuration must be an object")
         value = history(Source(args.request,payload),args.run) if args.history else verify(
