@@ -42,6 +42,20 @@ def sequence(p,o,i):
     return start+2*i if i<count else B if i==count else None
 
 
+def schedule(intervals):
+    """Minimum enclosing span of ordered rounds containing their calls (I)."""
+    if not intervals:
+        return 0
+    latest=None
+    for upper,end,duration in reversed(intervals):
+        latest=upper if latest is None else min(upper,latest-duration)
+        check(latest+duration>=end,"round overlap")
+    finish=latest
+    for _,end,duration in intervals:
+        finish=max(finish+duration,end)
+    return finish-latest
+
+
 def matches(row,query):
     k,g,_,_=row
     pref=query["locks"]
@@ -252,7 +266,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
     stats=[]
     deltas=[]
     check(type(r["scopes"]) is list,"scopes array")
-    elapsed_rounds=0
+    intervals=[]
     prior_verify=0
     for step,stage in enumerate(r["scopes"]):
         check(type(stage["rounds"]) is list,"rounds array")
@@ -416,7 +430,8 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
                 total[field]+=amount
             span=events[2*call-1]["atNs"]-events[2*base]["atNs"]
             check(summary["elapsedNs"]>=span+queries[0]["compileNs"]+prior_verify,"round time span")
-            elapsed_rounds+=summary["elapsedNs"]
+            intervals.append((events[2*base]["atNs"]-queries[0]["compileNs"],
+                              events[2*call-1]["atNs"]+prior_verify,summary["elapsedNs"]))
             last=summary
             final=winner
             b=min(high,b+o["stride"])
@@ -427,8 +442,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
         if pool is not None:
             same(final and final["values"]["objective"],optimum(pool,high),"covering optimum")
     check(final or at(len(tested)) is None,"scope coverage")
-    envelope=events[-1]["atNs"]-events[0]["atNs"]+events[0]["compileNs"]+prior_verify if call else 0
-    lower=max(elapsed_rounds,envelope)
+    lower=schedule(intervals)
     check(lower<r["timeoutMs"]*1_000_000,"decision deadline")
     check(r["elapsedNs"]>=lower and r["elapsedNs"]>=sum(total.values()) and
           all(v["elapsedNs"]>=sum(v[k] for k in total) for z in r["scopes"] for v in z["rounds"]),

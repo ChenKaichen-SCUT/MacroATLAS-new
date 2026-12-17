@@ -137,6 +137,22 @@ assert ev[1]['solveNs']+ev[1]['translateNs']>0
 journal(events,ev)
 loss.append(expect(verify,'backend duration'))
 events.write_bytes(before)
+# New probe: still fit between raw events, but leave too little slack
+# for the adjacent verification and compilation.
+a0,middle,a2=rounds
+prev=rows(run/'scope-3/round-0/queries.jsonl')[-1]
+bound=ev[2*(a2['firstCall']-1)]
+edge=rows(events)[2*a0['lastCall']-1]
+slot=bound['atNs']-edge['atNs']-prev['verifyNs']-bound['compileNs']
+assert middle['elapsedNs']<=slot and prev['verifyNs']+bound['compileNs']>0
+mirror=run/'scope-3/round-1/result.json'
+previous=(mirror.read_bytes(),(run/'result.json').read_bytes())
+middle['elapsedNs']=slot+1
+save(mirror,middle)
+save(run/'result.json',z)
+loss.append(expect(verify,'round overlap'))
+mirror.write_bytes(previous[0])
+(run/'result.json').write_bytes(previous[1])
 assert verify()['status']=='OPTIMAL'
 log(6,rejections=loss,pool='fresh counts')
 # Extra diagnostics never used to choose a repair.

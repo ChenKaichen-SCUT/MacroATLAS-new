@@ -25,6 +25,7 @@ python3 -B tests/round6/laws.py "$E/r6"
 mkdir -p target/classes
 javac -cp lib/AlloyMax-1.0.3.jar -d target/classes scripts/ReleaseSolver.java
 python3 -B tests/iterative/mechanisms.py "$E/run" "$KIT" "$E/r6"
+python3 -B tests/iterative/overlap.py "$E/run" "$E/mutation"
 python3 -B tests/iterative/challenge.py "$ID" "$E/challenges"
 (cd "$E/clean" && bash tests/iterative/clean.sh)
 python3 -B "$KIT/tools/progress.py" check artifacts/iterative

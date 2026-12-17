@@ -26,6 +26,7 @@ new={
 'source.envelope_fields':'BYTES SOURCE DIRECT BUDGET',
 'search.validate_return':'MODEL EVENT UNCERTAIN ENTRY',
 'certificate._pool':'CERT LEVELS CACHE SOURCE',
+'certificate.schedule':'CERT EVENT UNCERTAIN',
 'certificate.external_path':'CERT DIRECT INVOKE SOURCE',
 'verify_source_certificate.versioned':'ENTRY INVOKE DIRECT SCHEMA CERT'}
 extra={'search.solve':'UNCERTAIN EVENT INVOKE BYTES','certificate.verify':'EVENT CACHE INVOKE',
@@ -93,7 +94,7 @@ for key,parents in {
 'source.envelope_fields':'source.inputs source.read certificate.verify',
 'source.decimal':'source.envelope_fields','source.unique':'source.envelope_fields',
 'source.scan':'certificate.verify','source.inputs':'certificate.verify',
-'search.validate_return':'search.Run.decide','certificate._pool':'certificate.all_graphs',
+'search.validate_return':'search.Run.decide','certificate._pool':'certificate.all_graphs','certificate.schedule':'certificate.verify',
 'source.truth':'certificate._pool','certificate.external_path':'certificate.verify verify_source_certificate.main',
 'verify_source_certificate.versioned':'verify_source_certificate.verify verify_source_certificate.main',
 'verify_source_certificate.read':'verify_source_certificate.versioned',

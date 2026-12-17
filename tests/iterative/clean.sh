@@ -35,6 +35,7 @@ for test in reading faults duration; do python3 -B "$T/$test.py" "$RUN/$test";do
 python3 -B "$T/cross.py"
 python3 -B "$T/transport.py" "$RUN/pipes" "$KIT"
 python3 -B "$T/pointwise.py"
+python3 -B "$T/overlap.py"
 printf '1::0\n---\n0::0\n---\nF,G\n---\n[1]\n---\n\n---\nfact { (some F) = not (some G) }\nsoft[2] fact {one F}\n' > "$RUN/good.trace"
 printf '1---0---F,G---[1]------fact {true = !G}\n' > "$RUN/bad.trace"
 printf '1::0\n---\n0::0\n---\nF\n---\n[1]\n---\n\n---\nfact {root in F}\n' > "$RUN/legacy.trace"

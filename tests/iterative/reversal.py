@@ -87,7 +87,14 @@ for tag,file,before,after,code,x,y in probe:
                 p=copy/file
                 body=p.read_text()
                 assert body.count(before)==1
-                p.write_text(body.replace(before,after))
+                body=body.replace(before,after)
+                if tag=='clock':
+                    # The placement test independently implies single-round containment.
+                    # Revoke both implementations of the same premise in this mutant.
+                    guard='check(latest+duration>=end,"round overlap")'
+                    assert body.count(guard)==1
+                    body=body.replace(guard,'pass')
+                p.write_text(body)
             env=dict(os.environ,PYTHONPATH=os.pathsep.join(str(copy/t) for t in ['method','scripts']))
             answer=subprocess.check_output([sys.executable,'-B','-c',prelude+dedent(code)],cwd=copy,env=env,text=True)
             observed.append(answer.strip())
