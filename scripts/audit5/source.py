@@ -214,7 +214,10 @@ class Grammar:
                 self.take("in")
                 op = "notin"
             key = {"&&":"and", "||":"or", "<=>":"iff", "=<":"<="}.get(op, op)
-            x = [key, i, x, child()]
+            # A negated Boolean operand opens its own comparison chain.
+            # A bare RHS stays at the next stratum (left associativity).
+            negated = op in ("=", "!=") and self.at() in ("not", "!")
+            x = [key, i, x, self.neg() if negated else child()]
         return x
 
     def multiplicity(self):
