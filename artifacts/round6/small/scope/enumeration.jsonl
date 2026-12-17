@@ -1,0 +1,4 @@
+{"b": 3, "event": "START", "protocol": "release-r6.2", "request": 3}
+{"b": 3, "event": "RETURN", "gains": null, "match": null, "protocol": "release-r6.2", "request": 3, "visited": 9}
+{"b": 4, "event": "START", "protocol": "release-r6.2", "request": 4}
+{"b": 4, "event": "RETURN", "gains": [-3], "match": {"names": {}, "nodes": [["x0", []], ["F", [0]], ["F", [1]], ["F", [2]]], "root": 3}, "protocol": "release-r6.2", "request": 4, "visited": 33}

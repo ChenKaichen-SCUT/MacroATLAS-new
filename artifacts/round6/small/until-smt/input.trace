@@ -1,0 +1,11 @@
+1,1;1,0;1,1;1,0::0
+---
+1,1;1,0::0
+---
+G,U
+---
+[2]
+---
+
+---
+fact { root in G root.l in Until root.l.l = x0 root.l.r = x1 }

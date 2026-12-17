@@ -1,5 +1,11 @@
 # MacroATLAS with strong Until and lexicographic repair
 
+## Round 6 · Release semantics and private-chain audit
+
+[Review and scope](VALIDATION-ROUND6.md) · [Reproduce](spec/round6/reproduce.md) · [Rules](spec/round6/review.tsv) · [Function index](spec/round6/functions.tsv) · [Paper](paper-round6/main.pdf) · [Proof](theory/round6/extensions.pdf) · [Evidence](artifacts/round6/)
+
+Use explicit `--semantics atlas-release` or `--semantics atlas-paper-cost`. The macro default is `--block-width narrow --time-circuit classic`. The enhanced width and profile circuit are independent opt-ins. The R6 verifier requires external inputs and distinguishes internal checks from those including the original options. Use the pinned [R5 release](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/1b359370842d1c8cb75c02d4938c708c59de64b4) for its historical commands and records.
+
 ## Round 5 · ATLAS-compatible constrained learning
 
 [Validation](VALIDATION-ROUND5.md) · [Archives](artifacts/round5/README.md) · [Reproduce](REPRODUCING.md) · [Language](spec/round5/language.md) · [Semantics](spec/round5/semantics.md) · [Proof map](proof-map.md) · [English paper](paper-round5/main.pdf) · [Supplement](theory/round5/extensions.pdf) · [Counterexamples](docs/round5-counterexamples.md)

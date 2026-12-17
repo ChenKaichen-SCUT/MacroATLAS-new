@@ -1,0 +1,6 @@
+AliasPort OPTIMAL [2, 1] None
+BadLex OPTIMAL [1] None
+ChoiceJson OPTIMAL [3, 4] None
+Envelope OPTIMAL [2, 2] None
+ValidName INVALID_INPUT None type mismatch
+{'status': 'OPTIMAL', 'calls': 1, 'models': 0, 'replayed': 0, 'histograms': [{'01': 4, '11': 5}], 'proofLevel': 'source-enumerated', 'correspondence': 'complete canonical schema', 'deltas': [], 'scopeSequence': [3]}

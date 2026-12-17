@@ -1,0 +1,1 @@
+{"schema": 1, "trace": "ChoiceJson.trace", "B": 6, "objectives": [{"kind": "retain-pairs", "items": [["A", "x0"], ["B", "x0"], ["C", "x0"], ["A", "x1"], ["D", "x2"]]}]}

@@ -21,3 +21,7 @@ paper-round3/acmart.* -text
 paper-round3/acmart.cls -whitespace
 paper-round3/main.tex -text
 docs/historical-tests/** -text -whitespace
+# R6 decision files and request envelopes have byte-level identities.
+artifacts/round6/small/** -text
+paper-round6/acmart.* -text
+paper-round6/acmart.cls -whitespace

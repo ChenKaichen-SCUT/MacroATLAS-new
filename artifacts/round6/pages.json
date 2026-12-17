@@ -1,0 +1,192 @@
+{
+  "paper": [
+    {
+      "page": 1,
+      "chars": 3789,
+      "lines": 94,
+      "first": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n1"
+    },
+    {
+      "page": 2,
+      "chars": 3308,
+      "lines": 98,
+      "first": "50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n6"
+    },
+    {
+      "page": 3,
+      "chars": 4022,
+      "lines": 98,
+      "first": "99\n100\n101\n102\n103\n104\n105\n106\n107\n108\n1"
+    },
+    {
+      "page": 4,
+      "chars": 3351,
+      "lines": 108,
+      "first": "148\n149\n150\n151\n152\n153\n154\n155\n156\n157\n"
+    },
+    {
+      "page": 5,
+      "chars": 3789,
+      "lines": 97,
+      "first": "197\n198\n199\n200\n201\n202\n203\n204\n205\n206\n"
+    },
+    {
+      "page": 6,
+      "chars": 3952,
+      "lines": 100,
+      "first": "246\n247\n248\n249\n250\n251\n252\n253\n254\n255\n"
+    },
+    {
+      "page": 7,
+      "chars": 3683,
+      "lines": 104,
+      "first": "295\n296\n297\n298\n299\n300\n301\n302\n303\n304\n"
+    },
+    {
+      "page": 8,
+      "chars": 3865,
+      "lines": 102,
+      "first": "344\n345\n346\n347\n348\n349\n350\n351\n352\n353\n"
+    },
+    {
+      "page": 9,
+      "chars": 3752,
+      "lines": 101,
+      "first": "393\n394\n395\n396\n397\n398\n399\n400\n401\n402\n"
+    },
+    {
+      "page": 10,
+      "chars": 3870,
+      "lines": 98,
+      "first": "442\n443\n444\n445\n446\n447\n448\n449\n450\n451\n"
+    },
+    {
+      "page": 11,
+      "chars": 3435,
+      "lines": 114,
+      "first": "491\n492\n493\n494\n495\n496\n497\n498\n499\n500\n"
+    },
+    {
+      "page": 12,
+      "chars": 4352,
+      "lines": 97,
+      "first": "540\n541\n542\n543\n544\n545\n546\n547\n548\n549\n"
+    },
+    {
+      "page": 13,
+      "chars": 4601,
+      "lines": 102,
+      "first": "589\n590\n591\n592\n593\n594\n595\n596\n597\n598\n"
+    },
+    {
+      "page": 14,
+      "chars": 586,
+      "lines": 55,
+      "first": "638\n639\n640\n641\n642\n643\n644\n645\n646\n647\n"
+    }
+  ],
+  "proof": [
+    {
+      "page": 1,
+      "chars": 3029,
+      "lines": 44,
+      "first": "A refinement proof for constrained tempo"
+    },
+    {
+      "page": 2,
+      "chars": 3896,
+      "lines": 48,
+      "first": "P01\nUnique source and binding\nOn accepte"
+    },
+    {
+      "page": 3,
+      "chars": 4072,
+      "lines": 52,
+      "first": "tion or determines its operand sorts loc"
+    },
+    {
+      "page": 4,
+      "chars": 3769,
+      "lines": 49,
+      "first": "prefix length. The resulting stream is i"
+    },
+    {
+      "page": 5,
+      "chars": 3607,
+      "lines": 46,
+      "first": "In particular, restricting every negatio"
+    },
+    {
+      "page": 6,
+      "chars": 4169,
+      "lines": 51,
+      "first": "gains. At least one such extension exist"
+    },
+    {
+      "page": 7,
+      "chars": 3617,
+      "lines": 48,
+      "first": "each gate fixes its value. An implementa"
+    },
+    {
+      "page": 8,
+      "chars": 3804,
+      "lines": 50,
+      "first": "branch before considering reachability. "
+    },
+    {
+      "page": 9,
+      "chars": 3947,
+      "lines": 50,
+      "first": "a common letter composes equal time acti"
+    },
+    {
+      "page": 10,
+      "chars": 3836,
+      "lines": 48,
+      "first": "length at most eight. If any shape is lo"
+    },
+    {
+      "page": 11,
+      "chars": 3421,
+      "lines": 51,
+      "first": "Replace each choice in the order by its "
+    },
+    {
+      "page": 12,
+      "chars": 3690,
+      "lines": 54,
+      "first": "and G take disjunction and conjunction o"
+    },
+    {
+      "page": 13,
+      "chars": 3486,
+      "lines": 46,
+      "first": "lower bounds on reached literals, unary "
+    },
+    {
+      "page": 14,
+      "chars": 3565,
+      "lines": 54,
+      "first": "For a previous optimum v at b0 and a lar"
+    },
+    {
+      "page": 15,
+      "chars": 4455,
+      "lines": 52,
+      "first": "declared objectives, bounds and premises"
+    },
+    {
+      "page": 16,
+      "chars": 3959,
+      "lines": 48,
+      "first": "model correspondence. A historical trans"
+    },
+    {
+      "page": 17,
+      "chars": 1290,
+      "lines": 16,
+      "first": "reconstruction produces no exclusion and"
+    }
+  ]
+}

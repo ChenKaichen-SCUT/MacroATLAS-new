@@ -1,0 +1,25 @@
+{
+  "status": "OPTIMAL",
+  "calls": 4,
+  "models": 4,
+  "replayed": 0,
+  "histograms": [
+    {
+      "01": 9
+    },
+    {
+      "01": 32,
+      "11": 1
+    }
+  ],
+  "proofLevel": "source-enumerated",
+  "externalConfigChecked": true,
+  "timeoutChecked": true,
+  "verificationScope": "external-invocation",
+  "correspondence": "complete canonical schema",
+  "deltas": [],
+  "scopeSequence": [
+    3,
+    4
+  ]
+}

@@ -1,0 +1,33 @@
+none contexts, invalid dead code, shadowing, signature ports, vacuous and activated scores OK
+resolved aliases at both ends, absent handles, L/R/C names, equal children, independent ranks OK
+indispensable root=F ('F', 'G') ('F', 'F') 3
+indispensable root in F ('F', 'F') ('G', 'F') 2
+indispensable all u:Neg | u.l in Literal ('F', 'Neg') ('Neg', 'F') 4
+indispensable #F=2 ('F', 'F', 'G') ('F', 'G', 'G') 3
+all four widths preserve every length-six binary-alphabet chain on singleton rings
+cross protected
+roles protected
+two independently replaceable blocks sharing an atom under strong Until OK
+ordered Until position checks 4740
+normalization, nested U and X all-position transport OK
+bytes, scope facts, multiple owners, wrapped equality, disjoint dependent groups, joins and mixed ranks OK
+B=2050 arithmetic only, 4200444 port inputs, CAPACITY before allocation
+case,width,timeCircuit,raw,first,all8,remaining,inputs,bytes,sha256
+Ring,1,classic,3,3,3,3,16,3474,b49e8eb4a02e236ff47814a464067976e27ac443aefaf3521254adb24e82f921
+Ring,1,profile,3,3,3,3,16,3474,b49e8eb4a02e236ff47814a464067976e27ac443aefaf3521254adb24e82f921
+Ring,2,classic,7,7,7,5,20,6127,32d12e8bf39aa3af8e2a4b023d2b624922c8f8b828dbeb22e286ad17ed2311e5
+Ring,2,profile,7,7,7,5,20,6127,32d12e8bf39aa3af8e2a4b023d2b624922c8f8b828dbeb22e286ad17ed2311e5
+Ring,3,classic,15,13,11,7,22,7316,0963f25780b3170468763dc628fd681f58f30647517bb05f7a356c22750ef85c
+Ring,3,profile,15,13,11,7,22,7316,0963f25780b3170468763dc628fd681f58f30647517bb05f7a356c22750ef85c
+Prefix,1,classic,3,3,3,3,16,3474,b49e8eb4a02e236ff47814a464067976e27ac443aefaf3521254adb24e82f921
+Prefix,1,profile,3,3,3,3,16,3474,b49e8eb4a02e236ff47814a464067976e27ac443aefaf3521254adb24e82f921
+Prefix,2,classic,7,7,7,7,24,7664,51728283b7503aa5c53dfc0bb2314609d97d0522cbd0a7c7f27c38c0f732cc04
+Prefix,2,profile,7,7,7,7,24,7664,51728283b7503aa5c53dfc0bb2314609d97d0522cbd0a7c7f27c38c0f732cc04
+Prefix,3,classic,15,13,11,11,28,10032,8bc2e9c8887979c16a9a4db9432990dff539b08a2fd5db1f940907cbd688ee27
+Prefix,3,profile,15,13,11,11,28,10032,8bc2e9c8887979c16a9a4db9432990dff539b08a2fd5db1f940907cbd688ee27
+Guard,1,classic,4,4,4,4,19,4715,a6d16d30c12f978d99283b41440f4a6e86c44e7d9d64ac5c730a1f6d78a01ab1
+Guard,1,profile,4,4,4,4,19,4715,a6d16d30c12f978d99283b41440f4a6e86c44e7d9d64ac5c730a1f6d78a01ab1
+Guard,2,classic,13,13,13,11,33,12495,46c85c5ebf804812b28819fbd2fce45e451c902ff75ba890f20f8ebcda80f5ba
+Guard,2,profile,13,13,13,11,33,12495,46c85c5ebf804812b28819fbd2fce45e451c902ff75ba890f20f8ebcda80f5ba
+Guard,3,classic,40,38,36,26,48,20848,5d57d6513ef29b451d7bf16586e0b7d00b50336fec93fc9b9472c0f3b46985c9
+Guard,3,profile,40,38,36,26,48,20848,5d57d6513ef29b451d7bf16586e0b7d00b50336fec93fc9b9472c0f3b46985c9

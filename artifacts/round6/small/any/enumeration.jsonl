@@ -1,0 +1,2 @@
+{"b": 1, "event": "START", "protocol": "release-r6.2", "request": 1}
+{"b": 1, "event": "RETURN", "gains": [], "match": null, "protocol": "release-r6.2", "request": 1, "visited": 1}

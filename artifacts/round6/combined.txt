@@ -1,0 +1,55 @@
+python3 -B "$OUT/protocol/quick.py" "$PWD" --targets --blocks
+3-way unary output position checks, including primitive loop and nonempty prefix: 41866
+All 4-bit operand pairs with signed relations and repeated-literal thresholds: 256
+Port alias acceptance and conflicts, not-in lexical variants and X fallback checked
+honest accepted OPTIMAL source-enumerated
+drop-journal rejected missing enumeration journal
+extra-proof-label rejected source proof label
+change-request-data rejected payload mismatch
+standard 0 atlas-release tiny UNSAT None
+paper 0 atlas-paper-cost tiny OPTIMAL [0]
+mixed 2 no output solve_extensions.py: error: conflicting values for --semantics
+conflicting-engine 2 no output solve_extensions.py: error: conflicting values for --engine
+case,mode,setting,width,raw,first,remaining,blockInputs,inputs,firstModelBytes,calls,cost,formula,private,check
+Ring,R6,all,3,15,15,15,22,32,12081,3,3,F(F(F(x0))),3,source-enumerated
+Ring,R6,first,3,15,13,13,20,30,11057,3,3,F(G(F(x0))),3,source-enumerated
+Ring,R6,both,3,15,13,7,12,22,7316,3,3,F(F(F(x0))),3,source-enumerated
+Prefix,R6,all,3,15,15,15,22,32,12081,3,3,F(F(F(x0))),3,source-enumerated
+Prefix,R6,first,3,15,13,13,20,30,11057,3,3,F(G(F(x0))),3,source-enumerated
+Prefix,R6,both,3,15,13,11,18,28,10032,3,3,F(F(F(x0))),3,source-enumerated
+Guard,R6,all,3,40,40,40,54,64,29047,3,3,F(F(F(x0))),3,source-enumerated
+Guard,R6,first,3,40,38,38,52,62,28022,3,3,F(F(F(x0))),3,source-enumerated
+Guard,R6,both,3,40,38,26,38,48,20848,3,3,F(F(F(x0))),3,source-enumerated
+primary-enumeration False histograms 0 conditional-on-decisions
+primary-enumeration True histograms 1 source-enumerated
+honest UNSAT
+stale-fields rejected attainer fields on UNSAT
+ChoiceJson macro OPTIMAL [2, 4] 2 source-enumerated PASS
+ChoiceJson atlas-b OPTIMAL [2, 4] 2 source-enumerated PASS
+ChoiceJson tiny OPTIMAL [2, 4] 2 source-enumerated PASS
+ChoiceSet macro OPTIMAL [2, 4] None source-enumerated PASS
+ChoiceSet atlas-b OPTIMAL [2, 4] None source-enumerated PASS
+ChoiceSet tiny OPTIMAL [2, 4] None source-enumerated PASS
+ChoiceOne macro OPTIMAL [4] None source-enumerated PASS
+ChoiceOne atlas-b OPTIMAL [4] None source-enumerated PASS
+ChoiceOne tiny OPTIMAL [4] None source-enumerated PASS
+ChoiceTwo macro OPTIMAL [4] None source-enumerated PASS
+ChoiceTwo atlas-b OPTIMAL [4] None source-enumerated PASS
+ChoiceTwo tiny OPTIMAL [4] None source-enumerated PASS
+AliasPair macro OPTIMAL [1, 1] 1 source-enumerated PASS
+AliasPair atlas-b OPTIMAL [1, 1] 1 source-enumerated PASS
+AliasPair tiny OPTIMAL [1, 1] 1 source-enumerated PASS
+AliasPort macro OPTIMAL [1, 1] 1 source-enumerated PASS
+AliasPort atlas-b OPTIMAL [1, 1] 1 source-enumerated PASS
+AliasPort tiny OPTIMAL [1, 1] 1 source-enumerated PASS
+ValidName macro OPTIMAL [1] None source-enumerated PASS
+ValidNameAnd macro OPTIMAL [1] None source-enumerated PASS
+ValidRename macro OPTIMAL [1] None source-enumerated PASS
+Iden macro OPTIMAL [1] None source-enumerated PASS
+Star macro OPTIMAL [1] None source-enumerated PASS
+UntilMixed macro UNSAT None None source-enumerated PASS
+BadLex macro INVALID_INPUT None None source-rejection PASS
+PlainRequest macro OPTIMAL [1] None source-enumerated PASS
+WithExtraRank macro OPTIMAL [2, 2] None source-enumerated PASS
+CrossRequest {'rejected': True, 'reason': 'Invalid', 'message': 'direct envelope mismatch'}
+Deviations from repaired target []

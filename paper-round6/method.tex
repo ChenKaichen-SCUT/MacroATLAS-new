@@ -1,0 +1,167 @@
+\section{Compiling a safe family of replacements}
+\label{sec:replace}
+
+A private chain represents a word of unary operators written from its exposed parent toward its child. For a fixed instance $I$, let $C[w]$ denote the full graph around such a word, including bindings and external objects. Let $Q$ denote a decision that can arise in the optimiser. It may include a prefix, equality locks, a trial threshold and a strict improvement test. A sufficient certificate for deleting $w$ in favour of $\widehat w$ is
+\begin{equation}
+ H=C[w]\models I,Q
+ \quad\Longrightarrow\quad
+ C[\widehat w]\models I,Q
+ \quad\text{and}\quad
+ g(C[\widehat w])=g(H).
+ \label{eq:replacement}
+\end{equation}
+The graph outside the interval is fixed. A bijection identifies the occupied positions inside it. We establish this claim for every legal context by constructing the interface first.
+
+\subsection{Identify the visible objects}
+Count incoming \emph{ports}, including one virtual port at the selected root. A binary parent using the same child twice contributes two incoming ports, one incoming parent and one distinct edge. These three counts serve different purposes.
+
+Expose every literal, binary operator, binding target, object of $Z$, target of an edge from $Z$ and vertex whose incoming port count differs from one. The remaining reached unary vertices form disjoint directed paths. Each has one predecessor port and one successor. Following either direction terminates by acyclicity. The virtual root port can start a path. Figure~\ref{fig:interfaces} illustrates why exposing only vertices with multiple parents \emph{inside} the formula is insufficient.
+
+Let $a,u,k$ count literals, unary operators and binary operators in $\reach$. The number of internal incoming ports including the virtual port is $u+2k+1$. Subtracting one per reached object leaves $k+1-a$ units of excess. With $c$ crossing ports and $p$ separately protected reached unary objects, the number of exposed objects before optional cuts is at most
+\[
+  \min\{B_s,\ |Z|+2k+1+p+c\}.
+\]
+This bound allows an arbitrary number of sources in $Z$ up to the graph capacity. An argument assuming one source in the entire graph would exclude valid candidates.
+
+\subsection{Determine what may change}
+
+The compiler visits all occurrences, including conditions whose activation is unknown, domains, function arguments and bodies, soft formulas and repair goals. Structural tables retain the actual positions, child relations and named objects. Replacing a word of fixed length only relabels its private unary vertices. A consumer of table shape, including a relation join across two branches, therefore still sees the exact same topology. A consumer of unary labels needs additional protection.
+
+For an enabled unary label $T$ the compiler handles the following observations.
+\begin{itemize}
+\item The unshadowed test $\mcode{root in }T$ uses the head if the root lies in the block. Equality to $T$ also needs the natural cardinality of $T$ over $V$ to be one. The negated tests use the same information.
+\item For cardinality, multiplicity or a direct set objective on $T$ or $T\cap\reach$, record the exact frequency of $T$ in each block. Every private block lies wholly within $\reach$. The explicit contribution covers all other objects. Reduction to source integer width takes place only after summation.
+\item A label used in an unclassified relation requires its literal incidence. Record the positions of that label. A test on the children of negations, for example, fixes every negation while allowing other labels to change when their observations agree.
+\end{itemize}
+
+The key includes length, emptiness, the tested head predicates, demanded frequencies and these position sets. A label-only bottom-up state returns the label of the new parent independently of its children. Equality of its outputs is a congruence under all unary transitions and both positions of every ordered binary transition. When using a richer finite observer, the corresponding refinement must preserve the entire output vector and the successor classes at each position with every possible sibling. We keep arbitrary identity-sensitive relations as explicit tables.
+
+The same key can require several words with equal temporal effects. $Fp$ and $FFp$ differ in length. $FGFp$ and $GFFp$ agree on infinite streams and in frequency but differ at the head. Even the head and frequencies together fail for $FFGFp$ and $FGFFp$. Both express infinitely many occurrences of $p$. Only the first has an $F$ child at the root. The incidence rule retains this distinction.
+
+\subsection{Two successive quotients}
+
+Construct every complete unary block up to width $t$. The empty word denotes a direct connection. The default width is one. An explicit width up to four, or a policy choosing up to four when at least two labels remain free of positional constraints, can group longer segments. A longer path splits into consecutive blocks. Width limits the size of one dictionary entry. The graph bound limits the entire path. No suffix is removed during word generation.
+
+For the first quotient, repeatedly reduce $FF$ to $F$, $GG$ to $G$ and a double negation to the empty string. Each rewrite preserves the action on every infinite Boolean stream. For $F$, two nested future witnesses reduce to one later witness by transitivity, and any witness works for both choices by reflexivity. Duality proves the $G$ case. Each step shortens the descriptor. The key uses the reduced descriptor together with the structural coordinates of the \emph{original} word. The surviving word has an actual legal length and is chosen deterministically.
+
+For the second quotient, reduce a repeated loop to its primitive period. Move the boundary backwards while the preceding state matches the final state of the period, rotating accordingly. This preserves every absolute time position. For each resulting shape $(h,j)$ the action of a word is a function
+\[
+                    T_{h,j}(w):\{0,1\}^h\longrightarrow\{0,1\}^h .
+\]
+We require equality on all possible children and all output positions, including those at which an enclosing Until may read the result.
+
+\begin{paperlemma}[Eight suffix types]
+Without next, equality of the output bit on the suffix types realised by the sample shapes is equivalent to equality of the functions $T_{h,j}$ on these shapes. Eight types suffice for all infinite inputs.
+\end{paperlemma}
+\begin{proof}
+Use $(b,S,C)$ for the current bit, set of future bits including now and set of infinitely recurring bits. We have $b\in S$ and $\emptyset\ne C\subseteq S\subseteq\{0,1\}$. A constant future gives two types and a varying future gives six. Complement acts pointwise. The current and limiting outputs of $F$ and $G$ are
+\[
+ (u_F,v_F)=([1\in S],[1\in C]),\qquad
+ (u_G,v_G)=([S=\{1\}],[C=\{1\}]).
+\]
+Future existence is nonincreasing and future universality is nondecreasing. Each therefore produces type $(u,\{u,v\},\{v\})$. Reading the word inside out gives the correct output by induction.
+
+A loop of length one realises either singleton $C$. A longer loop can also realise both bits. Inside it $S=C$ and $b\in C$. One earlier position can add $b$ to $C$, and two can realise both bits regardless of $b$. These cases exhaust the positions by their distance to the loop. Each is attainable by filling the indicated positions and repeating a loop bit elsewhere on the loop. Consequently a difference on any retained type witnesses a difference at a position of some child vector. Conversely each actual position has one retained type. A prefix and loop of two positions each realise all eight across possible inputs.
+\end{proof}
+
+The comparison takes $O(8|w|)$ work per word after extracting shapes. The full catalogue still contains $\sum_{i=0}^t m^i$ words for $m$ unary letters. The all-eight count is an analytical control for universal identities missed by the first layer. The production algorithm has two quotient layers. When next is enabled, the cycles $001$ and $011$ refute a type-only decision at the first bit. We then tabulate full actions up to shape length eight and retain the first-layer word if any shape is longer.
+
+\begin{algorithm}[t]
+\caption{Representative dictionary for one fixed request}
+\label{alg:catalog}
+\begin{algorithmic}[1]
+\Require Typed instance $I$, requested scope $s$, enabled quotient layers
+\State $D\gets$ all demanded observations of $I$ and the query family
+\State $t\gets$ width from the policy and available real slots
+\State Initialise empty maps $M_1,M_2$ and proof list $P$
+\ForAll{words $w$ of length $0$ through $t$ in length then lexical order}
+  \State $o\gets (|w|,[w=\epsilon],\mathrm{head}_{D}(w),\mathrm{freq}_{D}(w),\mathrm{pos}_{D}(w))$
+  \State $a\gets$ infinite descriptor of $w$ if enabled, else $w$
+  \State $v\gets$ first word for $(o,a)$ in $M_1$, inserting $w$ if absent
+  \State $b\gets$ full shape actions of $v$ if enabled and tractable, else $v$
+  \State $u\gets$ first word for $(o,b)$ in $M_2$, inserting $v$ if absent
+  \State Append $(w,o,a,v,b,u)$ to $P$
+\EndFor
+\State Reserve any missing one-letter choices for exposed vertices
+\State \Return private representatives, exposed choices and map $P$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{paperlemma}[Joint substitution]
+Algorithm~\ref{alg:catalog} satisfies Equation~\eqref{eq:replacement} for every permitted block. Replacing any collection of disjoint blocks preserves all sample classifications and every individual score.
+\end{paperlemma}
+\begin{proof}
+Identify positions before and after each replacement. No label outside the block changes. The exposed bindings, both child relations, all reached positions and all intersections of edge sets remain fixed. Frequencies preserve precisely the required global and reached label totals. The head preserves a root membership test. Together these values preserve equality to an entire label signature. Every other label occurrence was protected literally. Induction over the typed program therefore preserves the truth of each guard and its contributions. A signature cap cannot be violated by exchanging labels in a private block. A sole enabled type admits no change, several types inherit at least the requested total, and an increased total leaves room only for mandatory objects.
+
+Evaluate the blocks in child-first order. At a block entrance the child vector belongs to the table's full input space. First-layer equivalence preserves its infinite action. Second-layer equivalence preserves the vector on every normalised shape. At a shared entrance all parents receive the same vector. The surrounding unary and ordered binary operations preserve equality of their respective inputs. Induction reaches the root. Because no external edge can target a hidden position, every replacement leaves the interface for every other replacement intact. All scores, binary counts and hence all query predicates are unchanged.
+\end{proof}
+
+\section{From a graph to a decision}
+\label{sec:decisions}
+
+\paragraph{Storage and reconstruction.}
+Contract each chosen block to one labelled object. Its outgoing port targets the entrance of an earlier block or an explicit object. A cycle in the contraction would expand into a cycle in the graph. Order the contraction child first with propositions first. Expand each block in that order to consecutive slots with its deepest position first. The intervals are disjoint and use exactly $|V|$ slots. Every private path can be cut from its upper end into full blocks and one possible shorter remainder. Conversely a symbolic choice occupies the whole specified interval, forbids overlap, fixes all internal successors and leaves only the bottom successor to be chosen. All addressable targets are exposed entrances. A partial block cannot stop above a further eligible private object. The distinguished root is free to occur before later components.
+
+An exposed unary object always admits its original single letter. On a singleton ring $F$ and $G$ agree as actions. Deleting $G$ even at an exposed position would incorrectly exclude a required singleton of type $G$. A missing letter is therefore available separately, guarded by failure of private eligibility. If $N_d$ representatives have length $d$ and $M=B_s-n$, the private choices take $\sum_{d=1}^t N_d\max(0,M-d+1)$ inputs. Extra single letters, binary choices, ports and temporal constraints have separate costs.
+
+The encoding gives each decision its own finite propositional circuit. The Alloy transport uses one singleton carrier. Presence of a self-edge represents a Boolean variable, with biconditionals defining shared gates. Grounding implements source arithmetic independently of this carrier. ATLAS-B selects individual labels and ports in topological order. The SMT encoding allows arbitrary object order, excludes positive reachability to self and uses equations for temporal values. The Tiny solver enumerates all legal bindings and roots in a child-first order. The explicit solvers never consume the macro dictionary.
+
+\paragraph{Time and strong Until.}
+An optional circuit identifies a next-free word on all eight types with the current bit, a future or loop existential or universal test, or one of their complements. Pushing negations inward and contracting repeated letters leaves either one such test or an innermost alternating pair. That pair expresses recurrence or permanence and has constant output. Fold the loop once and extend a future fold backwards across the prefix. An identical signed literal already in the suffix is idempotent under every assignment. Only the entrance circuit changes.
+
+For position $i$ write $p_0=i,p_1,\ldots,p_{m-1}$ for its successor orbit up to the first repetition. We use
+\[
+ (a\,U\,b)_i=\bigvee_{d=0}^{m-1}
+       \left(b_{p_d}\land\bigwedge_{\ell<d}a_{p_\ell}\right).
+\]
+A witness with a repeated position can be shortened by one cycle without changing its right endpoint or adding left obligations. Conversely a finite witness belongs to the infinite execution. This includes an immediate right witness and excludes a trace on which the right side never holds. Equivalently iterate $z\mapsto b\lor(a\land Xz)$ from false for $h$ steps. Step $d$ covers witnesses at distance less than $d$, and $m\leq h$. Induction over the graph gives a unique value at every observed entrance. Unrestricted cyclic equations alone could accept an all-true solution when $a$ holds forever and $b$ never occurs.
+
+\begin{papertheorem}[Decision equivalence]
+For fixed $I,s$ and each emitted query $Q$, the encoded decision is satisfiable exactly when a graph in the full domain satisfies $I$ and $Q$.
+\end{papertheorem}
+\begin{proof}
+From any feasible graph, expose and order the intervals as above. Joint substitution selects retained words with identical query truth. The fixed-graph lemma and the temporal equations supply all auxiliary variables. Conversely decode every occupied slot of a satisfying assignment, including the objects in $Z$. Typing and acyclicity give a legal graph. The definitional equations, ordered temporal interpretation and port checks give the source truth and all query values. The explicit encodings use the corresponding identity construction. The enumeration includes at least one topological numbering of every finite acyclic candidate.
+\end{proof}
+
+\section{Optimisation at a fixed scope}
+\label{sec:optimisation}
+
+\subsection{Bounding the unexplored domain}
+Let $D_s(b)$ be the feasible full graphs with at most $b$ reachable binary operators. A sufficient ceiling is $B_s-n$, or zero when no binary operator is enabled. The user supplies no second bound. The full method solves the ceiling directly. The adaptive method grows $b$. The guided method starts and stops within a proved interval. An explicitly requested fixed prefix certifies that prefix only.
+
+We record unconditional facts in layers. Singleton declarations supply global existence and type. Root equality to a named singleton also supplies reachability and root type. Only unconditional hard conjuncts and consequences with strictly earlier premises enter the proof. A declared $G$ outside the cone supplies no root information. A cycle of conditional assertions cannot initiate a proof. Guards not eliminated by independent facts remain in the compiled program.
+
+Let $L$ and $U$ be lower bounds on reached propositions and unary operators. We know $L\geq 1$ by acyclicity. Distinct required reached propositions can improve $L$. A unary root implies $U\geq1$. The port count above gives $k\geq L-1$. A required binary root gives $k\geq1$. Let $U_V$ lower-bound global unary objects, for instance by counting distinct mandatory unary bindings. Then $k\leq B_s-n-U_V$. Incompatible unconditional facts or an inverted interval exclude the entire domain of those facts.
+
+For either successor-closed set $Y\in\{V,\reach\}$, let $d_Y$ count its binary objects with equal children. Each real source contributes the number of its distinct targets, so
+\[
+                 |E\cap(Y\times V)|=u_Y+2k_Y-d_Y .
+\]
+In particular $2(B_s-n)$ safely upper-bounds the global cost. The graph may have more edges than vertices. When $k\geq b+1$, each reached vertex other than the root has a predecessor in the cone, giving
+\[
+             |E|\ \geq\ |E_{\reach}|\ \geq\ |\reach|-1
+                  \ \geq\ L+U+b .
+\]
+The corresponding lower bound for a release request with the default objective is at least one. Applying the same connectivity argument to all of $V$ would charge isolated propositions. For every priority we sum upper bounds on the positive contributions and subtract lower bounds on the costs. The resulting vector dominates all possible gains in the unexplored domain. An incumbent that reaches or exceeds this vector permits termination. A last-level cost comparison alone is inadequate when a higher priority can improve.
+
+\subsection{Optimise and reuse}
+At one prefix, obtain a feasible witness and choose the highest remaining level. Its current gain gives a lower bound and the sum of possible positive occurrences gives an upper bound. The lower bound may be negative. Query the upper midpoint as a minimum acceptable gain, enforcing equality at every earlier level. A positive decision can raise the lower bound to the witness's actual gain. A negative decision excludes the midpoint and all greater values. At equality lock the level and continue. The procedure retains a witness for every attained vector.
+
+Suppose $b_0<b_1$ and $v$ is a certified optimum at $b_0$. Since $D_s(b_0)\subseteq D_s(b_1)$, a strict improvement must satisfy
+\begin{equation}
+ b_0<k\leq b_1,\qquad
+ \bigvee_i\left(\bigwedge_{j<i}g_j=v_j\ \land\ g_i>v_i\right).
+ \label{eq:delta}
+\end{equation}
+A negative decision inherits $v$ and its witness. A positive decision provides a feasible starting point for reoptimising every level. This covers even a jump over several binary counts. An infeasible earlier prefix supplies no incumbent. We confine this rule to the same instance and scope.
+
+An outer scope change can introduce new unary objects without changing $k$. For example, maximising the number of reachable $F$ objects over a single proposition and then minimising the edge count yields $(2,2)$ with three slots and $(3,3)$ with four. Both optima have $k=0$. We restart optimisation at each request in the native progression, which starts at $\min(6,\max(3,\lfloor q/2\rfloor))$, advances by two below the final bound and appends that bound. Matching an expected text is a separate enumeration among tied optimisers. Its outcome never constrains the formula.
+
+\begin{papertheorem}[Bounded optimality]\label{thm:exactness}
+Assume adequate representation capacity, terminating exact decisions, a faithful translation of the decision circuit and the implementation contracts of the supplement. At a fixed final scope, full, adaptive and guided search return a feasible optimum exactly when the domain is nonempty. An empty domain yields an exact negative judgement. With an empty objective vector the positive result is feasibility. Fixed prefixes and first satisfaction carry only their respective local guarantees.
+\end{papertheorem}
+\begin{proof}
+Decision equivalence supplies the induction base for each feasibility and improvement test. Bisection preserves an attained lower endpoint and excludes every value above the upper endpoint. The interval decreases until it is a singleton. Locking this value and inducting over priorities proves optimality within the prefix. Equation~\eqref{eq:delta} partitions all strict improvements by their first differing level. Prefix nesting and the incumbent therefore justify either inheritance or fresh optimisation. Every termination by bound excludes all remaining strict improvements. The finite ceiling covers every possible $k$ by allocation, and each nonterminal step increases the prefix. The same reasoning applies at each fresh scope. Stopping on the first positive one has no implication for later gains.
+\end{proof}
+
+The construction is finite under a finite graph bound and a finite input program. A tuple table of arity $d$ can require $B_s^d$ entries for each variable environment. A dictionary over $a$ unary letters has at most $\sum_{i=0}^{t} a^i$ raw entries. A full table on a shape of length $h$ stores $h2^h$ bits per word. Retaining individual descriptors for long shapes avoids that table without weakening decision equivalence. These bounds explain why a useful reduction in one dictionary is compatible with a costly overall decision.

@@ -1,3 +1,9 @@
+# Round 6 · Release semantics and private-chain audit
+
+[Review and scope](VALIDATION-ROUND6.md) · [Reproduce](spec/round6/reproduce.md) · [Rules](spec/round6/review.tsv) · [Function index](spec/round6/functions.tsv) · [Paper](paper-round6/main.pdf) · [Proof](theory/round6/extensions.pdf) · [Evidence](artifacts/round6/)
+
+Use explicit `--semantics atlas-release` or `--semantics atlas-paper-cost`. The macro default is `--block-width narrow --time-circuit classic`. The enhanced width and profile circuit are independent opt-ins. The R6 verifier requires external inputs and distinguishes internal checks from those including the original options. Use the pinned [R5 release](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/1b359370842d1c8cb75c02d4938c708c59de64b4) for its historical commands and records.
+
 # Round five proof and implementation index
 
 Read the [source grammar](spec/round5/language.md) and [mathematical semantics](spec/round5/semantics.md) before the [stand-alone English proof](theory/round5/extensions.pdf). The [obligations](spec/round5/obligations.tsv) and [implementation map](spec/round5/implementation.tsv) join on the rule column. Every row has a consumer, dependencies, a distinguishing case, a treatment of uncertainty and named production and checking functions. The [dependency table](spec/round5/dependencies.md) explains what survives of T01–T14. The [review](spec/round5/review.md) and the [EQ revisit](spec/round5/collision/before.json) record why temporal equivalence alone cannot justify a deletion.

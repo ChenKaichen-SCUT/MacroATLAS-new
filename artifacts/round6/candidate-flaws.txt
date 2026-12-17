@@ -1,0 +1,7 @@
+macro UNSAT None None None
+<class 'audit5.source.Invalid'> independent query truth
+tiny OPTIMAL None [1] G(x0)
+{'status': 'OPTIMAL', 'calls': 1, 'models': 0, 'replayed': 0, 'histograms': [{'01': 1, '11': 1}], 'proofLevel': 'source-enumerated', 'externalConfigChecked': True, 'correspondence': 'complete canonical schema', 'deltas': [], 'scopeSequence': [2]}
+pred ok[e:DAGNode->DAGNode]{no e} fact {ok[none]} rejected argument sorts
+fact {no (some F => none else l)} rejected branch sort
+fact {no (some F => none else true)} rejected branch sort

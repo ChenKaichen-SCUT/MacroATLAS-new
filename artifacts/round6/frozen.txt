@@ -1,0 +1,11 @@
+3-way unary output position checks, including primitive loop and nonempty prefix: 41866
+All 4-bit operand pairs with signed relations and repeated-literal thresholds: 256
+Port alias acceptance and conflicts, not-in lexical variants and X fallback checked
+honest accepted OPTIMAL source-enumerated
+drop-journal rejected missing enumeration journal
+extra-proof-label rejected source proof label
+change-request-data rejected payload mismatch
+standard 0 atlas-release tiny UNSAT None
+paper 0 atlas-paper-cost tiny OPTIMAL [0]
+mixed 2 no output solve_extensions.py: error: conflicting values for --semantics
+conflicting-engine 2 no output solve_extensions.py: error: conflicting values for --engine

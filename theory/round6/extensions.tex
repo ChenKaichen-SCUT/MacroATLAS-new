@@ -1,0 +1,1102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\emergencystretch{3em}
+\newcommand{\claim}[2]{\subsection*{\color{MidnightBlue}#1\quad #2}\addcontentsline{toc}{subsection}{#1\quad #2}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\V}{\mathcal V}
+\newcommand{\den}[1]{[\![#1]\!]}
+\newcommand{\Oh}{\mathcal O}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\lit}{\mathsf{Lit}}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\gain}{\mathsf{gain}}
+\title{A refinement proof for constrained temporal learning\\with global graph objects}
+\author{MacroATLAS \quad Technical supplement, revision 6.2}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The input of the quotient construction includes the hard program, all score
+occurrences, the sample and the family of permissible decisions. We establish
+two different preservation results. Compiling a fixed graph preserves the
+values of the program. Searching a quotient preserves the existence of a
+model for each decision. We give a sufficient, mechanically checkable rule
+for replacing private chains, with exact alternatives when the rule fails.
+The proof accounts for extra components, equality locks, set costs, ordered
+ports and infinite time. It also specifies what an independent evidence
+checker can conclude.
+\end{abstract}
+
+\section{Source problem}
+
+Choose one semantics and one requested scope $s$. A sample consists of
+nonempty words of Boolean vectors with one marked loop start and signs.
+Use the first vector's width $n$, truncating longer rows and padding shorter
+rows with false. The active alphabet is a subset of
+$\{\neg,X,F,G,\land,\lor,\to,U\}$. A bracketed budget $q$ and depth
+$d$ with $q=2^d-1$ request $s=n+q$ at the final step. Use
+mathematical naturals for budgets. A command supplies upper bounds and
+exactness bits on a tree of disjoint primitive extensions. Each proposition
+is a singleton below the abstract literal signature. Each named operator
+declared by the program is a singleton in its declared type. The graph bound
+after mandatory allocation is $B_s$.
+
+The mathematical structure $H=(V,r,\lambda,L,R,\eta)$ has a distinguished
+vertex, a labelling, two partial functions and a typed interpretation of
+names. Membership of an operator in its label class is unique. All $n$
+propositions are present. They are precisely the leaves. Unary objects
+have only $L$, binary objects have both ports. Let
+\[
+ E=L\cup R,\qquad A=\{r\}.E^*,\qquad Z=V\setminus A,\qquad
+ E_A=E\cap(A\times V).
+\]
+Require irreflexivity of $E^+$, the signature bounds and the declared
+multiplicities. Distinct objects may have the same label and children.
+Optional interface names are a partial typed injection disjoint from the
+required identities. The graph language takes vertex tuples as its universe.
+Release minimises the nonempty $E$ at rank zero, paper-cost permits empty
+$E$, and the find-any operation omits this implicit occurrence. Source
+objectives remain. Legacy L4 uses its reachable-only universe, partial
+proposition set, designated optional repair names and final minimum number
+of vertices. We keep that problem separate.
+
+Write $k_Y,u_Y,a_Y$ for the binary, unary and literal counts in a set $Y$.
+Let $D_s$ contain the candidates meeting all hard tests and correctly
+classifying the sample. Define $D_s(b)$ by also requiring $k_A\le b$.
+Represent score vectors internally as gains in descending priority. Flip
+the sign again on reporting pure cost levels. For a vector $v$, $x\succ v$
+uses the first differing coordinate. A query may also lock any earlier
+coordinates to specific integers, impose an inclusive threshold, or select
+a slice and ask for strict lexicographic improvement.
+
+\claim{P01}{Unique source and binding}
+On accepted inputs, scanning, binding and sorting determine one typed
+program with one origin for every occurrence.
+\begin{proof}
+Read a single strict UTF-8 object, rejecting repeated keys at insertion and
+any non-white suffix. The trace separator operation is deterministic because
+it takes at most five occurrences in order. Digits in the length field are
+positional naturals. Checking a representation limit before exponentiation
+can interrupt computation but cannot change a value. The first nonempty
+sample fixes the width. A missing or blank loop index denotes zero and the
+finite adapter at length $h$ marks $h-1$. Reject every larger index.
+
+Scan the program left to right. A comment consumes its entire extent before
+the next token. Longest punctuation, identifier, keyword and natural
+matches are disjoint after exact keyword lookup. In particular \texttt{and}
+cannot become a variable. Increment byte position by the UTF-8 length,
+scalar position by one and code-unit position by one plus the supplementary
+character indicator. Induction on the consumed prefix proves every span,
+including those following skipped characters.
+
+A negative inclusion consumes the two tokens \texttt{not}, \texttt{in}
+or \texttt{!}, \texttt{in}. A comment separates tokens. The internal
+tag \texttt{notin} has no surface infix production. As an identifier it
+may start the next conjunct. Thus the consumed length is determined by
+the surface match even at an implicit block boundary.
+
+At a quantifier keyword a declaration list with colon distinguishes a
+binder from a set test. The same lookahead separates a comprehension from a
+block. Apply the precedence order in the language contract, binding
+implication and product to the right, and else to the nearest open
+conditional. At fixed depth an explicit connective continues the expression
+and adjacency ends it. Thus recursion on parenthesised subexpressions and
+the successive precedence levels gives a unique tree. A bar consumes an
+entire expression. Closing its parentheses before an explicit conjunction
+can therefore change truth on an empty domain.
+
+Collect unique global signatures and function headers before visiting
+bodies. In each group, resolve the domain in the earlier environment, then
+bind the fresh token indices of the group together. A stack lookup finds
+the unique innermost entry, with sibling blocks evaluated on the original
+stack. Formals start from globals. This proves absence of accidental
+capture by induction on nesting, also for parameters named like constants.
+Each instance of a grouped signature fact is checked at its own
+owner. An occurrence of the implicit self is identified by the pair of
+owner declaration and token. Directly qualified ports denote the full
+relation. Unqualified ports within the fact join it with that owner.
+
+Use sorts Boolean, signed integer and $\mathrm{Rel}_a$ for positive
+$a$. Inference synthesises either one of these or the set
+$H_d=\{\mathrm{Rel}_a\mid a\ge d\}$ for a contextually empty expression.
+The literal \texttt{none} yields $H_1$. Matching means intersection,
+with the empty intersection rejected. Two holes yield $H_{\max(d,e)}$,
+a hole and an admissible singleton yield that singleton, and two concrete
+sorts must coincide. A union, difference or intersection also requires
+positive arity. Conditionals match both arms after checking a Boolean
+guard. Domain and range restriction match the end against arity one
+and the relation against $H_2$. Converse and closures require two columns.
+Function actuals and returns meet their declared sorts, including in
+unused definitions. Independent operands of product and join take their
+own sorts before addition of arities or subtraction of two for a join.
+Require positive inputs and output. At a boundary with no matching
+context choose the least remaining arity. Thus \texttt{none->none}
+is binary even when no formal requests it.
+
+Induction on the typed tree proves uniqueness. Each rule either takes a
+deterministic intersection or determines its operand sorts locally.
+The resulting sorts pass unchanged through a matching child, down to the
+empty literal. Every unresolved family denotes the empty set at each
+admissible arity, by induction on the set operations, restrictions and
+both conditional arms that can leave it unresolved. Hence a sparse
+table with no entries implements every such instance. In particular
+a binary formal accepts \texttt{none} and the conditional with arms
+\texttt{none} and $L$ is binary. The frozen native parser rejects both
+forms and accepts the explicit product. The contextual rule here follows
+the specified graph language. Induction in the acyclic call order now
+establishes result sorts and termination. Reject
+unbound or ill-sorted occurrences even in a dead branch. Recognised external
+features without an interpretation, including recursion, yield a support
+diagnostic. Neither failure provides a formula to solve.
+\end{proof}
+
+\claim{P02}{Object allocation, projection and sample normalisation}
+The stated bounds and graph rules describe the graph part of the generated
+signature hierarchy, including its unreachable objects. Normalisation
+preserves each infinite sample.
+\begin{proof}
+An exact singleton has one compulsory atom. An abstract parent exhausted by
+known children has their summed upper bound when its own is missing.
+With one child unspecified and the parent fixed, the scope convention
+allocates the nonnegative remainder. Remaining unknown primitive children
+inherit their parent's scope. These operations assign only previously
+unknown entries and terminate on the finite hierarchy. The generated time
+and trace classes are exhausted by their singletons. Their sizes are the
+longest raw length and number of examples respectively. They are disjoint
+from the graph, as are the root holder, integers and ordering holder.
+
+Work up the tree. If the child requirements are $d_j$, disjointness needs
+$D=\sum_j d_j$ atoms before allocating any direct instance. Raise a smaller
+upper bound to $D$. An exact parent contributes the resulting whole bound
+to the next level. An inexact inner parent contributes $D$. Check singleton
+multiplicities separately, since an increased bound cannot make two
+disjoint mandatory descendants of one object compatible. The top-level
+allocation provides all remaining positions. Conversely reserve the
+compulsory subtrees first and assign each remaining atom of a given typed
+candidate to its deepest type, permuting the residual positions within its
+parent. The only available residual atoms for an inner type come from its
+ancestors' uncommitted positions. A child without room cannot receive any.
+Siblings use disjoint positions, and their union is within the parent
+bound by hypothesis. Induction down the hierarchy constructs the allocation.
+This explains why sharing the same pool of possible atoms among children
+does not multiply the capacity. Exactness and numerical upper bounds must
+both be tested even when the relational upper set is larger.
+
+In the trace hierarchy the literal bound is $n$. One enabled operator
+initially receives $\max(0,s-n)$ and several receive $s$ each, before
+bottom-up raising. With direct compulsory operator counts $d_o$ the parent
+has bound $\max(s,n+\sum_o d_o)$, with the child constraints still in force.
+If no operator is enabled the abstract parent has only literals. The actual
+model size need not attain its bound. No further nominal limit is implied.
+Choosing one root of any such graph gives the selected formula. Induction
+on path length shows $A$ is successor closed. There is no restriction
+in the other direction, and adding an incoming edge does not change this
+induction. Two port choices form one edge precisely when their endpoints
+agree at the same source.
+
+For a word $v$ with loop start $j$ let $\pi(t)=t$ before its end $h$ and
+$j+((t-j)\bmod(h-j))$ thereafter. Replacing a period by a primitive
+period leaves every indexed value equal. If the preceding state equals
+the last state of the period, moving it into the period and rotating
+preserves the sequence one position at a time. Each reduction strictly
+decreases total length or prefix length. The resulting stream is identical
+at every time. Induction on formula formation, using the same future times
+for temporal operators, transfers every label. All successors in this
+argument are trace-local. A global next relation with an extra step beyond
+a shorter trace can introduce an unconstrained truth bit and would violate
+this claim.
+\end{proof}
+
+\section{Program compilation}
+
+\claim{P03}{Pointwise structural compilation}
+For every legal environment $\rho$ and graph, evaluation over the finite
+tuple tables agrees with the source denotation, including inside binders.
+\begin{proof}
+Induct lexicographically on the height of the called definition and the
+size of the current expression. Use a membership bit for each tuple of
+the required arity over active vertices. The entries for signature
+membership, root, named identities, lexical values, the empty set,
+diagonal and the two port graphs agree by definition. For Boolean
+operations use the truth table, including $\neg p\lor q$ for implication
+and the selected arm for a conditional. A block takes the conjunction of
+its members. Union, intersection and subtraction operate pointwise by
+or, and and conjunction with the complemented second bit. Inclusion is
+the conjunction of membership implications, equality their conjunction
+in both directions. Product tests the two parts of a tuple independently.
+For a join, the membership of $(a,b)$ is
+$\bigvee_{x\in V} R(a,x)\land S(x,b)$ for the retained prefixes and
+suffixes $a,b$. This is exactly the existential middle coordinate.
+Converse reverses the pair and domain and range restrictions test its
+first and last coordinates respectively.
+
+For positive closure, start with the edge relation and permit one further
+intermediate vertex at each step. A path either avoids this vertex or
+splits into paths to and from it. Cycles can be shortened by erasing
+repetitions, retaining a positive cycle when testing a diagonal pair.
+Thus the final table is precisely positive reachability. Equivalently,
+union the powers from one through $|V|$. Reflexive closure adds all
+active identities. The image of the empty set remains empty. Restriction
+to graph vertices is important for a bare star in a many-sorted host.
+Forward and backward images give the descendant and ancestor helpers,
+including self exactly for the starred forms. Restricting the source of
+$E$ to this image gives the subgraph relation.
+
+A multiplicity sums distinct membership bits and tests the prescribed
+set of natural counts. A source cardinality or numeric literal of width
+$w$ first reduces modulo $2^w$, then subtracts $2^w$ if the high bit is
+one. This is exactly the two's-complement integer in the source comparison.
+A wider intermediate followed by the same reduction is equivalent.
+A wider comparison without reduction fails already at eight for $w=4$.
+L4 uses mathematical comparisons instead.
+
+For each group of declarations take all tuples of active choices in
+its domain, with the pairwise distinctness guard when requested. By the
+induction hypothesis on the domain the legal choices coincide. Extend
+$\rho$ with the actual objects, then apply the induction hypothesis to
+the remaining groups and body. A universal requires the body on every
+legal tuple, hence returns true for zero tuples. Existential, no, one
+and lone compare the count of legal satisfying tuples with their
+specified sets. The comprehension marks precisely those tuples.
+A tuple variable ranging over a relation is simulated by its coordinates
+with a membership guard. For all this guard is an antecedent, for some
+and comprehension it is a conjunct. Partitioning by coordinates gives
+a bijection of the satisfying assignments. Function arguments use the
+caller environment, the body uses only the formal bindings over globals,
+and the smaller call height justifies substitution.
+
+In particular, restricting every negation's child to literals implements
+NNF. Restricting the alphabet to propositional labels and excluding every
+And below an Or yields the CNF restriction with NNF and the stated Boolean
+alphabet. Exchanging the exclusions yields DNF. Parent counts use the
+converse of the edge union. Disjoint leaves use the two child images
+intersected with literals. The global body uses the left image and its
+closure. Response uses the union from LL and LRL. Intersections with an
+empty seed are empty and a subset test on a missing path is true.
+For weakening, apply the universal argument separately to each implication,
+its descendants, its negative descendants and the two side closures.
+The remaining disjunctions test the actual indicated children. The
+consequent variant requires both edges of the bound conjunction inside the
+right closure. Eliminating that conjunction by a Boolean identity can
+therefore destroy feasibility. None of these translations adds a path,
+root type or alphabet assertion absent from the given conjuncts.
+\end{proof}
+
+\claim{P04}{Necessary facts without self-support}
+Every unconditional fact obtained by the following rules holds throughout
+its stated domain. A contradiction among such facts proves emptiness
+only in that domain.
+\begin{proof}
+Use as seeds only declaration consequences and unguarded hard conjuncts.
+Every graph has a root and a literal below it, by following children until
+acyclicity forces termination. A singleton declaration gives global existence
+and type. A root equality to that singleton gives reach and root type.
+A reachable source forces its actual children and required descendants to
+be reachable. A reached member implies a global member. None of the reverse
+rules follows. A binary root implies at least one reached binary, and
+a unary root at least one reached unary. Distinct mandatory typed names
+contribute once per object. Intersect upper bounds and take the maximum
+of lower bounds on overlapping sets. Add lower bounds only on disjoint
+sets. These conclusions follow directly from membership and cardinality.
+
+For $x$ absent from $C$,
+\[
+ \forall x\in S\ (P(x)\land C)
+ \ \longleftrightarrow\
+ (\forall x\in S\ P(x))\land(S\ne\varnothing\Rightarrow C).
+\]
+For empty $S$ both sides are true. Otherwise project the two conjuncts
+at every member, obtaining $C$ at any one member. The converse holds
+pointwise. A path closure is inhabited exactly when its seed is. In
+response the LL seed suffices for activity and is necessary since an
+LRL path requires a binary L child, which also has L. Universal content
+must still check both seeds. Neither a declaration alone nor a possibly
+empty universal forces a G root.
+
+Label each derived atom by mode, scope, domain, occurrence, its premises
+and a layer strictly larger than theirs. Induction on layers proves
+soundness. Iterating a finite monotone insertion procedure from the seeds
+terminates at its least fixed point, since every closed superset of the
+seeds contains each new fact. Cycles without external support contribute
+nothing. To erase a guard, remove the candidate rule and all its support
+uses and compute independent support anew. Alternatively leave the guarded
+formula intact, which requires no erasure proof. No disjunct, score
+preference or local trial assumption is a global seed. Two disjoint
+required root labels, or an interval with upper below lower after sound
+inference, exclude any candidate satisfying all those premises.
+\end{proof}
+
+\claim{P05}{Measures and the compilation theorem}
+For each fixed legal graph the compiled hard predicate agrees with the
+source. Every extension satisfying the definitional equations gives the
+same vector of individual measures and ranked gains. At least one such
+extension exists.
+\begin{proof}
+Traverse each occurrence with an activation bit. The initial bit is true.
+A conjunction passes it to both children. A conditional conjoins it with
+the guard or its negation respectively, an implication with the antecedent,
+and a universal with the successive domain and distinctness tests.
+Consequently a grounded occurrence is active precisely in its enclosing
+source environment by P03. For an active set $S$, maxsome and minsome
+both impose $\bigvee_{t} [t\in S]$ and add respectively $+|S|$ and
+$-|S|$ to the level gain. Softno contributes the latter gain without
+the disjunction. An inactive occurrence contributes zero and imposes
+nothing. A soft fact splits along syntactic conjunction edges into
+one unit per remaining satisfied formula. This follows by induction on
+that conjunction tree. A conjunction inside another connective stays
+inside its truth test. Two declarations contribute twice even when their
+sets coincide. Membership in a union has a single bit per tuple, so
+two terms inside one union can contribute only once per pair.
+
+Let $J$ be one retention list. Resolve endpoints through $\eta$,
+extended by the proposition indices. Delete tuples with an absent
+endpoint, project each survivor to its ordered physical tuple, and
+take the set $R_J$ of these tuples. The score is
+$|R_J\cap E_A|$ for pairs. For ports replace $E_A$ by the set of
+$(u,\rho,v)$ with $u\in A$ and the indicated child equal to $v$.
+Use role C on unary sources and L or R on binary sources. The two
+binary roles may both hit even if their targets coincide.
+
+To compile before choosing $\eta$, replace each endpoint name by its
+outermost singleton below a label. Keep a proposition or optional handle
+unchanged. Inclusion between singletons forces equality by nonemptiness.
+Distinct outer singletons are disjoint by label or siblings, optional
+present handles are injected outside them, and propositions are disjoint
+leaves. Thus among present names physical equality holds exactly for
+equal normalised keys. Alias presence is uniform in each such class.
+Absence disables every incident bit. There is consequently a bijection
+between the enabled canonical hits and the physical hits. Deduplicate
+each list separately, leaving roles in their own coordinate even when
+an endpoint is spelled L, R or C. Check port target conflicts using the
+same canonical source and role. A language admitting further aliases
+would require disjoining hits per physical tuple. Counting spellings can
+reverse an optimum. Three names for one hit beat two independent hits
+under that erroneous rule, while their set scores are one and two.
+Label counts sum the membership
+bits in the prescribed domain. For successor-closed $Y$ each unary source
+has one edge. Each binary contributes two except when its two targets
+are identical, in which case it contributes one. Pairs from different
+sources never coincide. Thus for $d_Y$ equal-target binaries,
+\[
+  |E\cap(Y\times V)|=u_Y+2k_Y-d_Y .
+\]
+The virtual entry contributes nothing. All real unary objects on a root
+chain contribute once each. In particular $2(B_s-n)$ is a safe global
+edge upper bound. A graph with two APs and three binary objects, each
+pointing to two distinct earlier objects, can have six edges on five
+vertices. The vertex bound is insufficient.
+
+Sum signed contributions per priority, then compare the sums at the
+largest differing priority. This is invariant under permutation within
+a level. A sign flip on a homogeneous minimum together with reversing
+its comparison preserves the order. There are no offsets depending on
+the chosen number of vertices. A relation of arity $j$ contributes at
+most $B_s^j$ per activation. Multiply by $B_s^t$ for $t$ enclosing
+node variables. Indicators and lists use their literal count bounds.
+Sum positive and negative limits separately. This bounds every level
+including mixed signs. Mathematical counters or checked widths covering
+these operands, intermediate sums and strict endpoints implement the
+comparisons without source wrapping.
+
+Given graph inputs, assign each auxiliary its value from P03 and the
+above equations. This supplies an extension. Conversely evaluate these
+acyclic definitions in order. Equivalence at each gate fixes its value.
+An implementation using a finite recurrence must establish uniqueness
+as in P10. Any unused padding is constrained away or masked from all
+observations. Project away the auxiliaries. The hard truth and the score
+are now the source ones on this particular graph, before any quotient.
+\end{proof}
+
+\section{A replaceability criterion}
+
+\claim{P06}{Observation plan and congruence}
+The following conservative analysis suffices to guarantee that the structural
+part of the program cannot distinguish any two words admitted by the same
+local replacement key.
+\begin{proof}
+Start with consumers of feasibility, all possible activations, scores,
+identity and cost recovery, every bound, prefix, lock, threshold, strict
+comparison and reuse test. Propagate demand backwards through the typed
+tree. A sufficient small fragment observes the root label, root identity,
+the existence or counts of labels globally or in $A$, the ordinary edge
+charge, the protected identities and Boolean combinations of these tests.
+For each word $w=w_0\cdots w_{d-1}$ let $H,N,P$ be the sets of
+labels tested at the root, counted, and used at arbitrary positions,
+respectively. Use the structural key
+\[
+ O(w)=\bigl(d,[d=0],([d>0\land w_0=T])_{T\in H},
+          (|w|_T)_{T\in N},(\{i:w_i=T\})_{T\in P}\bigr).
+\]
+The head bit is false for the empty word. A label can belong to
+several sets. Recording additional coordinates is sound. Each
+unclassified label is added to $P$, so all of its membership bits
+are literal, including positions accessible to structural joins. If
+every label is in $P$, equality is word identity. A completely unknown
+demand can always retain the original word. No closure hypothesis is
+required from the user.
+
+For the small fragment a chain replacement at fixed length preserves the
+vertex correspondence. An internal vertex is anonymous, reached,
+unary and has one input port including the virtual input. It cannot be
+targeted by another port. The replacement changes only its label, and
+changes no edge. Counts in the two domains change by the difference
+of the frequency vectors, zero on every required coordinate. The head
+protects the selected root's label when applicable. Named anchors and
+root identity are unchanged. Induction through the allowed expressions
+therefore preserves every structural bit and individual measure. The
+literal alternative is the identity map. A compiler may use this rule
+on a smaller syntactically proved fragment without excluding any graph
+of the supported language.
+
+For precision, the root denotes the singleton $\{r\}$. Let $T$ be a
+unary operator signature and $b=[\lambda(r)=T]$. The unshadowed
+comparison $\{r\}\subseteq T$ has value $b$. The comparison
+$\{r\}=T$ has value $b\land[|T|=1]$, since inclusion supplies an
+element and cardinality excludes every other element. Complement these
+bits for negative tests. Thus the latter comparison demands both the
+head and the exact global frequency, including occurrences outside $A$.
+A wrapped comparison with one is insufficient. On a one-position ring
+$FG$ and $FF$ agree on both inputs and at the head. They differ on
+$\{r\}=F$ and witness the necessity of this rule. The calculation
+also applies inside a guard, function, soft preference or condition.
+
+The concrete local checks exhaust the label occurrences as follows.
+A reference resolved to a lexical variable uses its bound set, so
+inspect the domain and actual arguments separately. A test on the
+unshadowed root uses the previous calculation. Direct multiplicity,
+cardinality or set scores on a label or its intersection with the
+root cone use exact frequencies, since each private block is wholly
+inside the cone and all other labels stay fixed. Inspect every branch
+before considering reachability. Keep literal incidence for any
+remaining label use. In the residual syntax only topology, constants,
+exposed identities and the preserved values occur. Induction as in
+P03 transfers the environments as well as the values, including all
+tuple overlaps. A private replacement also respects enabled signature
+capacities. With one operator type no label can change. With several
+types and no scope increase, each type has upper bound at least the
+requested total. With a scope increase every available vertex is a
+mandatory AP or binding target, so there is no private replacement.
+
+Compute the sets on all branches and definitions, including arguments
+to helpers. Only a direct unshadowed cone of the real root justifies
+reached counting. For each changed block, positions outside it retain
+their labels. Inside, the bitmap equality gives membership equality
+for each $T\in P$. Thus arbitrary set expressions in these labels,
+even when they join into or out of a private position, are identical
+by P03. Use head and count abbreviations only where their complete
+enclosing value was proved invariant. Domains therefore remain identical
+for each successive binding. Calls receive equal arguments and all
+guards activate precisely the same instances. This induction decreases
+call height and expression size, including on empty domains.
+
+On one-state loops, after omitting just the required coordinate,
+$FF$ and $GF$ agree for a head test, $FG$ and $FF$ for equality without
+its frequency, $FFG$ and $FGG$ for an $F$ count, and $\neg F$ and
+$F\neg$ for a requirement that each negation point to a literal. In
+each comparison the remaining structural coordinates and second-layer
+action coincide while the stated test separates the graphs.
+
+For a finite bottom-up observer, initially partition by the entire
+demanded output vector. Refine a class whenever a unary transition or
+either argument position of an ordered binary transition, at a possible
+sibling state, leads to different classes. The finite partition stabilises.
+At stability the quotient transitions are well defined by changing one
+argument at a time. Induction up a one-hole context preserves the output,
+including both sides of Until. Conversely every split is justified by an
+output or a distinguishing successor context. An identity partition or
+the partition by a label-only output with constant-at-parent label
+transitions also suffices. Acceptance alone can miss a later trigger.
+Exact incidence information stays outside such a local observer.
+\end{proof}
+
+\claim{P07}{First-layer coverage}
+For any finite block width $t\ge1$, form the bounded unary words in
+outside-to-inside order. A sound first layer can select one representative
+per exact structural key and equal infinite-stream action.
+\begin{proof}
+The empty connector acts as identity, with its own empty flag. Extending
+the words of length $j$ by every unary letter obtains every word of length
+$j+1$ by its unique leading decomposition. One may enumerate all words
+before deletion. For a concrete sufficient descriptor repeatedly contract
+$FF$ to $F$, $GG$ to $G$ and two negations to the empty word, in a fixed
+order. The first two identities follow by composing two nested future
+existentials or universals, using reflexivity and transitivity of time
+order. Complement is involutive. Each step strictly decreases length.
+Other sound normalisations can simply be omitted. Equal resulting strings
+induce the same action on every stream. The descriptor is an index,
+never a substitute for a real word of the required length.
+
+Keep the actual shortest lexicographically first available word within
+each key, breaking ties deterministically. Here the length coordinate
+forces equal lengths. For a local state include its action on each
+permitted incoming state or enumerate complete words at the port.
+Prepending a common letter composes equal time actions with the same
+function, adds the same unit cost and frequencies, sets the same head
+and composes congruent state transitions. Thus action equality persists.
+Even if a particular syntactic descriptor recognises fewer identities
+after extension, enumeration before deletion has lost no longer word.
+An implementation pruning partial suffixes must use the compositional
+action argument or refrain from that pruning. A coordinate observed by
+an equality lock or score cannot saturate below the true maximum. For
+an isolated natural threshold $c$ the identity
+$\min(c+1,a+b)=\min(c+1,\min(c+1,a)+b)$ for $b\ge0$ would suffice.
+It does not justify applying this saturation to signed wrapped source
+tests. Exact coordinates retain the required multiple representatives.
+\end{proof}
+
+\claim{P08}{Second-layer coverage and simultaneous substitution}
+For every discarded \emph{private} word and every typed surrounding graph
+admitting that segment with the P06 interface, the composition
+of the recorded first and second representative maps preserves feasibility
+and the entire vector for all permissible queries.
+\begin{proof}
+Consider first an alphabet without next. For a Boolean suffix set
+$t=(b,S,C)$ where $b$ is the current value, $S$ the values occurring
+now or later, and $C$ those occurring infinitely often. Necessarily
+$b\in S$ and $\varnothing\ne C\subseteq S\subseteq\bits$. Singleton
+$S$ gives two possibilities. The full $S$ gives two choices for $b$
+and three for $C$, hence eight states in all. Complement maps every
+coordinate pointwise. For an outer temporal letter use
+\[
+ (u_F,v_F)=([1\in S],[1\in C]),\quad
+ (u_G,v_G)=([S=\{1\}],[C=\{1\}]),\quad
+ t'=(u,\{u,v\},\{v\}).
+\]
+Future existence decreases to its recurrent value, since either
+ones recur or there is a final one or none. Future universality
+increases to its recurrent value by the dual argument. The output
+therefore takes exactly the current and eventual values, possibly
+equal. This proves the transition on arbitrary infinite inputs.
+Induction from the innermost letter proves that the first coordinate
+after composition is the requested output.
+
+For a normalised shape $(h,j)$, $j$ is the prefix length and $h-j$
+the period length. In a loop position $S=C$ and $b\in C$. Choose a
+singleton $C$ freely, or both values if the period has at least two
+positions. With one prefix position available one can achieve
+$S=C\cup\{b\}$ by placing $b$ immediately before the loop. With
+two, place the other bit next to $b$ to obtain the full $S$. Fill
+the remaining loop positions from $C$ and any unused earlier prefix
+arbitrarily. Conversely, partition a suffix by the number of prefix
+positions left, zero, one or at least two. These are all cases above.
+The union over shapes is thus both necessary and realisable. Equality
+on it is equivalent to equality on \emph{all} input vectors at
+\emph{all} positions. Any difference has a constructed witness. Shape
+$(4,2)$ realises all eight states, so comparison on all eight is also
+complete for unrestricted infinite time. The latter count is a
+diagnostic baseline. It does not further prune the dictionary.
+
+The independent generator can truncate prefix and period each to at
+most two by the same realisability argument. To check the action,
+push negations through temporal letters by duality, and collapse
+repetitions. If two alternating letters remain, the innermost pair
+expresses recurrence ($GF$) or eventual permanence ($FG$) of a signed
+literal. These properties are constant along the suffix, so every
+outer temporal letter preserves the value. With at most one temporal
+letter, current value or the corresponding future test suffices.
+This is a second derivation of the same action. Evaluating all eight
+entries costs $O(8|w|)$ after extracting shapes. Generating all words
+still visits $\sum_{i=0}^t m^i$ entries for $m$ unary letters.
+
+If next is enabled, loops $001$ and $011$ have identical initial types
+but different next bits. The implementation then compares full output
+vectors for every child vector on every shape of length at most eight.
+If any shape is longer it retains each first-layer representative.
+Both rules refine exact equality on the sample. A first-layer equality
+already implies equal sample actions on all children, including the
+result of a strong Until.
+
+Fix a feasible expanded graph and identify each new chain position with
+the corresponding old one. The eligibility proof excludes a second
+external address for a hidden position. P06 preserves all non-temporal
+observations at one step, including the interface used by the next step.
+All edge sets, ports and their overlaps are preserved jointly. The
+remaining block interfaces are disjoint or meet at an unchanged exposed
+endpoint. Induct on the number of replacements, processing descendants
+first. Truth at the common endpoint of two incoming ports is one value
+for both. Ordered binary evaluation therefore preserves the parent's
+vector, and induction reaches the root. For an arbitrary external
+component no address into a hidden position is needed since such a
+target was exposed before replacement. The resulting graph has exactly
+the same $k_A$, all hard tests and all ranked scores. Thus for every
+context $C$ and emitted predicate $Q$,
+\[
+ \mathrm{Feas}_{I,Q}(C[w])\Longrightarrow
+ \mathrm{Feas}_{I,Q}(C[\widehat w]),\qquad
+ f_I(C[w])=f_I(C[\widehat w]).
+\]
+The equality concerns the specified observations, not every conceivable
+future input. Nonrepresentative feasible models need not be enumerated.
+
+For necessity, $F$ and $FF$ agree in time but differ on length, counts,
+adjacency and possible external addresses. The words $FFGF$ and $FGFF$
+both act as $GF$, since infinitely many future occurrences are invariant
+under a further eventuality. Their first letters and frequencies agree
+but the second letters differ. A requirement on the root's child defeats
+the label-count rule. The exact branch retains it. Improvements in an
+already locked level also violate equality. This is why a one-way
+shortest-word argument alone would fail here.
+\end{proof}
+
+\claim{P09}{Contraction, representation capacity and expansion}
+Real-slot tilings and the equivalent anchor representation have sufficient
+capacity for every eligible graph. Expansion of a well-formed assignment
+creates exactly its charged graph.
+\begin{proof}
+Count incoming \emph{ports}, with two from a binary source even when
+their targets coincide, and one additional virtual port to the root.
+Expose all leaves, binaries, binding targets, protected objects, $Z$,
+crossing targets, and objects with incoming count other than one.
+Further exposure is always possible. Each remaining unary vertex has
+a unique predecessor port and a unique successor. Following those
+in either direction must terminate by acyclicity. Thus the remaining
+vertices partition into disjoint directed chains between exposed ports,
+allowing a virtual start. In particular a shared entrance is exposed
+before folding. An exact region simply exposes every vertex in it.
+The single-letter choices at exposed positions are literal. In
+particular an enabled letter omitted from the private dictionary gets
+a separate single-slot choice restricted to ineligible positions.
+Otherwise, on a one-state ring the private equality of $F$ and $G$
+could remove the only $G$ needed by a named root. This happens even
+at width one. Conversely a private singleton is represented by its
+private class, and an exposed singleton whose letter already occurs
+in the dictionary can use that same input without substitution.
+This proves completeness in both cases, including extra components.
+
+The nonempty maximal chains can be split from the top into blocks of
+length $t$ and a possible shorter remainder. This covers every length,
+including the case of no chain, represented by a direct edge.
+
+Contract each block to one labelled choice. A cycle of choices would
+expand to a cycle of real edges. Hence a children-before-parents order
+exists, with the APs first since they are leaves. Replace each choice
+in the order by its consecutive interval, deepest position first.
+The top position is its only external entry. Explicit vertices occupy
+one slot each. The intervals are pairwise disjoint and use exactly $|V|$
+positions. Unused suffix slots are inactive. A mandatory singleton can
+bind its exposed slot without collision. No root-last convention was used.
+The resulting assignment satisfies a maximal packing test forbidding an
+underfull eligible block immediately above another eligible block.
+An alternative unbounded block representation needs only one choice per
+maximal chain. Both representations use at most $B_s$ real positions.
+
+For $M=B_s-n$ slots after the propositions and $N_d$ private
+representatives of length $d$, there are
+$\sum_{d=1}^{t}N_d\max(0,M-d+1)$ private choice inputs before guards.
+Add $M$ inputs for each missing single letter reserved for the exterior.
+These are potential placements. Binary choices and explicit ports
+are separate. With both roles available the port count alone is
+$2\sum_{i=n}^{B_s-1}i$. Neither count measures search time.
+Our default width is one. Explicit widths through four and the
+enhanced policy all obey the same positive-width splitting proof.
+
+For a sharper bound let $c$ count input ports from $Z$ into $A$ and
+$p$ the number of separately protected reached unary vertices. Internal
+ports in $A$ plus the virtual port sum to $u_A+2k_A+1$.
+Each reached vertex receives at least one, so the number with excess is
+at most $k_A+1-a_A$. Counting crossing targets separately gives at most
+\[
+ |Z|+a_A+k_A+p+(k_A+1-a_A)+c
+ = |Z|+2k_A+1+p+c
+\]
+exposed vertices before optional extra cuts. Intersect this with $B_s$.
+For bounded blocks add the necessary internal cuts, at most
+$\sum_{\ell>0}\lfloor(\ell-1)/t\rfloor$ over chain lengths. Multiple
+components with zero incoming edges violate a single-root count on $V$.
+
+Conversely give each interval its own fresh objects, connect consecutive
+positions and link its bottom to its specified earlier target.
+Singletons receive exactly their indicated ports. All real edges descend
+in the order, hence the expansion is acyclic. Only the distinguished
+root starts the reachable projection. Induct on each interval to recover
+its word and the intended ports. Removing and reinserting the chains
+is inverse up to these positions' names. P05 counts every private unary
+once and the exposed source's distinct child pairs once. The virtual
+entry is excluded.
+
+For any path its ordinary length in vertices is bounded by the number
+of distinct active objects. If $h$ is a proved lower bound on the
+target subtree's path height and $d$ on an accepting context's number
+of strict ancestors, then a reached chain of length $\ell$ requires
+$d+\ell+h\le B_s$. Concatenation cannot repeat a vertex without a cycle.
+The same height inequality with $d=0$ applies off the root. Do not
+require a root context there. Omitting either optional filter when
+the metric or accepting context is unproved removes no candidate.
+Bounds obtained in one prefix must not become global catalog filters.
+\end{proof}
+
+\section{Exact decisions and optimisation}
+
+\claim{P10}{Strong time and decision equivalence}
+For any of the stated decisions on a fixed scope, including equality
+locks and interval improvements,
+\[
+ \SAT(\mathrm{Encode}(I,s,Q))\quad\Longleftrightarrow\quad
+       \exists H\in D_s\ Q(H).
+\]
+\begin{proof}
+At each trace position list the forward orbit ending immediately before
+the first repeated position. Every future position has its first
+occurrence here. Next uses the first successor, F and G take disjunction
+and conjunction over this list. If $y_d$ denotes its $d$-th position,
+Until has value
+\[
+ \bigvee_{0\le d<|\mathrm{orbit}|}
+ \left(b(y_d)\land\bigwedge_{0\le e<d}a(y_e)\right).
+\]
+A later witness can be replaced by the first occurrence of its position,
+shortening the required prefix. Conversely each listed choice is a real
+future time. Equivalently use the recurrence
+$U_i\leftrightarrow b_i\lor(a_i\land U_{\mathrm{succ}(i)})$
+and require $U_i$ to imply some future $b$. When no such $b$ exists the
+latter forces false. Otherwise $b$ forces true at its first occurrence
+and backward substitution fixes all preceding values. This proves
+uniqueness even on singleton loops and includes an empty left prefix.
+The recurrence alone admits spurious all-true cycles. Structural induction
+on the topological order now fixes every vector, including for nested
+Until and multiple uses of the same operand.
+
+For the optional next-free entrance circuit, P08 gives five tests
+(current bit, existence or universality in the future, existence or
+universality on the loop) and their complements. These ten columns
+are distinct on the eight realised types, as seen by choosing a
+constant tail, a varying tail and independent earlier bits. The
+duality proof of P08 gives exhaustion. Identify a word by its complete
+column. Fold the loop once with disjunction or conjunction. For
+future tests extend the fold backwards one position at a time, and
+for tail tests use the loop result everywhere. The induction invariant
+is the fold on the whole suffix. A repeated identical signed literal
+already in that suffix contributes the same value under every
+assignment and is idempotent. Unequal literals with equal values under
+one assignment cannot be so identified. Only the word-to-column
+function is cached across circuits. This changes no structural gate or
+slot, and no other port requires a hidden temporal output by P09.
+
+An explicit enumeration starts with the $n$ distinct APs, then at each
+successive index chooses each enabled label and every earlier child
+tuple of its arity. Include equal and opposite port choices. Stop at
+every legal length and choose every root and every consistent injection
+of names, including allowed absences. Any finite DAG has such an order
+by repeated removal of a leaf. All constructed edges point downward.
+The same argument covers slot constraints with one value per active
+choice and an inactive suffix. Mask every quantifier and complement to
+the active carrier. Auxiliary definitions can represent choices by
+one-hot bits or bounded indices, with invalid indices excluded.
+The proof for a different total order is identical after permuting
+vertex coordinates. There is no need to identify isomorphic objects.
+
+Read any satisfying assignment by these choices or by P09 expansion.
+Check all required typing and binding rules, labels and active scope.
+The temporal induction gives the exact sample condition. P05 gives
+the exact conditions and vector for the decoded graph. Thus every
+asserted query also holds at source. Conversely take a source witness.
+Number it explicitly as above or use P09 and the representatives of P08.
+The latter preserve the entire vector and binary count. Assign valid
+choices and the unique definitional values. Every test is true by P05
+and temporal induction. This constructs a satisfying assignment.
+A diagnostic interrupt has no role in either direction.
+\end{proof}
+
+\claim{P11}{Binary intervals, optimistic bounds and stop scope}
+The bounded search excludes no improving solution outside a completed
+prefix when it stops by the following tests.
+\begin{proof}
+For a fixed $s$, relaxing $b$ preserves all other conjuncts, so the
+prefixes are nested. With no binary operator the ceiling is zero.
+Otherwise $B_s-n$ suffices. Let $L_A,U_A,D_A$ be certified lower
+bounds on reached literals, unary and binary objects, $U_V$ on global
+unaries and $D_Z$ on exterior binaries. Connectivity supplies at least
+$|A|-1$ distinct edges by taking one incoming edge for each nonroot.
+Using P05 gives
+\[
+ \max(0,D_A,L_A-1)\le k_A\le B_s-n-U_V-D_Z .
+\]
+Use at least one reached leaf, with no presumption that all APs occur.
+A global and a reached count on the same label overlap. Taking their
+sum without a disjointness proof fails on a single F. The empty
+certified interval proves emptiness. Otherwise its upper prefix covers
+all candidates. Above $b$,
+\[
+ |E|\ \ge |E_A|\ \ge |A|-1\ \ge L_A+U_A+b .
+\]
+Conjoin a lower bound of one only if the active problem requires a
+global edge. Additional isolated literals break a bound of $|V|-1$.
+When several certified limits are available take the stronger in the
+proper direction. A weaker bound remains sound.
+
+The implementation uses $D_Z=0$, and takes $U_V$ as the maximum
+of the number of mandatory unary identities modulo aliases and the
+unary root indicator. These are necessary facts of the whole domain.
+A classic stop may weaken $L_A,U_A$ to $1,0$. The guided interval
+uses the proved facts regardless of this choice. With no binary
+operator the structural ceiling is zero. A requested fixed prefix
+above the ceiling denotes the same set as the ceiling.
+
+For each unsearched level sum upper gains from P05, replacing any
+minimum-edge gain by the negative residual lower bound just proved.
+Bounds for activated terms must include zero if inactivity is possible.
+Every remaining gain is componentwise at most this vector, even if
+the coordinates cannot be attained simultaneously. A witness at least
+as good lexicographically excludes every remaining improvement by
+transitivity. Equivalently an exact negative strict-improvement test
+over the remaining interval excludes it by P10. A tie can be discarded
+because the task asks for one optimiser. A last-coordinate comparison
+alone fails if an earlier coordinate can improve.
+
+Full uses the covering ceiling. Adaptive starts at zero. Guided may
+start at the necessary lower bound and stop at the necessary upper
+bound. Both advance until coverage or a justified exclusion. A negative
+proper prefix alone has no such implication. Fixed proves only its
+requested prefix. An interrupted query, invalid decode or unsupported
+arithmetic provides no exclusion, so an interrupted chain of inferences
+cannot issue a terminal optimum or emptiness claim.
+\end{proof}
+
+\claim{P12}{Lexicographic search and reuse}
+At each completed prefix the output is its optimum or an exact negative
+answer. Reuse preserves that invariant under the following conditions.
+\begin{proof}
+Obtain a feasible witness, or exclude feasibility by P10. With an empty
+vector the witness suffices. Otherwise suppose levels before $i$ have
+been optimised and locked at attainable values. Convert to gains.
+The current witness gives an attained lower endpoint $l$, the proven
+upper is $u$. When $l<u$, ask for at least $\lfloor(l+u+1)/2\rfloor$
+with the prior locks. A positive answer raises $l$ to an attained value.
+A negative one reduces $u$ to the threshold minus one. In either case
+the optimum stays in the closed interval, and its integer length strictly
+decreases, including when the interval crosses zero. The coincident
+endpoint has an attainer and an exclusion of every strictly better
+integer. Lock that value. Induction proves optimality and feasibility
+of the entire vector. Negating a pure minimum implements the symmetric
+test. All scores are on real graphs by P05 and P10.
+
+For a previous optimum $v$ at $b_0$ and a larger prefix $b_1$, the
+old attainer remains feasible by nesting. Any strict improvement must
+satisfy
+\[
+ b_0<k_A\le b_1,\qquad
+ \bigvee_i\left((\bigwedge_{j<i}g_j=v_j)\land g_i>v_i\right).
+\]
+Conversely this test implies strict improvement by the first differing
+index. It covers the entire gap. A negative answer inherits the old
+attainer and optimum. A positive answer supplies only a feasible seed,
+so repeat every level of optimisation. If the earlier prefix was
+infeasible there is no incumbent vector and this inheritance argument
+cannot apply. A reference to an inherited proof decreases the prefix,
+so recursive verification terminates.
+
+Catalog reuse requires agreement of normalisation, shapes, alphabet,
+identity exposure, all observers, bounds, objectives, effective scope,
+variant and implementation version. It can be confined to one immutable
+instance. Reuse of a decision additionally requires source, actual
+values and signs, scopes, instantiation, prefix, query, solver and
+arithmetic identity. In an incremental session keep only the trusted
+common definitions outside a frame, push before assertions, read the
+answer and witness with that frame active and then pop. A stack-depth
+induction shows each active conjunction equals the fresh query. Destroy
+the session after an exceptional or unbalanced operation. Fresh
+retranslation and complete fresh recompilation are always permitted.
+
+A scope change can add a unary object at fixed $k_A=0$, allowing a
+better high-priority count. Reinitialise the proof and interval at each
+step. The stated progression and appended final request enumerate exactly
+the learner's finite request sequence. Negative earlier steps and a
+positive step prove only first satisfaction and that step's optimum.
+For each requested scope the separate expectation scan enumerates
+the full ordered domain, subject to the same fixed cap if one exists.
+It computes the best gain vector there and looks for a rendering in
+the annotation among all ties. The first hit or complete exhaustion
+therefore answers only the textual question. Its failure cannot
+justify emptiness, and its success at a later scope cannot improve
+the first feasible scope's answer. The absent annotation is empty.
+\end{proof}
+
+\section{Contracts and theorem}
+
+\claim{P13}{Evidence levels and implementation contracts}
+A verifier satisfying the following obligations establishes source and
+witness validity, model attribution and the stated scope of optimality,
+with distinct trust assumptions at each level.
+\begin{proof}
+The theorem is indexed by external bytes and invocation. For a
+direct trace compute $n$ from the first state of the first nonblank
+sample, $q$ from its independent budget field, and form the unique
+schema-one JSON with keys schema, trace, B in that order, original
+basename, $n+q$, Python JSON default spacing, ASCII escapes and UTF-8
+encoding, without a terminator. Require byte equality. For a JSON
+request require the original bytes verbatim. Read its referenced
+trace externally. A supplied payload must equal that file in either
+case. In particular an extra priority in an otherwise identical
+envelope changes the proposition and is rejected even after successful
+solver replay. Check options against an external record for a
+commissioned claim and compare the timeout for a full invocation
+claim. Without the former, conclusions describe only internal
+consistency for the recorded options.
+
+First start from the original input and invocation. Reparse with a separate
+reader, compare the complete occurrence tree or its independently computed
+normal form, spans, signatures, declared objectives, bounds and premises.
+P01--P05 give an interpretation at each legal environment, independent of
+a guest-provided projection. Check extra and missing entries in both
+directions. Validate any derived facts in increasing layer order against
+their allowed antecedents. A hash alone establishes none of these
+interpretation claims.
+
+Second require a total graph assignment for every positive decision.
+Reconstruct each active object, all ports, root and identities. Check
+typing, membership and acyclicity, then compute reachability anew.
+Re-evaluate the original relations, samples and scores, comparing actual
+edge sets with the source-count formula. Verify the current prefix, slice,
+locks and threshold on this graph. Separately check the final attainer.
+By P02, P03, P05 and P10 the result certifies the claimed witnesses, even
+when different optimisers are used at different levels.
+
+Third fix a closed, versioned decision schema. Its allowed constraints
+are exactly the choice domains and ordering, allocation, activation,
+contraction alternatives and interface protection, the defined equations
+for source truth and scores, time, decision guards and the terminal query.
+The explicit variant has no contracted alternatives. The enumerator
+uses P10's iteration instead of solving a symbolic model. For a circuit
+schema, topologically number the inputs and definitions. Check that
+every input is accounted for, each gate denotes the indicated Boolean
+function on earlier values, no other fact is asserted, and all final
+requirements are present. A deterministic serialisation of an
+independently instantiated canonical schema permits byte equality instead
+of a permissive parser. By induction on gate order its equations admit
+exactly the intended extensions. A constant or literal gate is immediate.
+For complement, conjunction, disjunction, conditional or equivalence use
+the respective truth table. For an adder the exclusive-or bit plus twice
+the carry equals the sum of its inputs. Induction over bit positions
+preserves the total. A first differing most significant bit gives unsigned
+order, and complementing the sign bit gives signed order. For a finite
+choice the at-least-one clause and every pair exclusion are equivalent
+to a unique selected index. For the incremental at-least-$j$ test over a list, initialise
+$D_0=1$ and $D_{j>0}=0$. On input $x$, replace $D_j$ by
+$D_j\lor(x\land D_{j-1})$ in descending order for $j>0$.
+Induction on the list shows that these are precisely the threshold
+tests. Complementing every input gives the dual threshold by
+subtracting the count from the fixed list length. Claiming a fresh
+choice after a previous true input is forbidden by the running
+disjunction of earlier inputs. This is equivalent to all pair
+exclusions by induction on the index. Omitting unused definitions is
+existential projection, since any retained assignment extends uniquely
+through the omitted equations. On a single atom, existence of a self
+edge gives exactly one unconstrained Boolean input and a biconditional
+fixes a dependent gate.
+These arguments also justify constant folding
+and sharing identical subexpressions. Any common schema or serialiser is
+in the trusted base and must be distinguished from an independent source
+interpreter. A round-to-round comparison, a matched suffix or a solver
+replay cannot replace this complete check. In particular one extra true
+assertion changes the permitted text. Verify frame contents and the full
+active conjunction on persistent sessions as well as the standalone file.
+
+Fourth require an ordered journal with a persisted start before each
+decision and a matching completion. Reconstruct the decisions from the
+preceding state, including legal endpoints, rank directions, strictness,
+cache scope and prefix advancement. Each missing return, unknown,
+timeout or invalid complete model prevents certification. Check actual
+and replay calls separately. Induction on P11--P12's search gives the
+reported conclusion conditional on the correctness of the exact negative
+decisions. For sufficiently small instances independently enumerate P10's
+choices and recompute the truth of every query. Minimise or maximise
+the finite list directly to remove that dependence for the source
+conclusion. Without such enumeration or an independently checked
+unsatisfiability proof, negative decisions still depend on the translator
+and solver. Without the third check a valid source answer is not a
+verified model correspondence. A historical transcript lacking the
+necessary detail must be labelled at its weaker level.
+
+Specifically, protocol \texttt{release-r6.2} checks disjoint field
+sets for source rejection, negative outcomes and witnesses. Each
+numbered decision has one start, one return, one query and exactly
+its prescribed file or an explicit enumeration. Compare signed costs,
+witness, model version, layout, assignment, serial and path against
+the reconstructed state. Reject missing stream terminators, repeated
+JSON keys, extra files, unknown versions, spurious grades and stale
+witness fields. Any failure record is outside the complete proof
+language. Pair the separate textual enumeration events by request
+and cap. The source-enumerated label requires checking every primary
+scope against its own pool. The number of secondary checks does not
+enter this predicate. A static contradiction has a separate
+derivation and no dispatched model. These are consistency claims
+about supplied records. They cannot authenticate a physical execution
+without an independent trusted recorder.
+
+In this implementation the second reader independently rebuilds
+allocation, inference edges, positional demands and both partitions.
+For model attribution it reuses the circuit constructor and checks
+a separate rendering and valuation. Thus the construction and its
+relational library are trusted for model attribution. The separate
+source interpreter uses concrete indices, no symbolic compiler, and
+checks even the primary Tiny results by enumeration. Standalone
+replay tests the recorded formula with another solver invocation.
+It cannot by itself establish the translation or reconstruct the
+physical history of a solver session.
+
+The same contracts apply to all entry points. In particular the invocation
+must select the actual variant before compilation, transmit all parameters
+and record the real engine. A failure cannot select another optimiser.
+Final accounting is a disjoint sum of completed decisions plus identified
+incomplete starts. A last-round subtotal must not replace that sum.
+\end{proof}
+
+\claim{P14}{End-to-end bounded learning}
+Assume sufficient representation capacity and resources, faithful
+implementation of the proved contracts and exact terminating decisions.
+For a fixed final scope, full, adaptive and guided complete searches
+return an optimal witness if and only if $D_s$ is nonempty. They return
+UNSAT if and only if it is empty. The same equivalences hold with
+$D_s(b)$ for fixed and with the first satisfiable request for first-sat.
+A first-sat run with no successful request excludes every tested domain.
+\begin{proof}
+The source and every hard and soft observation have the unique
+interpretation of P01--P05. P06--P09 construct coverage rather than
+assuming a closure property. In the worst case they expose each real
+object and retain each word, so failure to prove a local rule cannot
+introduce a missing graph. P10 transports both positive and negative
+queries. P11 ensures the remaining domain is either covered or contains
+no strict improvement over a certified feasible attainer. P12 supplies
+that attainer and all exclusions, or proves emptiness. Conversely any
+returned attainer decodes by P10, and any feasible graph would contradict
+a completed negative search by the reverse direction of P10. There are
+finitely many activated vertices, words through the chosen block width,
+finite truth tables and integral intervals. Every prefix or scope advance
+strictly shortens a finite list. Thus with the stated assumptions these
+are the only complete outcomes. P13 states exactly what delivered evidence
+can check for a particular execution. It does not turn resource failures
+into answers.
+
+The empty-gain case returns a feasible witness labelled SAT.
+A nonempty vector has the optimality label. With no implicit cost,
+release nonemptiness of the edge set is absent unless forced by a
+source constraint. A capacity preflight, a deadline, an unknown
+decision or a failed reconstruction produces no exclusion and never
+changes $s$ or the declared objective. This is a conditional
+refinement argument. Applying it unconditionally to revision 5.1
+would be false. Alias-weighted spelling counts, consumed identifier
+tokens and a self-supplied envelope respectively violated P05, P01
+and P13. A private singleton key used on an exposed slot would also
+violate P09. These examples concern the implementation premises,
+leaving the interval and first-difference arguments intact.
+
+For L4 the pointwise profiles, protected private chains and restricted
+last-size domination of the fourth-round T01--T11 apply to the historical
+query family only. The corrected binder test rejects a nonidentifier
+before that induction. An extra admission by an independently proved
+named G uses P04 and adds no hard conjunct. L4's earlier prefix minima
+use reached leaves, the last level is size, and earlier locked measures
+are invariant under that domination. The level and prefix inductions of
+P11--P12 then apply with the former size bound $L_A+U_A+b+1$.
+Release uses the stronger equality construction above. Neither statement
+asserts preservation of all tied syntaxes, unobserved sample shapes,
+arbitrary external Alloy commands, performance, or a machine-verified
+implementation.
+\end{proof}
+\end{document}

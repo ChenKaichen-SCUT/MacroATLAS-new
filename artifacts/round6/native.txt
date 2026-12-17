@@ -1,0 +1,17 @@
+ok[none]
+REJECT Type error in /tmp/alloy_heredoc11728770793753856140.als at line 4 column 8:
+Name cannot be resolved; possible incorrect function/predicate call; perhaps you used ( ) when you should have used [ ]
+
+This cannot be a correct call to pred this/ok.
+The parameters are
+  e: {this/DAGNode->this/DAGNode}
+so the arguments cannot be
+  none (type = {none})
+
+ok[none->none]
+ACCEPT
+no (some F => none else l)
+REJECT Type error in /tmp/alloy_heredoc3609994170566116976.als at line 4 column 12:
+The then-clause and the else-clause must match.
+The then-clause has type: {none}
+and the else-clause has type: {this/DAGNode->this/DAGNode}

@@ -1,0 +1,139 @@
+task,family,R5width,R5kept,R6width,positions,heads,profiles,raw,first,all8,sample,score,privateBlocks,hasMulti,hasAlternative,robotPlusOne
+peterson/base/liveness1.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/base/liveness2.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/base/liveness3.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/base/liveness4.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/base/liveness5.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/base/safety1.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+peterson/base/safety2.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+peterson/base/safety3.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+peterson/base/safety4.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+peterson/base/safety5.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+peterson/constrained/liveness1.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/constrained/liveness2.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/constrained/liveness3.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/constrained/liveness4.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/constrained/liveness5.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/constrained/safety1.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+peterson/constrained/safety2.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+peterson/constrained/safety3.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+peterson/constrained/safety4.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+peterson/constrained/safety5.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+peterson/extra_traces/liveness1.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/extra_traces/liveness2.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/extra_traces/liveness3.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/extra_traces/liveness4.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/extra_traces/liveness5.trace,P-live,1,4,3,F,G,8,40,39,39,39,[4],"[[""G""], [""F""]]",False,False,-
+peterson/extra_traces/safety1.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+peterson/extra_traces/safety2.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+peterson/extra_traces/safety3.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+peterson/extra_traces/safety4.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+peterson/extra_traces/safety5.trace,P-safe,3,36,3,,G,8,40,35,26,26,[4],"[[""G"", ""Neg""]]",True,False,-
+robot/RAtrace/final21.trace,RA,4,87,4,,,4,121,79,29,19,"[5, 8]","[[""F""]]",False,False,F F = G F
+robot/RAtrace/final22.trace,RA,4,87,4,,,4,121,79,29,19,"[5, 8]","[[""F""]]",False,False,F F = G F
+robot/RAtrace/final3.trace,RA,4,87,4,,,4,121,79,29,19,"[5, 8]","[[""F""]]",False,False,F F = G F
+robot/RAtrace/final4.trace,RA,4,87,4,,,4,121,79,29,19,"[5, 8]","[[""F""]]",False,False,F F = G F
+robot/RAtrace/final42.trace,RA,4,87,4,,,4,121,79,29,19,"[5, 8]","[[""F""]]",False,False,F F = G F
+robot/RAtrace/final43.trace,RA,4,87,4,,,4,121,79,29,19,"[5, 8]","[[""F""]]",False,False,F F = G F
+robot/RAtrace/final44.trace,RA,4,87,4,,,4,121,79,29,19,"[5, 8]","[[""F""]]",False,False,F F = G F
+robot/RAtrace/final45.trace,RA,4,87,4,,,4,121,79,29,19,"[5, 8]","[[""F""]]",False,False,F F = G F
+robot/RAtrace/final46.trace,RA,4,87,4,,,4,121,79,29,19,"[5, 8]","[[""F""]]",False,False,F F = G F
+robot/RAtrace/final47.trace,RA,4,87,4,,,4,121,79,29,19,"[5, 8]","[[""F""]]",False,False,F F = G F
+robot/RRtrace/order.trace,RR,1,4,4,Neg,,4,121,107,89,57,"[4, 8]","[[""G"", ""Neg""]]",True,False,F G Neg = G G Neg
+robot/RRtrace/order1.trace,RR,1,4,4,Neg,,4,121,107,89,57,"[4, 8]","[[""G"", ""Neg""]]",True,False,F G Neg = G G Neg
+robot/RRtrace/order10.trace,RR,1,4,4,Neg,,4,121,107,89,57,"[4, 8]","[[""G"", ""Neg""]]",True,False,F G Neg = G G Neg
+robot/RRtrace/order2.trace,RR,1,4,4,Neg,,4,121,107,89,57,"[4, 8]","[[""G"", ""Neg""]]",True,False,F G Neg = G G Neg
+robot/RRtrace/order4.trace,RR,1,4,4,Neg,,4,121,107,89,57,"[4, 8]","[[""G"", ""Neg""]]",True,False,F G Neg = G G Neg
+robot/RRtrace/order5.trace,RR,1,4,4,Neg,,4,121,107,89,57,"[4, 8]","[[""G"", ""Neg""]]",True,False,F G Neg = G G Neg
+robot/RRtrace/order6.trace,RR,1,4,4,Neg,,4,121,107,89,57,"[4, 8]","[[""G"", ""Neg""]]",True,False,F G Neg = G G Neg
+robot/RRtrace/order7.trace,RR,1,4,4,Neg,,4,121,107,89,57,"[4, 8]","[[""G"", ""Neg""]]",True,False,F G Neg = G G Neg
+robot/RRtrace/order8.trace,RR,1,4,4,Neg,,4,121,107,89,57,"[4, 8]","[[""G"", ""Neg""]]",True,False,F G Neg = G G Neg
+robot/RRtrace/order9.trace,RR,1,4,4,Neg,,4,121,107,89,57,"[4, 8]","[[""G"", ""Neg""]]",True,False,F G Neg = G G Neg
+voting_machine/voting10.trace,Voting,1,4,3,Neg,G,8,40,38,38,38,[3],"[[""G""]]",False,False,-
+voting_machine/voting13.trace,Voting,1,4,3,Neg,G,8,40,38,38,38,[3],"[[""G""]]",False,False,-
+voting_machine/voting14.trace,Voting,1,4,3,Neg,G,8,40,38,38,38,[3],"[[""G""]]",False,False,-
+voting_machine/voting2.trace,Voting,3,36,3,,G,8,40,35,26,26,[3],"[[""G""]]",False,False,-
+voting_machine/voting3.trace,Voting,1,4,3,Neg,G,8,40,38,38,38,[3],"[[""G""]]",False,False,-
+voting_machine/voting4.trace,Voting,1,4,3,Neg,G,8,40,38,38,38,[3],"[[""G""]]",False,False,-
+voting_machine/voting5.trace,Voting,1,4,3,Neg,G,8,40,38,38,38,[3],"[[""G""]]",False,False,-
+voting_machine/voting7.trace,Voting,1,4,3,Neg,G,8,40,38,38,38,[3],"[[""G""]]",False,False,-
+voting_machine/voting8.trace,Voting,1,4,3,Neg,G,8,40,38,38,38,[3],"[[""G""]]",False,False,-
+voting_machine/voting9.trace,Voting,1,4,3,Neg,G,8,40,38,38,38,[3],"[[""G""]]",False,False,-
+weakening/weaken_antecedent/weaken_antecedent_100_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_100_100.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_15_15.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_20_20.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_25_25.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_30_30.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_35_35.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_40_40.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_45_45.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_50_50.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_55_55.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_5_5.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_60_60.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_65_65.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_70_70.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_75_75.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_80_80.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_85_85.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_90_90.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_10_95_95.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_15_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_20_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_25_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_30_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_35_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_40_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_45_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_50_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_55_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_5_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_60_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_65_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_70_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_75_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_80_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_85_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_90_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_antecedent/weaken_antecedent_95_10_10.trace,Weak-A,1,3,1,Neg,,4,3,3,3,3,[5],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_100_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_100_100.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_15_15.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_20_20.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_25_25.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_30_30.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_35_35.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_40_40.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_45_45.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_50_50.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_55_55.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_5_5.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_60_60.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_65_65.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_70_70.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_75_75.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_80_80.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_85_85.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_90_90.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_10_95_95.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_15_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_20_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_25_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_30_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_35_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_40_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_45_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_50_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_55_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_5_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_60_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_65_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_70_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_75_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_80_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_85_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_90_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-
+weakening/weaken_consequent/weaken_consequent_95_10_10.trace,Weak-C,1,3,1,Neg,,4,3,3,3,3,[7],[],False,False,-

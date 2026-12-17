@@ -1,0 +1,1 @@
+1---0---F,&---[2]------one sig A extends F {} one sig B extends A {} {this.l=x0} soft[1] fact {some (And & childrenAndSelfOf[root])}

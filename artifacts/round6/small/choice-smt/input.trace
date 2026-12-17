@@ -1,0 +1,20 @@
+1,1,1;1,1,1::0
+---
+0,0,0;0,0,0::0
+---
+F,&
+---
+[3]
+---
+
+---
+one sig A extends F {}
+one sig B extends A {}
+one sig C extends B {}
+one sig D extends F {}
+fact {
+    root in And
+    root.l = A
+    root.r = D
+    ((A.l = x0 and D.l = x0) or (A.l = x1 and D.l = x2))
+}

@@ -1,0 +1,4 @@
+R6 supplemental directories 14 calls 44 models 43 prior replays 43 current offline replays 0
+27 targeted outcomes, direct binding rejection, 9 runs, 27 layouts, 18 fixed-width constructions
+static saved rows 138 L1 L2 global-only sample-specific multi alternative dominated-pairs 60 36 16 20 25 0 20
+coverage SHA256 604d29a225a35485cf39b9676ee879fd1f8d09045a0205a92163d59572b1db27

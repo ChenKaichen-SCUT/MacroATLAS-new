@@ -1,0 +1,1 @@
+{"engine": "macro", "semantics": "atlas-release", "scopePolicy": "final-scope", "search": "guided", "b": null, "firstQuotient": "on", "sampleQuotient": "on", "reuse": "both", "stopRule": "enhanced", "smtSession": "fresh", "findAny": false, "expected": false, "stride": 1, "blockWidth": "enhanced", "timeCircuit": "classic"}

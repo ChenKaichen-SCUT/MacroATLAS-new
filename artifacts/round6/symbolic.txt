@@ -1,0 +1,2 @@
+functions 10 symbolic output positions 41866
+signed, repeated and constant children checked

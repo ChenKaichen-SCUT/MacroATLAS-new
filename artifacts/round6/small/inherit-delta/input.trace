@@ -1,0 +1,11 @@
+1::0
+---
+0::0
+---
+&,F
+---
+[3]
+---
+
+---
+fact { root=x0 } soft[1] fact {no Literal}

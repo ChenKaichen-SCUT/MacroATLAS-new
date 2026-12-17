@@ -1,0 +1,6 @@
+ChoiceJson [2, 4] source-enumerated ordered witness
+ChoiceSet [2, 4] source-enumerated ordered witness
+ChoiceOne [4] source-enumerated ordered witness
+ChoiceTwo [4] source-enumerated ordered witness
+AliasPair [1, 1] source-enumerated ordered witness
+AliasPort [1, 1] source-enumerated ordered witness

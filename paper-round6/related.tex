@@ -1,0 +1,10 @@
+\section{Related work}
+
+\paragraph{Exact learning and relational objectives.}
+Neider and Gavran~\cite{NeiderGavran2018LTL} encode temporal classification by SAT with a bound on the number of distinct subformulas. MaxSAT also supports learning with a bounded classification loss on noisy finite samples~\cite{GaglioneEtAl2021MaxSAT}. ATLAS~\cite{ZhangEtAl2025ATLAS} uses relational constraints on candidate syntax to express mining, repair and weakening tasks. AlloyMax~\cite{ZhangAlloyMax2021} supplies prioritised optimisation for relational specifications. We study a graph fragment of these constraints in the presence of operator sharing, named objects and a selected root. Keeping the actual graph separately from the formula permits checking the cost of unused components.
+
+\paragraph{Semantic enumeration.}
+Valizadeh et al.~\cite{ValizadehEtAl2024GPU} merge candidates by their behaviour over sample suffixes. Bordais and Neider~\cite{BordaisNeider2026Bounds} study enumeration via compositional semantic values. Restrictions on binary structure also lead to unary temporal reductions~\cite{BordaisEtAl2025Complexity}. In our second quotient a candidate is an operation on an unknown child's temporal values. Its test therefore quantifies over all child vectors for a given sample shape. The structural part of the key is specific to the observations of the current constraint program.
+
+\paragraph{Substitution and synthesis.}
+Rewriting and structural generalisation remove redundant terms in syntax-guided synthesis~\cite{ReynoldsEtAl2019CVC4Sy}. Equality saturation represents many equivalent expressions and supports extraction under a cost model~\cite{TateEtAl2009EqualitySaturation,WillseyEtAl2021Egg}. The graph context here can inspect an internal object's incoming edges, a named target and complete sets of labels. A semantic identity for an expression supplies only one part of the required substitution proof.

@@ -1,0 +1,1 @@
+{"b": null, "blockWidth": "narrow", "engine": "smt", "expected": false, "findAny": false, "firstQuotient": "off", "reuse": "off", "sampleQuotient": "off", "scopePolicy": "final-scope", "search": "full", "semantics": "atlas-release", "smtSession": "incremental", "stopRule": "classic", "stride": 1, "timeCircuit": "classic"}

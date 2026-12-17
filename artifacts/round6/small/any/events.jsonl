@@ -1,0 +1,2 @@
+{"atNs": 332357186628552, "call": 1, "catalogHit": false, "circuit": null, "compileNs": 501, "engine": "tiny", "event": "START", "layout": null, "model": null, "modelHash": null, "protocol": "release-r6.2", "query": {"after": null, "b": 0, "incumbent": null, "kind": "ENUMERATE", "locks": [], "threshold": null}, "request": 1}
+{"atNs": 332357188380913, "call": 1, "engine": "tiny", "enumerated": 1, "event": "RETURN", "feasible": 1, "protocol": "release-r6.2", "request": 1, "solveNs": 81502, "status": "SAT", "translateNs": 0}

@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "tests/round6/decisions.py", line 95, in must_reject
+    try: action()
+         ~~~~~~^^
+  File "tests/round6/decisions.py", line 169, in <lambda>
+    must_reject(lambda:verify(f,path,config=o),reason)
+                       ~~~~~~^^^^^^^^^^^^^^^^^
+  File "scripts/audit5/certificate.py", line 347, in verify
+    winner=consume("FEASIBLE")
+  File "scripts/audit5/certificate.py", line 314, in consume
+    template=validate_model(p,a,o,plan,book,q,file.read_bytes(),z,sd)
+  File "scripts/audit5/model.py", line 389, in validate_model
+    check_layout(p,a,o,plan,book,q,c,actual,r)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/audit5/model.py", line 342, in check_layout
+    same(r["layout"],expected,"decision layout")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/audit5/model.py", line 29, in same
+    check(canonical(left)==canonical(right),where)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/audit5/source.py", line 33, in check
+    raise Invalid(*why)
+audit5.source.Invalid: decision layout
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "tests/round6/decisions.py", line 251, in <module>
+    attacks(tmp)
+    ~~~~~~~^^^^^
+  File "tests/round6/decisions.py", line 169, in attacks
+    must_reject(lambda:verify(f,path,config=o),reason)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tests/round6/decisions.py", line 97, in must_reject
+    assert str(err)==reason,(err,reason)
+           ^^^^^^^^^^^^^^^^
+AssertionError: (Invalid('decision layout'), 'complete decision correspondence')

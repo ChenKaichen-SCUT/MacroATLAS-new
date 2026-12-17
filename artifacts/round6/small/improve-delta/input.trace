@@ -1,0 +1,11 @@
+1::0
+---
+0::0
+---
+&,F
+---
+[3]
+---
+
+---
+fact {some Literal} soft[2] fact {some (And & childrenAndSelfOf[root])} soft[1] fact {no Literal}

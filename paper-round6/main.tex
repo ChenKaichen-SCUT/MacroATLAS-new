@@ -1,0 +1,174 @@
+\documentclass[acmsmall,screen,review,anonymous,nonacm]{acmart}
+% Based on the supplied acmart-primary/samples/acmsmall-conf.tex.
+% Source-block markers refer to the supplied Chinese manuscript.
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\reach}{\mathcal A}
+\newcommand{\lits}{\mathsf{Lit}}
+\newcommand{\mcode}[1]{\texttt{#1}}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\algtext*{EndIf}
+\newtheorem{paperlemma}{Lemma}
+\newtheorem{papertheorem}[paperlemma]{Theorem}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\setlength{\emergencystretch}{1em}
+
+\begin{CCSXML}
+	<ccs2012>
+	<concept>
+	<concept_id>10011007.10011006.10011060.10011690</concept_id>
+	<concept_desc>Software and its engineering~Specification languages</concept_desc>
+	<concept_significance>500</concept_significance>
+	</concept>
+	<concept>
+	<concept_id>10003752.10003790.10003793</concept_id>
+	<concept_desc>Theory of computation~Modal and temporal logics</concept_desc>
+	<concept_significance>500</concept_significance>
+	</concept>
+	<concept>
+	<concept_id>10011007.10010940.10010992.10010998</concept_id>
+	<concept_desc>Software and its engineering~Formal methods</concept_desc>
+	<concept_significance>500</concept_significance>
+	</concept>
+
+	</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Specification languages}
+\ccsdesc[500]{Theory of computation~Modal and temporal logics}
+\ccsdesc[300]{Software and its engineering~Formal methods}
+
+\renewcommand{\shortauthors}{Anonymous Author(s)}
+
+\begin{document}
+
+\title[MacroATLAS: Constraint-Preserving Semantic Quotients]{MacroATLAS: Constraint-Preserving Semantic Quotients for Learning Temporal Specifications with Global Graph Objects}
+
+\begin{abstract}
+A temporal specification can be a small part of the graph that a learner must construct. A repair constraint may name an object outside the specification, refer to one of its internal nodes, or count every edge in the graph. These observations determine which unary subexpressions a learner may safely replace. We give a compilation procedure that computes the required observations from a typed relational program. The procedure exposes shared and externally referenced objects, groups private unary chains by their structural effects and temporal actions, and retains exact structure wherever the analysis cannot justify a merge. We prove two results. On a fixed graph the compilation preserves every hard condition and every individual score. Over the bounded search domain the reduced encoding preserves every decision used for lexicographic optimisation, even after earlier levels have been fixed. A second implementation enumerates complete micro-domains to check these decisions. For chains without next, eight Boolean suffix types suffice to compare temporal actions on arbitrary infinite inputs. We identify the exact subset required by a sample, report separating counterexamples and specify the trust assumptions of model reconstruction and replay.
+\end{abstract}
+\keywords{Linear temporal logic, constrained learning, semantic equivalence, graph synthesis, specification repair}
+\maketitle
+
+\section{Introduction}
+
+Suppose a specification engineer requires a formula whose root is labelled $F$. In a relational representation, \mcode{root in F} expresses that requirement. The similar-looking \mcode{root = F} requires \emph{every} $F$ object in the candidate graph to be the root. On one-state loops both $FFp$ and $FGp$ evaluate to $p$. If exactly three objects must be reachable and the alphabet contains only $F$ and $G$, the first requirement admits both formulas. The second admits only $FGp$. Keeping the first word in a temporal equivalence class can therefore turn a satisfiable instance into an unsatisfiable one.
+
+Constraints on temporal specifications have practical uses beyond classification. A repair procedure may preserve designated links, keep an implication's antecedent in a propositional fragment, or discourage unnecessary operators. ATLAS~\cite{ZhangEtAl2025ATLAS} expresses such requirements over the graph of a candidate. The distinction between a graph and a formula matters even when no temporal equivalence is used. If the root is a literal, the formula has no edges. A separate operator can still point at that literal and satisfy a global edge requirement. Conversely a requirement that names an operator need not make it reachable.
+
+We ask when a bounded learner may discard chains of unary temporal and Boolean operators while preserving \emph{all} of these obligations. The answer depends on three pieces of information. The program specifies the structural observations and the scope of each objective. The sample specifies the periodic shapes on which time must be preserved. The optimiser determines which equalities and thresholds a replacement must respect. A chain that improves an already fixed score can violate a later subproblem.
+
+We make three contributions.
+\begin{enumerate}
+\item We give an object-level semantics for the graph fragment of the public ATLAS encoding and a typed compiler for Boolean, relational and ranked objectives. A root projection connects the full object universe to the displayed formula.
+\item We prove a sufficient substitution criterion checked by the compiler. Private chains retain the observations of every consumer. Exposed boundaries preserve identities across components. A conservative local choice always remains available.
+\item We derive a complete search from one input budget and give independent checks for compilation, returned graphs, actual decision models and coverage of the optimum. We evaluate these claims on constrained correctness cases. Runtime and comparative performance are separate research questions.
+\end{enumerate}
+
+\section{What a candidate denotes}
+\label{sec:problem}
+
+\paragraph{Executions.}
+Each positive or negative example is a nonempty word of $h$ valuations of a fixed proposition alphabet, with a loop entry $j<h$. The successor advances one position and returns from $h-1$ to $j$. The adapter for an explicitly finite last position repeats that position. We keep each example's own successor relation. An execution satisfies the learned specification when the root holds at position zero. A positive example must satisfy it and a negative one must falsify it.
+
+\paragraph{Objects.}
+Write a candidate as $H=(V,r,\lambda,L,R,\eta)$, with a distinguished root $r$, labels $\lambda$, left and right child relations and a binding $\eta$ for names. The relations are partial functions and their union $E=L\cup R$ is acyclic. Every declared proposition has exactly one object. It has no child. A unary object has one left child. A binary object has both children, in order, possibly equal. Two operator objects can have identical labels and children. A singleton declaration denotes one object of the given type. Siblings are disjoint. A singleton descendant of a singleton must designate that same object. Optional handles in the extended repair interface may be absent.
+
+Let $\reach=r.E^*$ be the root cone, $Z=V\setminus\reach$ its complement and $E_{\reach}=E\cap(\reach\times V)$. All targets of $E_{\reach}$ belong to $\reach$. Nothing in this definition prohibits edges from $Z$ to $\reach$. Unfolding the root discards information about sharing, bindings and $Z$. We retain the graph and the reachability mask as the witness.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  real/.style={draw=black!70,circle,minimum size=7mm,inner sep=1pt},
+  edge/.style={->,thick},every node/.style={font=\small}]
+  \fill[blue!5,rounded corners=4pt](-.7,-.75) rectangle (7.35,.9);
+  \node[real,fill=blue!12] (a) at (0,0) {$F$};
+  \node[real,fill=blue!12] (b) at (2,0) {$F$};
+  \node[real,fill=orange!22] (c) at (4.25,0) {$G$};
+  \node[real,fill=white] (d) at (6.6,0) {$p$};
+  \node[real,fill=white] (e) at (4.25,1.95) {$G_0$};
+  \draw[edge] (-1.4,0) node[left] {root} -- (a);
+  \draw[edge] (a) -- (b);
+  \draw[edge] (b) -- (c);
+  \draw[edge] (c) -- (d);
+  \draw[edge] (e) -- (c);
+  \draw[blue!65!black,dashed,rounded corners](-.5,-.5) rectangle (2.5,.5);
+  \node[blue!65!black] at (1,1.19) {one private block};
+  \node[anchor=west] at (4.9,1.95) {in $Z$};
+  \node[anchor=west] at (4.9,1.18) {crossing edge};
+  \node at (4.25,-1.05) {exposed target};
+  \node at (6.6,.59) {$\reach$};
+\end{tikzpicture}
+\caption{An object outside the formula can address an internal operator. The root pointer is virtual. The full graph has four real edges and the cone has three. The two anonymous $F$ objects can still form a block.}
+\Description{A root chain goes through two F nodes, a G node, and a proposition. Another G node outside the cone points to the inner G node.}
+\label{fig:interfaces}
+\end{figure}
+
+\paragraph{Bounded domains.}
+For $n$ propositions, a bracketed operator bound $q$ gives a nominal final request $n+q$. A depth $d$ denotes $q=2^d-1$. A particular request $s$ induces a signature environment with an effective upper bound $B_s$. We propagate the exact sizes of singletons and sum mandatory sizes of disjoint children. For the generated hierarchy a sole operator type initially receives the remaining capacity after the $n$ literals. Several types inherit the parent bound. An insufficient bound is raised to accommodate mandatory allocations. The child bounds remain in force. For example, two propositions and two disjoint named operators require four slots at a nominal request of three. Deleting one name, deleting an unused proposition and imposing an additional cap of one operator each change the domain. The supplement derives the allocation and explains its scope of application.
+
+\paragraph{Comparison modes.}
+Our main judgement, \mcode{atlas-release}, uses all graph objects and the final request. Its implicit objective requires a nonempty $E$ and minimises $|E|$. We also study the cost convention \mcode{atlas-paper-cost}, which allows $E$ to be empty. The legacy L4 judgement counts only reached vertices, permits its historical optional handles and allows zero repaired links. We keep its optimiser and proofs separate. A request for the first satisfiable scope has a different extent from a request for the final optimum in any model with growing scopes.
+
+\section{From observations to constraints}
+\label{sec:program}
+
+\paragraph{The graph language.}
+The input consists of hard formulas, named singleton declarations, nonrecursive functions and predicates, and objective occurrences. A relation of arity $a$ is a subset of $V^a$. The empty set, identity, labels, propositions, ports, root and names give the initial relations. We support union, intersection, difference, product, join, domain and range restriction, converse and both closures. Boolean combinations include implication, equivalence and conditionals. Quantifiers can group variables and use domains that depend on earlier variables. A tuple variable over a relation is written using its coordinates and a membership guard. Comprehensions return the satisfying tuples. Expressions operate over graph objects. Bare reflexive closure therefore adds the diagonal on $V$. A host language with additional sorts requires a graph restriction when comparing such an expression.
+
+An empty literal takes the positive arity required by a formal, a return annotation, a matching operand or a conditional arm. In isolation it is unary. Intersecting these requirements before choosing the least remaining arity leaves one sort at each boundary, even for unused definitions. Native Alloy can require an explicit binary empty product where this graph language admits a contextual empty literal.
+
+We bind identifiers before using them for structural reasoning. Only a two-token negative inclusion consumes the second token. The spelling \mcode{notin} can itself name a variable. The body of a function sees its formal arguments and globals. Nested quantifiers can shadow a name without changing earlier references. A block conjoins adjacent formulas. A quantifier following a bar includes explicit conjunctions in its body. This last detail affects activation. For $x$ absent from the free variables of $C$,
+\[
+ (\forall x\in S.\ P(x)\land C)
+ \quad\Longleftrightarrow\quad
+ (\forall x\in S.\ P(x))\land(S\ne\varnothing\Rightarrow C).
+\]
+The case $S=\varnothing$ rules out lifting $C$ unconditionally. A closed consequence over the union of two response subtrees must be guarded by the presence of a seed. Its per-member obligations range over both subtrees.
+
+\paragraph{Compiling values.}
+We instantiate each relation by a membership bit per possible tuple. Missing entries stand for false. A join takes a disjunction over choices for the shared coordinate. Positive closure progressively admits each graph object as an intermediate. A universal quantifier conjoins the implications from legal bindings to the body under the extended environment. Existential and counting quantifiers instead count bindings satisfying both parts. A comprehension uses those same conjunctions as membership bits. Source comparisons involving cardinality use the signed four-bit interpretation of the fixed native command. For instance eight objects give the comparison value $-8$. Accounting and optimisation use mathematical integers.
+
+\paragraph{Activating objectives.}
+Each occurrence carries its source location, expression, type, domain, guard, nonempty flag, sign, priority and aggregation rule. An enclosing universal activates a copy for each legal assignment. A conditional selects the guard of its corresponding branch. We propagate activation through conjunction and the consequent of implication. Source constructs without a defined score environment receive a diagnostic. A false antecedent or an empty domain cannot make a set objective unconditionally hard.
+
+\begin{table}[t]
+\centering
+\caption{Contributions of active occurrences at priority $i$. A soft fact contributes one indicator per top-level conjunct.}
+\label{tab:objectives}
+\begin{tabular}{lll}
+\toprule
+Source operation & Hard requirement & Contribution to gain $g_i$\\
+\midrule
+\mcode{maxsome} $S$ & $S\ne\varnothing$ & $+|S|$\\
+\mcode{minsome} $S$ & $S\ne\varnothing$ & $-|S|$\\
+\mcode{softno} $S$ & true & $-|S|$\\
+\mcode{soft fact} $P$ & true & $+[P]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each priority we sum the signed contributions of Table~\ref{tab:objectives}. We maximise gains in descending priority order. A pure cost is displayed as the natural value to minimise. Omitted priorities, including the implicit cost, have rank zero. An extended list of repair objectives supplies individual ranks above the program. Repeated terms in a single union count once per tuple. Two objective occurrences contribute separately. Within a retention list we count distinct \emph{resolved} tuples. For each endpoint use the outermost singleton below an operator, or the original proposition or optional name. A singleton included in another coincides with it. Other present names are injected into disjoint objects. Canonical keys of present endpoints thus coincide exactly when their object indices coincide. Keep the role coordinate unchanged and require the source to be reachable. Retaining the ordered roles $(v,L,u)$ and $(v,R,u)$ can yield two hits on the same pair. A retention objective with an optional missing endpoint contributes zero for that item.
+
+\begin{paperlemma}[Fixed-graph compilation]
+For every well-typed graph and legal environment, evaluating the compiled conditions and individual measures gives precisely their source values. The auxiliary equations have an extension and every such extension agrees on these values.
+\end{paperlemma}
+\begin{proof}
+Induct on the call graph and expression tree. Membership tables realise the primitive relations. A Boolean or set operation acts pointwise. Join witnesses are the shared coordinates, and closure witnesses split at the last admitted intermediate vertex. At a binding group the induction hypothesis for its domain identifies exactly the allowed choices. Apply the hypothesis under each extended environment. The same argument transfers the activation guard to each score. Summing per distinct tuple and occurrence gives the stated measures. Evaluating the definitional gates in dependency order supplies an extension and fixes every used output. The temporal part follows by the finite witness argument in Section~\ref{sec:decisions}.
+\end{proof}
+
+\input{method}
+\input{validation}
+\input{related}
+
+\section{Conclusion}
+A learner can determine the validity of a chain replacement from its own program, sample and decision protocol. The proof requires knowing which observations cross a chain boundary and which objects still carry costs outside the formula. A complete explicit representation remains available within the same search when those observations are too rich. This separation permits exact constrained learning without imposing a replacement assumption on the user.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{acmart}
+\end{document}

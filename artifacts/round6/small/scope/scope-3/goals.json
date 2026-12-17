@@ -1,0 +1,1 @@
+{"levels":[{"bits":[-4,-7,-8],"direction":"MIN","hi":0,"lo":-3,"priority":0,"shift":3}],"terms":[{"aggregation":"sum","bits":[4,7,8],"direction":-1,"evaluationDomain":"global","expr":"l+r","kind":"minsome","limit":4,"nonempty":true,"origin":["default"],"priority":0,"sourceSpan":null,"type":"set"}]}

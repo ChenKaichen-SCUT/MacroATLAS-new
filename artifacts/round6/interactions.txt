@@ -1,0 +1,2 @@
+alias-delta [1, 1, 2] {'status': 'OPTIMAL', 'calls': 7, 'models': 7, 'replayed': 7, 'histograms': [{'11': 26, '01': 6}], 'proofLevel': 'source-enumerated', 'externalConfigChecked': True, 'timeoutChecked': True, 'verificationScope': 'external-invocation', 'correspondence': 'complete canonical schema', 'deltas': ['IMPROVE'], 'scopeSequence': [3]}
+rejected unordered enumeration witness

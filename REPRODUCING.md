@@ -1,3 +1,9 @@
+# Round 6 · Release semantics and private-chain audit
+
+[Review and scope](VALIDATION-ROUND6.md) · [Reproduce](spec/round6/reproduce.md) · [Rules](spec/round6/review.tsv) · [Function index](spec/round6/functions.tsv) · [Paper](paper-round6/main.pdf) · [Proof](theory/round6/extensions.pdf) · [Evidence](artifacts/round6/)
+
+Use explicit `--semantics atlas-release` or `--semantics atlas-paper-cost`. The macro default is `--block-width narrow --time-circuit classic`. The enhanced width and profile circuit are independent opt-ins. The R6 verifier requires external inputs and distinguishes internal checks from those including the original options. Use the pinned [R5 release](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/1b359370842d1c8cb75c02d4938c708c59de64b4) for its historical commands and records.
+
 # Reproducing the fifth round
 
 Run on Linux x86-64 or WSL2. Use JDK 21, Maven 3.9.9 with its normal Kotlin dependencies, Git, CPython 3.14 for the project, CPython 3.12 for the independent kit, and TeX Live with pdfLaTeX, XeLaTeX, latexmk, ACM styles and BibTeX. Use a fresh virtual environment. Set PATH so that `python3` and `mvn` resolve to these tools. Maven must honour MAVEN_ARGS to select the historical constrained profile. The application uses the pinned AlloyMax JAR in lib. The paper build has its own bibliography and class. The new proof has no bibliography dependency.

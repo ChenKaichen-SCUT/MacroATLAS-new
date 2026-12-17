@@ -1,0 +1,11 @@
+1::0
+---
+0::0
+---
+F,G
+---
+[1]
+---
+
+---
+pred ok[e:DAGNode->DAGNode] {no e} fact {ok[none] no (some F => none else l)}

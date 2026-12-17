@@ -1,0 +1,1 @@
+{"schema": 1, "trace": "Binding.trace", "B": 3, "objectives": [{"kind": "retain-pairs", "items": [["A", "x0"], ["B", "x0"]]}]}

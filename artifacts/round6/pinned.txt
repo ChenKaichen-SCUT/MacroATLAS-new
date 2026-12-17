@@ -1,0 +1,5 @@
+AliasPort R5 rejected unsupported evidence version, use the pinned historical verifier
+BadLex R5 rejected unsupported evidence version, use the pinned historical verifier
+ChoiceJson R5 rejected unsupported evidence version, use the pinned historical verifier
+Envelope R5 rejected unsupported evidence version, use the pinned historical verifier
+ValidName R5 rejected unsupported evidence version, use the pinned historical verifier

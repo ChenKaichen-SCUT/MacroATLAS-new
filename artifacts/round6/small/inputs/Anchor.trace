@@ -1,0 +1,11 @@
+1::0
+---
+0::0
+---
+F,G
+---
+[1]
+---
+
+---
+one sig A extends G {} fact {root=A}

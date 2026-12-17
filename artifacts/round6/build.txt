@@ -1,0 +1,14 @@
++ mvn -B -ntp -s scripts/maven-settings.xml -Pcorrectness-constrained -Dmaven.test.skip=true compile
+[INFO] BUILD SUCCESS
+[INFO] Total time:  21.541 s
+[INFO] Finished at: 2026-12-17T11:24:18+08:00
+[INFO] Wrote classpath file '/mnt/e/MacroATLAS/implementation/target/runtime-classpath.txt'.
+[INFO] BUILD SUCCESS
+[INFO] Total time:  25.325 s
+[INFO] Finished at: 2026-12-17T12:01:32+08:00
+Output written on extensions.pdf (17 pages, 338931 bytes).
+Output written on main.xdv (13 pages, 535952 bytes).
+Output written on main.xdv (14 pages, 577360 bytes).
+Output written on main.xdv (14 pages, 579344 bytes).
+main.xdv -> main.pdf
+Latexmk: All targets (main.xdv main.pdf) are up-to-date
