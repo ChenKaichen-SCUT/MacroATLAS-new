@@ -284,7 +284,7 @@ class Grammar:
             return self.block()
         if op.isdecimal():
             return ["num", i, op]
-        check(re.fullmatch(ID, op), "atom", op)
+        check(re.fullmatch(ID, op) and op not in GOALS|MULT|{"all","not"}, "atom", op)
         if self.eat("["):
             args = []
             if not self.eat("]"):

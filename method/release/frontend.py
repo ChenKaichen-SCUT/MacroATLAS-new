@@ -165,21 +165,29 @@ class Parser:
             if not self.match(","):
                 return seq
 
-    def expr(self, minimum=1):
+    def expr(self, minimum=1, parent=None):
         i = self.pos
         w = self.pop()
+        # Reject impossible direct operands before classifying anything
+        # inside them. Delimited expressions reset the binding context.
+        if w in ("not","!"):
+            require(minimum<=5 or parent in ("=","!="),f"Boolean prefix at token {i}")
+        if w in QUANT or w in OBJECTIVE:
+            require(minimum<=7 and parent!="set-operand",f"multiplicity at token {i}")
+        if w=="#":
+            require(minimum<=8,f"cardinality at token {i}")
         if w in ("not","!","~","*","^","#"):
             op = "not" if w in ("!","not") else w
             left = [op,i,self.expr(PRECEDENCE.get(op,14))]
         elif w in OBJECTIVE:
-            left = [w,i,self.rank(),self.expr(7)]
+            left = [w,i,self.rank(),self.expr(7,"set-operand")]
         elif w in QUANT:
             if self.begins():
                 ds = self.bind()
                 left = ["q"+w,i,ds,self.expr() if self.match("|") else self.block()]
             else:
                 require(w!="all","missing binder")
-                left = [w,i,self.expr(7)]
+                left = [w,i,self.expr(7,"set-operand")]
         elif w=="(":
             left = self.expr()
             self.pop(")")
@@ -224,7 +232,7 @@ class Parser:
                 return left
             i = self.pos
             self.pos+=consumed
-            right = self.expr(prec+int(op not in ("->","implies")))
+            right = self.expr(prec+int(op not in ("->","implies")),op)
             if op=="implies" and self.match("else"):
                 left = ["if",i,left,right,self.expr(prec)]
             else:
