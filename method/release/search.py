@@ -225,8 +225,12 @@ class Run:
             raw=dict(status="SAT" if pool else "UNSAT",translateNs=0,solveNs=time.monotonic_ns()-t,
                      enumerated=count,feasible=len(pool))
         else:
+            sent=time.monotonic_ns()
             raw=self.backend.execute(file,self.deadline)
+            duration=time.monotonic_ns()-sent
             validate_return(raw,m,o)
+            if raw["translateNs"]+raw["solveNs"]>duration:
+                raise ValueError("backend duration")
         self.event("RETURN",**raw)
         self.counters["translateNs"]+=raw["translateNs"]
         self.counters["solveNs"]+=raw["solveNs"]
