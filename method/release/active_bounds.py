@@ -3,15 +3,12 @@ from .frontend import BINARY,OBJECTIVE
 from .relations import operands
 
 
-def derive(p,a,bd,options):
+def derive(p,a,bd):
     total=a["effective"]
     C=total-p["n"]
     alias=a["aliases"]
     bases=set(alias.values())
     binary=sum(a["types"][k] in BINARY for k in bases)
-    target=bd["ceiling"]
-    if options["search"]=="fixed":
-        target=min(target,options["b"])
     endpoints=set(alias).union(p["optional"],{"root"},(f"x{i}" for i in range(p["n"])))
 
     def free(node):
@@ -76,8 +73,7 @@ def derive(p,a,bd,options):
                 for h in operands(expr):
                     if h[0]=="no" and h[2][0]=="&" and tuple(map(free,h[2][2:])) in (("l","r"),("r","l")):
                         distinct.append(h[1])
-    if not options["findAny"]:
-        add(["default"],0,"minsome" if bd["needEdge"] else "softno",-1,0)
+    add(["default"],0,"minsome",-1,0)
     start=max(ceilings,default=0)
     for i,j in enumerate(reversed(p["objectives"]),1):
         op=j["kind"]
@@ -91,11 +87,11 @@ def derive(p,a,bd,options):
     ranks=sorted(ceilings,reverse=True)
     d=bd["L"]-1
     if distinct: d=max(d,binary,bd["low"])
-    return dict(C=C,scope=a["request"],target=target,low=bd["low"],mandatory=len(bases),
+    return dict(C=C,scope=a["request"],low=bd["low"],mandatory=len(bases),
                 binaryBases=binary,distinct=distinct,U=bd["Uall"],d=d,operators=bool(p["ops"]),
-                need=int(bd["needEdge"]),cost=not options["findAny"],terms=terms,
+                need=int(bd["needEdge"]),terms=terms,
                 ranks=ranks,upper=[ceilings[k] for k in ranks],uses=list(range(len(bd["facts"]))),
-                impossible=bd["conflict"] or bd["low"]>target)
+                impossible=bd["conflict"])
 
 
 def floor(f):
@@ -104,7 +100,7 @@ def floor(f):
 
 def optimistic(f,edge):
     gains=f["upper"].copy()
-    if f["cost"] and gains[-1] is not None:
+    if gains[-1] is not None:
         gains[-1]-=edge
     return gains
 
@@ -116,26 +112,15 @@ def excludes(vector,gains):
     return True
 
 
-def outside(f,m,b,gains,enhanced):
-    def residual(empty,lo):
-        edge=max(lo,floor(f))
-        upper=optimistic(f,edge)
-        reason="OPEN"
-        if empty:
-            reason="EMPTY"
-        elif gains is not None and (enhanced or not gains) and excludes(upper,gains):
-            reason="BOUND"
-        return dict(edge=edge,upper=upper,reason=reason)
-    caps=None
-    if (gains and f["cost"] and gains[:-1]==f["upper"][:-1] and
-            f["upper"][-1] is not None):
-        edges=f["upper"][-1]-gains[-1]
-        caps=[min(f["C"],edges-f["d"]-delta) for delta in (0,1)]
-    crossed=b+1+f["U"]
-    d=max(f["d"],b+1) if f["distinct"] else f["d"]
-    return dict(competitive=caps,
-                X=residual(m>=f["C"] or not f["operators"],m+1+f["d"]),
-                Y=residual(b>=f["target"] or crossed>m,crossed+d))
+def outside(f,m,gains):
+    edge=max(m+1+f["d"],floor(f))
+    upper=optimistic(f,edge)
+    reason="OPEN"
+    if m==f["C"] or not f["operators"]:
+        reason="EMPTY"
+    elif gains is not None and excludes(upper,gains):
+        reason="BOUND"
+    return dict(edge=edge,upper=upper,reason=reason)
 
 
 def evidence(proof):

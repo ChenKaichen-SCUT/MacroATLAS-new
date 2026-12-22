@@ -15,7 +15,7 @@ public final class ReleaseSolver {
         }
     }
 
-    private static void execute(String path) throws Exception {
+    private static void execute(String path, int serial) throws Exception {
         long begin = System.nanoTime();
         var reporter = new Timing();
         String model = Files.readString(Path.of(path), StandardCharsets.UTF_8);
@@ -39,13 +39,14 @@ public final class ReleaseSolver {
                 }
             }
         }
-        System.out.println(row);
+        System.out.println(serial + " " + row);
     }
 
     public static void main(String[] args) throws Exception {
         try (var input = new BufferedReader(new InputStreamReader(System.in,StandardCharsets.UTF_8))) {
+            int serial = 0;
             for (String path; (path=input.readLine())!=null;) {
-                try { execute(path); }
+                try { execute(path, ++serial); }
                 catch (Throwable failure) {
                     failure.printStackTrace(System.err);
                     System.out.println("ERROR " + failure.toString().replaceAll("[\\r\\n]"," "));

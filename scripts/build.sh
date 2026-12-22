@@ -1,11 +1,8 @@
 #!/bin/sh
-# Compile both representations against the same backend and dependency versions.
+# Run from a clean checkout. No dataset operations or historical test matrices.
 set -eu
 cd "$(dirname "$0")/.."
-chmod +x lib/open-wbo
-mvn -Pcorrectness-constrained -B -ntp -s scripts/maven-settings.xml test org.apache.maven.plugins:maven-dependency-plugin:3.6.1:build-classpath \
+mvn -B -ntp -s scripts/maven-settings.xml compile org.apache.maven.plugins:maven-dependency-plugin:3.6.1:build-classpath \
   -Dmdep.outputFile=target/runtime-classpath.txt -DincludeScope=runtime
-javac -cp lib/AlloyMax-1.0.3.jar -d target/classes scripts/Rq2Translate.java scripts/ReleaseSolver.java
-if [ "${BUILD_THEORY:-0}" = 1 ]; then
-  sh scripts/build_theory.sh
-fi
+javac -cp lib/AlloyMax-1.0.3.jar -d target/classes scripts/ReleaseSolver.java
+python3 -I -B scripts/solve_extensions.py --help

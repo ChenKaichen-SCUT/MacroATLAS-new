@@ -452,7 +452,9 @@ def envelope_object(envelope):
         obj = json.loads(envelope.decode(),object_pairs_hook=distinct,parse_int=integer,
                          parse_constant=lambda v:require(False,v))
         json.dumps(obj,ensure_ascii=False).encode()
-        require(type(obj) is dict and set(obj)<={"schema","B","trace","optional","objectives"}
+        if isinstance(obj,dict) and set(obj)-{"schema","B","trace","optional","objectives"}:
+            raise Rejected("unknown JSON field or historical selector. Use checkout 07f98be for older requests")
+        require(type(obj) is dict
                 and type(obj["schema"]) is int and obj["schema"]==1 and type(obj["trace"]) is str
                 and "\x00" not in obj["trace"] and type(obj["B"]) is int and obj["B"]>0,"schema")
         require("objectives" not in obj or type(obj["objectives"]) is list and obj["objectives"],

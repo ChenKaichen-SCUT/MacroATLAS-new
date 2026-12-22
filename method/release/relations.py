@@ -4,7 +4,7 @@ A relation maps its possible tuples to membership literals, with false as
 the missing value. A formula is a literal and an integer a four-bit list.
 """
 from itertools import product
-from .frontend import OBJECTIVE, UNARY, BINARY, identities
+from .frontend import OBJECTIVE, identities
 
 
 def rel(pairs):
@@ -65,7 +65,7 @@ def atoms(nodes,root,names,ops):
 
 
 class Program:
-    def __init__(self, c, p, tables, mode, default):
+    def __init__(self, c, p, tables):
         self.c,self.p,self.v = c,p,tables.copy()
         self.terms = {}
         self.scope = len(tables["DAGNode"])
@@ -74,9 +74,6 @@ class Program:
         self.v.update(true=1,false=-1,none={},iden={(i,i):v for (i,),v in tables["DAGNode"].items()})
         self.star = union(c,self.plus,self.v["iden"])
         self.reach = product_join(c,tables["root"],self.star)
-        self.binary = [c.any(tables[o].get((i,),-1) for o in BINARY if o in p["ops"])
-                       for i in range(self.scope)]
-        self.k = [c.all((v,self.reach.get((i,),-1))) for i,v in enumerate(self.binary)]
         for i,rank,owner,expr in p["facts"]:
             if rank is None:
                 self.register(expr,owner,0)
@@ -84,11 +81,8 @@ class Program:
             else:
                 for j,part in enumerate(operands(expr)):
                     self.credit(("soft",i,j),rank,1,"soft",part,1,[self.eval(part,{},owner,1)])
-        if default:
-            kind = "minsome" if mode=="atlas-release" else "softno"
-            self.credit(("default",),0,-1,kind,"l+r",2*(self.scope-p["n"]),self.edge.values())
-            if kind=="minsome":
-                c.add("implicit/nonempty",c.any(self.edge.values()))
+        self.credit(("default",),0,-1,"minsome","l+r",2*(self.scope-p["n"]),self.edge.values())
+        c.add("implicit/nonempty",c.any(self.edge.values()))
         high = max([z["priority"] for z in self.terms.values()]+[0])
         for k,goal in enumerate(reversed(p["objectives"]),1):
             kind = goal["kind"]
@@ -255,20 +249,15 @@ class Program:
         def at(i,number):
             row = self.levels[i]
             return c.at_least(row["bits"],row["shift"]+number)
-        c.add("binaryReach", -c.at_least(self.k,q["b"]+1))
+        if set(q)!={"kind","m","step","after","incumbent","locks","threshold"} or q["m"]!=self.scope-self.p["n"]:
+            raise ValueError("physical query")
         for i,val in enumerate(q["locks"]):
             c.add(f"lock/{i}",c.all((at(i,val),-at(i,val+1))))
         if q["kind"]=="LEVEL":
             c.add("threshold",at(len(q["locks"]),q["threshold"]))
-        if "m" in q:
-            if q["m"]!=self.scope-self.p["n"]:
-                raise ValueError("physical query")
-            if q["kind"] in ("DELTA","EXTEND"):
-                m,b=q["after"]
-                live=(self.v["DAGNode"][j,] for j in range(self.p["n"],self.scope))
-                c.add("rectangle difference",c.any((c.at_least(live,m+1),c.at_least(self.k,b+1))))
-        elif q["kind"]=="DELTA":
-            c.add("new interval",c.at_least(self.k,q["after"]+1))
+        if q["kind"] in ("DELTA","EXTEND"):
+            live=(self.v["DAGNode"][j,] for j in range(self.p["n"],self.scope))
+            c.add("prefix difference",c.at_least(live,q["after"]+1))
         if q["kind"]=="DELTA":
             equal,better = 1,-1
             for i,val in enumerate(q["incumbent"]):

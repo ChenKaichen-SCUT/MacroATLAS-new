@@ -1,18 +1,12 @@
-"""Primitive hierarchy, monotone evidence, real graph checks and Tiny (P02/P04/P10)."""
+"""Primitive hierarchy, monotone evidence, real graph checks."""
 from collections import Counter
-import time
-from itertools import product,chain
 from .frontend import BINARY,UNARY,identities
 from .relations import Program,atoms,operands
 from .gates import Circuit
 
 
-def scopes(p,policy):
-    s = p["B"]
-    return [s] if policy=="final-scope" else chain(range(min(6,max(p["q"]//2,3)),s,2),(s,))
-
-
-def allocate(p,s):
+def allocate(p):
+    s=p["B"]
     n = p["n"]
     types,bases = identities(p)
     roots = Counter(types[k] for k in types if k==bases[k])
@@ -48,13 +42,13 @@ def allocate(p,s):
                 impossible=any(v>1 and u in types for u,v in Counter(d[1] for d in p["names"].values()).items()))
 
 
-def bound(p,a,mode,default):
+def bound(p,a):
     facts = []
     def add(kind,what,domain,tok=None,parents=()):
         key=len(facts)
         layer=max((facts[i]["layer"] for i in parents),default=-1)+1
         facts.append(dict(id=key,kind=kind,value=what,domain=domain,scope=a["request"],
-                          semantics=mode,layer=layer,token=tok,parents=list(parents),
+                          semantics="atlas-release",layer=layer,token=tok,parents=list(parents),
                           consumer="binary bounds" if kind=="RootType" else "typing"))
         return key
     known = {name:add("ExistsGlobal",name,"V",p["names"][name][0]) for name in a["types"]}
@@ -91,8 +85,8 @@ def bound(p,a,mode,default):
     ua = max(u,sum(m.get(o,0) for o in UNARY))
     ceiling = a["effective"]-p["n"] if set(p["ops"])&set(BINARY) else 0
     lo,hi = max(k,la-1),min(ceiling,a["effective"]-p["n"]-ua)
-    return dict(facts=facts,L=la,U=u,Uall=ua,D=k,ceiling=ceiling,low=lo,high=hi,
-                needEdge=default and mode=="atlas-release",
+    return dict(facts=facts,L=la,U=u,Uall=ua,D=k,low=lo,
+                needEdge=True,
                 conflict=a["impossible"] or len(roots)>1 or len(named)>1 or hi<lo)
 
 
@@ -141,7 +135,7 @@ def classify(p,nodes,root):
     return result
 
 
-def verify(p,a,g,mode,default,diagnostic=False,checkpoint=None):
+def verify(p,a,g,diagnostic=False,checkpoint=None):
     nodes,root,names = g["nodes"],g["root"],g["names"]
     n=p["n"]
     def check(ok):
@@ -166,7 +160,7 @@ def verify(p,a,g,mode,default,diagnostic=False,checkpoint=None):
         key=a["aliases"].get(name,name)
         check(used.setdefault(u,key)==key and names[key]==u)
     c=Circuit(checkpoint)
-    pr=Program(c,p,atoms(nodes,root,names,p["ops"]),mode,default)
+    pr=Program(c,p,atoms(nodes,root,names,p["ops"]))
     check(all(i!=j for i,j in pr.plus))
     check(len(c.defs)==2)
     fields=pr.measures(lambda x:x==1)
@@ -185,51 +179,3 @@ def verify(p,a,g,mode,default,diagnostic=False,checkpoint=None):
                   operatorAll=oo,operatorReach=oo_r,binaryAll=bb,binaryReach=bb_r,mask=[u in reached for u in range(len(nodes))])
     if not diagnostic: check(fields["structural"] and all(fields["samples"]))
     return fields
-
-
-def render(g):
-    def visit(i):
-        op,args=g["nodes"][i]
-        if not args: return op
-        return {"And":"&","Or":"|","Neg":"!","Imply":"->","Until":"U"}.get(op,op)+"("+",".join(map(visit,args))+")"
-    return visit(g["root"])
-
-
-def tiny(p,a,mode,default,maximum,deadline=float("inf")):
-    """Explicit length layers, all type-feasible bindings, arbitrary roots."""
-    n=p["n"]
-    base=[[f"x{i}",[]] for i in range(n)]
-    ids={k:t for k,t in a["types"].items() if a["aliases"][k]==k}|p["optional"]
-    tests,ok = 0,[]
-    if a["impossible"]: return 0,[]
-    def check_deadline():
-        if time.monotonic()>=deadline: raise TimeoutError("enumeration deadline")
-    options=[]
-    # With no labels poll at the first empty layer, then all longer
-    # products are empty as well. Do not append O(B) empty choice lists.
-    top=a["effective"] if p["ops"] else min(a["effective"],n+1)
-    for length in range(n,top+1):
-        check_deadline()
-        if length>n:
-            i=length-1
-            options.append([[o,list(args)] for o in p["ops"] for args in product(range(i),repeat=1+(o in BINARY))])
-        for tail in product(*options):
-            if time.monotonic()>=deadline: raise TimeoutError("enumeration deadline")
-            count=Counter(o for o,_ in tail)
-            if any(count[o]>a["signatures"][o]["cap"] or count[o]<a["mandatory"].get(o,0) for o in p["ops"]): continue
-            nodes=base+list(tail)
-            choices=[[i for i in range(n,length) if nodes[i][0]==t]+([None] if k in p["optional"] else []) for k,t in ids.items()]
-            for chosen in product(*choices):
-                if time.monotonic()>=deadline: raise TimeoutError("binding deadline")
-                taken=[u for u in chosen if u is not None]
-                if len(set(taken))!=len(taken): continue
-                names=dict(zip(ids,chosen))
-                names.update({x:names[y] for x,y in a["aliases"].items()})
-                for root in range(length):
-                    g=dict(nodes=nodes,names=names,root=root)
-                    tests+=1
-                    if tests%64==0 and time.monotonic()>=deadline: raise TimeoutError("enumeration deadline")
-                    values=verify(p,a,g,mode,default,True,check_deadline)
-                    if values["structural"] and all(values["samples"]) and values["binaryReach"]<=maximum:
-                        ok.append((g,values))
-    return tests,ok

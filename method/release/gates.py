@@ -165,22 +165,5 @@ class Circuit:
         body = "\n".join("  "+line for line in req)
         return f"one sig Cell {{ {fields} }}\nfact {{\n{body}\n}}\nrun {{}} for 1 Cell, 2 Int\n"
 
-    def smt(self):
-        used = self.reachable()
-        def atom(x):
-            if x==1: return "true"
-            if x==-1: return "false"
-            return f"b{x}" if x>0 else f"(not b{-x})"
-        lines = ["(set-logic QF_UF)"]
-        for i,(op,args) in enumerate(self.defs[2:],2):
-            self.poll()
-            if op=="var":
-                lines.append(f"(declare-fun b{i} () Bool)")
-            elif i in used:
-                op = "=" if op=="iff" else "and"
-                lines.append(f"(define-fun b{i} () Bool ({op} {' '.join(map(atom,args))}))")
-        lines.extend(f"(assert {atom(x)})" for _,x in self.facts if x!=1)
-        return "\n".join(lines)+"\n(check-sat)\n"
-
     def descriptor(self):
         return dict(inputs=self.inputs,definitions=self.defs,assertions=self.facts)
