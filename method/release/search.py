@@ -88,7 +88,7 @@ class Run:
         self.events=path/"events.jsonl"
         self.events.touch(exist_ok=False)
         self.worker=Worker(path/"worker.log")
-        self.command=dict(protocol="prefix-cnf-2",semantics="atlas-release",scopePolicy="final-scope",
+        self.command=dict(protocol="prefix-cnf-3",semantics="atlas-release",scopePolicy="final-scope",
                      engine="macro",fallback=False,timeoutMs=timeout_ms,limits=rectangles.limits())
         save(path/"command.json",self.command)
         self.r=self.command|dict(steps=[],firstVerifiedNs=None,inferenceNs=0,cleanupNs=0,
@@ -208,6 +208,8 @@ class Run:
             self.add("baseClauses",count)
         finally: self.add("cnfNs",monotonic_ns()-before)
         self.conflict=self.exchange("BEGIN",raw,count)["status"]=="LOAD_CONFLICT"
+        require(not self.conflict or not self.prev or self.prev["gains"] is None,
+                "base contradiction despite feasible previous prefix")
 
     def check_sat(self,program,q,ids,assumptions):
         c=program.c
@@ -218,7 +220,7 @@ class Run:
         values=domain.verify(self.p,self.a,graph,checkpoint=self.time_check)
         require(all(values[k]==v for k,v in measured.items()),"recovered scores")
         m=values["operatorAll"]
-        require(m<=q["m"] and (q["after"] is None or m>q["after"]),"active slice")
+        require(self.f["k"]<m<=q["m"] and (q["after"] is None or m>q["after"]),"active slice")
         gain=values["gains"]
         rank=len(q["locks"])
         require(gain[:rank]==q["locks"] and (q["threshold"] is None or gain[rank]>=q["threshold"])
@@ -332,6 +334,7 @@ class Run:
         self.time_check()
         if self.f["impossible"]: return None,"CONFLICT"
         m=rectangles.start(self.f)
+        self.f["k"]=m-1
         best=self.prev=None
         while True:
             self.time_check()
@@ -354,10 +357,23 @@ class Run:
             elif seed:
                 best=self.lex(seed)
             self.exchange("END")
+            prior=self.f["k"]
+            exclusion=None
+            if best is None:
+                first,=self.history
+                require(first["status"]=="UNSAT" and
+                        (first["query"]["kind"]=="FEASIBLE" and step==1 or
+                         first["query"]["kind"]=="EXTEND" and first["query"]["after"]==prior==m-1),
+                        "incomplete prefix exclusion")
+                exclusion=dict(request=self.rid,root=self.f["proofIds"][0],parent=self.f["proofIds"][-1],
+                               old=prior,m=m,session=self.sid,closedAt=self.sequence,
+                               decision={k:first[k] for k in ("query","status","action","call","reference",
+                                         "chain","cursor","assumptions")})
+                self.f.update(k=m,proofIds=self.f["proofIds"]+[digest(data(exclusion))])
             self.program=self.history=self.levels=None
             vector=best["values"]["gains"] if best else None
             residual=active_bounds.outside(self.f,m,vector)
-            self.prev=dict(step=step,m=m,after=self.prev["m"] if self.prev else None,gains=vector,
+            self.prev=dict(step=step,m=m,kBefore=prior,kAfter=self.f["k"],emptyProof=exclusion,after=self.prev["m"] if self.prev else None,gains=vector,
                            fromCall=best["fromCall"] if best else None,calls=self.r["actualCalls"]-before,
                            inherited=inherited,inheritNs=cost,outside=active_bounds.evidence(residual),stats=self.stats,
                            byKind=self.by,locks=self.locks,M_lb=self.f["M"],D_lb=self.f["D"],E_lb=self.f["E"],
@@ -411,7 +427,7 @@ def solve(request,output,timeout_ms=120000):
         state.update(status="OPTIMAL" if best else "UNSAT",domain="COMPLETE@final-scope",uncovered=[],
                      proofLevel="conditional-on-decisions" if run.negatives else "no-negative-decision",
                      certificate=dict(proofIds=run.f["proofIds"],
-                         excluded=[0,run.f["C"] if run.f["impossible"] else run.f["M"]-1],reason=reason,fromCall=best["fromCall"] if best else None))
+                         excluded=[0,run.f["C"] if run.f["impossible"] else run.f["k"]],reason=reason,fromCall=best["fromCall"] if best else None))
         if best:
             state.update(witness=best["witness"])
             state.update({key:best["values"][key] for key in ("objective","directions","gains")})

@@ -1,6 +1,6 @@
 """Independent recognition rules for finite prefix certificates. No producer imports."""
 from .source import check, conjuncts, GOALS, UNARY, BINARY
-VERSION="prefix-cnf-2"
+VERSION="prefix-cnf-3"
 
 
 def limits():
@@ -84,8 +84,10 @@ def derive(p,a,bd):
 
 
 def region(f,h,area):
-    edge=max(f["E"],max(f["M"],h)+f["D"])
-    return dict(region=area,h=h,edge=edge,proofIds=f["proofIds"],
+    k=f.get("k",-1)
+    least=max(k+1,h,f["M"])
+    edge=max(least+f["D"],f["E"])
+    return dict(region=area,h=h,k=k,mu=least,edge=edge,proofIds=f["proofIds"],
                 upper=[None if val is None else val-(edge if rank==0 else 0)
                        for rank,val in zip(f["ranks"],f["upper"],strict=True)])
 

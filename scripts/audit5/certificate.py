@@ -94,6 +94,7 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
     a,bd=allocation(p,p["B"],run)
     f=active.derive(p,a,bd)
     same(read(run/"target.json"),active.wire(f),"source global facts")
+    if not f["impossible"]: f["k"]=f["M"]-1
     pool=truth(p,p["B"])[0] if exhaustive else None
     if exhaustive:
         for *_,g in pool:
@@ -119,7 +120,7 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
     def witness(cand,m,q=None):
         g=cand["witness"]
         val=verify_graph(p,p["B"],g)
-        check(val["structural"] and all(val["samples"]) and val["operatorAll"]<=m,"source witness")
+        check(val["structural"] and all(val["samples"]) and f["k"]<val["operatorAll"]<=m,"source witness")
         score=gains(val["objective"],val["directions"])
         same(cand["values"],val|dict(gains=score),"concrete scores")
         if q is not None: check(active.accepts((val["binaryReach"],score,None,g),q),"slice")
@@ -204,6 +205,7 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
             return b
 
         conflict=exchange("BEGIN",base,count)["status"]=="LOAD_CONFLICT"
+        check(not (conflict and best),"load conflict after attainer")
         locks_record=[]
         history=[]
         def decide(kind,locks=None,mid=None):
@@ -285,7 +287,6 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
                 prefix.append(lower)
         check(next(pending,None) is None,"unconsumed query")
         vector=best["values"]["gains"] if best else None
-        exterior=active.exterior(f,m,vector)
         if exhaustive:
             attainable=[x[1] for x in pool if len(x[3]["nodes"])<=p["n"]+m]
             same(vector,max(attainable,default=None),"prefix optimum")
@@ -294,8 +295,21 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
         last+=duration
         stats["verifyNs"]+=duration
         exchange("END",b"")
+        prior=f["k"]
+        exclusion=None
+        if vector is None:
+            row,=history
+            check(prior==m-1 and row["status"]=="UNSAT" and
+                  row["query"]["kind"]==("FEASIBLE" if index==1 else "EXTEND"),"exclusion coverage")
+            exclusion=dict(request=rid,root=bd["root"],parent=f["proofIds"][-1],
+                           old=prior,m=m,session=sid,closedAt=seq,
+                           decision=dict(query=row["query"],action=row["action"],call=row["call"],
+                             reference=row["reference"],assumptions=row["assumptions"],status="UNSAT",
+                             chain=chain,cursor=high))
+            f=f|dict(k=m,proofIds=[*f["proofIds"],sha(canonical(exclusion))])
+        exterior=active.exterior(f,m,vector)
         for k in totals: totals[k]+=stats[k]
-        prev=dict(step=index,m=m,after=prev["m"] if prev else None,calls=cursor-before,
+        prev=dict(step=index,m=m,kBefore=prior,kAfter=f["k"],emptyProof=exclusion,after=prev["m"] if prev else None,calls=cursor-before,
                   gains=vector,fromCall=best["fromCall"] if best else None,inherited=inherited,
                   inheritNs=duration,outside=active.wire(exterior),stats=stats,byKind=by,locks=locks_record,
                   M_lb=f["M"],D_lb=f["D"],E_lb=f["E"],s=p["B"],C=f["C"],effectiveScope=a["effective"],
@@ -312,7 +326,7 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
         effectiveScope=a["effective"],domain="COMPLETE@final-scope",uncovered=[],
         proofLevel="conditional-on-decisions" if negative else "no-negative-decision",
         witness=best["witness"] if best else None,certificate=dict(proofIds=f["proofIds"],
-        excluded=[0,f["C"] if f["impossible"] else f["M"]-1],
+        excluded=[0,f["C"] if f["impossible"] else f["k"]],
         reason="CONFLICT" if f["impossible"] else prev["outside"]["reason"],fromCall=best["fromCall"] if best else None))
     same(r,expect,"complete result")
     check(all(not x.is_symlink() for x in run.rglob("*")),"linked evidence")

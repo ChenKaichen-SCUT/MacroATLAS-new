@@ -84,7 +84,7 @@ def derive(p,a,bd):
 
 
 def floor(f,h=0):
-    return max(f["E"],max(f["M"],h)+f["D"])
+    return max(f["E"],max(f["M"],h,f.get("k",-1)+1)+f["D"])
 
 
 def optimistic(f,edge):
@@ -96,7 +96,7 @@ def optimistic(f,edge):
 
 def region(f,h,area):
     edge=floor(f,h)
-    return dict(edge=edge,h=h,region=area,upper=optimistic(f,edge),proofIds=f["proofIds"])
+    return dict(edge=edge,h=h,k=f.get("k",-1),mu=max(h,f["M"],f.get("k",-1)+1),region=area,upper=optimistic(f,edge),proofIds=f["proofIds"])
 
 
 def excludes(vector,gains):
