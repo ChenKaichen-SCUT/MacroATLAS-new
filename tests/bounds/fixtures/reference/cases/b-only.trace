@@ -1,0 +1,12 @@
+1::0
+---
+0::0
+---
+F,U
+---
+[2]
+---
+
+---
+fact { (root in F or root in Until) and #DAGNode = 2 }
+soft[2] fact { root in Until }

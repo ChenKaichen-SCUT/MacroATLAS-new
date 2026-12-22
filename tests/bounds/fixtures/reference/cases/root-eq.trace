@@ -1,0 +1,11 @@
+1::0
+---
+0::0
+---
+F,G
+---
+[2]
+---
+
+---
+fact { root = F and #DAGNode = 3 and root.l in G }

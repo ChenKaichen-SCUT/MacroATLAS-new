@@ -56,22 +56,27 @@ fact { maxsome[1] (G + Until) }
     r=test(task,out/"genuine")
     assert len(r["steps"])==3
     def hidden(d,rows,dest):
-        start=next(x for x in rows if x["event"]=="START" and x["query"]["m"]==2)
-        path=dest/start["model"]
+        start=next(x for x in rows if x["event"]=="START" and x["header"][0]=="BEGIN" and x["header"][4]==2)
+        path=dest/start["payload"]
         # The named G occupies one slot. Forbid a binary at the only other possible Until root.
         actual=path.read_bytes()
         from release import frontend,domain
         p=frontend.load(task)[2]
         c=encoding.construct(p,domain.allocate(p),3).c
         l,r=c.inputs["label/2/Until"],c.inputs["root/2"]
-        path.write_bytes(actual.replace(b"fact {\n",f"fact {{\n  no (b{l} & b{r})\n".encode()))
+        path.write_bytes(actual+f"-{l} -{r} 0\n".encode())
         assert actual!=path.read_bytes()
-        start["modelHash"]=sha256(path.read_bytes()).hexdigest()
-        start["layout"]["bytes"]=path.stat().st_size
+        start["header"][12]=sha256(path.read_bytes()).hexdigest()
     def change(k):
         def replace(d,rows,dest):
-            row=next(x for x in rows if x["event"]=="START" and x["query"][k] is not None)
-            row["query"][k]+=1
+            for file in sorted(dest.glob("step-*/queries.jsonl")):
+                q=certificate.lines(file)
+                for item in q:
+                    if item["query"][k] is not None:
+                        item["query"][k]+=1
+                        file.write_bytes(b"".join((json.dumps(z)+"\n").encode() for z in q))
+                        return
+            raise AssertionError(k)
         return replace
     def exterior(d,rows,dest):
         row=d["result"]["steps"][0]
@@ -90,12 +95,12 @@ fact { maxsome[1] (G + Until) }
         ("exterior-floor",exterior),("witness",lambda d,e,x:d["result"]["witness"].update(root=0)),
         ("elapsed",lambda d,e,x:d["result"].update(elapsedNs=d["result"]["elapsedNs"]+1)),
         ("terminal",lambda d,e,x:d["end"].update(closed=False)),
-        ("missing",lambda d,e,x:(x/e[0]["model"]).unlink()),
+        ("missing",lambda d,e,x:(x/e[0]["payload"]).unlink()),
         ("downgrade",lambda d,e,x:d["result"].update(protocol="release-r6.2")),
         ("account",lambda d,e,x:d["result"].update(translateNs=0)),
         ("uncovered",lambda d,e,x:d["result"].update(uncovered=["open"])),
         ("clock",lambda d,e,x:e[1].update(atNs=0)),
-        ("new-axis",lambda d,e,x:e[0]["query"].update(b=1)),
+        ("new-axis",lambda d,e,x:e[0].update(b=1)),
         ("extra-frame",lambda d,e,x:e.append(e[-1])),
         ("provenance",lambda d,e,x:d["result"]["certificate"].update(fromCall=0))]:
         corrupt(out,task,fn,tag)
@@ -106,14 +111,14 @@ def expire(stage):
     elapsed=False
     native=time.monotonic_ns
     def clock(): return native()+(100_000_000_000 if elapsed else 0)
-    owner,name={"initial":(search.Run,"decide"),"returned":(backends.Alloy,"execute"),
-                "inherit":(search.Run,"inherit"),"cleanup":(backends.Alloy,"close")}[stage]
+    owner,name={"initial":(search.Run,"decide"),"returned":(backends.Worker,"execute"),
+                "inherit":(search.Run,"inherit"),"cleanup":(backends.Worker,"close")}[stage]
     method=getattr(owner,name)
     def phase(*a,**kw):
         nonlocal elapsed
         elapsed=stage in ("initial","inherit")
         result=method(*a,**kw)
-        elapsed=True
+        if stage!="returned" or a[1][0]=="ASK": elapsed=True
         return result
     with patch.object(search,"monotonic_ns",clock),patch.object(owner,name,phase):
         yield
@@ -139,12 +144,12 @@ def failures(out):
         z=failure(tag,expire(tag),"TIMEOUT")
         if tag=="initial":assert not z["actualCalls"]
         else: assert z["completedCalls"]>0
-    failure("unknown",patch.object(backends.Alloy,"execute",return_value=dict(status="UNKNOWN")),"UNKNOWN")
+    failure("unknown",patch.object(backends.Worker,"execute",return_value=dict(status="UNKNOWN",workNs=0)),"UNKNOWN")
     failure("capacity",patch.object(encoding.Circuit,"poll",side_effect=MemoryError),"CAPACITY")
     failure("decode",patch.object(search,"recover",side_effect=ValueError("bad root")),"CHECK_FAILED")
     for i,line in enumerate(["","1 SAT 0 1","1 SAT 0 1 2 2\n","1 UNSAT 0 1 2\n","2 UNSAT 0 1\n","1 SAT 1 0 #\n"]):
-        failure("bad"+str(i),patch.object(backends.Alloy,"execute",
-            side_effect=lambda *a:backends.frame(line,1)),"BACKEND_ERROR")
+        failure("bad"+str(i),patch.object(backends.Worker,"execute",
+            side_effect=lambda *a:backends.frame(line,"1")),"BACKEND_ERROR")
     native=backends.subprocess.Popen
     for tag,tail in [("extra","print('leftover')"),("exit","sys.exit(7)"),("partial","print('1 UNSAT 1',end='')")]:
         program="import sys\nfor i,x in enumerate(sys.stdin,1):\n print(i,'UNSAT 0 0',flush=True)\n"+tail+"\n"
@@ -171,6 +176,7 @@ def extra(out):
     r=test(trace,out/"sentinel",False)
     assert r["B"]==4097 and r["objective"]==[1] and len(r["steps"])==1
     first=json.loads((out/"sentinel/events.jsonl").read_bytes().splitlines()[0])
+    first=read(out/"sentinel/step-1-1/manifest.json")
     assert first["layout"]["w"]==2 and first["layout"]["matrixBytes"]==32
     print("4097 sentinel",first["layout"])
     from release.rectangles import layout

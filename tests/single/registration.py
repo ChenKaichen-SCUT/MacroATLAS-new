@@ -11,7 +11,7 @@ for ordering in list(permutations(goals,2))+list(permutations(goals,3))+[goals+g
         p=source.read_bytes(raw,b"1::0---0::0---F---[1]------fact {root in F}")
         b,caps=source.scope(p,2)
         a=dict(request=2,effective=b,aliases={},types={},signatures={"F":dict(cap=caps["F"])})
-        bd=dict(facts=[],conflict=False,low=0,L=1,Uall=1,needEdge=implicit)
+        bd=dict(facts=[],conflict=False,root=0,M=1,D=0,E=1)
         z=source.interpret(p,[["x0",[]],["F",[0]]],1,{},default=implicit)
         proof=active.derive(p,a,bd)
         terms=proof["terms"]

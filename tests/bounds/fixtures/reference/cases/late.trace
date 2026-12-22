@@ -1,0 +1,16 @@
+1::0
+---
+0::0
+---
+G,U
+---
+[2]
+---
+
+---
+one sig A extends G {}
+one sig B extends A {}
+fact { B.l = x0
+       (root = x0 or root in Until)
+       (root in Until implies (root.l = A and root.r = B)) }
+soft[2] fact { root in Until }

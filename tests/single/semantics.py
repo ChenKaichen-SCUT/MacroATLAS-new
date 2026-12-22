@@ -33,7 +33,7 @@ def fixed():
     for x,y in [(body,holes),(holes,body),(body,body),(holes,holes)]:
         p=problem('fact {all a:'+x+' | some '+y+' and root in G}')
         bd=domain.bound(p,domain.allocate(p))
-        assert evaluate(p,[('F',0)])['structural'] and not bd['facts'] and not bd['conflict']
+        assert evaluate(p,[('F',0)])['structural'] and bd['labels']['G']==0 and not any(x['rule']=='R06' for x in bd['facts']) and not bd['conflict']
     p=problem('fact {all a:'+body+' | some '+holes+'} fact {all a:'+holes+' | some '+body+'}')
     assert evaluate(p,[('F',0)])['structural'] and not evaluate(p,[('G',0)],1)['structural']
     for n,test in enumerate(['root in F','root=F']):
@@ -138,7 +138,7 @@ def extras():
     p=problem("fact { all q:G | no (l & r) } fact { root in Until }")
     a=domain.allocate(p)
     f=active_bounds.derive(p,a,domain.bound(p,a))
-    assert f["d"]==0 and not f["distinct"]
+    assert f["D"]==0 and f["E"]==1
     assert evaluate(p,[("Until",0,0)],1)["structural"]
     assert not evaluate(p,[("Until",0,0),("G",0)],1)["structural"]
     p=problem("fact { root = x0 }",optional={"A":"F"},objectives=[dict(kind="retain-pairs",items=[["A","x0"]])])

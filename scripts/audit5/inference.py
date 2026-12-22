@@ -295,6 +295,18 @@ class Context:
                 self.neq.add(pair(x,y))
             else: check(False,"unknown proof operation")
 
+    def external(self):
+        claims=set()
+        for x in self.live:
+            if x.startswith("$"): continue
+            claims.add("live "+x)
+            if x in self.reach: claims.add("reach "+x)
+            if x in self.diff: claims.add("distinct "+x)
+            for label in self.types-self.dom(x): claims.add("excludes "+x+" "+label)
+        for key,relation in (("same",self.eq),("apart",self.neq),("lt",self.less)):
+            claims.update(" ".join((key,x,y)) for x,y in relation if not x.startswith("$") and not y.startswith("$"))
+        return sorted(claims)
+
     def finish(self,groups):
         cats=dict(U=U,B=B,M=B|U,L={"Literal"},D=B)
         cats.update({"/"+z:{z} for z in self.types})
@@ -324,7 +336,7 @@ class Context:
              or any(lo[z]>lim[z] for z in self.types)
              or any(count>sum(lim[z] for z in self.types&cat)
                     for count,cat in [(unary,U),(binary,B),(m,U|B)]))
-        return dict(L=L,D=D,U=unary,B=binary,M=m,E=edge,labels=lo,conflict=bad)
+        return dict(L=L,D=D,U=unary,B=binary,M=m,E=edge,labels=lo,conflict=bad,common=self.external())
 
 
 def replay(p,a,proof,same):
@@ -361,6 +373,7 @@ def replay(p,a,proof,same):
                 if not arms: ans={"conflict":True}
                 else:
                     ans={z:min(v[z] for v in arms) for z in ("M","D","E","L","U","B")}
+                    ans["common"]=sorted(set.intersection(*(set(arm["common"]) for arm in arms)))
                     ans.update(labels={z:min(v["labels"][z] for v in arms) for z in ctx.types},conflict=False)
                 return consume("meet",guard,ends,ans),ans
             if k=="R09-R10":

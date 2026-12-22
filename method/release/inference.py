@@ -412,7 +412,17 @@ class Analysis:
             or any(v>w.ranges[k][1] for k,v in counts.items())
             or m>min(cap,maximum(U|B)) or cost>min(2*cap,w.ranges["@edge"][1])
             or u>maximum(U) or b>maximum(B))
-        return dict(L=L,U=u,B=b,D=D,M=m,E=cost,labels=counts,conflict=bad),groups
+        # Branch-local Skolem points never enter the common external vocabulary.
+        common=[]
+        for x in w.live:
+            if x.startswith("$"): continue
+            common.append("live "+x)
+            if x in w.reached: common.append("reach "+x)
+            if x in w.separate: common.append("distinct "+x)
+            common.extend(f"excludes {x} {z}" for z in w.default-w.allowed(x))
+        for relation,label in [(w.aliases,"same"),(w.diff,"apart"),(w.order,"lt")]:
+            common.extend(f"{label} {x} {y}" for x,y in relation if "$" not in x+y)
+        return dict(L=L,U=u,B=b,D=D,M=m,E=cost,labels=counts,conflict=bad,common=sorted(common)),groups
 
     def branch(self,w):
         while True:
@@ -441,6 +451,7 @@ class Analysis:
             ans=dict(conflict=not arms)
             if arms:
                 for k in "LUBDME": ans[k]=min(v[k] for v in arms)
+                ans["common"]=[x for x in arms[0]["common"] if all(x in v["common"] for v in arms)]
                 ans["labels"]={k:min(v["labels"][k] for v in arms) for k in sorted(w.default)}
             self.emit(w,"meet",ans,parents=ends)
             return ans

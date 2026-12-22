@@ -1,0 +1,12 @@
+1::0
+---
+0::0
+---
+X,G
+---
+[2]
+---
+
+---
+one sig A extends G {}
+fact { root in X and root.l = A }

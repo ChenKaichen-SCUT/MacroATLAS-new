@@ -1,0 +1,2818 @@
+{
+ "overlap": {
+  "n": 1,
+  "C": 1,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 0,
+    "b": 1,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 1,
+    "objective": [
+     1
+    ],
+    "gains": [
+     -1
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     0,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     1,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     1,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": [
+     -1
+    ],
+    "objective": [
+     1
+    ]
+   }
+  ],
+  "points": [
+   [
+    1,
+    1,
+    [
+     -1
+    ],
+    [
+     1
+    ]
+   ]
+  ]
+ },
+ "must-g": {
+  "n": 1,
+  "C": 1,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": [
+     1
+    ],
+    "gains": [
+     -1
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": [
+     -1
+    ],
+    "objective": [
+     1
+    ]
+   }
+  ],
+  "points": [
+   [
+    1,
+    0,
+    [
+     -1
+    ],
+    [
+     1
+    ]
+   ]
+  ]
+ },
+ "root-eq": {
+  "n": 1,
+  "C": 2,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 2,
+    "b": 0,
+    "objective": [
+     2
+    ],
+    "gains": [
+     -2
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 2,
+    "gains": [
+     -2
+    ],
+    "objective": [
+     2
+    ]
+   }
+  ],
+  "points": [
+   [
+    2,
+    0,
+    [
+     -2
+    ],
+    [
+     2
+    ]
+   ]
+  ]
+ },
+ "late": {
+  "n": 1,
+  "C": 2,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 0,
+    "b": 1,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 0,
+    "b": 2,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": [
+     0,
+     1
+    ],
+    "gains": [
+     0,
+     -1
+    ]
+   },
+   {
+    "m": 1,
+    "b": 1,
+    "objective": [
+     0,
+     1
+    ],
+    "gains": [
+     0,
+     -1
+    ]
+   },
+   {
+    "m": 1,
+    "b": 2,
+    "objective": [
+     0,
+     1
+    ],
+    "gains": [
+     0,
+     -1
+    ]
+   },
+   {
+    "m": 2,
+    "b": 0,
+    "objective": [
+     0,
+     1
+    ],
+    "gains": [
+     0,
+     -1
+    ]
+   },
+   {
+    "m": 2,
+    "b": 1,
+    "objective": [
+     1,
+     2
+    ],
+    "gains": [
+     1,
+     -2
+    ]
+   },
+   {
+    "m": 2,
+    "b": 2,
+    "objective": [
+     1,
+     2
+    ],
+    "gains": [
+     1,
+     -2
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     0,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     0,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     0,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     1,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     1,
+     1
+    ],
+    "query": "strict",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     2
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     1,
+     1
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "strict",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "strict",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     1
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "strict",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     2,
+     0
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "strict",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     2
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     1
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     2
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     2,
+     0
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     2,
+     1
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": false
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": [
+     0,
+     -1
+    ],
+    "objective": [
+     0,
+     1
+    ]
+   },
+   {
+    "m": 2,
+    "gains": [
+     1,
+     -2
+    ],
+    "objective": [
+     1,
+     2
+    ]
+   }
+  ],
+  "points": [
+   [
+    1,
+    0,
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    2,
+    0,
+    [
+     0,
+     -3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   [
+    2,
+    0,
+    [
+     0,
+     -2
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   [
+    2,
+    1,
+    [
+     1,
+     -2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  ]
+ },
+ "m-only": {
+  "n": 1,
+  "C": 2,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": [
+     0,
+     1
+    ],
+    "gains": [
+     0,
+     -1
+    ]
+   },
+   {
+    "m": 2,
+    "b": 0,
+    "objective": [
+     1,
+     2
+    ],
+    "gains": [
+     1,
+     -2
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "strict",
+    "satisfiable": true
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": [
+     0,
+     -1
+    ],
+    "objective": [
+     0,
+     1
+    ]
+   },
+   {
+    "m": 2,
+    "gains": [
+     1,
+     -2
+    ],
+    "objective": [
+     1,
+     2
+    ]
+   }
+  ],
+  "points": [
+   [
+    1,
+    0,
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    2,
+    0,
+    [
+     0,
+     -2
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   [
+    2,
+    0,
+    [
+     1,
+     -2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  ]
+ },
+ "b-only": {
+  "n": 1,
+  "C": 2,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 0,
+    "b": 1,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 0,
+    "b": 2,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": [
+     0,
+     1
+    ],
+    "gains": [
+     0,
+     -1
+    ]
+   },
+   {
+    "m": 1,
+    "b": 1,
+    "objective": [
+     1,
+     1
+    ],
+    "gains": [
+     1,
+     -1
+    ]
+   },
+   {
+    "m": 1,
+    "b": 2,
+    "objective": [
+     1,
+     1
+    ],
+    "gains": [
+     1,
+     -1
+    ]
+   },
+   {
+    "m": 2,
+    "b": 0,
+    "objective": [
+     0,
+     1
+    ],
+    "gains": [
+     0,
+     -1
+    ]
+   },
+   {
+    "m": 2,
+    "b": 1,
+    "objective": [
+     1,
+     1
+    ],
+    "gains": [
+     1,
+     -1
+    ]
+   },
+   {
+    "m": 2,
+    "b": 2,
+    "objective": [
+     1,
+     1
+    ],
+    "gains": [
+     1,
+     -1
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     0,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     0,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     0,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     1,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     1,
+     1
+    ],
+    "query": "strict",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     2
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     1
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "strict",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "strict",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     1
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "strict",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     2,
+     0
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "strict",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     2
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     1
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     1,
+     2
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     2,
+     0
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     2,
+     1
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": false
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": [
+     1,
+     -1
+    ],
+    "objective": [
+     1,
+     1
+    ]
+   },
+   {
+    "m": 2,
+    "gains": [
+     1,
+     -1
+    ],
+    "objective": [
+     1,
+     1
+    ]
+   }
+  ],
+  "points": [
+   [
+    1,
+    0,
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    1,
+    1,
+    [
+     1,
+     -1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  ]
+ },
+ "ties": {
+  "n": 1,
+  "C": 3,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": [
+     1
+    ],
+    "gains": [
+     -1
+    ]
+   },
+   {
+    "m": 2,
+    "b": 0,
+    "objective": [
+     1
+    ],
+    "gains": [
+     -1
+    ]
+   },
+   {
+    "m": 3,
+    "b": 0,
+    "objective": [
+     1
+    ],
+    "gains": [
+     -1
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "strict",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     3,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     3,
+     0
+    ],
+    "query": "strict",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     2,
+     0
+    ],
+    "new": [
+     3,
+     0
+    ],
+    "query": "strict",
+    "satisfiable": false
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": [
+     -1
+    ],
+    "objective": [
+     1
+    ]
+   },
+   {
+    "m": 2,
+    "gains": [
+     -1
+    ],
+    "objective": [
+     1
+    ]
+   },
+   {
+    "m": 3,
+    "gains": [
+     -1
+    ],
+    "objective": [
+     1
+    ]
+   }
+  ],
+  "points": [
+   [
+    1,
+    0,
+    [
+     -1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    2,
+    0,
+    [
+     -2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    3,
+    0,
+    [
+     -3
+    ],
+    [
+     3
+    ]
+   ]
+  ]
+ },
+ "unsat-sat": {
+  "n": 1,
+  "C": 2,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 2,
+    "b": 0,
+    "objective": [
+     2
+    ],
+    "gains": [
+     -2
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 2,
+    "gains": [
+     -2
+    ],
+    "objective": [
+     2
+    ]
+   }
+  ],
+  "points": [
+   [
+    2,
+    0,
+    [
+     -2
+    ],
+    [
+     2
+    ]
+   ]
+  ]
+ },
+ "never": {
+  "n": 1,
+  "C": 2,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 2,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": false
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 2,
+    "gains": null,
+    "objective": null
+   }
+  ],
+  "points": []
+ },
+ "raised": {
+  "n": 1,
+  "C": 2,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 2,
+    "b": 0,
+    "objective": [
+     2
+    ],
+    "gains": [
+     -2
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 2,
+    "gains": [
+     -2
+    ],
+    "objective": [
+     2
+    ]
+   }
+  ],
+  "points": [
+   [
+    2,
+    0,
+    [
+     -2
+    ],
+    [
+     2
+    ]
+   ]
+  ]
+ },
+ "mixed": {
+  "n": 1,
+  "C": 2,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": [
+     -1
+    ],
+    "gains": [
+     -1
+    ]
+   },
+   {
+    "m": 2,
+    "b": 0,
+    "objective": [
+     0
+    ],
+    "gains": [
+     0
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "strict",
+    "satisfiable": true
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": [
+     -1
+    ],
+    "objective": [
+     -1
+    ]
+   },
+   {
+    "m": 2,
+    "gains": [
+     0
+    ],
+    "objective": [
+     0
+    ]
+   }
+  ],
+  "points": [
+   [
+    1,
+    0,
+    [
+     -1
+    ],
+    [
+     -1
+    ]
+   ],
+   [
+    2,
+    0,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ]
+  ]
+ },
+ "hidden": {
+  "n": 1,
+  "C": 2,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 0,
+    "b": 1,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 0,
+    "b": 2,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 1,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 2,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 2,
+    "b": 0,
+    "objective": [
+     3
+    ],
+    "gains": [
+     -3
+    ]
+   },
+   {
+    "m": 2,
+    "b": 1,
+    "objective": [
+     3
+    ],
+    "gains": [
+     -3
+    ]
+   },
+   {
+    "m": 2,
+    "b": 2,
+    "objective": [
+     3
+    ],
+    "gains": [
+     -3
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     0,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     0,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     0,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     1,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     1,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     2
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     1,
+     1
+    ],
+    "new": [
+     1,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     1
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     2,
+     0
+    ],
+    "new": [
+     2,
+     1
+    ],
+    "query": "strict",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     1
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     2
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     1
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     2
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     2,
+     0
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     2,
+     1
+    ],
+    "new": [
+     2,
+     2
+    ],
+    "query": "strict",
+    "satisfiable": false
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 2,
+    "gains": [
+     -3
+    ],
+    "objective": [
+     3
+    ]
+   }
+  ],
+  "points": [
+   [
+    2,
+    0,
+    [
+     -3
+    ],
+    [
+     3
+    ]
+   ]
+  ]
+ },
+ "late-tie": {
+  "n": 1,
+  "C": 2,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": [
+     -1
+    ],
+    "gains": [
+     -1
+    ]
+   },
+   {
+    "m": 2,
+    "b": 0,
+    "objective": [
+     -1
+    ],
+    "gains": [
+     -1
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "strict",
+    "satisfiable": false
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": [
+     -1
+    ],
+    "objective": [
+     -1
+    ]
+   },
+   {
+    "m": 2,
+    "gains": [
+     -1
+    ],
+    "objective": [
+     -1
+    ]
+   }
+  ],
+  "points": [
+   [
+    1,
+    0,
+    [
+     -1
+    ],
+    [
+     -1
+    ]
+   ],
+   [
+    2,
+    0,
+    [
+     -1
+    ],
+    [
+     -1
+    ]
+   ]
+  ]
+ },
+ "zero": {
+  "n": 1,
+  "C": 0,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   }
+  ],
+  "transitions": [],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   }
+  ],
+  "points": []
+ },
+ "x-guard": {
+  "n": 1,
+  "C": 2,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 2,
+    "b": 0,
+    "objective": [
+     2
+    ],
+    "gains": [
+     -2
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": false
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 2,
+    "gains": [
+     -2
+    ],
+    "objective": [
+     2
+    ]
+   }
+  ],
+  "points": [
+   [
+    2,
+    0,
+    [
+     -2
+    ],
+    [
+     2
+    ]
+   ]
+  ]
+ },
+ "json-count": {
+  "n": 1,
+  "C": 2,
+  "cells": [
+   {
+    "m": 0,
+    "b": 0,
+    "objective": null,
+    "gains": null
+   },
+   {
+    "m": 1,
+    "b": 0,
+    "objective": [
+     1,
+     1
+    ],
+    "gains": [
+     1,
+     -1
+    ]
+   },
+   {
+    "m": 2,
+    "b": 0,
+    "objective": [
+     2,
+     2
+    ],
+    "gains": [
+     2,
+     -2
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     1,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     0,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "extension",
+    "satisfiable": true
+   },
+   {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "query": "strict",
+    "satisfiable": true
+   }
+  ],
+  "prefixM": [
+   {
+    "m": 0,
+    "gains": null,
+    "objective": null
+   },
+   {
+    "m": 1,
+    "gains": [
+     1,
+     -1
+    ],
+    "objective": [
+     1,
+     1
+    ]
+   },
+   {
+    "m": 2,
+    "gains": [
+     2,
+     -2
+    ],
+    "objective": [
+     2,
+     2
+    ]
+   }
+  ],
+  "points": [
+   [
+    1,
+    0,
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    1,
+    0,
+    [
+     1,
+     -1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   [
+    2,
+    0,
+    [
+     0,
+     -2
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   [
+    2,
+    0,
+    [
+     1,
+     -2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    2,
+    0,
+    [
+     2,
+     -2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  ]
+ }
+}

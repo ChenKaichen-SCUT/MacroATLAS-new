@@ -15,7 +15,7 @@ def index(old,out):
         return sorted([*(where/root).glob("*.py"),*(where/"method/src/main").rglob("*.kt"),
                        where/script/"solve_extensions.py",where/script/"ReleaseSolver.java"])
     modules={
-        "frontend":"01 02 03","domain":"03 05 06 12 13","active_bounds":"06 07 20","rectangles":"16 21",
+        "inference":"03 05 06 07 11 20 21 26","frontend":"01 02 03","domain":"03 05 06 12 13","active_bounds":"06 07 20","rectangles":"16 21",
         "encoding":"04 08 13 22","relations":"05 09 10 14 15 17","gates":"08 11 17 22",
         "search":"16 18 19 21 22 23 24 25 26","backends":"23 25","solve_extensions":"24",
         "source":"01 02 03 04 05 09 10 11 13 14 15 17","model":"03 04 08 12 22",
@@ -24,11 +24,11 @@ def index(old,out):
     bindings={
         "Run.execute":"03 16 19 20 21 26","Run.decide":"17 22 23 25","Run.lex":"17 18",
         "Run.inherit":"19 25","Run.check_sat":"04 05 22","solve":"24 25 26","Run.time_check":"25",
-        "Program.request":"17","Program.eval":"09 10 11 14","Program.register":"14","Program.credit":"14",
+        "Program.query_literals":"17","Program.eval":"09 10 11 14","Program.register":"14","Program.credit":"14",
         "Program.measures":"05 14 15","Program.__init__":"05 09 14 15","Program.bindings":"10",
         "allocate":"03","bound":"06","normalize":"12","pulse":"13","classify":"13","slots":"08",
         "bind":"04","temporal":"13","recover":"08 22","outside":"20","start":"21","layout":"16",
-        "Circuit.alloy":"22","Circuit.at_least":"17","Circuit.compare":"11","Circuit.count4":"11",
+        "Circuit.cnf":"22","Circuit.at_least":"17","Circuit.compare":"11","Circuit.count4":"11",
         "Circuit.unique":"04 08","frame":"23","validate_return":"23","validate_model":"04 08 22"}
     def counts(base):
         files=paths(base)
@@ -38,9 +38,9 @@ def index(old,out):
         opts=sorted(set(flags)-{"--request","--output","--timeout-ms"})
         print(len(files),"files",sum(len(f.read_bytes().splitlines()) for f in files),"lines",len(opts),"selectors",opts)
         return opts
-    assert len(counts(old))==16 and counts(Path())==[]
+    assert counts(old)==counts(Path())==[]
     frozen=paths(Path())
-    audit=[script/"verify_source_certificate.py",*(script/"audit5"/(m+".py") for m in ("active","source","model","certificate"))]
+    audit=[script/"verify_source_certificate.py",*(script/"audit5"/(m+".py") for m in ("active","source","model","inference","certificate"))]
     imports={}
     with (out/"reverse.tsv").open("w") as f:
         print("file\tsha256\tline\tfunction\tforward rules\tcalls / branch lines",file=f)
@@ -51,7 +51,7 @@ def index(old,out):
                 print(path,ident,line,name,hint,where,sep="\t",file=f)
             if path.suffix!=".py":
                 for n,z in enumerate(raw.decode().splitlines(),1):
-                    match=re.search(r"(?:fun|void)\s+(\w+)\(",z)
+                    match=re.search(r"(?:fun|void|VecInt|String|int)\s+(\w+)\(",z)
                     if match:emit(match[1],n,"23" if path.suffix==".java" else "24",z.strip())
                 continue
             tree=ast.parse(raw)
@@ -80,7 +80,11 @@ def index(old,out):
     assert sorted(z.name for z in Path("target/classes").rglob("*.class"))==sorted([
         "CLIKt.class","ExperimentMain.class","ExtensionMain.class","ReleaseEntry.class",
         "ReleaseEntry$dispatch$script$1.class","ReleaseEntry$dispatch$script$2.class",
-        "ReleaseSolver.class","ReleaseSolver$Timing.class"])
+        "ReleaseSolver.class"])
+    worker=(script/"ReleaseSolver.java").read_text()
+    assert not any(k in worker for k in ("CompUtil","TranslateAlloy","kodkod","ed"+"u.mit."))
+    assert worker.count("SolverFactory.newDefault()")==worker.count("solver.isSatisfiable(")==1
+    assert not any(b".alloy(" in p.read_bytes() for p in frozen)
     for path in frozen:
         if path.suffix==".kt":
             assert "getenv" not in path.read_text()

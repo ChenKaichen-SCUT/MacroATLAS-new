@@ -77,11 +77,12 @@ def main(kit):
                 q=dict(kind=kind,m=m,after=after,incumbent=base,step=1 if after is None else 2,
                        locks=list(locks),threshold=threshold)
                 pr=encoding.construct(p,a,w)
-                pr.request(q)
+                lits=pr.query_literals(q)
                 other=encoding.construct(src,a,w)
-                active.predicate(other,q)
+                assert active.predicate(other,q)==lits
                 assert pr.c.descriptor()==other.c.descriptor()
-                bits,_=truth(pr)
+                bits,val=truth(pr)
+                for lit in lits: bits&=val(lit)
                 expected=0
                 for k,g,o,graph in pool:
                     size=len(graph["nodes"])-p["n"]
@@ -110,7 +111,7 @@ def main(kit):
             for k,g,o,graph in pool:
                 M=len(graph["nodes"])-p["n"]
                 edges={(i,j) for i,(_,args) in enumerate(graph["nodes"]) for j in args}
-                assert not f["impossible"] and k>=f["low"] and len(edges)>=active_bounds.floor(f)
+                assert not f["impossible"] and M>=f["M"] and len(edges)-M>=f["D"] and len(edges)>=active_bounds.floor(f)
                 if M>m:
                     assert ext["reason"]!="EMPTY" and len(edges)>=ext["edge"]
                     assert all(b is None or b>=v for b,v in zip(ext["upper"],g,strict=True))

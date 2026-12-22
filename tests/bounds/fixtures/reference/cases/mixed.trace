@@ -1,0 +1,13 @@
+1::0
+---
+0::0
+---
+F
+---
+[2]
+---
+
+---
+fact { root = x0 }
+soft[0] fact { #F = 2 }
+soft[0] fact { #DAGNode = 3 }
