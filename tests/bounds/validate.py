@@ -44,7 +44,7 @@ def structural():
         "empty":(1,0,1),"cycle":(1,0,1),"shadow":(1,0,1),"either":(1,0,1),
         "choose":(2,0,2),"one":(2,0,2),"signed":(2,0,2),"outside":(1,0,1),
         "raised":(1,0,1),"helper":(3,1,4),"soft":(3,0,3),"local":(1,1,2),
-        "propagate":(2,0,2),"repeated":(2,0,2)}
+        "owner":(2,0,2),"helperbind":(2,0,2),"propagate":(2,0,2),"repeated":(2,0,2)}
     for k,case in CASES.items():
         p=source.read_bytes(*raw(case))
         a=model.allocation(p,p["B"],None)

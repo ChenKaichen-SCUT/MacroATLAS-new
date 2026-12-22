@@ -42,6 +42,13 @@ CASES={
  "self":(1,1,"G","root in G (all x: G | x in G)",[("G",0)]),
  "propagate":(1,2,"G,F","root in (G+F) root.l in (G+F)",[("G",0),("F",1)]),
  "repeated":(1,2,"G","root in G root.l in G",[("G",0),("G",1)]),
+ "owner":(1,2,"G,F","one sig gg extends G {} { l in F } fact { root=gg }",[("F",0),("G",1)],{"gg":2}),
+ "inclusion":(1,1,"G,F","root.l.r in G one F",[("F",0)]),
+ "strictalias":(1,1,"G","root in G all v: root.^(l+r) | v in Literal",[("G",0)]),
+ "helperbind":(1,2,"G,F","pred chain[a:DAGNode] { a in G a.l in F } fact { chain[root] }",[("F",0),("G",1)]),
+ "selfguard":(1,1,"G,F","root in G (some F implies some F) (all x:F | some F)",[("G",0)]),
+ "emptyarm":(1,1,"G,F","root in G (no G implies some F else root in G)",[("G",0)]),
+ "shadow2":(1,1,"G,F","root in G all x:G | (all x:F | x in F)",[("G",0)]),
  "over":(1,1,"G","root in G root.l in G",None),
  "loop":(1,2,"G","root in G root.l=root",None),
  "no":(1,1,"G","root in G no G",None),
@@ -53,7 +60,7 @@ CASES={
 
 def raw(case):
     n,q,ops,facts=case[:4]
-    if not facts.startswith(("fact ","one sig ","fun ","soft ")): facts="fact { "+facts+" }"
+    if not facts.startswith(("fact ","one sig ","fun ","pred ","soft ")): facts="fact { "+facts+" }"
     envelope=json.dumps(dict(schema=1,trace="test.trace",B=n+q)).encode()
     trace=(",".join("1"*n)+"\n---\n---\n"+ops+f"\n---\n[{q}]\n---\nG(x1)\n---\n"+facts+"\n").encode()
     return envelope,trace
