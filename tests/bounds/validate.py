@@ -188,11 +188,11 @@ def integration(out):
     attack("late",[("better","step-2-*/queries.jsonl",lambda x:x[0]["query"].update(incumbent=[0,-2]))])
     attack("locks",[
         ("EQ",attacks.QUERY,lambda x:x[-1]["query"]["locks"].append(0)),
-        ("persistent",attacks.QUERY,lambda x:x[2]["assumptions"].extend(x[1]["assumptions"])),
-        ("missing append",attacks.EVENTS,lambda x:x.__delitem__(slice(4,6))),
-        ("duplicate append",attacks.EVENTS,lambda x:x.__setitem__(slice(4,4),x[4:6])),
-        ("id",attacks.EVENTS,lambda x:x[4]["header"].__setitem__(9,1)),
-        ("sequence",attacks.EVENTS,lambda x:x[2]["header"].__setitem__(5,9))])
+        ("persistent",attacks.QUERY,attacks.stale),
+        ("missing append",attacks.EVENTS,lambda x:attacks.splice(x,False)),
+        ("duplicate append",attacks.EVENTS,lambda x:attacks.splice(x,True)),
+        ("id",attacks.EVENTS,lambda x:attacks.frame(x,"APPEND").__setitem__(9,1)),
+        ("sequence",attacks.EVENTS,lambda x:attacks.frame(x,"ASK").__setitem__(5,9))])
 
 
 if __name__=="__main__":

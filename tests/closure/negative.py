@@ -56,10 +56,13 @@ def negative(kit,out,live=None):
                 swap={v:mapping[(k.replace("/l/","/r/") if "/l/" in k else k.replace("/r/","/l/"))] for k,v in mapping.items()}
                 flipped=[tuple((1 if x>0 else -1)*swap.get(abs(x),abs(x)) for x in clause) for clause in formula]
                 record["roles"]=mismatch(lambda:run(flipped),"missing")
-                for i,row in enumerate(formula):
+                for i in reversed(range(len(formula))):
+                    row=formula[i]
                     if len(row)!=1 or abs(row[0])==1:continue
                     relaxed=formula[:i]+formula[i+1:]
-                    if extend(relaxed,ids)-extend(formula,ids):
+                    extra=extend(relaxed,ids)-extend(formula,ids)
+                    if extra and any(g[0]==decode(p,m,list(inputs(p,m)),word) and not g[1]["structural"] and all(g[1]["samples"])
+                                     for word in extra for g in graphs):
                         record["unitRemoval"]=dict(index=i+1,diff=mismatch(lambda:run(relaxed),"extra"))
                         break
                 assert "unitRemoval" in record

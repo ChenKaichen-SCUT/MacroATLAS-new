@@ -67,3 +67,18 @@ PATH=[
  ("dispatch",EVENTS,lambda x:x.pop(2)),
  ("status", "result.json",lambda x:x["certificate"].update(reason="OPEN")),
  ("m",QUERY,lambda x:x[0]["query"].update(m=0))]
+
+
+def frame(events,op):
+    return next(e["header"] for e in events if e.get("header",[""])[0]==op)
+
+
+def splice(events,double):
+    j=next(i for i,e in enumerate(events) if e.get("header",[""])[0]=="APPEND")
+    events[j:j+2]=events[j:j+2]*int(double)*2
+
+
+def stale(queries):
+    old,new=next((u,v) for u,v in zip(queries,queries[1:]) if u["assumptions"] and
+                 u["query"]["locks"]!=v["query"]["locks"])
+    new["assumptions"].extend(old["assumptions"])

@@ -144,7 +144,7 @@ def failures(out):
         z=failure(tag,expire(tag),"TIMEOUT")
         if tag=="initial":assert not z["actualCalls"]
         else: assert z["completedCalls"]>0
-    failure("unknown",patch.object(backends.Worker,"execute",return_value=dict(status="UNKNOWN",workNs=0)),"UNKNOWN")
+    failure("unknown",patch.object(backends.Worker,"execute",return_value=dict(status="UNKNOWN",workNs=0,index=0,assignment=[])),"UNKNOWN")
     failure("capacity",patch.object(encoding.Circuit,"poll",side_effect=MemoryError),"CAPACITY")
     failure("decode",patch.object(search,"recover",side_effect=ValueError("bad root")),"CHECK_FAILED")
     for i,line in enumerate(["","1 SAT 0 1","1 SAT 0 1 2 2\n","1 UNSAT 0 1 2\n","2 UNSAT 0 1\n","1 SAT 1 0 #\n"]):

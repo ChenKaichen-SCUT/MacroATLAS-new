@@ -89,6 +89,9 @@ def index(old,out):
         if path.suffix==".kt":
             assert "getenv" not in path.read_text()
             assert any(x in path.read_text() for x in ("ReleaseEntry.dispatch","scripts/solve_extensions.py"))
+    # Keep the historical inventory. Use a separate explicit map for closure changes.
+    import runpy
+    runpy.run_path("tests/closure/indexing.py")["index"](out/"closure")
     print("production graph, archive-only alternatives and launcher class inventory checked")
 
 

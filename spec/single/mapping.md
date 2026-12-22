@@ -1,3 +1,5 @@
+[Closure forward obligations and countermodels](closure-map.tsv) and [data flow](dataflow.md) supplement this earlier index. The closure reverse function index and specialization audit are regenerated for the frozen source under artifacts/closure.
+
 # From proof to executable events
 
 The authoritative forward ledger is [mapping.tsv](mapping.tsv). Its 26 entries point to [P1–P12](../../theory/single/derivation.md), decisive conditions, the audit procedure, positive inputs and separating counterexamples. The [module-qualified reverse ledger](reverse.tsv) enumerates production and audit functions, calls, branch lines and file hashes, keyed to those 26 entries. Source line numbers are for the frozen candidate. The [raw inventory](../../artifacts/bounds/validation/reverse.tsv) comes from tests/single/index.py after building. research/bounds/index.py disambiguates names such as the two normalize functions and checks the final references. A mapping states what to check. The arguments establishing the implications are in the derivation.

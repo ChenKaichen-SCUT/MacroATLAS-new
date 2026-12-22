@@ -20,6 +20,18 @@ def sources(out):
         yield d/(("complex" if run=="genuine" else run)+(".json" if run=="optional" else ".trace")),d/run,run!="sentinel"
 
 
+def submitted(out,names):
+    """Closure offline replay. Re-read disk bytes, with no new solver process."""
+    import subprocess
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as tmp:
+        plan=Path(tmp)/"input.json"
+        report=Path(tmp)/"result.json"
+        plan.write_text(json.dumps({n:[str(out/"requests"/(n+".trace")),str(out/"runs"/n)] for n in names}))
+        subprocess.run([sys.executable,"-I","-B","tests/closure/independent.py",str(plan),str(report)],check=True)
+        return json.loads(report.read_bytes())
+
+
 def main(out):
     path=out/"snapshots"
     path.mkdir()

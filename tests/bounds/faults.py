@@ -14,12 +14,15 @@ def main(out):
     method=backends.Worker.execute
     closed=backends.Worker.close
     def run(name,expected):
+        hits=[]
         def inject(self,h,body,deadline,sent):
             if name=="load" and h[0]=="BEGIN":
+                hits.append(name)
                 sent()
                 raise backends.MissingDecision("BACKEND_ERROR","load interrupted")
             r=method(self,h,body,deadline,sent)
-            if h[0]!="ASK": return r
+            if h[0]!="ASK" or hits or name=="exit": return r
+            hits.append(name)
             if name in ("timeout","unknown"): r.update(status=name.upper(),assignment=[])
             if name=="repeat": r["assignment"].append(r["assignment"][0])
             if name=="partial": r["assignment"].pop()
@@ -29,10 +32,13 @@ def main(out):
                 return backends.frame(line,"1")
             return r
         def close(self,*args,**kw):
-            if name=="exit" and self.worker is not None: self.worker.kill()
+            if name=="exit" and self.worker is not None:
+                hits.append(name)
+                self.worker.kill()
             return closed(self,*args,**kw)
         with patch.object(backends.Worker,"execute",inject),patch.object(backends.Worker,"close",close):
             r=search.solve(request,out/name,30000)
+        assert hits==[name],hits
         assert expected==r["status"],(name,r)
         assert all(r[k] is None for k in ("witness","certificate","directions","objective","proofLevel","domain","gains","proofNs"))
         rejects(lambda:certificate.verify(request,out/name,timeout_ms=30000))
