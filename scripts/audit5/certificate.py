@@ -283,7 +283,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
         fields(stage,{"request","effectiveScope","firstCall","lastCall","status","rounds","certificate","width"},"scope")
         s=at(step)
         check(not final and s is not None,"past first sat")
-        sd=run/f"scope-{s}"
+        sd=run/(active.folder(s,step+1) if new else f"scope-{s}")
         tested.append(s)
         a,bd=allocation(p,s,o,sd)
         same([stage["request"],stage["effectiveScope"],stage["firstCall"]],[s,a["effective"],call+1],"step")
@@ -307,7 +307,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
         stop="STATIC_UNSAT" if search=="guided" and bd["conflict"] else "CONTINUE"
         if new:
             f=active.derive(p,a,bd,o)
-            same(read(sd/"target.json"),f,"global proof")
+            same(read(sd/"target.json"),active.wire(f),"global proof")
             allowed.add(sd.name+"/target.json")
             high=f["target"]
             stop="STATIC_UNSAT" if f["impossible"] else "CONTINUE"
@@ -320,7 +320,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
             extra_step=set()
             if new:
                 m,b=active.next_step(f,o,last)
-                rd=sd/f"step-{ordinal}-{m}-{b}"
+                rd=sd/f"step-{ordinal}-{m}-{b if b<10**128 else 'large'}"
                 extra_step={"m","step","prev","outside","preflight"}
                 same([summary["m"],summary["step"],summary["prev"]],[m,ordinal,ordinal-1 or None],"rectangle predecessor")
                 allowed.add((rd/"goals.json").relative_to(run).as_posix())
@@ -457,7 +457,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
             if new:
                 gain=winner["values"]["gains"] if winner else None
                 outside=active.exterior(f,m,b,gain,o["stopRule"]=="enhanced")
-                same(summary["outside"],outside,"exterior coverage")
+                same(summary["outside"],active.wire(outside),"exterior coverage")
                 reasons={outside[z]["reason"] for z in "XY"}
                 stop="CONTINUE" if "OPEN" in reasons else "BOUND" if "BOUND" in reasons else "EXHAUSTED"
             elif search=="fixed": stop="FIXED"
@@ -493,7 +493,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
     check(r["elapsedNs"]>=lower and r["elapsedNs"]>=sum(total.values()) and
           all(v["elapsedNs"]>=sum(v[k] for k in total) for z in r["scopes"] for v in z["rounds"]),
           "elapsed time coverage")
-    check({f.name for f in run.glob("scope-*")}=={f"scope-{s}" for s in tested},"scope folders")
+    check({f.name for f in run.glob("scope-*")}=={active.folder(s,i+1) if new else f"scope-{s}" for i,s in enumerate(tested)},"scope folders")
     check(models=={f for f in run.rglob("*") if f.suffix in (".als",".smt2")},"unattributed file")
     same((r["scopeSequence"],r["effectiveScope"],r["certificate"],r["b"],r["domain"]),
          (tested,a["effective"],stop,last["b"] if last else None,

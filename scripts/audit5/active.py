@@ -216,3 +216,17 @@ def ceiling(f,i,lev):
     if lev["priority"]==0 and f["cost"]:
         v-=max(f["need"],f["d"]+max(f["mandatory"],f["low"]+f["U"]))
     return min(lev["hi"],v)
+
+
+def wire(value):
+    if type(value) is int and value.bit_length()>13600:
+        return format(value,"#x")
+    if type(value) in (list,tuple):
+        return [wire(x) for x in value]
+    if type(value) is dict:
+        return {k:wire(x) for k,x in value.items()}
+    return value
+
+
+def folder(s,i):
+    return "scope-"+(str(s) if s<10**128 else f"large-{i}")

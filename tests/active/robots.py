@@ -36,7 +36,9 @@ def validate(directory,request,k,run,output):
     r=read(run/"result.json")
     assert (r["engine"],r["fallback"],r["protocol"],r["options"],r["limits"])==("macro",False,"release-active-v1",OPTIONS,LIMITS)
     assert (r["status"],r["objective"],r["domain"],r["scopeSequence"])==("OPTIMAL",score,"COMPLETE@final-scope",[B])
-    assert (r["budget"],r["effectiveScope"],r["B"],r["sourceHash"])==(budget,B,B,h)
+    token=request.read_bytes().split(b"---",5)[3].strip().decode("ascii")
+    assert token==str(budget) and B==3+(1<<budget)-1
+    assert (r["budget"],r["effectiveScope"],r["B"],r["sourceHash"])==(token,B,B,h)
     assert r["timeoutMs"]==120000 and r["elapsedNs"]<=120_000_000_000 and r["uncovered"]==[]
     steps=r["scopes"][0]["rounds"]
     assert all(steps[-1]["outside"][s]["reason"]=="BOUND" for s in "XY")
