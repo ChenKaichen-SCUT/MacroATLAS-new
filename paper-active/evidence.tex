@@ -1,0 +1,23 @@
+\section{Evidence for progressive search and its limits}
+
+We checked the Boolean circuits of 168 small rectangles and 333 nested differences against independently enumerated graph truth. These checks include rectangles omitted by the scheduler. Separately, actual solver calls exercised expansion in each coordinate, fresh optimisation, inheritance across multiple steps and scope changes. A one-proposition constrained input with $B_s=4097$ attained edge cost one with a single physical operator slot. A guard against large slot ranges covered both generation and recognition. This is an allocation check and gives no measurement of peak process memory.
+
+\begin{table}[ht]
+\centering
+\caption{Two original constrained inputs. The last two columns give lower bounds on edge cost in the actual terminal residual regions.}
+\label{tab:two}
+\begin{tabular}{lrrrrrr}
+\toprule
+Input & $B_s$ & Last $(m,b)$ & $w$ & Objective & $e_X$ & $e_Y$ \\
+\midrule
+RA final21 & 2050 & $(6,2)$ & 9 & $(5,8)$ & 8 & 9\\
+RR order & 1026 & $(6,3)$ & 9 & $(4,8)$ & 8 & 10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both inputs require an And root, distinct children and a named binary object. Their primary scores count retained pairs on the root cone, with five and four distinct candidate pairs respectively. Both winners reach the respective ceiling. The unary minima are three and two. Thus neither remaining region can improve the winner. On RR, a rectangle ending at $(6,2)$ would already suffice given an exact interior optimum of $(4,8)$. The scheduler advanced both coordinates from $(5,2)$, where it still had no witness. The extra binary allowance did not require another physical slot. Both final decisions used layouts with 66 potential port inputs. Each input required six decisions in total. The original layouts would require 4,200,444 and 1,051,644 port inputs, respectively, above the unchanged million-input limit.
+
+Across two ring probes, a negation probe and a short next probe the previous cold traversal made 30, 62, 242 and 40 temporal function calls. With both quotients enabled the new traversal constructed 13, 21, 79 and 38 tables respectively. On a long next probe the previous 40 calls returned literal fallbacks. The new traversal recorded 38 distinct literal keys and built no truth table. Reusing a populated directory required no additional tables. On a forced private chain the width-three encoding with both quotients used 5,344 bytes compared with 3,295 at width one under the same classic time circuit. The smaller number of table evaluations therefore does not imply a smaller model across different widths.
+
+The checker independently reconstructs the original allocation, gain bounds, every gain comparison and both exclusions from the external invocation. It compares the full assignment against the decoded graph and evaluates that graph on the original evidence. Complete enumeration supports the small-domain checks. The two larger certificates remain conditional on exact negative decisions, the shared grounding primitives, the translation and the backend. Independent witness checks and instance-specific lower bounds supplement those certificates. A timeout, an invalid model or an exhausted resource confers no exclusion. Two tasks do not establish a speed comparison, a general memory bound on execution, or the feasibility of other original tasks.

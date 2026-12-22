@@ -1,0 +1,66 @@
+\section{Progressive materialisation under a fixed allocation}
+\label{sec:active}
+
+The preceding search varies the reachable binary prefix with a fully allocated representation. For a large scope, the cost of just addressing every possible child can exceed the capacity of a decision engine before any formula has been considered. We now vary the number of physical slots as well. This requires two different completeness arguments. A longer private path needs more objects even when the binary count stays constant. A single binary node can replace a unary one without increasing the number of objects.
+
+\subsection{The physical rectangle}
+
+Let $n$ be the number of declared propositions and $c$ the number of distinct mandatory operator identities. We keep the original allocation, including every signature upper bound, and put
+\[
+ B_s=\max(s,n+c),\quad C=B_s-n,\quad
+ M=|V|-n,\quad K=|\{u\in\reach:u\text{ is binary}\}|.
+\]
+Here $\reach$ denotes the root cone. In particular $M$ counts operators outside $\reach$. Let $\Omega_s$ contain the graphs satisfying the hard conditions and samples at $s$. Write
+\[
+ R(m,b)=\{H\in\Omega_s:M(H)\le m,\ K(H)\le b\},\qquad T=R(C,b_\star).
+\]
+The complete ceiling $b_\star$ is $C$ when any binary label is available and zero otherwise. A fixed request intersects this ceiling with its stated prefix.
+
+We construct $w=n+m$ physical slots. Only occupied positions contribute tuples, including diagonal tuples and binding domains. Each newly introduced slot may address earlier positions. The number of potential port inputs is $r m(2n+m-1)/2$, where $r$ is zero for no operators, one for a unary alphabet and two if binary operators are present. No port, time vector or matrix entry is reserved for the remaining $C-m$ positions. The width of a block is chosen using the semantic allocation and policy. A placement must fit in the current physical layout.
+
+\begin{paperlemma}[Layout invariance]
+Every feasible graph in $R(m,b)$ has an encoding with the same $M,K$ and individual scores. Every satisfying assignment decodes to a feasible graph in that rectangle.
+\end{paperlemma}
+\begin{proof}
+First contract the private path pieces. A piece has a unique possible entry at its head and a unique exit at its bottom. Every cycle in the contraction would lift to a cycle in the graph. Topologically order this contraction children first, including every unreachable component. Expand each piece into consecutive positions. Exactly $M$ operator positions are used. Simultaneous representative substitution preserves every incidence visible to the program, the required frequencies and all exposed temporal vectors. An unobserved change of unary label respects the original caps. With several enabled labels and no scope increase each cap is at least $s$. If a mandatory increase was needed, all operator positions are protected. With one label there is no change of label.
+
+Conversely, disjoint prefix occupancy and strictly decreasing child addresses give a typed acyclic graph. Binding and root variables can refer only to actual objects. The induction on relation tables remains valid with the shorter layout. A path through an absent intermediate vertex has a false edge, the diagonal excludes absent objects and every quantifier guards its instances by domain membership. No component is discarded. Thus the fixed-graph compilation lemma and the temporal argument apply with the original allocation.
+\end{proof}
+
+\subsection{Expansion and inheritance}
+
+Let $g$ denote the vector of signed gains. The local count of satisfied literals at rank $i$ represents $g_i$ plus the number of negative literals before complementation. Rebuild this offset at every layout, keeping even uninstantiated ranks. For nested rectangles the entire new region within $R(m,b)$ satisfies
+\[
+ M>m_0 \ \lor\ K>b_0.
+\]
+An unreachable unary node can improve a count using only the first disjunct. A same-size change of root operator can require only the second. If the old region is empty, test feasibility on this difference. Otherwise add strict lexicographic improvement over the old optimum, with equality only before the first improved coordinate. A negative answer permits reuse of the attained graph after checking it against the new rectangle. A positive answer seeds a new optimisation over the whole rectangle. All previous locks are released.
+
+\subsection{Two exclusions for one stopping rule}
+
+Let $D$ count all binary parents with different children. Counting distinct ordered pairs at each parent gives $e=|E|=M+D$. A shortest-path tree in $\reach$ gives $D\ge L-1$ for any proven lower bound $L$ on the number of reached propositions. A global disjointness constraint on the two roles gives $D\ge K$ and also bounds $D$ below by the number of distinct mandatory binary objects. We combine overlapping bounds by maximum. Write $d$ for the resulting unconditional lower bound and $U_{\rm all}$ for the minimum guaranteed number of unary objects. For the disjoint residual regions we obtain
+\[
+\begin{aligned}
+ X&=T\cap\{M>m\}, &e_X&\ge m+1+d,\\
+ Y&=T\cap\{M\le m,\ K>b\}, &e_Y&\ge b+1+U_{\rm all}+d_b .
+\end{aligned}
+\]
+Here $d_b=\max(d,b+1)$ under the disjointness premise and $d_b=d$ otherwise. The second region is empty if $m<b+1+U_{\rm all}$ or the target prefix has been reached. A condition in a vacuous quantifier supplies no such premise. Four-bit source cardinalities cannot certify large natural counts.
+
+The upper bound of a rank is derived from the program. For instance, intersecting a relation with a union of singleton pairs can yield at most the number of distinct canonical pairs. Each soft conjunct earns at most one. For an occurrence under $h$ unary binders we allow up to $B_s^h$ environments. Unresolved positive bounds remain infinite. Subtract the appropriate regional edge floor once at the implicit rank, including every other reward at that rank. This bound is independent of the number of local score bits.
+
+After all higher gains attain their global ceilings, suppose the last gain is $R-\lambda e$ with $R\le U_R$ and integral $\lambda>0$. For an incumbent with last gain $v$, a tie or improvement requires
+\[
+ M\le \min\left(C,\left\lfloor\frac{U_R-v-\delta}{\lambda}\right\rfloor-d\right).
+\]
+Use $\delta=0$ to retain ties and $\delta=1$ for strict improvement. The implicit cost has $\lambda=1$. A bound below the mandatory minimum gives an empty competitive region. This reasoning cannot reject a text match among tied solutions.
+
+\begin{papertheorem}[Exact rectangular search]
+Under the hypotheses of Theorem~\ref{thm:exactness}, progressive search preserves feasibility and the optimal gain vector on $T$.
+\end{papertheorem}
+\begin{proof}
+Layout invariance preserves each lock, threshold and difference predicate. An optimum in a completed rectangle bounds every old point. Thus every improvement is in the difference and a negative strict test justifies inheritance. Bisection from any new feasible seed restores the invariant of an attained optimum. The complement is exactly $X\cup Y$. Each piece must be empty or have a gain ceiling at most the incumbent. Without an incumbent both must be empty. Otherwise the scheduler increases at least one open dimension, decreasing $(C-m)+(b_\star-b)$. At the boundary both pieces are empty. Each change of semantic scope restarts this proof.
+\end{proof}
+
+\subsection{Computing a temporal table once}
+
+Generate words in length and lexical order. For each distinct first representative without next, compute its action on all eight types once. Index those bits in the order of the sample types. Induction over letters shows that this projection equals direct evaluation, since the suffix and recurrent sets determine the next triple after each application of negation, eventually or always. Globally equivalent words have the same eight bits, so we also recover the universal count by combining these bits with the original observations. With next, cache the full vector action for short shapes. If any shape exceeds length eight, keep a literal key per first representative for the entire family. Both switches remain independent. The directory can cross rectangles at the same scope and observation plan. No gate or score offset crosses a layout boundary.
