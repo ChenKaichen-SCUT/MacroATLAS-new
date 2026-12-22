@@ -1,3 +1,5 @@
+[T01–T12 closure proof and revised premises](closure.md) · [Obligations](obligations.md)
+
 # Correctness of progressive exact learning
 
 Fix the [source contract](../../spec/single/contract.md). We assume an admitted typed request and the fixed nonempty release cost. All capacities and gains below are mathematical integers unless expressly wrapped.
@@ -62,7 +64,7 @@ In PL2 n=15, q=3, c=0, C=3. The root is G so its left is present and typed Imply
 
 ## P6. From edge floors to ceilings
 
-On a region proving M>=h, P4 and P5 give e>=max(E*,max(M*,h)+D*). Take h=0 globally, old+1 on the difference, m+1 outside. None of the latter two facts is available to an unrestricted level query.
+On a region proving M>=h, P4 and P5 give e>=max(E*,max(M*,h)+D*). Take h=max(k+1,local), where local is 0 globally, old+1 on the difference and m+1 outside. Only the closed continuous exclusion k, proved in T05, transfers to unrestricted level queries.
 
 For a global upper bound, a soft conjunct contributes at most one and a negative contribution at most zero. Bound the size of a type by its original cap and C. A product of singleton names has at most one tuple. Distinct canonical keys therefore bound their union, even when some are absent. Intersection is bounded by either operand. subDAG is bounded by 2C. An occurrence below h unary variables is evaluated at most B_s^h times by multiplication of domain sizes. Sum these bounds independently by rank across all occurrences and both conditional arms. An unknown positive bound is infinity. These estimates require no joint attainability. They do not depend on local bit widths.
 
