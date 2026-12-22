@@ -122,10 +122,10 @@ def attacks(root):
         ("vacant","vacant","global proof"),("late","difference","exact lock"),
         ("ties-grow","prev","rectangle predecessor"),("m-only","missing","rectangle predecessor"),
         ("mixed","shift","ranks and occurrences"),("late","lock","inheritance and locks"),
-        ("late","coverage","exterior coverage"),("late-tie","text","match status"),
+        ("late","coverage","exterior coverage"),("expected","text","match status"),
         ("ties","equal","exterior coverage"),("fixed","extent","claim extent"),
         ("first","extent","claim extent"),("late","shape","consumer plan"),
-        ("wide","cache","table constructions"),("x-guard","G","classes"),
+        ("wide","cache","table constructions"),("named","G","classes"),
         ("late","model","complete decision correspondence"),("late","protocol","command fields"),
         ("late","start","start fields"),("late","frame","accounting"),("late","nanosecond","backend duration"),
         ("late","bytes","trace"),("late","grade","source proof label"),("late","status","failed result fields")]:
