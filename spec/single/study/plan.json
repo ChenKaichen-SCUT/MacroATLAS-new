@@ -1,0 +1,58 @@
+[
+  {
+    "id": "C1",
+    "path": "peterson/extra_traces/liveness2.trace",
+    "blob": "6c6d0eae796b6f6aaa65c9e950322873d70e9606",
+    "sha256": "e0b69b73424d978ae391754d8fa6e74ed6f2204a1888ca6e6913832757240509",
+    "order": "MAS"
+  },
+  {
+    "id": "U1",
+    "path": "5to10Traces/0000.trace",
+    "blob": "d39cef7356a78cc798cc0d06f78047d714eae930",
+    "sha256": "0b6bd7293c79183effc6a575d65952dee43187448e508b14fbbb5a84e41f6bb5",
+    "order": "ASM"
+  },
+  {
+    "id": "C2",
+    "path": "peterson/constrained/safety1.trace",
+    "blob": "aa5a98c1556d7106689dadb0b49926a18cbf9d43",
+    "sha256": "68459618307b94dedfa50b0e01d5983381356a88b2daeed610f3879eca65daa8",
+    "order": "SMA"
+  },
+  {
+    "id": "U2",
+    "path": "5to10Traces/0154.trace",
+    "blob": "47f6553b06fafc6f19b51e65de639be2dd7d4f09",
+    "sha256": "7dd2fe23415e9091e9571e06375aab1a8c48f390f389651fbeae1341605e15e5",
+    "order": "MAS"
+  },
+  {
+    "id": "C3",
+    "path": "voting_machine/voting10.trace",
+    "blob": "c6419cb9a2556996a69a441d578efbaf895fb493",
+    "sha256": "588f9e5b9e835b3b52b15a28914735fe8effb717ab530e7a1ef100a3bb6999e3",
+    "order": "ASM"
+  },
+  {
+    "id": "U3",
+    "path": "5to10Traces/0053.trace",
+    "blob": "2418703a41692ae039e4ba1286be2d765a51a2e2",
+    "sha256": "1ac9726e2f43ebb550578833d5b97ff391ee0a1bfeb642dd1aebdb37c14c90e7",
+    "order": "SMA"
+  },
+  {
+    "id": "C4",
+    "path": "weakening/weaken_antecedent/weaken_antecedent_10_10_10.trace",
+    "blob": "34d2590c0bef98f187347367d248722361e08f49",
+    "sha256": "1d16ac8a55469f2c1f084b1a4f1f6ede012b08c6e25b9c2d5bcbc4b81e4301e2",
+    "order": "MAS"
+  },
+  {
+    "id": "U4",
+    "path": "5to10Traces/0075.trace",
+    "blob": "42d82b53ba8abb0555e56b1293a7b529608de63f",
+    "sha256": "379d12d8892dcdf9fa813372a9b14941b4e186d80e53aadbfb8e1407c210c087",
+    "order": "ASM"
+  }
+]

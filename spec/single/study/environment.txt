@@ -1,0 +1,42 @@
+2026-12-22T17:02:28+08:00
+16
+               total        used        free      shared  buff/cache   available
+Mem:           30080        1623       26899          27        1940       28456
+Swap:          32768           0       32768
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) 0
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 120281
+max locked memory           (kbytes, -l) 65536
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 10240
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 120281
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+0::/init.scope
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=/mnt/e/MacroATLAS/bounds-evidence/javatmp
+Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+Maven home: /home/ckc/.cache/macro-until-OUDHmP/mvn
+Java version: 21.0.13.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.6.87.2-microsoft-standard-wsl2", arch: "amd64", family: "unix"
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=/mnt/e/MacroATLAS/bounds-evidence/javatmp
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-26.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)
+Python 3.14.4
+724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22  lib/AlloyMax-1.0.3.jar
+724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22  /mnt/e/MacroATLAS/bounds-evidence/atlas/lib/AlloyMax-1.0.3.jar
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=/mnt/e/MacroATLAS/bounds-evidence/javatmp
+org/sat4j/core/ASolverFactory.class
+org/sat4j/maxsat/SolverFactory.class
+org/sat4j/minisat/SolverFactory.class
+org/sat4j/pb/SolverFactory.class
+org/sat4j/specs/ISolver.class

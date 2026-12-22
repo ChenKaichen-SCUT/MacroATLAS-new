@@ -1,0 +1,102 @@
+Compiled from "ISolver.java"
+public interface org.sat4j.specs.ISolver extends org.sat4j.specs.IProblem,java.io.Serializable {
+  public abstract int newVar();
+  public abstract int nextFreeVarId(boolean);
+  public abstract void registerLiteral(int);
+  public abstract void setExpectedNumberOfClauses(int);
+  public abstract org.sat4j.specs.IConstr addClause(org.sat4j.specs.IVecInt) throws org.sat4j.specs.ContradictionException;
+  public abstract org.sat4j.specs.IConstr addBlockingClause(org.sat4j.specs.IVecInt) throws org.sat4j.specs.ContradictionException;
+  public abstract boolean removeConstr(org.sat4j.specs.IConstr);
+  public abstract boolean removeSubsumedConstr(org.sat4j.specs.IConstr);
+  public abstract void addAllClauses(org.sat4j.specs.IVec<org.sat4j.specs.IVecInt>) throws org.sat4j.specs.ContradictionException;
+  public abstract org.sat4j.specs.IConstr addAtMost(org.sat4j.specs.IVecInt, int) throws org.sat4j.specs.ContradictionException;
+  public abstract org.sat4j.specs.IConstr addAtLeast(org.sat4j.specs.IVecInt, int) throws org.sat4j.specs.ContradictionException;
+  public abstract org.sat4j.specs.IConstr addExactly(org.sat4j.specs.IVecInt, int) throws org.sat4j.specs.ContradictionException;
+  public abstract void setTimeout(int);
+  public abstract void setTimeoutOnConflicts(int);
+  public abstract void setTimeoutMs(long);
+  public abstract int getTimeout();
+  public abstract long getTimeoutMs();
+  public abstract void expireTimeout();
+  public abstract void reset();
+  public abstract void printStat(java.io.PrintStream, java.lang.String);
+  public abstract void printStat(java.io.PrintWriter, java.lang.String);
+  public abstract void printStat(java.io.PrintWriter);
+  public abstract java.util.Map<java.lang.String, java.lang.Number> getStat();
+  public abstract java.lang.String toString(java.lang.String);
+  public abstract void clearLearntClauses();
+  public abstract void setDBSimplificationAllowed(boolean);
+  public abstract boolean isDBSimplificationAllowed();
+  public abstract <S extends org.sat4j.specs.ISolverService> void setSearchListener(org.sat4j.specs.SearchListener<S>);
+  public abstract void setUnitClauseProvider(org.sat4j.specs.UnitClauseProvider);
+  public abstract <S extends org.sat4j.specs.ISolverService> org.sat4j.specs.SearchListener<S> getSearchListener();
+  public abstract boolean isVerbose();
+  public abstract void setVerbose(boolean);
+  public abstract void setLogPrefix(java.lang.String);
+  public abstract java.lang.String getLogPrefix();
+  public abstract org.sat4j.specs.IVecInt unsatExplanation();
+  public abstract int[] modelWithInternalVariables();
+  public abstract int realNumberOfVariables();
+  public abstract boolean isSolverKeptHot();
+  public abstract void setKeepSolverHot(boolean);
+  public abstract org.sat4j.specs.ISolver getSolvingEngine();
+}
+Compiled from "IProblem.java"
+public interface org.sat4j.specs.IProblem extends org.sat4j.specs.RandomAccessModel {
+  public abstract int[] model();
+  public abstract int[] primeImplicant();
+  public abstract boolean primeImplicant(int);
+  public abstract boolean isSatisfiable() throws org.sat4j.specs.TimeoutException;
+  public abstract boolean isSatisfiable(org.sat4j.specs.IVecInt, boolean) throws org.sat4j.specs.TimeoutException;
+  public abstract boolean isSatisfiable(boolean) throws org.sat4j.specs.TimeoutException;
+  public abstract boolean isSatisfiable(org.sat4j.specs.IVecInt) throws org.sat4j.specs.TimeoutException;
+  public abstract int[] findModel() throws org.sat4j.specs.TimeoutException;
+  public abstract int[] findModel(org.sat4j.specs.IVecInt) throws org.sat4j.specs.TimeoutException;
+  public abstract int nConstraints();
+  public abstract int newVar(int);
+  public abstract int nVars();
+  public abstract void printInfos(java.io.PrintWriter, java.lang.String);
+  public abstract void printInfos(java.io.PrintWriter);
+}
+Compiled from "SolverFactory.java"
+public final class org.sat4j.minisat.SolverFactory extends org.sat4j.core.ASolverFactory<org.sat4j.specs.ISolver> {
+  public static org.sat4j.minisat.SolverFactory instance();
+  public static org.sat4j.minisat.core.Solver<org.sat4j.minisat.core.DataStructureFactory> newMiniLearningHeap();
+  public static org.sat4j.minisat.core.ICDCL<org.sat4j.minisat.core.DataStructureFactory> newMiniLearningHeapEZSimp();
+  public static org.sat4j.minisat.core.Solver<org.sat4j.minisat.core.DataStructureFactory> newMiniLearningHeapExpSimp();
+  public static org.sat4j.minisat.core.Solver<org.sat4j.minisat.core.DataStructureFactory> newMiniLearningHeapRsatExpSimp();
+  public static org.sat4j.minisat.core.Solver<org.sat4j.minisat.core.DataStructureFactory> newMiniLearningHeapRsatExpSimpBiere();
+  public static org.sat4j.minisat.core.ICDCL<org.sat4j.minisat.core.DataStructureFactory> newMiniLearningHeapRsatExpSimpLuby();
+  public static org.sat4j.minisat.core.ICDCL<org.sat4j.minisat.core.DataStructureFactory> newGlucose21();
+  public static org.sat4j.minisat.core.ICDCL<org.sat4j.minisat.core.DataStructureFactory> newGreedySolver();
+  public static org.sat4j.minisat.core.ICDCL<org.sat4j.minisat.core.DataStructureFactory> newDefaultAutoErasePhaseSaving();
+  public static org.sat4j.minisat.core.ICDCL<org.sat4j.minisat.core.DataStructureFactory> newDefaultMS21PhaseSaving();
+  public static org.sat4j.minisat.core.Solver<org.sat4j.minisat.core.DataStructureFactory> newBestWL();
+  public static org.sat4j.minisat.core.ICDCL<org.sat4j.minisat.core.DataStructureFactory> newBestHT();
+  public static org.sat4j.minisat.core.ICDCL<org.sat4j.minisat.core.DataStructureFactory> newBest17();
+  public static org.sat4j.minisat.core.Solver<org.sat4j.minisat.core.DataStructureFactory> newGlucose();
+  public static org.sat4j.minisat.core.Solver<org.sat4j.minisat.core.DataStructureFactory> newMiniLearningHeap(org.sat4j.minisat.core.DataStructureFactory);
+  public static org.sat4j.minisat.core.Solver<org.sat4j.minisat.core.DataStructureFactory> newMiniLearning(org.sat4j.minisat.core.DataStructureFactory, org.sat4j.minisat.core.IOrder);
+  public static org.sat4j.minisat.core.ICDCL<org.sat4j.minisat.core.DataStructureFactory> newMiniLearningHeapEZSimpNoRestarts();
+  public static org.sat4j.minisat.core.ICDCL<org.sat4j.minisat.core.DataStructureFactory> newMiniLearningHeapEZSimpLongRestarts();
+  public static org.sat4j.minisat.core.Solver<org.sat4j.minisat.core.DataStructureFactory> newMiniSATHeap();
+  public static org.sat4j.minisat.core.ICDCL<org.sat4j.minisat.core.DataStructureFactory> newMiniSATHeapEZSimp();
+  public static org.sat4j.minisat.core.ICDCL<org.sat4j.minisat.core.DataStructureFactory> newMiniSATHeapExpSimp();
+  public static org.sat4j.minisat.core.Solver<org.sat4j.minisat.core.DataStructureFactory> newMiniSATHeap(org.sat4j.minisat.core.DataStructureFactory);
+  public static org.sat4j.minisat.core.ICDCL<org.sat4j.minisat.constraints.MixedDataStructureDanielWL> newBackjumping();
+  public static org.sat4j.specs.ISolver newMinOneSolver();
+  public static org.sat4j.specs.ISolver newDefault();
+  public org.sat4j.specs.ISolver defaultSolver();
+  public static org.sat4j.specs.ISolver newLight();
+  public org.sat4j.specs.ISolver lightSolver();
+  public static org.sat4j.specs.ISolver newDimacsOutput();
+  public static org.sat4j.specs.ISolver newStatistics();
+  public static org.sat4j.specs.ISolver newParallel();
+  public static org.sat4j.specs.ISolver newSATUNSAT();
+  public static org.sat4j.minisat.core.Solver newSAT();
+  public static org.sat4j.minisat.core.Solver newUNSAT();
+}
+Compiled from "RandomAccessModel.java"
+public interface org.sat4j.specs.RandomAccessModel {
+  public abstract boolean model(int);
+}
