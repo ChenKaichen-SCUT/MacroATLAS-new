@@ -4,7 +4,7 @@ import json
 from . import active
 from .source import (read_bytes, truth, verify_graph, gains, Invalid, check, sha,
                      unique, decimal, WS, envelope_fields)
-from .model import allocation, validate_model, read, normalize, same, canonical
+from .model import allocation, validate_model, read, normalize, same, canonical, encoded, construct
 
 
 def external_path(path,run,role):
@@ -50,48 +50,28 @@ def natural(z):
     return type(z) is int and z>=0
 
 
+KINDS=("FEASIBLE","EXTEND","DELTA","LEVEL")
+CLOCKS=("buildNs","cnfNs","loadNs","appendNs","solveNs","transportNs","verifyNs")
+COUNTS=("logicalQueries","staticDischarges","reusedProofs","actualCalls","returnedCalls",
+        "completedCalls","verifiedCalls","baseBuilds","baseLoads","solverInstances","baseVars",
+        "baseClauses","appendBatches","addedVars","addedClauses","assumptions","loadConflicts")
+
+
 def account(run,r,timeout):
-    end=read(run/"end.json")
-    same(end,dict(elapsedNs=r["elapsedNs"],resultHash=sha((run/"result.json").read_bytes()),
-                  eventsHash=sha((run/"events.jsonl").read_bytes()),closed=True),"terminal seal")
-    phases=("compileNs","verifyNs","translateNs","solveNs")
-    for name in phases+("elapsedNs","actualCalls","completedCalls"):
-        check(natural(r[name]),"negative account")
-    check(sum(r[k] for k in phases)<=r["elapsedNs"],"phase overlap")
-    complete=r["status"] in ("OPTIMAL","UNSAT")
-    check(not complete or r["elapsedNs"]<timeout*10**6,"deadline")
-    data=(run/"events.jsonl").read_bytes()
-    events=lines(run/"events.jsonl") if data else []
-    check(len(events)==2*r["actualCalls"],"pair count")
-    completed=compile_ns=translate=solve=0
-    last=0
-    for i,(a,b) in enumerate(zip(events[::2],events[1::2]),1):
-        same([a["call"],b["call"],a["event"]],[i,i,"START"],"call order")
-        check(set(a)=={"call","event","atNs","query","model","modelHash","circuit","layout","compileNs"},"start fields")
-        check(all(natural(x) for x in (a["atNs"],b["atNs"],a["compileNs"])),"clock fields")
-        check(last+a["compileNs"]<=a["atNs"]<=b["atNs"]<=r["elapsedNs"],"clock order")
-        last=b["atNs"]
-        compile_ns+=a["compileNs"]
-        if b["event"]=="FAILURE":
-            check(not complete and i==r["actualCalls"],"terminal failure")
-            continue
-        check(set(b)=={"call","event","atNs","status","translateNs","solveNs","assignment"},"response fields")
-        check(b["event"]=="RETURN" and b["status"] in ("SAT","UNSAT"),"decision")
-        check(natural(b["translateNs"]) and natural(b["solveNs"]) and
-              b["translateNs"]+b["solveNs"]<=b["atNs"]-a["atNs"],"response duration")
-        translate+=b["translateNs"]
-        solve+=b["solveNs"]
-        completed+=1
-    same([completed,translate,solve],[r["completedCalls"],r["translateNs"],r["solveNs"]],"accounting")
-    check(compile_ns==r["compileNs"] or (not complete and compile_ns<r["compileNs"]),"compile total")
-    if not complete:
-        check(all(r[key] is None for key in ("objective","directions","gains","witness","certificate","proofLevel","domain"))
+    same(read(run/"end.json"),dict(elapsedNs=r["elapsedNs"],closed=True,
+         resultHash=sha((run/"result.json").read_bytes()),eventsHash=sha((run/"events.jsonl").read_bytes())),"seal")
+    if r["status"] not in ("OPTIMAL","UNSAT"):
+        check(all(r[k] is None for k in ("objective","directions","gains","witness","certificate","proofLevel","domain"))
               and r["uncovered"] and r["diagnostic"],"incomplete claim")
         raise Invalid("incomplete "+r["status"])
-    return events
+    check(natural(r["elapsedNs"]) and r["elapsedNs"]<timeout*10**6,"deadline")
+    for k in (*CLOCKS,"cleanupNs","inferenceNs",*COUNTS):
+        check(natural(r[k]),k)
+    check(sum(r[k] for k in (*CLOCKS,"cleanupNs","inferenceNs"))<=r["elapsedNs"],"phase overlap")
+    return lines(run/"events.jsonl") if (run/"events.jsonl").stat().st_size else []
 
 
-def verify(request,run,*,timeout_ms,exhaustive=False):
+def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
     run,request=Path(run),Path(request)
     external_path(request,run,"request")
     raw=request.read_bytes()
@@ -106,6 +86,7 @@ def verify(request,run,*,timeout_ms,exhaustive=False):
     p["normalized"]=normalize(p)
     command=invocation(timeout_ms)
     same(read(run/"command.json"),command,"invocation")
+    rid=sha(canonical([p["sourceHash"],p["requestHash"],command]))
     r=read(run/"result.json")
     expect=command|{k:p[k] for k in ("sourceHash","requestHash","budget","B","normalized")}
     for k,x in expect.items(): same(r[k],x,k)
@@ -114,15 +95,27 @@ def verify(request,run,*,timeout_ms,exhaustive=False):
     f=active.derive(p,a,bd)
     same(read(run/"target.json"),active.wire(f),"source global facts")
     pool=truth(p,p["B"])[0] if exhaustive else None
-    cursor=verified=last=0
-    first=None
-    prev=None
+    if exhaustive:
+        for *_,g in pool:
+            actual=verify_graph(p,p["B"],g)
+            check(not f["impossible"] and actual["operatorAll"]>=f["M"],"static exclusion")
+            d=sum(len(set(xs))==2 for _,xs in g["nodes"])
+            check(d>=f["D"] and d+actual["operatorAll"]>=f["E"],"static cost")
+    cursor=seq=negative=0
+    last=r["inferenceNs"]
+    first=prev=best=None
     steps=[]
-    best=None
     files={"request.json","input.trace","command.json","bounds.json","target.json","result.json",
            "end.json","events.jsonl"}
-    if ev: files.add("worker.log")
-
+    if ev: files.update(["worker.log","classes.log"])
+    totals={k:0 for k in (*COUNTS,*CLOCKS)}
+    monitor=read(run/"monitor.json")
+    files.add("monitor.json")
+    classes=(run/"classes.log").read_text(errors="replace") if ev else ""
+    if ev: check("org.sat4j.minisat.SolverFactory " in classes,"solver load")
+    same(monitor,dict(alloyRenderCalls=0,alloyParseCalls=classes.count(".CompUtil "),
+                      kodkodTranslateCalls=classes.count(".TranslateAlloyToKodkod ")),"runtime dependencies")
+    check(not any(monitor.values()),"disabled translation")
     def witness(cand,m,q=None):
         g=cand["witness"]
         val=verify_graph(p,p["B"],g)
@@ -137,41 +130,135 @@ def verify(request,run,*,timeout_ms,exhaustive=False):
         index=len(steps)+1
         folder=f"step-{index}-{m}"
         sd=run/folder
-        files.update(folder+"/"+name for name in ("queries.jsonl","goals.json","result.json"))
+        files.update(folder+"/"+name for name in ("queries.jsonl","goals.json","result.json","manifest.json"))
         pending=iter(lines(sd/"queries.jsonl"))
-        levels=None
+        layout=active.physical(p,a,dict(m=m,step=index))
+        pr=construct(p,a,layout["w"])
+        c=pr.c
+        levels=pr.levels
+        check(sum(k.startswith("port/") for k in c.inputs)==layout["estimatedPorts"] and
+              sum(k.startswith("label/") for k in c.inputs)==m*len(p["ops"]),"physical bits")
+        same([lv["priority"] for lv in levels],f["ranks"],"ranks")
+        goals=dict(levels=levels,terms=list(pr.terms.values()))
+        same(read(sd/"goals.json"),goals,"goals")
+        base,count=encoded(c)
+        bh=chain=sha(base)
+        desc=dict(inputs=c.inputs,definitions=c.defs,assertions=c.facts)
+        info=dict(requestId=rid,allocation=a,layout=layout,baseHash=bh,
+                  descriptor=sha(canonical(desc)),goals=sha(canonical(goals)),inputs=c.inputs)
+        sid=sha(canonical(info))
+        same(read(sd/"manifest.json"),info|dict(sessionId=sid),"identity")
+        saved=read(sd/"result.json")
+        stats={k:0 for k in totals}
+        for k in ("buildNs","cnfNs"):
+            stats[k]=saved["stats"][k]
+            check(natural(stats[k]),"build clock")
+        by={k:[0,0,0,0,0] for k in KINDS}
+        stats.update(baseBuilds=1,baseLoads=1,solverInstances=1,baseVars=len(c.defs)-1,baseClauses=count)
+        high=0
         before=cursor
 
+        def exchange(op,payload,number=0,call=0):
+            nonlocal seq,last,chain,high,negative
+            top=len(c.defs)-1
+            check(top-1<=active.limits()["GATE_LIMIT"],"gate cap")
+            growing=op in ("BEGIN","APPEND")
+            check(growing==(top>high),"gate prefix")
+            a0,b=ev[2*seq:2*seq+2]
+            seq+=1
+            budget=a0["budgetMs"]
+            stamp=a0["atNs"]
+            check(natural(budget) and 1<=budget<=timeout_ms and natural(stamp)
+                  and last<=stamp<=b["atNs"]<=r["elapsedNs"],"sequence clock")
+            path=None
+            if growing:
+                path=f"{folder}/{seq}.cnf"
+                files.add(path)
+                check((run/path).read_bytes()==payload,"all clauses through cursor")
+            elif op=="ASK": path=payload.decode()
+            header=[op,rid,sid,index,m,seq,call,bh,chain,high+1 if growing else 0,top,number,sha(payload),budget]
+            key=sha((" ".join(map(str,header))+" "+str(len(payload))).encode())
+            same(a0,dict(event="START",atNs=stamp,budgetMs=budget,header=header,payload=path),"request frame")
+            work=b["workNs"]
+            check(natural(work) and natural(b["atNs"]) and stamp+work<=b["atNs"],"worker cost")
+            last=b["atNs"]
+            stats["transportNs"]+=last-stamp-work
+            stats[{"BEGIN":"loadNs","APPEND":"appendNs","ASK":"solveNs","END":"transportNs"}[op]]+=work
+            status=b["status"]
+            conflict=status=="LOAD_CONFLICT"
+            if conflict:
+                check(op=="BEGIN" and natural(b["index"]) and 0<b["index"]<=number,"conflict")
+                stats["loadConflicts"]+=1
+            if op=="ASK":
+                check(status in ("SAT","UNSAT"),"incomplete ASK")
+            else: check(conflict or status=="OK","session acknowledgement")
+            if conflict or status=="UNSAT": negative+=1
+            same(b,dict(event="RETURN",atNs=last,reply=key,status=status,workNs=work,
+                 index=b["index"] if conflict else 0,assignment=b["assignment"] if status=="SAT" else []),"response")
+            if op=="APPEND":
+                chain=sha((chain+sha(payload)).encode())
+                stats["appendBatches"]+=1
+                stats["addedVars"]+=top-high
+                stats["addedClauses"]+=number
+            high=top
+            return b
+
+        conflict=exchange("BEGIN",base,count)["status"]=="LOAD_CONFLICT"
+        locks_record=[]
+        history=[]
         def decide(kind,locks=None,mid=None):
-            nonlocal cursor,verified,last,first,levels
-            delta=kind=="DELTA"
-            pred=dict(kind=kind,m=m,step=index,locks=locks or [],threshold=mid,
+            nonlocal cursor,last,first
+            pred=dict(kind=kind,m=m,step=index,locks=list(locks or []),threshold=mid,
                       after=prev["m"] if kind in ("EXTEND","DELTA") else None,
-                      incumbent=prev["gains"] if delta else None)
-            check(2*cursor<len(ev),"missing decision")
-            start,reply=ev[2*cursor:2*cursor+2]
-            cursor+=1
-            path=f"{folder}/decision-{cursor}.als"
-            files.add(path)
-            same([start["query"],start["model"]],[pred,path],"next query")
+                      incumbent=prev["gains"] if kind=="DELTA" else None)
             row=next(pending,None)
-            check(row is not None and natural(row["verifyNs"]) and natural(row["checkedNs"]),"check clock")
-            check(last+start["compileNs"]<=start["atNs"] and
-                  reply["atNs"]+row["verifyNs"]<=row["checkedNs"]<=r["elapsedNs"],"verification order")
-            last=row["checkedNs"]
-            verified+=row["verifyNs"]
+            check(row is not None,"missing logical query")
+            stats["logicalQueries"]+=1
+            by[kind][0]+=1
+            reference=next((j for j,q in enumerate(history,1) if q["query"]==pred),None)
+            literals=[] if conflict else active.predicate(pr,pred)
+            if len(c.defs)-1>high:
+                exchange("APPEND",*encoded(c,high+1))
+            call=None
+            if conflict or -1 in literals:
+                action="LOAD_CONFLICT" if conflict else "FALSE"
+                sat=False
+                stats["staticDischarges"]+=1
+            elif reference:
+                action="REUSE"
+                sat=history[reference-1]["status"]=="SAT"
+                same(row["candidate"],history[reference-1]["candidate"],"reused witness")
+                stats["reusedProofs"]+=1
+            else:
+                action="ASK"
+                cursor+=1
+                call=cursor
+                for j,k in enumerate(("actualCalls","returnedCalls","completedCalls","verifiedCalls"),1):
+                    stats[k]+=1
+                    by[kind][j]+=1
+                stats["assumptions"]+=len(literals)
+                payload=" ".join([sha(canonical(pred)),*map(str,literals)]).encode()
+                b=exchange("ASK",payload,call=call)
+                sat=b["status"]=="SAT"
+                validate_model(pr,b,row["candidate"],literals)
+                if snapshots is not None: snapshots(call,pr,literals,sat)
             cand=row["candidate"]
-            sat=reply["status"]=="SAT"
             check(sat==(cand is not None),"SAT payload")
-            same(row,dict(query=pred,call=cursor,status=reply["status"],candidate=cand,
-                          verifyNs=row["verifyNs"],checkedNs=last),"query record")
+            cost=row["verifyNs"]
+            check(natural(cost) and natural(row["checkedNs"]) and
+                  last+cost<=row["checkedNs"]<=r["elapsedNs"],"verification order")
+            last=row["checkedNs"]
+            stats["verifyNs"]+=cost
+            area=active.region(f,pred["after"]+1,"difference") if pred["after"] is not None else active.region(f,0,"global")
+            same(row,dict(query=pred,action=action,reference=reference,call=call,cursor=high,chain=chain,
+                 assumptions=literals,region=active.wire(area),status="SAT" if sat else "UNSAT",candidate=cand,
+                 verifyNs=cost,checkedNs=last),"query record")
+            history.append(row)
             if sat:
                 if first is None: first=last
                 witness(cand,m,pred)
-                same(cand,dict(witness=cand["witness"],values=cand["values"],fromCall=cursor),"provenance")
-            program=validate_model(p,a,pred,(run/path).read_bytes(),start|reply|row,sd)
-            levels=program.levels
-            same([lv["priority"] for lv in levels],f["ranks"],"priority list")
+                same(cand,dict(witness=cand["witness"],values=cand["values"],
+                     fromCall=call if call else history[reference-1]["candidate"]["fromCall"]),"provenance")
             if exhaustive: check(sat==any(active.accepts(x,pred) for x in pool),"decision vs source truth")
             return cand
 
@@ -183,7 +270,8 @@ def verify(request,run,*,timeout_ms,exhaustive=False):
             best=seed
             prefix=[]
             for i,level in enumerate(levels):
-                upper=active.ceiling(f,i,level)
+                upper=initial=active.ceiling(f,i,level)
+                begin=len(history)
                 while True:
                     lower=best["values"]["gains"][i]
                     check(lower<=upper,"rank interval")
@@ -192,6 +280,8 @@ def verify(request,run,*,timeout_ms,exhaustive=False):
                     hit=decide("LEVEL",prefix[:],mid)
                     if hit is None: upper=mid-1
                     else: best=hit
+                locks_record.append(dict(rank=i,initial=initial,value=lower,attainer=best["fromCall"],
+                     proofIds=f["proofIds"],reason="BOUND_MET" if begin==len(history) else "BISECTION"))
                 prefix.append(lower)
         check(next(pending,None) is None,"unconsumed query")
         vector=best["values"]["gains"] if best else None
@@ -199,28 +289,31 @@ def verify(request,run,*,timeout_ms,exhaustive=False):
         if exhaustive:
             attainable=[x[1] for x in pool if len(x[3]["nodes"])<=p["n"]+m]
             same(vector,max(attainable,default=None),"prefix optimum")
-        saved=read(sd/"result.json")
         duration=saved["inheritNs"]
         check(natural(duration) and (inherited or duration==0),"inheritance time")
         last+=duration
-        verified+=duration
-        check(last<=r["elapsedNs"],"late inheritance")
+        stats["verifyNs"]+=duration
+        exchange("END",b"")
+        for k in totals: totals[k]+=stats[k]
         prev=dict(step=index,m=m,after=prev["m"] if prev else None,calls=cursor-before,
                   gains=vector,fromCall=best["fromCall"] if best else None,inherited=inherited,
-                  inheritNs=duration,outside=active.wire(exterior))
+                  inheritNs=duration,outside=active.wire(exterior),stats=stats,byKind=by,locks=locks_record,
+                  M_lb=f["M"],D_lb=f["D"],E_lb=f["E"],s=p["B"],C=f["C"],effectiveScope=a["effective"],
+                  proofIds=f["proofIds"],w=m+p["n"])
         same(saved,prev,"step proof")
         steps.append(prev)
         if exterior["reason"]!="OPEN": break
-    check(cursor*2==len(ev),"surplus decisions")
+    check(seq*2==len(ev),"surplus frames")
     if exhaustive: same(max((x[1] for x in pool),default=None),best["values"]["gains"] if best else None,"global optimum")
     status="OPTIMAL" if best else "UNSAT"
     fields={k:best["values"][k] if best else None for k in ("gains","directions","objective")}
-    for k in ("actualCalls","completedCalls","elapsedNs","compileNs","translateNs","solveNs"): expect[k]=r[k]
-    expect.update(fields,status=status,diagnostic=None,steps=steps,firstVerifiedNs=first,verifyNs=verified,
-                  effectiveScope=a["effective"],domain="COMPLETE@final-scope",uncovered=[],
-                  proofLevel="conditional-on-decisions",witness=best["witness"] if best else None,
-                  certificate=dict(reason="CONFLICT" if f["impossible"] else prev["outside"]["reason"],
-                                   fromCall=best["fromCall"] if best else None))
+    expect.update(fields,**totals,**monitor,status=status,diagnostic=None,steps=steps,firstVerifiedNs=first,
+        elapsedNs=r["elapsedNs"],cleanupNs=r["cleanupNs"],inferenceNs=r["inferenceNs"],failedStage=None,
+        effectiveScope=a["effective"],domain="COMPLETE@final-scope",uncovered=[],
+        proofLevel="conditional-on-decisions" if negative else "no-negative-decision",
+        witness=best["witness"] if best else None,certificate=dict(proofIds=f["proofIds"],
+        excluded=[0,f["C"] if f["impossible"] else f["M"]-1],
+        reason="CONFLICT" if f["impossible"] else prev["outside"]["reason"],fromCall=best["fromCall"] if best else None))
     same(r,expect,"complete result")
     check(all(not x.is_symlink() for x in run.rglob("*")),"linked evidence")
     same(sorted(x.relative_to(run).as_posix() for x in run.rglob("*") if x.is_file()),sorted(files),"inventory")

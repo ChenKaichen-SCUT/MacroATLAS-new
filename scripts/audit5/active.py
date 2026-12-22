@@ -1,6 +1,6 @@
 """Independent recognition rules for finite prefix certificates. No producer imports."""
 from .source import check, conjuncts, GOALS, UNARY, BINARY
-VERSION="prefix-evidence-1"
+VERSION="prefix-cnf-2"
 
 
 def limits():
@@ -84,19 +84,21 @@ def derive(p,a,bd):
     for rank in ranks:
         vals=[t["upper"] for t in terms if t["priority"]==rank]
         upper.append(None if None in vals else sum(vals))
-    mb=sum(a["types"][k] in BINARY for k in set(aliases.values()))
-    d=max(bd["L"]-1,bd["low"] if distinct else 0,mb if distinct else 0)
-    return dict(scope=a["request"],C=C,mandatory=len(set(aliases.values())),
-                U=bd["Uall"],d=d,low=bd["low"],distinct=distinct,binaryBases=mb,
-                need=int(bd["needEdge"]),operators=bool(p["ops"]),
-                impossible=bd["conflict"],terms=terms,ranks=ranks,upper=upper,
-                uses=[f["id"] for f in bd["facts"]])
+    return dict(scope=a["request"],C=C,M=bd.get("M"),D=bd.get("D"),E=bd.get("E"),
+                operators=bool(p["ops"]),impossible=bd["conflict"],terms=terms,ranks=ranks,upper=upper,
+                proofIds=[bd["root"]])
+
+
+def region(f,h,area):
+    edge=max(f["E"],max(f["M"],h)+f["D"])
+    return dict(region=area,h=h,edge=edge,proofIds=f["proofIds"],
+                upper=[None if val is None else val-(edge if rank==0 else 0)
+                       for rank,val in zip(f["ranks"],f["upper"],strict=True)])
 
 
 def exterior(f,m,g):
-    edge=max(1,max(f["mandatory"],f["low"]+f["U"],m+1)+f["d"])
-    vec=[None if z is None else z-edge*int(i==0)
-         for z,i in zip(f["upper"],f["ranks"])]
+    result=region(f,m+1,"outside")
+    vec=result["upper"]
     reason="OPEN"
     if not f["operators"] or m==f["C"]:
         reason="EMPTY"
@@ -107,12 +109,12 @@ def exterior(f,m,g):
                 reason="BOUND"
                 break
         else: reason="BOUND"
-    return dict(reason=reason,edge=edge,upper=vec)
+    return result|dict(reason=reason)
 
 
 def next_step(f,prev):
     if prev is None:
-        return min(f["C"],max(1,f["mandatory"]+f["low"])) if f["operators"] else 0
+        return f["M"]
     check(prev["outside"]["reason"]=="OPEN","past coverage")
     return prev["m"]+1
 
@@ -142,34 +144,29 @@ def accepts(row,q):
 
 
 def predicate(pr,q):
-    """Canonical assertion order, independently of Program.request."""
-    gate=pr.c
-    def ge(rank,x):
-        level=pr.levels[rank]
-        return gate.at_least(level["bits"],x+level["shift"])
-    for rank,x in enumerate(q["locks"]):
-        gate.add(f"lock/{rank}",gate.all([ge(rank,x),-ge(rank,1+x)]))
+    """Build expected literals without mutating the permanent fact list."""
+    c=pr.c
+    def ge(i,x):
+        row=pr.levels[i]
+        return c.at_least(row["bits"],row["shift"]+x)
+    out=[c.all([ge(i,v),-ge(i,v+1)]) for i,v in enumerate(q["locks"])]
     if q["kind"]=="LEVEL":
-        gate.add("threshold",ge(len(q["locks"]),q["threshold"]))
+        out.append(ge(len(out),q["threshold"]))
     if q["after"] is not None:
-        old=q["after"]
-        occupied=[v for (i,),v in pr.v["DAGNode"].items() if i>=pr.p["n"]]
-        gate.add("prefix difference",gate.at_least(occupied,old+1))
+        out.append(c.at_least([pr.v["DAGNode"][j,] for j in range(pr.p["n"],pr.scope)],q["after"]+1))
     if q["kind"]=="DELTA":
         wins,previous=-1,1
         for rank,x in enumerate(q["incumbent"]):
             above=ge(rank,1+x)
-            wins=gate.any([wins,gate.all([previous,above])])
-            previous=gate.all([previous,ge(rank,x),-above])
-        gate.add("strict",wins)
+            wins=c.any([wins,c.all([previous,above])])
+            previous=c.all([previous,ge(rank,x),-above])
+        out.append(wins)
+    return out
 
 
 def ceiling(f,i,lev):
-    v=f["upper"][i]
-    if v is None: return lev["hi"]
-    if lev["priority"]==0:
-        v-=max(f["need"],f["d"]+max(f["mandatory"],f["low"]+f["U"]))
-    return min(lev["hi"],v)
+    v=region(f,0,"global")["upper"][i]
+    return lev["hi"] if v is None else min(v,lev["hi"])
 
 
 def wire(value):
