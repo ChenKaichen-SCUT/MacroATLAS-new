@@ -49,15 +49,23 @@ def attack(root,name,change,reason):
         stage=r["scopes"][-1]
         summary=stage["rounds"][-1]
         sd=run/("scope-"+str(stage["request"]))
-        rd=sd/"step-{}-{}-{}".format(*(summary[k] for k in ("step","m","b")))
+        rd=sd/("round-"+str(summary["b"])) if change=="old" else sd/"step-{}-{}-{}".format(*(summary[k] for k in ("step","m","b")))
         def edit(f,fun):
             d=read(f)
             fun(d)
             put(f,d)
-        if change=="B":edit(sd/"bounds.json",lambda z:z["allocation"].update(effective=0))
+        if change=="B":edit(sd/"bounds.json",lambda z:z["allocation"].update(effective=1+stage["rounds"][0]["m"]))
         elif change=="alias":edit(sd/"bounds.json",lambda z:z["allocation"]["aliases"].update(B="B"))
         elif change=="counts":
             summary["candidate"]["values"].update(operatorAll=0,binaryReach=1)
+        elif change=="identity":edit(sd/"target.json",lambda z:z.update(mandatory=2))
+        elif change=="drop":edit(sd/"target.json",lambda z:z["terms"].pop(0))
+        elif change=="direction":edit(rd/"goals.json",lambda z:z["levels"][-1].update(direction="MAX"))
+        elif change=="scope":stage["rounds"][0].update(prev=2)
+        elif change=="position":edit(sd/"observation-plan.json",lambda z:z.update(positional=["Neg"]))
+        elif change=="old":
+            r.update(protocol=active.VERSION,limits=active.limits())
+            edit(run/"command.json",lambda z:z.update(protocol=active.VERSION,limits=active.limits()))
         elif change=="upper":edit(sd/"target.json",lambda z:z["upper"].__setitem__(0,1))
         elif change=="vacant":edit(sd/"target.json",lambda z:z.update(distinct=[0],d=1))
         elif change=="difference":
@@ -71,6 +79,7 @@ def attack(root,name,change,reason):
         elif change=="shift":edit(rd/"goals.json",lambda z:z["levels"][-1].update(shift=999))
         elif change=="lock":summary["locked"]=[12]
         elif change=="coverage":del summary["outside"]["X"]
+        elif change=="Y":del summary["outside"]["Y"]
         elif change=="equal":summary["outside"]["X"]["edge"]+=1
         elif change=="text":r["expectation"].update(status="EXHAUSTED")
         elif change=="extent":r.update(domain="COMPLETE@final-scope")
@@ -82,17 +91,64 @@ def attack(root,name,change,reason):
         elif change=="start":
             f=run/"events.jsonl"
             f.write_text("".join(f.read_text().splitlines(True)[1:]))
+        elif change=="missing-field":del r["limits"]
         elif change=="protocol":edit(run/"command.json",lambda z:z.update(protocol="release-r6.2"))
         elif change=="grade":r["proofLevel"]="source-enumerated"
         elif change=="bytes":(run/"input.trace").write_bytes(b"x")
         elif change=="status":r.update(status="TIMEOUT")
-        elif change in ("model","nanosecond"):
+        elif change in ("model","nanosecond","AND","M","K","pair","actual-K","actual-M"):
+
             j=rd/"queries.jsonl"
             e=run/"events.jsonl"
             queries,events=([json.loads(x) for x in f.read_text().splitlines()] for f in (j,e))
             item=queries[0]
             start,end=events[2*item["call"]-2:2*item["call"]]
-            if change=="model":
+            if change in ("AND","M","K"):
+                # Produce an actual different conjunction. Refresh the exact
+                # byte and circuit digests and layout size in both manifests.
+                from audit5.model import construct,render,canonical
+                point=read(run/"source.json")
+                alloc=read(sd/"bounds.json")["allocation"]
+                plan=read(sd/"observation-plan.json")
+                catalog=read(sd/"representative-proof.json")
+                q=item["query"]
+                assert q["kind"]=="DELTA"
+                pr=construct(point,alloc,spec["options"],plan,catalog,physical=q["m"]+point["n"])
+                active.predicate(pr,q)
+                c=pr.c
+                def serial():return render(c.defs,[k for _,k in c.facts],"macro").encode()
+                path=run/item["model"]
+                assert serial()==path.read_bytes()
+                i=next(i for i,(key,_) in enumerate(c.facts) if key=="rectangle difference")
+                old,cap=q["after"]
+                x=c.at_least([v for (h,),v in pr.v["DAGNode"].items() if h>=point["n"]],old+1)
+                y=c.at_least(pr.k,cap+1)
+                if change=="AND":
+                    # Replace the De Morgan gate and flip the asserted literal.
+                    value=c.facts[i][1]
+                    assert value< -1 and c.defs[-value]==("and",tuple(sorted([-x,-y])))
+                    c.defs[-value]=("and",tuple(sorted([x,y])))
+                    replacement=-value
+                else:replacement=x if change=="M" else y
+                c.facts[i]=("rectangle difference",replacement)
+                data=serial()
+                assert data!=path.read_bytes()
+                path.write_bytes(data)
+                item["modelHash"]=start["modelHash"]=sha256(data).hexdigest()
+                item["circuit"]=start["circuit"]=sha256(canonical(c.descriptor())).hexdigest()
+                for v in item,start:
+                    v["layout"].update(bytes=len(data),gates=len(c.defs)-2)
+            elif change in ("pair","actual-K","actual-M"):
+                hit=next(row for row in queries if row["candidate"])
+                scores=hit["candidate"]["values"]
+                if change=="pair":scores["Eall"]+=1
+                if change=="actual-K":
+                    assert scores["binaryAll"]!=scores["binaryReach"]
+                    scores["binaryReach"]=scores["binaryAll"]
+                if change=="actual-M":
+                    assert scores["operatorAll"]!=scores["operatorReach"]
+                    scores["operatorAll"]=scores["operatorReach"]
+            elif change=="model":
                 path=run/item["model"]
                 blob=path.read_bytes()
                 pos=blob.index(b"\n  ",blob.index(b"fact {"))+2
@@ -117,7 +173,14 @@ def attack(root,name,change,reason):
 
 def attacks(root):
     for name,change,why in [
-        ("raised","B","scope and inference"),("late","alias","scope and inference"),
+        ("ties","B","scope and inference"),("late","identity","global proof"),
+        ("late","AND","complete decision correspondence"),("late","M","complete decision correspondence"),
+        ("b-only","K","complete decision correspondence"),("late","pair","graph and measures"),
+        ("hidden","actual-K","graph and measures"),("m-only","actual-M","graph and measures"),
+        ("mixed","drop","global proof"),("late","direction","ranks and occurrences"),
+        ("later","scope","rectangle predecessor"),("wide","position","consumer plan"),
+        ("legacy","old","materialization route"),("late","missing-field","missing invocation fields"),("late","Y","exterior coverage"),
+        ("late","alias","scope and inference"),
         ("hidden","counts","inheritance and locks"),("json-count","upper","global proof"),
         ("vacant","vacant","global proof"),("late","difference","exact lock"),
         ("ties-grow","prev","rectangle predecessor"),("m-only","missing","rectangle predecessor"),

@@ -118,10 +118,11 @@ def invocation(cmd,r,config,timeout_ms):
         same(cmd["limits"],active.limits(),"resource settings")
     check(progressive or cmd.get("protocol")==PROTOCOL,"unsupported evidence version, use the pinned historical verifier")
     fields(cmd,BASE|({"limits"} if progressive else set()),"command")
+    if progressive: check(cmd.keys()<=r.keys(),"missing invocation fields")
     for key,v in cmd.items(): same(r[key],v,"option "+key)
     o=cmd["options"]
     if progressive:
-        check(o["engine"]=="macro" and o["materialization"] in ("full","progressive"),"materialization route")
+        check(o.get("engine")=="macro" and o.get("materialization") in ("full","progressive"),"materialization route")
     fields(o,({"materialization"} if progressive else set())|{"semantics","engine","search","scopePolicy","b","firstQuotient","sampleQuotient",
               "reuse","stopRule","smtSession","expected","findAny","stride","blockWidth","timeCircuit"},"configuration")
     if config is not None: same(o,config,"requested options")
