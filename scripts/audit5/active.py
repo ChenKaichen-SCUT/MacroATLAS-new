@@ -77,6 +77,7 @@ def derive(p,a,bd,o):
     if not o["findAny"]:
         record(("default",),0,"softno" if o["semantics"]=="atlas-paper-cost" else "minsome",0)
     rank=max([0]+[item["priority"] for item in terms])
+    first_json=len(terms)
     for pos,j in enumerate(p["objectives"]):
         i=len(p["objectives"])-pos
         keys=None
@@ -85,6 +86,8 @@ def derive(p,a,bd,o):
                                for h,k in enumerate(row)) for row in j["items"]})
         record(("json",i),rank+i,j["kind"],len(keys) if keys is not None else
                min(C,a["signatures"][j["op"]]["cap"]) if "op" in j else 0,keys=keys)
+    # Contributions follow ascending JSON identifiers, gain comparison descends.
+    terms[first_json:]=sorted(terms[first_json:],key=lambda t:t["origin"][1])
     ranks=sorted({i["priority"] for i in terms},reverse=True)
     upper=[]
     for rank in ranks:
