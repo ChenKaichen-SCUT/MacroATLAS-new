@@ -528,6 +528,7 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
     options=options.copy()
     own=worker is None
     if own: worker=Alloy(out/"alloy.log")
+    committed=None
     interrupted=None
     dispose=own
     deadline=start/1e9+min(timeout_ms,2**53)/1000
@@ -568,7 +569,12 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
         if own:
             dispose=False
             worker.close()
-        if run.active: run.time_check()
+        if run.active:
+            run.time_check()
+            elapsed=time.monotonic_ns()-start
+            if elapsed>=timeout_ms*1_000_000:
+                raise MissingDecision("TIMEOUT","completion deadline")
+            committed=elapsed
         record.update(outcome)
     except BaseException as err:
         if isinstance(err,(KeyboardInterrupt,SystemExit)): interrupted=err
@@ -594,7 +600,8 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
             (out/"failure.txt").write_text(traceback.format_exc())
     record.update(actualCalls=run.calls,completedCalls=run.completed,controlCalls=run.controls,
                   lastRoundCalls=run.calls-run.round_start,
-                  scopes=run.records,elapsedNs=time.monotonic_ns()-start,**run.counters)
+                  scopes=run.records,elapsedNs=committed if committed is not None else time.monotonic_ns()-start,
+                  **run.counters)
     dump(out/"result.json",record)
     if interrupted is not None: raise interrupted
     return record
