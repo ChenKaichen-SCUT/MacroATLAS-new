@@ -1,0 +1,17 @@
+overlap [1]
+must-g [1]
+root-eq [2]
+late [1, 2]
+m-only [1, 2]
+b-only [1, 1]
+ties [1]
+unsat-sat [2]
+never None
+raised [2]
+mixed [0]
+hidden [3]
+late-tie [-1]
+zero None
+x-guard [2]
+json-count [2, 2]
+release-only 16 cases 45 M-prefixes 65 rectangles 120 transitions

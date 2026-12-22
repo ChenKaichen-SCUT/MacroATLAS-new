@@ -1,0 +1,15 @@
+T RA OPT [5, 8] first=2 NA proof=2.208 wall=2.369 bytes=380086 calls=6/6 OPT [5, 8] first=2 1.024 proof=1.733 wall=1.918 bytes=311013 calls=5/5 0.8094690343324451
+T RR OPT [4, 8] first=3 NA proof=1.820 wall=1.968 bytes=330144 calls=6/6 OPT [4, 8] first=3 1.054 proof=1.809 wall=1.968 bytes=321063 calls=6/6 0.9999228157973055
+T PS OPT [4] first=3 NA proof=18.577 wall=18.710 bytes=5103020 calls=5/5 OPT [4] first=3 8.017 proof=19.053 wall=19.209 bytes=5106539 calls=5/5 1.0266557902498366
+T PL OPT [4] first=3 NA proof=28.659 wall=28.782 bytes=5133818 calls=5/5 OPT [4] first=3 8.094 proof=19.129 wall=19.309 bytes=5111138 calls=5/5 0.6708700237077694
+T V OPT [3] first=2 NA proof=1.856 wall=2.018 bytes=373592 calls=3/3 OPT [3] first=2 1.231 proof=1.667 wall=1.818 bytes=372144 calls=3/3 0.900495980753824
+T WA OPT [5] first=3 NA proof=2.700 wall=2.820 bytes=626961 calls=7/7 OPT [5] first=2 0.945 proof=1.616 wall=1.818 bytes=291014 calls=5/5 0.6446204547444546
+T WC OPT [7] first=4 NA proof=6.312 wall=6.428 bytes=1963132 calls=9/9 OPT [7] first=2 1.258 proof=3.098 wall=3.271 bytes=879659 calls=6/6 0.50886153616442
+T {'median': 0.8094690343324451, 'ratios': [0.8094690343324451, 0.9999228157973055, 1.0266557902498366, 0.6708700237077694, 0.900495980753824, 0.6446204547444546, 0.50886153616442], 'K': {'optimal': 7, 'unsat': 0, 'feasibleOnly': [], 'other': [], 'alone': []}, 'F': {'optimal': 7, 'unsat': 0, 'feasibleOnly': [], 'other': [], 'alone': []}, 'bothTimeout': []}
+H RA2 OPT [5, 8] first=2 NA proof=2.094 wall=2.219 bytes=384766 calls=6/6 OPT [5, 8] first=2 1.065 proof=1.768 wall=1.968 bytes=314878 calls=5/5 0.8866761305650267
+H RR2 OPT [4, 8] first=3 NA proof=1.910 wall=2.068 bytes=323948 calls=6/6 OPT [4, 8] first=3 1.026 proof=1.656 wall=1.818 bytes=314897 calls=6/6 0.8787431949900597
+H PL2 OPT [4] first=3 NA proof=28.439 wall=28.580 bytes=6663352 calls=5/5 TIM None first=3 17.169 proof=NA wall=30.185 bytes=6640712 calls=4/5 None
+H V2 OPT [3] first=2 NA proof=1.270 wall=1.417 bytes=193657 calls=3/3 OPT [3] first=2 0.959 proof=1.231 wall=1.417 bytes=192142 calls=3/3 1.0000747531254617
+H WC2 OPT [7] first=4 NA proof=5.181 wall=5.327 bytes=1523883 calls=9/9 OPT [7] first=2 1.105 proof=2.894 wall=3.070 bytes=666306 calls=6/6 0.5764264713644477
+H {'median': 0.8827096627775433, 'ratios': [0.8866761305650267, 0.8787431949900597, 1.0000747531254617, 0.5764264713644477], 'K': {'optimal': 5, 'unsat': 0, 'feasibleOnly': [], 'other': [], 'alone': ['PL2']}, 'F': {'optimal': 4, 'unsat': 0, 'feasibleOnly': ['PL2'], 'other': [], 'alone': []}, 'bothTimeout': []}
+queries 234 positive 79 steps 125

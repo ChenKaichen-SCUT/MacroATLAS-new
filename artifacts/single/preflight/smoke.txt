@@ -1,0 +1,2 @@
+{"engine": "macro", "semantics": "atlas-release", "scopePolicy": "final-scope", "search": "guided", "status": "OPTIMAL", "objective": [1, 2], "certificate": "EXHAUSTED", "diagnostic": null}
+{"status": "OPTIMAL", "calls": 4, "models": 4, "replayed": 0, "histograms": [{"11": 10, "01": 22}], "proofLevel": "source-enumerated", "externalConfigChecked": true, "timeoutChecked": true, "verificationScope": "external-invocation", "correspondence": "complete canonical schema", "deltas": ["IMPROVE"], "scopeSequence": [3]}

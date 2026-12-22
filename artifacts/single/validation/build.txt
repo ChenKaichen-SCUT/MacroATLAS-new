@@ -1,0 +1,39 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=/mnt/e/MacroATLAS/unification-evidence/javatmp
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< cmu.s3d:LTL-Learning >------------------------
+[INFO] Building LTL-Learning 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ LTL-Learning ---
+[INFO] skip non existing resourceDirectory /mnt/e/MacroATLAS/unification-evidence/clean/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ LTL-Learning ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- kotlin:1.7.0:compile (compile) @ LTL-Learning ---
+[INFO] 
+[INFO] --- dependency:3.6.1:build-classpath (default-cli) @ LTL-Learning ---
+[INFO] Wrote classpath file '/mnt/e/MacroATLAS/unification-evidence/clean/target/runtime-classpath.txt'.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.359 s
+[INFO] Finished at: 2026-12-22T14:15:12+08:00
+[INFO] ------------------------------------------------------------------------
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=/mnt/e/MacroATLAS/unification-evidence/javatmp
+usage: solve_extensions.py [-h] --request REQUEST --output OUTPUT
+                           [--timeout-ms TIMEOUT_MS]
+
+Learn the final-scope optimum with atlas-release semantics (also for unmarked
+JSON).
+
+options:
+  -h, --help            show this help message and exit
+  --request REQUEST     original trace or schema-1 JSON
+  --output OUTPUT       new evidence directory
+  --timeout-ms TIMEOUT_MS
+                        learning deadline including JVM cleanup
+
+The previous L4 default and selectors require checkout 07f98be.

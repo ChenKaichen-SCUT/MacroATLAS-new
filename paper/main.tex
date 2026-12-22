@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{17354C}
+\definecolor{teal}{HTML}{006762}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}\textsf{MacroATLAS}}
+\fancyhead[R]{\small\color{navy}\textsf{Progressive exact learning}}
+\fancyfoot[R]{\small\textsf{\thepage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sect}[2]{\par\vspace{6pt}{\color{teal}\sffamily\bfseries #1\quad}{\Large\sffamily\bfseries\color{navy}#2}\par}
+\newcommand{\topic}[1]{\par\textbf{\color{navy}#1}\enspace}
+\newcommand{\F}{\mathcal F_s}
+\newcommand{\R}{R_m}
+\newcommand{\E}{\mathcal E}
+\newcommand{\lex}{>_{\mathrm{lex}}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\raggedbottom
+\begin{document}
+{\color{navy}\sffamily\bfseries\fontsize{23}{27}\selectfont
+Progressive Exact Learning of Constrained\\
+LTL Specifications at the Original Scope\par}
+\vspace{4pt}
+{\color{teal}\sffamily MacroATLAS \quad / \quad Research article and reproducibility study\par}
+
+\topic{Abstract.}
+A small temporal specification can solve a learning problem whose declared bound permits thousands of objects. Constructing every possible address up front can prevent even the first feasibility check. We show how to search progressively while preserving the final allocation of the original problem. Each decision uses an inclusive bound on the number of operators in the entire graph. A verified optimum carries forward when a strict improvement query fails. An upper bound on the full gain vector can exclude the unmaterialized suffix. We prove bounded completeness and attainment of a lexicographic optimum under exact decisions. On a constrained Robot input, nine physical positions suffice to certify an optimum at a total bound of 2,050. We report a paired, twelve-input engineering study and distinguish its limits from the mathematical guarantee.
+
+\sect{1}{Why the declared bound matters}
+Learning linear temporal logic (LTL) from labelled traces can be expressed as a finite decision problem~\cite{ng}. Structural constraints add information about the intended specification~\cite{atlas}. We consider an ATLAS-compatible fragment in which a specification is an ordered directed acyclic graph (DAG) with a distinguished root. The hard facts and objectives can observe the entire graph. A node outside the root component can therefore change a valid answer.
+
+\topic{Running example.}
+A Robot task contains three atomic propositions, a depth budget of eleven, four named operators and five preferred parent--child pairs. It rewards preservation of reachable pairs before minimizing all graph edges. The operator capacity is $2^{11}-1=2047$. An encoding with one Boolean for every possible earlier target of each port would admit over four million address bits. The task can instead be solved by examining graphs with at most five and then at most six operators. We return to the proof that no larger graph can win in Section~5.
+
+\topic{Why feasibility is insufficient.}
+Consider a one-bit example requiring the root to be the literal, with only $F$ enabled and a budget of two operators. Two priority-zero rewards pay one each if there are two $F$ nodes and three total vertices, respectively. Each edge costs one at that same priority. A mandatory nonempty edge set makes a single disconnected $F$ feasible at gain $-1$. Two such nodes achieve $2-2=0$. Stopping at the first witness, deleting unreachable nodes or minimizing cost separately all miss the optimum.
+
+\topic{Question.}
+How can a learner avoid constructing candidates that cannot improve the answer while preserving the original bounded domain and all competing preferences? We separate semantic allocation, physical layout and the proof of global coverage.
+\newpage
+\sect{2}{The original bounded problem}
+Let $P$ identify the atomic propositions, enabled operators, positive and negative ultimately periodic traces, hard declarations and ranked preferences. With $n$ propositions and $q$ operator slots, the nominal scope is $s=n+q$. A bracketed budget gives $q$ directly, and a depth $h$ gives $2^h-1$. A request envelope binds the same trace and budget. We use the final-scope release interpretation throughout.
+
+\topic{Allocation.}
+Each mandatory singleton extending a singleton identifies its parent. Disjoint sibling singletons of such a parent are inconsistent. Collapse these aliases only for identity accounting. Let $c$ count distinct mandatory operator identities. The global capacity is $B_s=\max(s,n+c)$ and $C=B_s-n$. An enabled operator type has the larger of its mandatory count and its original allowance, $s$ for multiple types or $s-n$ for a single type. Distinct bases and present optional handles of the declared types bind injectively. Keep these caps and the original sample dimensions fixed throughout learning.
+
+\topic{Graphs and traces.}
+A candidate $x=(H,\eta)$ contains all literals, every occupied operator and the identity binding. Unary operators are $\neg,X,F,G$. Binary operators are $\land,\lor,\Rightarrow,U$ with ordered children, which may coincide. Only enabled labels are selectable. The root is live. Let $M$ count all operators, $D$ all binary parents with distinct children and $\E=l\cup r$ the global set of directed pairs. Counting by parent yields
+\[
+                  0\le M\le C,\qquad e=|\E|=M+D .
+\]
+Port retention distinguishes the two roles even when only one pair exists. A root-restricted pair objective tests reachability of the parent. Names resolve to real endpoints before deduplication within each objective occurrence.
+
+The set $\F$ contains every allocated acyclic graph and binding satisfying all hard facts, classifying every trace at its initial position and meeting each active nonemptiness guard. The relation language includes Boolean combinations, joins, transpose, transitive and reflexive closure, restriction, quantified formulas and comprehensions. All range over live objects. Equality of the root with the set $F$ requires that the entire extension of $F$ be exactly the root. Cardinalities in source comparisons have signed four-bit wraparound. Physical counts and optimization arithmetic use mathematical integers.
+
+\topic{Preferences.}
+A soft conjunct contributes its indicator. Active set rewards and penalties contribute signed cardinalities per binding. Mandatory cardinality objectives require a nonempty extension. A soft absence penalty has no such requirement. The default priority-zero term requires $e>0$ and contributes $-e$. Ordered envelope objectives have higher priority in input order. These can count operators, minimize size or reward retained pairs and ports. Register each occurrence even when its environment is empty. Sum signed contributions within each priority and arrange the sums in decreasing priority order to form $g(x)$. Higher is better lexicographically. A penalty-only coordinate is negated for display. A negative mixed gain remains negative.
+
+The goal is one maximizer over $\F$, or a proof that $\F$ is empty. The accepted syntax, typing rules and auxiliary derivations are specified in the accompanying source contract and proof supplement.
+\newpage
+\sect{3}{An exact decision at each prefix}
+Define $\R=\{x\in\F:M(x)\le m\}$ for $0\le m\le C$. A decision builds only $w=n+m$ physical positions. Positions are possible addresses. The membership bits of the occupied subset determine the interpreted universe.
+
+\topic{Placement.}
+The first $n$ positions are the fixed literals. Each other position selects at most one label, with occupied positions forming a prefix. A required port selects exactly one earlier live target. An unused port selects none. The root chooses a live vertex and each identity chooses a compatible vertex subject to presence, aliasing and disjointness. All type caps refer to the original allocation. Both ports can select the same vertex. This layout exposes every operator separately, including a named or shared node inside a unary path.
+
+\topic{Time.}
+For position $t$ on a finite lasso, list the orbit $o_0=t,o_1,\ldots,o_{k-1}$ up to the first repeated position. The last position in the stored row has the loop entry as successor. With child truth vectors $a,b$ compute
+\[
+  (a\ U\ b)_t=\bigvee_{i=0}^{k-1}\Bigl(b_{o_i}\land
+                     \bigwedge_{j<i}a_{o_j}\Bigr).
+\]
+An immediate right witness has an empty left prefix. The absence of right truth makes every disjunct false, even if the left holds forever. Any later witness can be shortened to the first visit to its position. The shortened prefix inherits all required left tests. Conversely each disjunct supplies an actual finite witness. This proves strong Until on the infinite trace. The same orbit gives inclusive $F$ and $G$, while $X$ reads the successor. Shared child vectors are computed once per node and sample. Period reduction preserves the infinite row.
+
+\topic{Local equivalence lemma.}
+For every dispatched predicate $Q$, the model is satisfiable exactly when some $x\in\R$ satisfies $Q(x)$.
+
+\emph{Proof.} Place literals first and then repeatedly select a remaining operator whose children are already placed. Acyclicity guarantees a choice until all components are exhausted. Set its true label and actual addresses, then copy the root and bindings. Conversely, descending addresses forbid cycles, and unique labels and active pointers recover all real vertices and roles. Both constructions preserve sharing and all name incidences.
+
+Induct over expressions. Membership in a primitive relation implies live endpoints. Products and joins use just these tuples. Closure adds paths through successive intermediate vertices, and identity has exactly the live diagonal. Quantifier guards suppress absent bindings. Conditional branches activate only the selected scores. The time argument above establishes classification by induction on the placement. Each negative contribution bit $-z$ is represented by $1-z$ with offset one. Subtracting the local total offset gives the exact gain. Counting bits against a shifted threshold and using adjacent thresholds for equality therefore express locks, strict improvement and all rank tests exactly. Each gate is forced by its inputs. An optional self-pair on a singleton carrier encodes one Boolean, so the generated relational decision preserves existence in both directions. \hfill$\square$
+\newpage
+\sect{4}{When an optimum carries forward}
+Let $L$ be the number of distinct literals unconditionally required to be reachable, raised to at least one. A finite acyclic graph must reach a literal. Choose one entering edge per reached nonroot vertex along a shortest path. Counting reached edges by parent then gives $D\ge L-1$. This also bounds the number of required binary operators from below. Raise that lower bound to one if the root must be binary, obtaining $k_0$. Similarly, let $u_0$ be the maximum of the number of mandatory unary bases and the unary-root indicator. Then $M\ge\max(c,u_0+k_0)$. A named binary can also supply a required binary root. Thus $c+k_0$ is only a convenient initial \emph{capacity}. Every smaller graph remains admissible.
+
+\topic{Exterior.}
+Take $d=L-1$. If an unconditional global fact forbids common left and right pairs, raise $d$ to the maximum of $d,k_0$ and the number of mandatory binary bases. Each such parent contributes a distinct extra pair. A conditional or vacuous premise never licenses this step. Outside $\R$ we have
+\[
+   e\ \ge\ \max\{1,\ c+d,\ u_0+k_0+d,\ m+1+d\}.
+\]
+For each rank sum the positive contribution ceilings, allowing zero for penalties. Use original caps for type counts, distinct tuple keys for retention and $B_s^j$ as a bound on instances under $j$ unary binders. Charge the displayed edge floor once at priority zero, alongside all same-rank rewards. An unknown ceiling is $+\infty$. Compare the resulting upper vector in priority order. Equality or a first strict loss excludes improvement. An earlier unknown prevents this inference. Without a witness the exterior must be empty.
+
+\topic{One algorithm.}
+The state records either a proved empty prefix or its verified optimum and the originating positive decision. The first iteration has no predecessor.
+\begin{quote}\small\ttfamily
+Allocate once at the input scope and derive justified bounds.\\
+Return UNSAT on a proved global contradiction.\\
+Start at min(C,max(1,c+$k_0$)), or zero without operators.\\
+Repeat\\
+\hspace*{1em}Ground the current prefix using n+m positions.\\
+\hspace*{1em}Initially ask feasibility. Otherwise ask only on M > previous m,\\
+\hspace*{1em}requiring strict lexicographic gain if an optimum exists.\\
+\hspace*{1em}On SAT, drop the slice and old locks. Optimize the whole prefix.\\
+\hspace*{1em}On UNSAT, recheck and inherit the prior optimum or record empty.\\
+\hspace*{1em}Return a proved result if the exterior is empty or dominated.\\
+\hspace*{1em}Save the prefix proof and increment m by one.\\
+Abort without a proof on any failure, including late cleanup.
+\end{quote}
+
+At each rank, keep the verified seed's score as the lower endpoint under previously locked equalities. The upper endpoint is bounded by the local positive bits and any valid original-domain ceiling. Test the upper midpoint. A satisfying answer raises the lower endpoint to an attained value. A negative answer lowers the upper endpoint below that midpoint. Lock the resulting equality when the interval collapses. The integral gap decreases strictly. New layouts always compute their own bit offsets.
+\newpage
+\sect{5}{Coverage and the decision boundary}
+\topic{Coverage lemma.}
+After every completed step, the prefix is proved empty or the saved witness is attainable and optimal throughout the prefix. The exterior test cannot exclude a strictly better solution.
+
+\emph{Proof.} The first statement holds initially by local equivalence and rank induction. Assume it holds at $m_0$. At the next prefix all new graphs satisfy exactly $M>m_0$. When the old prefix is empty this is the only possible source of feasible graphs. Otherwise a better graph must be new and must equal the previous gain at each rank before a first strict increase. Taking the disjunction over first increases encodes precisely this condition, even when later coordinates deteriorate. A negative decision permits the previous result to carry over after checking its original graph, gains and provenance. A positive decision supplies an attainer. Reoptimizing the full enlarged prefix with no old locks establishes the invariant. The exterior vector bounds each remaining graph componentwise. Its comparison therefore proves the second statement. \hfill$\square$
+
+\topic{Theorem.}
+For every admitted finite request, assuming faithful grounding, exact backend decisions and sufficient resources, the learner returns infeasible exactly when $\F$ is empty. Otherwise it returns a lexicographically optimal vector and a graph attaining it in the original domain.
+
+\emph{Proof.} A contradictory singleton hierarchy, incompatible root requirements or a necessary count exceeding capacity excludes every candidate. In other cases the two lemmas justify each completed prefix and each early exit. Every continuing step decreases $C-m$. At zero remaining capacity the prefix equals $\F$. With no enabled operator, the initial prefix already covers every graph, and the nonempty cost precludes feasibility. This proves termination and the two claims, allowing ties. \hfill$\square$
+
+\topic{Returning to Robot.}
+Five operator slots yield no witness. At six slots the learner attains all five preferences with eight edges. The global inequality forbidding common ports and the required binary root imply $d\ge1$. An omitted graph has at least seven operators, hence at least eight edges, and can retain at most five pairs. Its gain cannot exceed $(5,-8)$. The original allocation remains valid at nine physical positions, with 66 address inputs. This conclusion does not rely on a local maximum being valid at all larger sizes.
+
+\topic{What an execution certifies.}
+The learner generates Boolean equations on a singleton Alloy carrier using the AlloyMax library~\cite{alloy}. Each decision uses a fresh translation and SAT4J call in one JVM per learning invocation. No clause reuse is assumed. The external checker rebinds the original input, interprets each positive graph with a separate reader, reconstructs the schedule, and checks the model text and exposed assignment. It shares the finite grounding code. For large problems it trusts negative decisions. Neither replay nor a file digest provides an independently checkable refutation. Source enumeration on small problems removes that particular assumption for the tested decisions.
+
+\topic{Cost.}
+Each model uses at most $m(2n+m-1)$ address inputs. Binary relations still admit quadratic matrices and closure can require cubic work. Quantifier expansion can dominate both. In the worst case the final prefix uses the whole domain and earlier translations are extra work.
+\newpage
+\sect{6}{A paired engineering study}
+We froze seven selection inputs (T) and five related holdouts (H) from the constrained Robot, Peterson, voting and weakening families. We ran 43 serial learning invocations, once per prescribed cell. Each used a fresh Python process and JVM, the same machine, Python 3.14.4, OpenJDK 21, a 3\,GiB JVM heap limit, AlloyMax 1.0.3 and a 30\,s internal deadline. External wall time includes process startup and cleanup. Certificate review is separate. There was no tuning on H. The baseline is the published progressive MacroATLAS Robot configuration, with a separate reachable-binary limit and single-node placements. The comparison filters group private unary paths by sound rewrites and by their actions on arbitrary child vectors on the given trace shapes.
+
+\topic{Mechanism comparison.}
+Against the same one-dimensional control, retaining an independent binary bound gave a median wall ratio of 1.093 on T with no extra solved task. At width three on the two Robot anchors and Peterson safety, the two filters together reduced median time relative to unfiltered wide encoding (ratio 0.740). Yet the median relative to single nodes was 1.763. The sample-only filter timed out on safety. Holding each last selection predicate fixed, both filters together and the sample filter alone produced identical files on all seven tasks. On the first Robot task the wide unfiltered, wide filtered and narrow controls used 225,488, 128,598 and 80,457 bytes respectively. Local savings did not cover the cost of the wider models. The release uses direct slots.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+Set & Input & Baseline (s) & Direct (s) & First (s) & Calls & Optimum\\
+\midrule
+T & RA & 2.369 & 1.918 & 1.024 & 6 / 5 & $(5,8)$\\
+  & RR & 1.968 & 1.968 & 1.054 & 6 / 6 & $(4,8)$\\
+  & PS & 18.710 & 19.209 & 8.017 & 5 / 5 & 4\\
+  & PL & 28.782 & 19.309 & 8.094 & 5 / 5 & 4\\
+  & V  & 2.018 & 1.818 & 1.231 & 3 / 3 & 3\\
+  & WA & 2.820 & 1.818 & 0.945 & 7 / 5 & 5\\
+  & WC & 6.428 & 3.271 & 1.258 & 9 / 6 & 7\\
+\midrule
+H & RA2 & 2.219 & 1.968 & 1.065 & 6 / 5 & $(5,8)$\\
+  & RR2 & 2.068 & 1.818 & 1.026 & 6 / 6 & $(4,8)$\\
+  & PL2 & 28.580 & 30.185$^*$ & 17.169 & 5 / 5 & 4 / open\\
+  & V2 & 1.417 & 1.417 & 0.959 & 3 / 3 & 3\\
+  & WC2 & 5.327 & 3.070 & 1.105 & 9 / 6 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\emph{Table 1.} Baseline and direct MacroATLAS wall times. First is the direct learner's internal time to a checked witness. Calls gives dispatched decisions in baseline / direct order. Values show retention then cost, or cost alone. $^*$Four of five calls returned. The checked cost of four is diagnostic only.}
+
+\topic{Limits and conclusion.}
+The median direct-to-baseline ratio was 0.809 on the seven jointly solved T inputs and 0.883 on four jointly solved H inputs. Peterson safety slowed down. On PL2 the baseline certified the optimum while the direct learner timed out testing cost at most three. A faster median among successes cannot compensate for that loss under our selection rule. The holdouts share task families with T. One run per cell cannot separate ordering and load effects. We establish a simpler exact search under the stated assumptions, with no general speed or original-ATLAS comparison claim.
+
+\begingroup\footnotesize
+\renewcommand{\refname}{\normalsize References}
+\begin{thebibliography}{3}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{ng} D. Neider and I. Gavran. Learning Linear Temporal Properties. FMCAD, 2018.
+\bibitem{atlas} C. Zhang et al. Constrained LTL Specification Learning from Examples. ICSE, 2025.
+\bibitem{alloy} C. Zhang et al. AlloyMax: Bringing Maximum Satisfaction to Relational Specifications. ESEC/FSE, 2021.
+\end{thebibliography}
+\endgroup
+\end{document}

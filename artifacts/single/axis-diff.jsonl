@@ -1,0 +1,7 @@
+{"id":"RA","Kcalls":6,"Mcalls":6,"netDispatched":0,"netReturns":0,"bOnlySteps":0,"nonbinding":0,"bOnlyDispatches":0,"firstK":2,"firstM":2,"nsK":2369338183,"nsM":2168638918}
+{"id":"RR","Kcalls":6,"Mcalls":6,"netDispatched":0,"netReturns":0,"bOnlySteps":0,"nonbinding":0,"bOnlyDispatches":0,"firstK":3,"firstM":3,"nsK":1968174765,"nsM":2126194940}
+{"id":"PS","Kcalls":5,"Mcalls":5,"netDispatched":0,"netReturns":0,"bOnlySteps":0,"nonbinding":5,"bOnlyDispatches":0,"firstK":3,"firstM":3,"nsK":18710472071,"nsM":19263692362}
+{"id":"PL","Kcalls":5,"Mcalls":5,"netDispatched":0,"netReturns":0,"bOnlySteps":0,"nonbinding":5,"bOnlyDispatches":0,"firstK":3,"firstM":3,"nsK":28781917362,"nsM":19311041725}
+{"id":"V","Kcalls":3,"Mcalls":3,"netDispatched":0,"netReturns":0,"bOnlySteps":0,"nonbinding":3,"bOnlyDispatches":0,"firstK":2,"firstM":2,"nsK":2018439813,"nsM":1867774159}
+{"id":"WA","Kcalls":7,"Mcalls":5,"netDispatched":2,"netReturns":2,"bOnlySteps":1,"nonbinding":1,"bOnlyDispatches":1,"firstK":3,"firstM":2,"nsK":2820030166,"nsM":1868122856}
+{"id":"WC","Kcalls":9,"Mcalls":6,"netDispatched":3,"netReturns":3,"bOnlySteps":2,"nonbinding":1,"bOnlyDispatches":2,"firstK":4,"firstM":2,"nsK":6428173958,"nsM":3472446065}

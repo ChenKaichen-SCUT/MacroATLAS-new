@@ -1,0 +1,92 @@
+{
+  "RA": {
+    "file": "RAtrace/final21.trace",
+    "positives": 4,
+    "negatives": 3,
+    "globalLayout": {
+      "totalSlots": 2050,
+      "portInputs": 4200444,
+      "matrixBytes": 33620000
+    },
+    "localLayout": {
+      "totalSlots": 9,
+      "portInputs": 66,
+      "matrixBytes": 648
+    },
+    "outsideAtM6K2": [
+      8,
+      9
+    ],
+    "retentionCeiling": 5,
+    "lower": {
+      "coreWrongRows": [
+        5
+      ],
+      "positive000": [
+        2,
+        3
+      ],
+      "residualCounterexampleRows": {},
+      "minEdgesAtFullRetentionAtLeast": 8
+    },
+    "witness": {
+      "objective": [
+        5,
+        8
+      ],
+      "M": 6,
+      "K": 2,
+      "verified": true
+    }
+  },
+  "RR": {
+    "file": "RRtrace/order.trace",
+    "positives": 3,
+    "negatives": 3,
+    "globalLayout": {
+      "totalSlots": 1026,
+      "portInputs": 1051644,
+      "matrixBytes": 8421408
+    },
+    "localLayout": {
+      "totalSlots": 9,
+      "portInputs": 66,
+      "matrixBytes": 648
+    },
+    "outsideAtM6K2": [
+      8,
+      8
+    ],
+    "retentionCeiling": 4,
+    "lower": {
+      "coreWrongRows": [
+        6
+      ],
+      "positive000": [
+        1,
+        2
+      ],
+      "residualCounterexampleRows": {
+        "F(x0)": 6,
+        "F(x1)": 6,
+        "F(x2)": 1,
+        "G(x0)": 1,
+        "G(x1)": 1,
+        "G(x2)": 1,
+        "Neg(x0)": 6,
+        "Neg(x1)": 3,
+        "Neg(x2)": 6
+      },
+      "minEdgesAtFullRetentionAtLeast": 8
+    },
+    "witness": {
+      "objective": [
+        4,
+        8
+      ],
+      "M": 6,
+      "K": 2,
+      "verified": true
+    }
+  }
+}

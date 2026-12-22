@@ -1,0 +1,36 @@
+1 RA K OPTIMAL [5, 8] 2.3693 6 6
+2 RA M OPTIMAL [5, 8] 2.1686 6 6
+3 RR M OPTIMAL [4, 8] 2.1262 6 6
+4 RR K OPTIMAL [4, 8] 1.9682 6 6
+5 PS K OPTIMAL [4] 18.7105 5 5
+6 PS M OPTIMAL [4] 19.2637 5 5
+7 PL M OPTIMAL [4] 19.311 5 5
+8 PL K OPTIMAL [4] 28.7819 5 5
+9 V K OPTIMAL [3] 2.0184 3 3
+10 V M OPTIMAL [3] 1.8678 3 3
+11 WA M OPTIMAL [5] 1.8681 5 5
+12 WA K OPTIMAL [5] 2.82 7 7
+13 WC K OPTIMAL [7] 6.4282 9 9
+14 WC M OPTIMAL [7] 3.4724 6 6
+{
+  "axis": {
+    "choose": "M",
+    "K_over_M": {
+      "new": [],
+      "lost": [],
+      "paired_ratios": {
+        "RA": 1.092546187995691,
+        "RR": 0.925679357039576,
+        "PS": 0.9712817106604498,
+        "PL": 1.490438360181214,
+        "V": 1.0806658841884107,
+        "WA": 1.5095528417430808,
+        "WC": 1.851194759449777
+      },
+      "median_ratio": 1.092546187995691,
+      "supported": false
+    },
+    "anchor_tradeoff": false
+  }
+}
+

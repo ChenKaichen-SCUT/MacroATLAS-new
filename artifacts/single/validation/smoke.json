@@ -1,0 +1,1 @@
+{"proof": {"status": "OPTIMAL", "calls": 1, "verificationScope": "external-invocation", "proofLevel": "conditional-on-decisions", "gains": [-1], "directions": ["MIN"], "objective": [1]}, "witnesses": [{"call": 1, "M": 1, "K": 1, "gains": [-1], "objective": [1]}], "checked": true}

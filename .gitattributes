@@ -25,3 +25,7 @@ docs/historical-tests/** -text -whitespace
 artifacts/round6/small/** -text
 paper-round6/acmart.* -text
 paper-round6/acmart.cls -whitespace
+# Byte identities of measurement and validation records.
+artifacts/single/** -text whitespace=cr-at-eol,-blank-at-eof
+artifacts/single/validation/build.txt -whitespace
+artifacts/single/validation/index.txt -whitespace
