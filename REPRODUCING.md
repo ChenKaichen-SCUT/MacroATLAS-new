@@ -1,3 +1,58 @@
+# Reproducing the scoped correctness closure
+
+Use the delivery checkout for reading the archive. The measured candidate is [f335b0b05c8f4f679296d185fee801c9178f29f1](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/f335b0b05c8f4f679296d185fee801c9178f29f1). The older study below is historical. Its prefix-cnf-2 logs belong to d02bd78. Never mix those logs with prefix-cnf-3.
+
+The recorded environment was Ubuntu under WSL2, Python 3.14.4, Maven 3.9.9, OpenJDK 21.0.13.1. Maven dependencies were locally cached, including Kotlin 1.7.0. Use the tracked AlloyMax JAR with SHA-256 724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22. No pip modules, alternate solver or remote answers are required. Do not use -O, PYTHONOPTIMIZE or a populated target directory. Use a writable empty work location outside the source. The archived runs used a dedicated Java temporary directory. Clock values, local paths and process IDs vary by invocation.
+
+## Read-only evidence replay
+
+Run the following from the delivery Git root in Bash. The two exports reproduce the tested input trees. During the recorded execution git archive --format=zip and Python ZipFile.extractall supplied the same bytes. The replay starts no learner, SAT4J or original ATLAS session. It builds the clean candidate, checks the index and budget, independently exhausts the synthetic sources and actual CNF projections, reevaluates all SAT evidence, regenerates the counterexamples on copies and compares 15 reports byte for byte.
+
+~~~bash
+set -euo pipefail
+unset PYTHONOPTIMIZE PYTHONPATH
+export PYTHONDONTWRITEBYTECODE=1
+ROOT="$PWD"
+REV=f335b0b05c8f4f679296d185fee801c9178f29f1
+OLD=d02bd7822a9812bc3af9ddd0af816b21417d0880
+E="$(mktemp -d)"
+mkdir "$E/base" "$E/clean" "$E/javatmp"
+export TMPDIR=/tmp JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=$E/javatmp"
+parts=(scripts method/release method/src/main lib pom.xml spec/single theory/single tests/closure tests/bounds tests/single artifacts/closure/baseline.json)
+git archive "$OLD" method scripts lib pom.xml tests/single tests/bounds spec/single | tar -x -C "$E/base"
+git archive "$REV" "${parts[@]}" | tar -x -C "$E/clean"
+(cd artifacts/closure && sha256sum -c SHA256SUMS)
+python3 -m zipfile -e artifacts/closure/raw.zip "$E/saved"
+(cd "$E/clean" && python3 -B tests/closure/accept.py replay "$E/saved/out" "$E/new-review" "$E/base")
+~~~
+
+To check just D01, the following reads an external copy of the exact same request and does no learning. Exhaustion is for the small bounded examples only.
+
+~~~bash
+(cd "$E/clean" && python3 -I -B scripts/verify_source_certificate.py \
+  --request "$E/saved/out/requests/D01.trace" --run "$E/saved/out/runs/D01" \
+  --timeout-ms 30000 --exhaustive)
+~~~
+
+## One separately budgeted live acceptance
+
+This is the command used for the live stage. It is an alternative to evidence replay when new dispatches are intended. Prepare a separate clean export and the [pinned ATLAS checkout](https://github.com/cmu-soda/ATLAS/tree/e0cd7f88b309126421103d858617a0042138e39c) at ATLAS. It must be clean and already compiled in the same Linux environment with target/classes, lib/AlloyMax-1.0.3.jar and target/runtime-classpath.txt. Its public learner uses the SAT4JMax configuration with skolemDepth 1, noOverflow false and inferPartialInstance true. The ATLAS installation used here was the existing read-only checkout under bounds-evidence/atlas. No old observer, historical acceptance matrix or dataset driver is invoked. From the same shell as above, set ATLAS to that absolute checkout path.
+
+~~~bash
+cd "$ROOT"
+export ATLAS
+test -n "$ATLAS"
+mkdir "$E/frozen"
+git archive "$REV" "${parts[@]}" | tar -x -C "$E/frozen"
+KIT="$E/saved/out/kit"
+OUT="$E/live"
+(cd "$E/frozen" && python3 -B tests/closure/accept.py run "$KIT" "$OUT" "$E/base" "$REV")
+~~~
+
+The registered run used the identical kit extracted directly from the supplied ZIP. The candidate id seeds the four challenges according to the precommitted grammar. Each of the 22 learning processes has the form `python3 -B scripts/solve_extensions.py --request FILE --output NEW --timeout-ms 30000` with a 40 second outer timeout. The only observer import path for that process is tests/closure/observer. It counts calls under Run.check_sat and times segment checks. Verification uses the isolated public entry above, then the separate pure source and raw byte reader. The driver additionally runs one six-ASK Worker isolation sequence and eight original diagnostic calls. No reserve calls were used. The driver requires new directories, checks input bytes and rejects symlinked requests. See [closure evidence](artifacts/closure/README.md) for the manifest and actual commands.
+
+## Earlier reproduction record
+
 # Reproduction and migration
 
 The measured code is [547ded7554fc1f449f0e7e6ee4715c6d9db13969](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/547ded7554fc1f449f0e7e6ee4715c6d9db13969). The delivery adds the report, proof cross-references, manuscript and read-only replay. The previous single-axis study remains at [a955fb0](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/a955fb0ff1a6f87f10da4c846b4c3933c89ea28c). Historical L4 commands use [07f98be](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/07f98be2ce07f9ed824b96cc094b0a60418c76d9). Keep their archived inputs and output directories separate. Unmarked requests here use the final atlas-release scope.

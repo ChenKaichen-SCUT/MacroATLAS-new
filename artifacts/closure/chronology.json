@@ -1,0 +1,151 @@
+[
+  {
+    "commit": "27726fbe6ed38be4796ef13a4257c26e1a88d22e",
+    "parent": "d02bd7822a9812bc3af9ddd0af816b21417d0880",
+    "local": "2026-12-22 22:22:03 +0800",
+    "summary": "G0 pin release inputs, dependencies, comparison boundary and dispatch limits",
+    "changed": [
+      "artifacts/closure/baseline.json"
+    ]
+  },
+  {
+    "commit": "9292d344be913a739bf92d8851ebb0691384f619",
+    "parent": "27726fbe6ed38be4796ef13a4257c26e1a88d22e",
+    "local": "2026-12-22 22:23:14 +0800",
+    "summary": "G1 S define typed denotation, activation, regional scope and evidence states",
+    "changed": [
+      "spec/single/closure.md",
+      "spec/single/contract.md"
+    ]
+  },
+  {
+    "commit": "973b25aa742d4706d2e3f6624ce741cef61d66f4",
+    "parent": "9292d344be913a739bf92d8851ebb0691384f619",
+    "local": "2026-12-22 22:24:06 +0800",
+    "summary": "G1 O freeze T01-T12, hand derivations, refutations and challenge grammar",
+    "changed": [
+      "theory/single/obligations.md"
+    ]
+  },
+  {
+    "commit": "28e7775401f181665dbdddaba47c60f70edcce20",
+    "parent": "973b25aa742d4706d2e3f6624ce741cef61d66f4",
+    "local": "2026-12-22 22:28:31 +0800",
+    "summary": "G1 P prove normalization, exclusion induction, strong Until, segment equivalence and replay",
+    "changed": [
+      "theory/single/closure.md",
+      "theory/single/derivation.md"
+    ]
+  },
+  {
+    "commit": "62d8e6350c7bfcbee70e26a96a8e8166ce0cef3f",
+    "parent": "28e7775401f181665dbdddaba47c60f70edcce20",
+    "local": "2026-12-22 22:34:00 +0800",
+    "summary": "G2 freeze isolated source, payload extension, projection and missing-model oracles",
+    "changed": [
+      "artifacts/closure/G2.md",
+      "artifacts/closure/G2.zip",
+      "tests/closure/baseline.py",
+      "tests/closure/break_shared.py",
+      "tests/closure/independent.py",
+      "tests/closure/negative.py"
+    ]
+  },
+  {
+    "commit": "97a3dbce8ff9183a3ef9ebfdfcd056c4d8b38d11",
+    "parent": "62d8e6350c7bfcbee70e26a96a8e8166ce0cef3f",
+    "local": "2026-12-22 22:38:03 +0800",
+    "summary": "G3 orient typed R01 rewrites with provenance and independently replay scoped inferences",
+    "changed": [
+      "method/release/inference.py",
+      "scripts/audit5/inference.py",
+      "spec/single/dataflow.md",
+      "tests/bounds/validate.py",
+      "tests/closure/indexing.py",
+      "tests/closure/structure.py"
+    ]
+  },
+  {
+    "commit": "cbf4a3afed5510ac1f013733110e31bffd3f610e",
+    "parent": "97a3dbce8ff9183a3ef9ebfdfcd056c4d8b38d11",
+    "local": "2026-12-22 22:40:24 +0800",
+    "summary": "G4a bind uninterrupted empty prefixes to closed sessions and tighten full LEVEL ceilings",
+    "changed": [
+      "method/release/active_bounds.py",
+      "method/release/search.py",
+      "scripts/audit5/active.py",
+      "scripts/audit5/certificate.py"
+    ]
+  },
+  {
+    "commit": "cd62ffcacf359ae77db2da5b13dd815c763cb424",
+    "parent": "cbf4a3afed5510ac1f013733110e31bffd3f610e",
+    "local": "2026-12-22 22:41:01 +0800",
+    "summary": "G4b fold strong Until from bottom and reconnect the finite stem at the entry",
+    "changed": [
+      "method/release/encoding.py",
+      "tests/closure/until.py"
+    ]
+  },
+  {
+    "commit": "490d530d5a7a1ffb7fd5fe6bbb25439e4aebbbd9",
+    "parent": "cd62ffcacf359ae77db2da5b13dd815c763cb424",
+    "local": "2026-12-22 22:42:46 +0800",
+    "summary": "G4c seal definitions and goals, verify each submitted segment and evaluate each projection once",
+    "changed": [
+      "method/release/gates.py",
+      "method/release/relations.py",
+      "method/release/search.py",
+      "scripts/audit5/certificate.py",
+      "tests/closure/indexing.py",
+      "tests/closure/segments.py"
+    ]
+  },
+  {
+    "commit": "fa6616616e1f569de1847d58ea6089c9341aa9f8",
+    "parent": "490d530d5a7a1ffb7fd5fe6bbb25439e4aebbbd9",
+    "local": "2026-12-22 22:46:37 +0800",
+    "summary": "G5 record causal intervals, exact budget samples and external dispatch instrumentation",
+    "changed": [
+      "method/release/backends.py",
+      "method/release/search.py",
+      "scripts/audit5/certificate.py",
+      "tests/closure/dispatch.py",
+      "tests/closure/observer/sitecustomize.py"
+    ]
+  },
+  {
+    "commit": "a7faa16dc10e730e4caa94f45130185ad8321c36",
+    "parent": "fa6616616e1f569de1847d58ea6089c9341aa9f8",
+    "local": "2026-12-22 22:55:41 +0800",
+    "summary": "G5 verify resealed attacks and deadline edges, prepare read-only ATLAS diagnostics and proof map",
+    "changed": [
+      "spec/single/closure-map.tsv",
+      "spec/single/evidence.md",
+      "spec/single/mapping.md",
+      "tests/bounds/attacks.py",
+      "tests/bounds/faults.py",
+      "tests/bounds/snapshots.py",
+      "tests/bounds/validate.py",
+      "tests/closure/Probe.kt",
+      "tests/closure/atlas.py",
+      "tests/closure/attacks_live.py",
+      "tests/closure/failures.py",
+      "tests/closure/negative.py",
+      "tests/closure/probe.sh",
+      "tests/single/guards.py",
+      "tests/single/index.py"
+    ]
+  },
+  {
+    "commit": "f335b0b05c8f4f679296d185fee801c9178f29f1",
+    "parent": "a7faa16dc10e730e4caa94f45130185ad8321c36",
+    "local": "2026-12-22 23:00:37 +0800",
+    "summary": "G6 freeze bounded registry, clean offline replay and end-to-end acceptance checks",
+    "changed": [
+      "artifacts/closure/development.zip",
+      "tests/closure/README.md",
+      "tests/closure/accept.py"
+    ]
+  }
+]

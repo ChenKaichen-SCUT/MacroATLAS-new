@@ -1,0 +1,51 @@
+checked build
+checked java
+checked maven
+checked python
+checked index
+checked truth
+checked cells
+checked semantics
+checked structural
+checked rules
+checked until
+checked segments
+checked manual
+N02 OPTIMAL [2] 1
+N06 OPTIMAL [2] 1
+D01 OPTIMAL [2] 1
+D02 OPTIMAL [3] 1
+D03 OPTIMAL [4] 2
+D04 OPTIMAL [1, 2] 4
+D05 OPTIMAL [1, 3] 4
+D06 OPTIMAL [0] 4
+D07 OPTIMAL [1, 1] 3
+D08 UNSAT None 0
+V01 OPTIMAL [1, 1] 1
+V02 OPTIMAL [1] 1
+A02 UNSAT None 0
+A03 OPTIMAL [3, 3] 5
+A04 OPTIMAL [3] 6
+A05 OPTIMAL [0] 4
+A06 OPTIMAL [3] 1
+locks OPTIMAL [1, 4, 0, 1] 4
+fresh0 OPTIMAL [2] 1
+fresh1 OPTIMAL [1] 1
+fresh2 OPTIMAL [1, 1, 2] 5
+fresh3 OPTIMAL [1] 1
+external A01 0
+external A02 0
+external A03 0
+external A04 0
+external A05 0
+external A06 0
+external A07 0
+external A03-default 0
+certificates 22
+isolated 22 requests 40 actual prefixes
+checked shared-model
+checked missing-graphs
+checked attacks
+checked faults
+
+scoped verification {'candidate': 'f335b0b05c8f4f679296d185fee801c9178f29f1', 'seed': '689908a0b75fd7fc7194435333d8ff4a', 'macro': 22, 'original': 8, 'protocol': ['OK', 'SAT', 'SAT', 'UNSAT', 'SAT', 'OK', 'UNSAT', 'SAT', 'OK'], 'full': ['N02', 'N06', 'D01', 'D02', 'D04', 'D05', 'D06', 'D07', 'D08', 'V01', 'V02', 'A02', 'A03', 'A04', 'A05', 'A06', 'locks', 'fresh0', 'fresh1', 'fresh2', 'fresh3'], 'counts': {'prefixes': 40, 'appends': 23, 'segments': 63, 'asks': 51, 'sat': 29, 'evaluation': 29, 'hotCNF': 0, 'hotClauseScans': 0, 'graph': 29, 'inherited': 6, 'observedSegmentNs': 53115570}, 'manual': 27, 'selfTest': ['missing', 'flipped reference in memory', 'missed hook', 'prefix only', 'decision', 'symlink', 'child exit'], 'mutations': 39, 'faults': 27, 'workerAsks': 6, 'inventoryHash': 'ba0456bfc71586c5258f434a1a6257fc08102601d1f7444ec22e6a897e792728', 'cold': 0}

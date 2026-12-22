@@ -1,0 +1,91 @@
+path
+swap
+missing
+share
+strict
+filter
+two
+three
+hidden
+double
+alias
+guard
+empty
+cycle
+shadow
+either
+arm
+choose
+one
+signed
+outside
+raised
+helper
+soft
+disjunct
+local
+same
+self
+propagate
+repeated
+owner
+inclusion
+strictalias
+helperbind
+selfguard
+emptyarm
+shadow2
+over
+loop
+no
+labels
+bind
+zero
+source cases 43 polarity mutations 8
+exact path 14906 2 45 3 1 4
+exact swap 1519 2 18 3 0 3
+exact missing 5 1 10 1 0 1
+exact share 14906 6 22 3 0 3
+exact strict 3 1 15 1 0 1
+exact filter 14 3 17 1 0 1
+exact two 14 2 5 1 1 2
+exact three 759 12 8 2 2 4
+exact hidden 8 2 6 1 0 1
+exact double 288 96 10 2 2 4
+exact alias 2 1 10 1 0 1
+exact guard 29 1 11 2 0 2
+exact empty 5 1 4 1 0 1
+exact cycle 5 1 4 1 0 1
+exact shadow 5 1 4 1 0 1
+exact either 5 2 9 1 0 1
+exact arm 5 2 9 1 0 1
+exact choose 9 6 7 2 0 2
+exact one 29 12 7 2 0 2
+exact signed 9 6 4 2 0 2
+exact outside 2 1 7 1 0 1
+exact raised 2 2 3 1 0 1
+exact helper 14906 2 45 3 1 4
+exact soft 14906 6 22 3 0 3
+exact disjunct 5 2 13 1 0 1
+exact local 14 2 17 1 1 2
+exact same 3 1 19 1 0 1
+exact self 3 1 5 1 0 1
+exact propagate 29 4 10 2 0 2
+exact repeated 9 1 10 2 0 2
+exact owner 26 1 15 2 0 2
+exact inclusion 5 2 6 1 0 1
+exact strictalias 3 1 4 1 0 1
+exact helperbind 29 1 10 2 0 2
+exact selfguard 5 1 4 1 0 1
+exact emptyarm 5 1 24 1 0 1
+exact shadow2 5 1 5 1 0 1
+exact over 3 0 16 1 0 1
+exact loop 9 0 16 1 0 1
+exact no 3 0 11 2 0 2
+exact labels 29 0 11 3 0 3
+exact bind 3 0 10 1 0 1
+exact zero 1 0 5 1 0 1
+structures, feasible 62530 190
+residue intervals 4737
+crossed inputs and graphs 60 18480
+gate truth 8

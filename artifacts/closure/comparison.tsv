@@ -1,0 +1,9 @@
+id	attempted	status	cost	display	source final	input	scope	successor	hard-constraints	objectives	returned-guarantee	own-scope exact	eligible	reason
+A01	[2]	SAT	1	[1]		MATCHED	MATCHED	MISMATCH	MATCHED	MATCHED	MISMATCH	False	False	No adapter-level optimality certificate in the public return. short row may require extra global next in addition to the loop target. does not establish source optimum even at returned scope
+A02	[4]	SAT	3	[3]		MATCHED	MATCHED	MISMATCH	MATCHED	MATCHED	MISMATCH	False	False	No adapter-level optimality certificate in the public return. short row may require extra global next in addition to the loop target. does not establish source optimum even at returned scope
+A03	[4]	SAT	3	[3, 3]	[3, 3]	MATCHED	MATCHED	MATCHED	MATCHED	UNVERIFIED	UNVERIFIED	True	False	No adapter-level optimality certificate in the public return. inspect rank/duplicate translation separately
+A04	[4]	SAT	1	[2]	[3]	MATCHED	MATCHED	MATCHED	MATCHED	MISMATCH	MISMATCH	False	False	No adapter-level optimality certificate in the public return. inspect rank/duplicate translation separately. does not establish source optimum even at returned scope. feasible returned vector differs from exhaustive optimum
+A05	[4]	SAT	1	[0]	[0]	MATCHED	MATCHED	MATCHED	MATCHED	UNVERIFIED	UNVERIFIED	True	False	No adapter-level optimality certificate in the public return. inspect rank/duplicate translation separately
+A06	[4]	SAT	3	[3]	[3]	MATCHED	MATCHED	MATCHED	MATCHED	MATCHED	UNVERIFIED	True	False	No adapter-level optimality certificate in the public return
+A07	[2]	SAT	1	[1]	[1]	MATCHED	MATCHED	MATCHED	MATCHED	MATCHED	UNVERIFIED	True	False	No adapter-level optimality certificate in the public return
+A03-default	[3]	SAT	2	[2, 2]	[3, 3]	MATCHED	MISMATCH	MATCHED	MATCHED	UNVERIFIED	UNVERIFIED	True	False	No adapter-level optimality certificate in the public return. inspect rank/duplicate translation separately. first SAT at smaller scope

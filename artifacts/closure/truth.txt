@@ -1,0 +1,17 @@
+overlap 1 {'01': 1, '11': 1} [1]
+must-g 1 {'01': 1, '11': 1} [1]
+root-eq 1 {'01': 28, '11': 1} [2]
+late 4 {'11': 10, '01': 22} [1, 2]
+m-only 3 {'01': 19, '11': 10} [1, 2]
+b-only 2 {'01': 39, '11': 2} [1, 1]
+ties 3 {'01': 140, '11': 81} [1]
+unsat-sat 1 {'01': 3, '11': 6} [2]
+never 0 {'01': 29} None
+raised 1 {'01': 11, '11': 1} [2]
+mixed 2 {'01': 6, '11': 3} [0]
+hidden 1 {'01': 39, '11': 2} [3]
+late-tie 2 {'01': 4, '11': 5} [-1]
+zero 0 {'01': 1} None
+x-guard 1 {'01': 25, '11': 1} [2]
+json-count 5 {'01': 19, '11': 10} [2, 2]
+one-dimensional, two-dimensional, rectangle transitions, prefix transitions [45, 65, 120, 44]

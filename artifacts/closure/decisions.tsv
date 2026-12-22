@@ -1,0 +1,41 @@
+task	m	k	MDE	localME	queryUpper	levelUpper	queries	ASK	gains	outside	reason
+N02	2	[1, 1]	[2, 0, 2]	[2, 2]	[-2]	[-2]	[('FEASIBLE', None, 'ASK', 'SAT')]	1	[-2]	[-3]	EMPTY
+N06	1	[0, 0]	[1, 1, 2]	[1, 2]	[-2]	[-2]	[('FEASIBLE', None, 'ASK', 'SAT')]	1	[-2]	[-3]	EMPTY
+D01	1	[0, 1]	[1, 0, 1]	[1, 1]	[-1]	[]	[('FEASIBLE', None, 'LOAD_CONFLICT', 'UNSAT')]	0		[-2]	OPEN
+D01	2	[1, 1]	[1, 0, 1]	[2, 2]	[-2]	[-2]	[('EXTEND', None, 'ASK', 'SAT')]	1	[-2]	[-3]	EMPTY
+D02	1	[0, 1]	[1, 0, 1]	[1, 1]	[-1]	[]	[('FEASIBLE', None, 'LOAD_CONFLICT', 'UNSAT')]	0		[-2]	OPEN
+D02	2	[1, 2]	[1, 0, 1]	[2, 2]	[-2]	[]	[('EXTEND', None, 'LOAD_CONFLICT', 'UNSAT')]	0		[-3]	OPEN
+D02	3	[2, 2]	[1, 0, 1]	[3, 3]	[-3]	[-3]	[('EXTEND', None, 'ASK', 'SAT')]	1	[-3]	[-4]	BOUND
+D03	2	[1, 2]	[2, 1, 3]	[2, 3]	[-3]	[]	[('FEASIBLE', None, 'ASK', 'UNSAT')]	1		[-4]	OPEN
+D03	3	[2, 2]	[2, 1, 3]	[3, 4]	[-4]	[-4]	[('EXTEND', None, 'ASK', 'SAT')]	1	[-4]	[-5]	EMPTY
+D04	1	[0, 0]	[1, 0, 1]	[1, 1]	[1, -1]	[1, -1]	[('FEASIBLE', None, 'ASK', 'SAT'), ('LEVEL', 1, 'ASK', 'UNSAT')]	2	[0, -1]	[1, -2]	OPEN
+D04	2	[0, 0]	[1, 0, 1]	[2, 2]	[1, -2]	[1, -1]	[('DELTA', None, 'ASK', 'SAT'), ('LEVEL', -1, 'ASK', 'UNSAT')]	2	[1, -2]	[1, -3]	EMPTY
+D05	1	[0, 0]	[1, 0, 1]	[1, 1]	[1, -1]	[1, -1]	[('FEASIBLE', None, 'ASK', 'SAT'), ('LEVEL', 1, 'FALSE', 'UNSAT')]	1	[0, -1]	[1, -2]	OPEN
+D05	2	[0, 0]	[1, 0, 1]	[2, 2]	[1, -2]	[]	[('DELTA', None, 'ASK', 'UNSAT')]	1	[0, -1]	[1, -3]	OPEN
+D05	3	[0, 0]	[1, 0, 1]	[3, 3]	[1, -3]	[1, -1]	[('DELTA', None, 'ASK', 'SAT'), ('LEVEL', -2, 'ASK', 'UNSAT')]	2	[1, -3]	[1, -4]	EMPTY
+D06	1	[0, 0]	[1, 0, 1]	[1, 1]	[1]	[1]	[('FEASIBLE', None, 'ASK', 'SAT'), ('LEVEL', 0, 'ASK', 'UNSAT')]	2	[-1]	[0]	OPEN
+D06	2	[0, 0]	[1, 0, 1]	[2, 2]	[0]	[1]	[('DELTA', None, 'ASK', 'SAT'), ('LEVEL', 1, 'ASK', 'UNSAT')]	2	[0]	[-1]	EMPTY
+D07	1	[0, 0]	[1, 0, 1]	[1, 1]	[None, -1]	[1, -1]	[('FEASIBLE', None, 'ASK', 'SAT')]	1	[1, -1]	[None, -2]	OPEN
+D07	2	[0, 0]	[1, 0, 1]	[2, 2]	[None, -2]	[]	[('DELTA', None, 'ASK', 'UNSAT')]	1	[1, -1]	[None, -3]	OPEN
+D07	3	[0, 0]	[1, 0, 1]	[3, 3]	[None, -3]	[]	[('DELTA', None, 'ASK', 'UNSAT')]	1	[1, -1]	[None, -4]	EMPTY
+D08	1	[0, 1]	[1, 0, 1]	[1, 1]	[-1]	[]	[('FEASIBLE', None, 'LOAD_CONFLICT', 'UNSAT')]	0		[-2]	OPEN
+D08	2	[1, 2]	[1, 0, 1]	[2, 2]	[-2]	[]	[('EXTEND', None, 'LOAD_CONFLICT', 'UNSAT')]	0		[-3]	EMPTY
+V01	1	[0, 0]	[1, 0, 1]	[1, 1]	[1, -1]	[1, -1]	[('FEASIBLE', None, 'ASK', 'SAT')]	1	[1, -1]	[1, -2]	EMPTY
+V02	1	[0, 0]	[1, 0, 1]	[1, 1]	[-1]	[-1]	[('FEASIBLE', None, 'ASK', 'SAT')]	1	[-1]	[-2]	EMPTY
+A02	2	[1, 2]	[2, 1, 3]	[2, 3]	[-3]	[]	[('FEASIBLE', None, 'LOAD_CONFLICT', 'UNSAT')]	0		[-4]	EMPTY
+A03	1	[0, 0]	[1, 0, 1]	[1, 1]	[3, -1]	[1, -1]	[('FEASIBLE', None, 'ASK', 'SAT')]	1	[1, -1]	[3, -2]	OPEN
+A03	2	[0, 0]	[1, 0, 1]	[2, 2]	[3, -2]	[2, -1]	[('DELTA', None, 'ASK', 'SAT'), ('LEVEL', -1, 'ASK', 'UNSAT')]	2	[2, -2]	[3, -3]	OPEN
+A03	3	[0, 0]	[1, 0, 1]	[3, 3]	[3, -3]	[3, -1]	[('DELTA', None, 'ASK', 'SAT'), ('LEVEL', -2, 'ASK', 'UNSAT')]	2	[3, -3]	[3, -4]	EMPTY
+A04	1	[0, 0]	[1, 0, 1]	[1, 1]	[8]	[3]	[('FEASIBLE', None, 'ASK', 'SAT'), ('LEVEL', 3, 'ASK', 'UNSAT')]	2	[2]	[7]	OPEN
+A04	2	[0, 0]	[1, 0, 1]	[2, 2]	[7]	[]	[('DELTA', None, 'ASK', 'UNSAT')]	1	[2]	[6]	OPEN
+A04	3	[0, 0]	[1, 0, 1]	[3, 3]	[6]	[8]	[('DELTA', None, 'ASK', 'SAT'), ('LEVEL', 6, 'ASK', 'UNSAT'), ('LEVEL', 4, 'ASK', 'UNSAT')]	3	[3]	[5]	EMPTY
+A05	1	[0, 0]	[1, 0, 1]	[1, 1]	[None]	[1]	[('FEASIBLE', None, 'ASK', 'SAT'), ('LEVEL', 1, 'ASK', 'UNSAT')]	2	[0]	[None]	OPEN
+A05	2	[0, 0]	[1, 0, 1]	[2, 2]	[None]	[]	[('DELTA', None, 'ASK', 'UNSAT')]	1	[0]	[None]	OPEN
+A05	3	[0, 0]	[1, 0, 1]	[3, 3]	[None]	[]	[('DELTA', None, 'ASK', 'UNSAT')]	1	[0]	[None]	EMPTY
+A06	2	[1, 1]	[2, 1, 3]	[2, 3]	[-3]	[-3]	[('FEASIBLE', None, 'ASK', 'SAT')]	1	[-3]	[-4]	EMPTY
+locks	1	[0, 0]	[1, 0, 1]	[1, 1]	[3, 4, 1, -1]	[3, 4, 1, -1]	[('FEASIBLE', None, 'ASK', 'SAT'), ('LEVEL', 2, 'ASK', 'UNSAT'), ('LEVEL', 2, 'ASK', 'SAT'), ('LEVEL', 1, 'ASK', 'UNSAT')]	4	[1, 4, 0, -1]	[3, 4, 1, -2]	EMPTY
+fresh0	1	[0, 0]	[1, 1, 2]	[1, 2]	[-2]	[-2]	[('FEASIBLE', None, 'ASK', 'SAT')]	1	[-2]	[-3]	EMPTY
+fresh1	1	[0, 0]	[1, 0, 1]	[1, 1]	[-1]	[-1]	[('FEASIBLE', None, 'ASK', 'SAT')]	1	[-1]	[-2]	BOUND
+fresh2	1	[0, 0]	[1, 0, 1]	[1, 1]	[1, 1, -1]	[1, 1, -1]	[('FEASIBLE', None, 'ASK', 'SAT'), ('LEVEL', 1, 'ASK', 'SAT'), ('LEVEL', 1, 'ASK', 'UNSAT')]	3	[1, 0, -1]	[1, 1, -2]	OPEN
+fresh2	2	[0, 0]	[1, 0, 1]	[2, 2]	[1, 1, -2]	[1, 1, -1]	[('DELTA', None, 'ASK', 'SAT'), ('LEVEL', -1, 'ASK', 'UNSAT')]	2	[1, 1, -2]	[1, 1, -3]	EMPTY
+fresh3	1	[0, 0]	[1, 0, 1]	[1, 1]	[-1]	[-1]	[('FEASIBLE', None, 'ASK', 'SAT')]	1	[-1]	[-2]	EMPTY

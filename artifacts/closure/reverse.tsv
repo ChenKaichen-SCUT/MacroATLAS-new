@@ -1,0 +1,327 @@
+file	sha256	function	lines	proof	calls
+method/release/active_bounds.py	4f698f6a6b30649b78ff8ace78fb42f02168af409780d22aa3274addc3784d40	derive	6-83	T04 T06	add alias.get bd.get bool ceilings.get collect dict enumerate free keys.add len map max min op.startswith operands pair_set range reversed set set(alias).union sorted stack.extend stack.pop str sum terms.append upper
+method/release/active_bounds.py	4f698f6a6b30649b78ff8ace78fb42f02168af409780d22aa3274addc3784d40	derive.free	12-14	T04 T06	str
+method/release/active_bounds.py	4f698f6a6b30649b78ff8ace78fb42f02168af409780d22aa3274addc3784d40	derive.pair_set	16-29	T04 T06	alias.get keys.add map set sorted stack.extend stack.pop
+method/release/active_bounds.py	4f698f6a6b30649b78ff8ace78fb42f02168af409780d22aa3274addc3784d40	derive.upper	31-39	T04 T06	free len map min pair_set
+method/release/active_bounds.py	4f698f6a6b30649b78ff8ace78fb42f02168af409780d22aa3274addc3784d40	derive.add	43-50	T04 T06	ceilings.get dict terms.append
+method/release/active_bounds.py	4f698f6a6b30649b78ff8ace78fb42f02168af409780d22aa3274addc3784d40	derive.collect	52-61	T04 T06	add collect len sum upper
+method/release/active_bounds.py	4f698f6a6b30649b78ff8ace78fb42f02168af409780d22aa3274addc3784d40	floor	86-87	T04 T06	f.get max
+method/release/active_bounds.py	4f698f6a6b30649b78ff8ace78fb42f02168af409780d22aa3274addc3784d40	optimistic	90-94	T04 T06	f['ranks'].index f['upper'].copy
+method/release/active_bounds.py	4f698f6a6b30649b78ff8ace78fb42f02168af409780d22aa3274addc3784d40	region	97-99	T04 T06	dict f.get floor max optimistic
+method/release/active_bounds.py	4f698f6a6b30649b78ff8ace78fb42f02168af409780d22aa3274addc3784d40	excludes	102-106	T04 T06	zip
+method/release/active_bounds.py	4f698f6a6b30649b78ff8ace78fb42f02168af409780d22aa3274addc3784d40	outside	109-117	T04 T06	dict excludes floor optimistic region
+method/release/active_bounds.py	4f698f6a6b30649b78ff8ace78fb42f02168af409780d22aa3274addc3784d40	evidence	120-128	T04 T06	evidence hex isinstance list map proof.bit_length proof.items type
+method/release/backends.py	22c4754150f71cdf57a37508582d72f1cb9ff5e593049f94a5409b764bc48d55	MissingDecision.__init__	15-17	T09 T11	str super super().__init__
+method/release/backends.py	22c4754150f71cdf57a37508582d72f1cb9ff5e593049f94a5409b764bc48d55	Worker.__init__	21-23	T09 T11	""
+method/release/backends.py	22c4754150f71cdf57a37508582d72f1cb9ff5e593049f94a5409b764bc48d55	Worker.timed	26-33	T09 T11	MissingDecision ThreadPoolExecutor max min pool.submit pool.submit(job).result self.worker.kill time.monotonic_ns
+method/release/backends.py	22c4754150f71cdf57a37508582d72f1cb9ff5e593049f94a5409b764bc48d55	Worker.close	35-54	T09 T11	MissingDecision proc.kill proc.poll proc.stdin.close proc.stdout.close proc.stdout.read proc.wait self.timed
+method/release/backends.py	22c4754150f71cdf57a37508582d72f1cb9ff5e593049f94a5409b764bc48d55	Worker.close.finish	38-44	T09 T11	MissingDecision proc.stdin.close proc.stdout.read proc.wait
+method/release/backends.py	22c4754150f71cdf57a37508582d72f1cb9ff5e593049f94a5409b764bc48d55	Worker.launch	56-62	T09 T11	map os.pathsep.join self.log.open subprocess.Popen
+method/release/backends.py	22c4754150f71cdf57a37508582d72f1cb9ff5e593049f94a5409b764bc48d55	Worker.execute	64-77	T09 T11	' '.join (' '.join(map(str, header)) + ' ' + str(len(body))).encode MissingDecision frame len map self.timed self.worker.stdin.flush self.worker.stdin.write self.worker.stdout.readline self.worker.stdout.readline().decode sent sha256 sha256(raw).hexdigest str time.monotonic_ns
+method/release/backends.py	22c4754150f71cdf57a37508582d72f1cb9ff5e593049f94a5409b764bc48d55	Worker.execute.send	66-73	T09 T11	MissingDecision self.worker.stdin.flush self.worker.stdin.write self.worker.stdout.readline self.worker.stdout.readline().decode sent time.monotonic_ns
+method/release/backends.py	22c4754150f71cdf57a37508582d72f1cb9ff5e593049f94a5409b764bc48d55	frame	80-86	T09 T11	MissingDecision bool dict int line.split list map re.fullmatch
+method/release/domain.py	04a2af8875a9eca23ffa73f9ff4b63b69c486d2f75a1dd50a5e06f12d45fe17c	allocate	8-42	T01	Counter Counter((d[1] for d in p['names'].values())).items any dict identities len max p['names'].values put range roots.values sum
+method/release/domain.py	04a2af8875a9eca23ffa73f9ff4b63b69c486d2f75a1dd50a5e06f12d45fe17c	allocate.put	17-20	T01	dict max
+method/release/domain.py	04a2af8875a9eca23ffa73f9ff4b63b69c486d2f75a1dd50a5e06f12d45fe17c	bound	45-47	T03	Analysis Analysis(p, a, checkpoint).run
+method/release/domain.py	04a2af8875a9eca23ffa73f9ff4b63b69c486d2f75a1dd50a5e06f12d45fe17c	normalize	50-60	T07	len next range result.append
+method/release/domain.py	04a2af8875a9eca23ffa73f9ff4b63b69c486d2f75a1dd50a5e06f12d45fe17c	pulse	63-75	T07	len range zip
+method/release/domain.py	04a2af8875a9eca23ffa73f9ff4b63b69c486d2f75a1dd50a5e06f12d45fe17c	classify	78-92	T07	get int len pulse range result.append
+method/release/domain.py	04a2af8875a9eca23ffa73f9ff4b63b69c486d2f75a1dd50a5e06f12d45fe17c	classify.get	82-89	T07	get int pulse
+method/release/domain.py	04a2af8875a9eca23ffa73f9ff4b63b69c486d2f75a1dd50a5e06f12d45fe17c	verify	95-138	T08 T10	Circuit Counter Program ValueError a['aliases'].get all atoms check classify enumerate fields.update len metrics names.keys pr.measures range sum type typed.items typed.keys used.setdefault
+method/release/domain.py	04a2af8875a9eca23ffa73f9ff4b63b69c486d2f75a1dd50a5e06f12d45fe17c	verify.check	98-99	T08 T10	ValueError
+method/release/domain.py	04a2af8875a9eca23ffa73f9ff4b63b69c486d2f75a1dd50a5e06f12d45fe17c	verify.metrics	126-132	T08 T10	check len sum
+method/release/encoding.py	9e395a84655e7a0a9f9d6cc879ecbd8d8b50a786d3e09396af5eacd1c732b2ff	skeleton	8-13	T08	fixed.update range
+method/release/encoding.py	9e395a84655e7a0a9f9d6cc879ecbd8d8b50a786d3e09396af5eacd1c732b2ff	bind	16-36	T08	a['aliases'].items a['types'].items c.add c.any c.at_least c.unique c.variable names.items pool.items pool.setdefault pool.setdefault(k, []).append range str v['DAGNode'].get v['root'].items v['root'].values v[name].items v[name].values v[op].values v[ty].get
+method/release/encoding.py	9e395a84655e7a0a9f9d6cc879ecbd8d8b50a786d3e09396af5eacd1c732b2ff	operation	39-68	T07	ValueError c.all c.all if op == 'G' else c.any c.any len list range step table.append zip
+method/release/encoding.py	9e395a84655e7a0a9f9d6cc879ecbd8d8b50a786d3e09396af5eacd1c732b2ff	operation.step	45-46	T07	c.all c.any
+method/release/encoding.py	9e395a84655e7a0a9f9d6cc879ecbd8d8b50a786d3e09396af5eacd1c732b2ff	slots	71-90	T08	c.add c.any c.unique c.variable choices.append range
+method/release/encoding.py	9e395a84655e7a0a9f9d6cc879ecbd8d8b50a786d3e09396af5eacd1c732b2ff	temporal	93-108	T07	c.add c.all c.any child enumerate len normalize operation range result.append str v['root'].items v[side].get
+method/release/encoding.py	9e395a84655e7a0a9f9d6cc879ecbd8d8b50a786d3e09396af5eacd1c732b2ff	temporal.child	99-100	T07	c.all c.any range v[side].get
+method/release/encoding.py	9e395a84655e7a0a9f9d6cc879ecbd8d8b50a786d3e09396af5eacd1c732b2ff	construct	111-121	T08	Circuit Program ValueError bind limits skeleton slots temporal
+method/release/encoding.py	9e395a84655e7a0a9f9d6cc879ecbd8d8b50a786d3e09396af5eacd1c732b2ff	recover	124-137	T08	ValueError bit dict indices iter labels.get len list next nodes.append program.measures range rel.items sorted v[side].items
+method/release/encoding.py	9e395a84655e7a0a9f9d6cc879ecbd8d8b50a786d3e09396af5eacd1c732b2ff	recover.indices	126-127	T08	bit rel.items
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Rejected.__init__	27-29	T01	str super super().__init__
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	require	32-34	T01	Rejected
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	distinct	37-42	T01	ascii require
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	number	45-50	T01	OverflowError int len re.fullmatch require word.lstrip
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	split	53-101	T01	''.join OverflowError SYMBOLS.keys TOKEN.match b.strip before.encode budget.endswith budget.startswith data.decode data.decode('utf8').split data[:len(data) - len(prg.encode())].decode dict fields[2].split fields[3].strip len min number ord prg.encode range re.fullmatch re.split require row.partition row.strip s.strip samples.append set sha256 sha256(data).hexdigest sorted spans.append state.split sum t.encode t.isspace t.startswith tail.strip text.split token.end tokens.append xs.append
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Parser.__init__	111-113	T01	""
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Parser.t	116-117	T01	""
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Parser.match	119-123	T01	""
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Parser.pop	125-129	T01	require
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Parser.name	131-134	T01	re.fullmatch require self.pop
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Parser.head	136-142	T01	arr.append self.match self.name
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Parser.rank	144-149	T01	number self.match self.pop
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Parser.begins	151-155	T01	int
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Parser.bind	157-166	T01	self.expr self.head self.match self.pop seq.append
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Parser.expr	168-240	T01	ALIASES.get PRECEDENCE.get Rejected args.append int re.fullmatch require self.begins self.bind self.block self.expr self.match self.pop self.rank w.isdigit
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Parser.block	242-248	T01	self.expr self.pop
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Parser.parse	250-293	T01	Rejected dict facts.append require self.bind self.block self.head self.match self.name self.pop self.rank types.append
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	identities	296-307	T01	require resolve set
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	identities.resolve	298-304	T01	require resolve
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Empty.__init__	312-313	T01	""
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	arity	316-317	T01	isinstance
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	match_sort	320-326	T01	Empty isinstance max require
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Types.__init__	330-349	T01	isinstance known.add p['names'].keys range re.fullmatch require self.signature self.visit set
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Types.domains	351-365	T01	Rejected arity ctx.copy require self.visit set ts.append used.add
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Types.signature	367-379	T01	Rejected len match_sort require self.domains self.p['names'].keys self.pending.add self.pending.remove self.visit set
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	Types.visit	381-445	T01	Empty Rejected arity isinstance len match_sort min op.startswith require self.domains self.signature self.visit str zip
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	envelope_object	448-464	T01	Rejected envelope.decode isinstance json.dumps json.dumps(obj, ensure_ascii=False).encode json.loads number require set str type word.startswith
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	envelope_object.integer	449-450	T01	number word.startswith
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	compile_bytes	467-501	T01	Parser Parser(p['tokens']).parse Rejected Types all bases.get envelope_object identities len obj.get p.update ports.setdefault range require sha256 sha256(envelope).hexdigest split str type typed.values
+method/release/frontend.py	04b4f55ff84d86a8f5a7527922d1d47a684e969401d8396c58b76db96cadb8ce	load	504-513	T01	(path.parent / doc['trace']).read_bytes Path Path(request).absolute compile_bytes dict envelope_object json.dumps json.dumps(dict(schema=1, trace=path.name, B=split(data)['B'])).encode path.read_bytes split
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Fixed.reject	14-15	T09	TypeError
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	freeze	19-22	T09	Fixed freeze isinstance map tuple x.items
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Definitions.__init__	27-28	T09	""
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Definitions.__len__	30-30	T09	len
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Definitions.__getitem__	32-32	T09	""
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Definitions._push	34-35	T09	self.__rows.append
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	verify_segment	38-86	T09	BytesIO ValueError abs all b.endswith b[:-1].split c.inputs.values c.poll clause demand iter len line map next range str str(x).encode stream.read stream.readline tuple type zip
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	verify_segment.demand	40-41	T09	ValueError
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	verify_segment.line	44-50	T09	all b.endswith b[:-1].split demand map str str(x).encode stream.readline tuple zip
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	verify_segment.clause	52-55	T09	demand line
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.__setattr__	90-93	T08 T09	TypeError getattr object.__setattr__
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.__init__	95-103	T08 T09	Definitions
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.poll	105-110	T08 T09	MemoryError len self.checkpoint
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.variable	112-118	T08 T09	ValueError len self.defs._push self.poll
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.gate	120-128	T08 T09	ValueError len self.defs._push self.poll tuple
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.all	130-138	T08 T09	any iter len next self.gate self.poll set sorted vals.discard
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.any	140-141	T08 T09	self.all
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.same	143-148	T08 T09	abs self.gate sorted
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.select	150-153	T08 T09	self.all self.any
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.add	155-157	T08 T09	ValueError self.facts.append
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.unique	159-166	T08 T09	enumerate list self.add self.all self.any self.same
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.at_least	168-182	T08 T09	abs bits.count enumerate len list min range self.all self.any self.at_least
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.count4	184-192	T08 T09	range self.all self.same
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.compare	194-203	T08 T09	self.all self.any self.same zip
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.evaluate	205-223	T10	ValueError abs all bit len map range self.inputs.values self.poll set values.append
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.evaluate.bit	210-211	T10	abs
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.clauses	225-242	T08 T09	ValueError len range self.poll
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.cnf	244-255	T08 T09	' '.join (' '.join(map(str, row)) + ' 0\n').encode (' '.join(map(str, self.inputs.values())) + '\n').encode Fixed bytearray bytes enumerate map out.extend self.clauses self.inputs.values tuple
+method/release/gates.py	9fa51e32516ca0c344fa17c5712b43a093f2684e4e44bf846d809f4a023850b8	Circuit.descriptor	257-258	T08 T09	dict tuple
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	tag	16-17	T02	type
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	pure	20-21	T02	all map tag type
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	make	24-43	T02	factors pure sorted tag type
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	ground	46-51	T02	ground make names.get t.partition t.startswith tuple type
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	normalize	54-101	T02	calls.append calls.pop dict enumerate env.copy env.get groups.append ids.append int k.startswith list local log.append make p['bindings'].get src.append str tuple walk zip
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	normalize.local	57-61	T02	list log.append make
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	normalize.walk	62-97	T02	calls.append calls.pop dict enumerate env.copy env.get groups.append ids.append int k.startswith local p['bindings'].get str tuple walk zip
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	refine	104-108	T03	max min
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	count_bounds	111-142	T03	COMPARE[k] int key max min ok.intersection_update range ranges.items ranges.update refine set signed tag
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	count_bounds.key	114-116	T03	""
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	count_bounds.signed	121-121	T03	""
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	factors	145-147	T02	factors tag
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	World.__init__	151-169	T03	a['aliases'].items range self.add self.names.items set sorted tuple
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	World.add	171-181	T03	factors scan self.paths.add type y.rpartition y.split
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	World.add.scan	174-180	T03	scan self.paths.add type y.rpartition y.split
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	World.allowed	183-189	T03	self.allowed self.labels.get set tag
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	World.same	191-192	T03	sorted tuple
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	World.apart	194-195	T03	sorted tuple
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	World.contains	197-208	T03	all if t[0] == '&' else any self.allowed self.contains self.same tag
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	World.entails	210-219	T03	all if k == 'and' else any any map self.contains self.ranges.get self.same if k == '=' else self.apart set tag
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.__init__	223-230	T03	set
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.emit	232-239	T03	dict len self.check self.nodes.append
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.step	241-242	T03	list self.emit
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.setup	244-278	T03	all any count_bounds factors len operands[0].rpartition self.emit set sorted str tag type w.allowed w.forbid.add w.force.add w.links.append w.live.add w.paths.add w.sep.add w.stems.add
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.saturate	280-368	T03	aliases.get any combinations distinct edge groups[x].add groups[y].add iter len live.add merge next self.notes.add self.setup self.step set sorted successors[x].add tag tuple types.intersection_update w.aliases.add w.allowed w.apart w.dead.add w.diff.add w.order.add w.ranges.get w.reached.add w.same w.separate.add x.rpartition y.rpartition z.startswith
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.saturate.distinct	283-286	T03	self.step sorted tuple w.apart w.diff.add
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.saturate.edge	287-290	T03	self.step w.order.add
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.saturate.merge	294-297	T03	self.step sorted tuple w.aliases.add w.same
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.activate	370-422	T03	all combinations ground len list product self.emit self.notes.add sorted str tag tuple w.add w.apart w.contains w.diff.update w.done.add w.entails w.live.add w.paths.add w.stems.add zip
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.conclude	424-466	T03	all any bool clique common.append common.extend counts.get counts.items dict found.append len max maximum min sorted sum total w.allowed w.apart w.ranges.values w.same x.startswith
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.conclude.clique	425-430	T03	all found.append sorted w.allowed w.apart w.same
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.conclude.total	438-438	T03	counts.get sum
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.conclude.maximum	439-439	T03	sum
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.branch	468-500	T03	all arms.append deepcopy dict ends.append enumerate min next self.activate self.branch self.conclude self.emit self.notes.add self.saturate sorted tag u.add w.opened.add
+method/release/inference.py	9614f8616b3bedb7dc2ba7f368843bc324d0bf192194cf4fd1fdf889d4f33ce7	Analysis.run	502-510	T03	World dict normalize self.branch self.emit self.notes.add sorted
+method/release/rectangles.py	6bdb34756e000204f46c79a925151f9b82c96949bc5c5e84bfd7ac517a6ea0ff	limits	5-6	T04 T05	dict
+method/release/rectangles.py	6bdb34756e000204f46c79a925151f9b82c96949bc5c5e84bfd7ac517a6ea0ff	start	9-10	T04 T05	""
+method/release/rectangles.py	6bdb34756e000204f46c79a925151f9b82c96949bc5c5e84bfd7ac517a6ea0ff	layout	13-22	T04 T05	MemoryError ValueError any bool dict int limits
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	rel	10-11	T01 T08	""
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	combine	14-18	T01 T08	buckets.items buckets.setdefault buckets.setdefault(key, []).append c.any rel
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	union	21-22	T01 T08	a.items b.items combine
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	product_join	25-27	T01 T08	a.items b.items c.all combine
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	closure	30-38	T01 T08	c.all c.any dict rel z.get z.items
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	inverse	41-42	T01 T08	a.items
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	operands	45-50	T01 T08	operands
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	atoms	53-64	T01 T08	enumerate len names.items range sets.update zip
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	Program.__setattr__	68-71	T01 T08	TypeError getattr object.__setattr__
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	Program.seal	73-78	T01 T08	freeze
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	Program.__init__	80-128	T01 T08	(positive if row['direction'] == 1 else negative).extend aliases.get all bits.append c.add c.all c.any closure dict dst.get enumerate identities kind.endswith kind.startswith len links.items list max min operands product_join reversed self.credit self.edge.values self.eval self.levels.append self.reach.get self.register self.terms.values self.v.update self.v['DAGNode'].values self.v[goal['op']].values sorted src.get sum tables.copy tables['DAGNode'].items union
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	Program.credit	130-142	T01 T08	dict kind.startswith list self.terms[key]['bits'].extend
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	Program.register	144-154	T01 T08	len self.credit self.register
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	Program.bindings	156-167	T01 T08	len product self.bindings self.c.all self.eval set tuple zip
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	Program.eval	169-240	T01 T08	a.startswith c.all c.any c.compare c.count4 c.same c.select closure dict int inverse isinstance items.append left.get left.items left.values len list neg.get neg.keys op.startswith p['bindings'].get product_join range rel right.get right.items right.keys row['bits'].extend self.bindings self.eval self.quantify self.restrict sorted str union values.values zip
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	Program.restrict	242-243	T01 T08	dom.get edges.items rel self.c.all
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	Program.quantify	245-250	T01 T08	self.c.all self.c.any self.c.at_least
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	Program.measures	252-257	T01 T08	dict map self.terms.values sum zip
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	Program.query_literals	259-285	T05 T06	ValueError assumptions.append at c.all c.any c.at_least c.poll enumerate len range set vars vars(self).setdefault
+method/release/relations.py	07a81e96ab76d37baf26d416c1b3cdb151559d01a7a7c99bff96da9dafc71ddf	Program.query_literals.at	263-267	T05 T06	c.at_least
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	data	14-15	T11	json.dumps json.dumps(x, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	digest	18-19	T11	sha256 sha256(content).hexdigest
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	save	22-23	T11	data path.write_bytes
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	append	26-28	T11	data file.write path.open
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	require	31-32	T11	MissingDecision
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Monitor.__init__	45-58	T11	hasattr mon.get_tool mon.register_callback mon.set_events mon.use_tool_id range sys.getprofile sys.setprofile
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Monitor.entry	60-62	T11	""
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Monitor.profile	64-66	T11	self.last
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Monitor.finish	68-81	T11	any classes.count counts.values deps.exists deps.read_text dict mon.free_tool_id mon.register_callback mon.set_events require save sys.setprofile
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.__init__	85-100	T11	Monitor Worker dict dict.fromkeys monotonic_ns rectangles.limits save self.events.touch
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.phase	102-111	T11	dict self.add self.elapsed self.r['timeline'].append
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.elapsed	113-114	T11	monotonic_ns
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.time_check	116-117	T11	MissingDecision monotonic_ns
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.add	119-121	T11	""
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.counted	123-125	T11	CALLS.index self.add
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.segment	127-133	T11	c.cnf len verify_segment
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.exchange	135-207	T09 T11	(self.chain + hashed).encode MissingDecision abs all append body.decode dict digest len max path.relative_to path.relative_to(self.path).as_posix path.write_bytes require self.add self.counted self.elapsed self.phase self.time_check self.worker.execute self.worker.launch str type
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.exchange.sent	165-166	T09 T11	self.counted
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.begin_prefix	209-244	T09 T11	c.descriptor c.inputs.values c.poll construct data dict dict.fromkeys digest k.startswith len list require save self.add self.elapsed self.exchange self.phase self.program.seal self.program.terms.values self.segment sum
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.check_sat	246-261	T10	abs all bit c.evaluate dict domain.verify len measured.items recover require type
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.decide	263-315	T05 T06 T12	' '.join ' '.join([digest(data(q)), *map(str, assumptions)]).encode active_bounds.evidence active_bounds.region append data dict digest enumerate len list map next self.add self.check_sat self.counted self.elapsed self.exchange self.history.append self.phase self.program.query_literals self.segment self.time_check
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.lex	317-340	T05 T06 T12	active_bounds.floor active_bounds.optimistic dict enumerate locks.append min require self.decide self.locks.append
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.inherit	342-347	T05 T06 T12	domain.verify require self.time_check
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	Run.execute	349-420	T05 T06 T12	(self.path / 'input.trace').write_bytes (self.path / 'request.json').write_bytes active_bounds.derive active_bounds.evidence active_bounds.outside data dict digest domain.allocate domain.bound domain.normalize frontend.load len rectangles.layout rectangles.start require save self.begin_prefix self.decide self.elapsed self.exchange self.f.update self.folder.mkdir self.inherit self.lex self.phase self.r.update self.r['steps'].append self.time_check
+method/release/search.py	ebc67c459b504289a708b4b69c65ce3b19ac6a31296ed68686271b16754c425f	solve	423-471	T11	(ROOT / name).resolve (path / 'result.json').read_bytes MissingDecision Path Path(output).resolve Path(request).resolve Path(request).resolve().is_relative_to Run ValueError dict digest isinstance path.is_relative_to path.mkdir run.elapsed run.events.read_bytes run.execute run.monitor.finish run.phase run.worker.close save state.update str type
+scripts/solve_extensions.py	f4f9c0f7c2a39142af3ca817824f09ac749030ecc27414228dec6e6557227902	main	12-32	T01 T11	argparse.ArgumentParser cli.add_argument cli.error cli.parse_args int json.dumps print seen.add set solve str token.split token.startswith
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	limits	6-7	T04 T05 T06	dict
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	derive	10-83	T04 T05 T06	aliases.get all bd.get bool ceiling conjuncts dict enumerate len list max min pairs range record reversed set sorted stack.append stack.extend stack.pop str sum terms.append tuple upper.append var
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	derive.var	16-18	T04 T05 T06	str
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	derive.pairs	19-26	T04 T05 T06	aliases.get all pairs tuple var
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	derive.ceiling	27-40	T04 T05 T06	ceiling len min pairs sorted var
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	derive.record	42-45	T04 T05 T06	dict list terms.append
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	region	86-92	T04 T05 T06	dict f.get max zip
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	exterior	95-108	T04 T05 T06	dict region zip
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	next_step	111-115	T04 T05 T06	check
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	physical	118-127	T04 T05 T06	BINARY.intersection bool check dict int limits
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	accepts	130-139	T04 T05 T06	bool len sum tuple
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	predicate	142-160	T04 T05 T06	c.all c.any c.at_least enumerate ge len out.append range
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	predicate.ge	145-147	T04 T05 T06	c.at_least
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	ceiling	163-165	T04 T05 T06	min region
+scripts/audit5/active.py	ee1c64303a2952120959a2a0af66aafdf80df7a246ab04957669feb7f6b23910	wire	168-175	T04 T05 T06	format type value.bit_length value.items wire
+scripts/audit5/certificate.py	1a29ca4a45bab1027f7bde360869f5fdcdd2348e0f78d3c6fd5c0072c5f46a7b	external_path	10-14	T05 T06 T11 T12	Path Path(run).resolve Path(run).rglob any check f.is_file path.resolve path.resolve().is_relative_to path.samefile path.stat
+scripts/audit5/certificate.py	1a29ca4a45bab1027f7bde360869f5fdcdd2348e0f78d3c6fd5c0072c5f46a7b	lines	17-23	T05 T06 T11 T12	all check data.endswith data[:-1].split json.loads l.decode path.read_bytes type
+scripts/audit5/certificate.py	1a29ca4a45bab1027f7bde360869f5fdcdd2348e0f78d3c6fd5c0072c5f46a7b	direct_bytes	26-40	T05 T06 T11 T12	OverflowError budget.endswith budget.startswith check data.decode data.decode('utf8').split decimal dict fields[3].strip first.split first.split('::', 1)[0].split first.split('::', 1)[0].split(';', 1)[0].split group.replace group.replace('\r', '\n').split json.dumps json.dumps(dict(schema=1, trace=request.name, B=n + q)).encode len line.strip next
+scripts/audit5/certificate.py	1a29ca4a45bab1027f7bde360869f5fdcdd2348e0f78d3c6fd5c0072c5f46a7b	invocation	43-46	T05 T06 T11 T12	active.limits check dict type
+scripts/audit5/certificate.py	1a29ca4a45bab1027f7bde360869f5fdcdd2348e0f78d3c6fd5c0072c5f46a7b	natural	49-50	T05 T06 T11 T12	type
+scripts/audit5/certificate.py	1a29ca4a45bab1027f7bde360869f5fdcdd2348e0f78d3c6fd5c0072c5f46a7b	account	60-71	T05 T06 T11 T12	(run / 'events.jsonl').read_bytes (run / 'events.jsonl').stat (run / 'result.json').read_bytes Invalid all check dict lines natural read same sha sum
+scripts/audit5/certificate.py	1a29ca4a45bab1027f7bde360869f5fdcdd2348e0f78d3c6fd5c0072c5f46a7b	verify	74-354	T05 T06 T11 T12	' '.join ' '.join([sha(canonical(pred)), *map(str, literals)]).encode (' '.join(map(str, header)) + ' ' + str(len(payload))).encode (chain + sha(payload)).encode (run / 'classes.log').read_text (run / 'input.trace').read_bytes (run / 'request.json').read_bytes (run / path).read_bytes Path account active.accepts active.ceiling active.derive active.exterior active.limits active.next_step active.physical active.predicate active.region active.wire all allocation any canonical check classes.count construct decide dict direct_bytes encoded enumerate envelope_fields exchange expect.items expect.update external_path files.add files.update gains history.append int invocation iter k.startswith len lines list locks_record.append map max monitor.values natural next normalize payload.decode pr.terms.values prefix.append read read_bytes request.read_bytes run.rglob same set sha snapshots sorted stats.update steps.append str sum take trace.read_bytes truth tuple type validate_model verify_graph witness x.is_file x.is_symlink x.relative_to x.relative_to(run).as_posix
+scripts/audit5/certificate.py	1a29ca4a45bab1027f7bde360869f5fdcdd2348e0f78d3c6fd5c0072c5f46a7b	verify.take	110-120	T05 T06 T11 T12	check dict natural next same type
+scripts/audit5/certificate.py	1a29ca4a45bab1027f7bde360869f5fdcdd2348e0f78d3c6fd5c0072c5f46a7b	verify.witness	136-143	T05 T06 T11 T12	active.accepts all check dict gains list same verify_graph
+scripts/audit5/certificate.py	1a29ca4a45bab1027f7bde360869f5fdcdd2348e0f78d3c6fd5c0072c5f46a7b	verify.exchange	177-224	T05 T06 T11 T12	' '.join (' '.join(map(str, header)) + ' ' + str(len(payload))).encode (chain + sha(payload)).encode (run / path).read_bytes active.limits check dict files.add len map max natural payload.decode same sha str take
+scripts/audit5/certificate.py	1a29ca4a45bab1027f7bde360869f5fdcdd2348e0f78d3c6fd5c0072c5f46a7b	verify.decide	230-284	T05 T06 T11 T12	' '.join ' '.join([sha(canonical(pred)), *map(str, literals)]).encode active.accepts active.predicate active.region active.wire any canonical check dict encoded enumerate exchange history.append len list map natural next same sha snapshots take validate_model witness
+scripts/audit5/model.py	4b9253217da896f599417d279ed83ff63680d7e4d0e018fee0463549aff72a85	read	19-20	T08 T09 T10	check json.loads path.read_bytes path.read_bytes().decode
+scripts/audit5/model.py	4b9253217da896f599417d279ed83ff63680d7e4d0e018fee0463549aff72a85	canonical	23-24	T08 T09 T10	json.dumps json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode
+scripts/audit5/model.py	4b9253217da896f599417d279ed83ff63680d7e4d0e018fee0463549aff72a85	same	27-28	T08 T09 T10	canonical check
+scripts/audit5/model.py	4b9253217da896f599417d279ed83ff63680d7e4d0e018fee0463549aff72a85	normalize	31-42	T08 T09 T10	all len next out.append range val
+scripts/audit5/model.py	4b9253217da896f599417d279ed83ff63680d7e4d0e018fee0463549aff72a85	normalize.val	36-37	T08 T09 T10	len
+scripts/audit5/model.py	4b9253217da896f599417d279ed83ff63680d7e4d0e018fee0463549aff72a85	allocation	45-79	T08 T09 T10	Counter aliases.values any caps.items declaration_types dict len mandatory.values max p['names'].values range read replay same scope set sig sorted sum
+scripts/audit5/model.py	4b9253217da896f599417d279ed83ff63680d7e4d0e018fee0463549aff72a85	allocation.sig	52-55	T08 T09 T10	dict max
+scripts/audit5/model.py	4b9253217da896f599417d279ed83ff63680d7e4d0e018fee0463549aff72a85	clauses	82-102	T08 T09 T10	abs all c.inputs.values check len range type
+scripts/audit5/model.py	4b9253217da896f599417d279ed83ff63680d7e4d0e018fee0463549aff72a85	encoded	105-108	T08 T09 T10	' '.join '\n'.join ('\n'.join(header + lines) + '\n').encode c.inputs.values clauses len map
+scripts/audit5/model.py	4b9253217da896f599417d279ed83ff63680d7e4d0e018fee0463549aff72a85	validate_model	111-139	T08 T09 T10	abs all any bit c.inputs.values check clauses enumerate g['names'].items len list m.terms.values m.v[key].items map members range same set sorted sum type values.add
+scripts/audit5/model.py	4b9253217da896f599417d279ed83ff63680d7e4d0e018fee0463549aff72a85	validate_model.bit	122-122	T08 T09 T10	abs
+scripts/audit5/model.py	4b9253217da896f599417d279ed83ff63680d7e4d0e018fee0463549aff72a85	validate_model.members	130-130	T08 T09 T10	bit m.v[key].items
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	check	31-33	T01 T07 T08	Invalid
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	unique	36-39	T01 T07 T08	check dict len
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	decimal	42-48	T01 T07 T08	OverflowError check len ord re.fullmatch s.lstrip
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	sha	51-52	T01 T07 T08	hashlib.sha256 hashlib.sha256(data).hexdigest
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	envelope_fields	55-66	T01 T07 T08	a.keys check decimal envelope.decode json.dumps json.dumps(a, ensure_ascii=False).encode json.loads type
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	inputs	69-105	T01 T07 T08	''.join ''.join(bits)[:n].ljust OPS.keys OverflowError a.get all check data.decode data.decode().split decimal dict envelope_fields field.endswith field.startswith len line.partition line.strip mat.append min parts[2].split parts[3].strip re.split re.sub re.sub('\\[[^]]*\\]$', '', suffix.strip(WS)).strip set sha sorted state.split states.split suffix.strip traces.append x.strip zip
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	scan	108-125	T01 T07 T08	check data.decode len m.end pattern.match pre.encode re.compile s.encode s.startswith spans.append tokens.append
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.__init__	130-131	T01 T07 T08	""
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.at	133-134	T01 T07 T08	len
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.take	136-140	T01 T07 T08	check self.at
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.eat	142-146	T01 T07 T08	self.at self.take
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.name	148-151	T01 T07 T08	check re.fullmatch self.take
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.names	153-159	T01 T07 T08	ids.append self.eat self.name
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.rank	161-166	T01 T07 T08	decimal self.eat self.take
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.groups	168-177	T01 T07 T08	groups.append self.at self.eat self.expr self.names self.take
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.binding	179-183	T01 T07 T08	int self.at
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.block	185-190	T01 T07 T08	self.eat self.expr self.take
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.expr	192-193	T01 T07 T08	self.binary
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.equiv	195-196	T01 T07 T08	self.binary
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.implies	198-206	T01 T07 T08	self.at self.binary self.eat self.implies self.take
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.neg	208-213	T01 T07 T08	self.at self.binary self.neg self.take
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.binary	215-229	T01 T07 T08	child self.at self.neg self.take {'&&': 'and', '||': 'or', '<=>': 'iff', '=<': '<='}.get
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.multiplicity	231-245	T01 T07 T08	check self.at self.binding self.block self.eat self.expr self.groups self.rank self.take self.union
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.union	247-248	T01 T07 T08	self.binary
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.count	250-254	T01 T07 T08	self.binary self.count self.eat
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.arrow	256-259	T01 T07 T08	self.arrow self.binary self.eat
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.ranges	261-262	T01 T07 T08	self.binary
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.join	264-265	T01 T07 T08	self.binary
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.atom	267-296	T01 T07 T08	args.append check op.isdecimal re.fullmatch self.atom self.binding self.block self.eat self.expr self.groups self.take
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	Grammar.module	298-344	T01 T07 T08	Invalid Outside check dict facts.append result.append self.at self.block self.eat self.groups self.name self.names self.rank self.take
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	declaration_types	347-358	T01 T07 T08	check path.add set
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	validate	361-517	T01 T07 T08	'/'.join (types | optional).get Outside all any args.append bases.get check ctx.copy ctx.items declaration_types function group infer intersect interval isinstance least len max min op.startswith optional.items ports.setdefault range re.fullmatch seen.add set str table.keys top.update type types.keys visiting.add visiting.remove zip
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	validate.interval	398-399	T01 T07 T08	type
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	validate.least	401-402	T01 T07 T08	interval
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	validate.intersect	404-411	T01 T07 T08	check interval max min
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	validate.group	413-427	T01 T07 T08	Outside args.append check ctx.copy infer least seen.add set
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	validate.function	429-439	T01 T07 T08	Outside check group infer intersect len set types.keys visiting.add visiting.remove
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	validate.infer	441-510	T01 T07 T08	'/'.join Outside check ctx.items function group infer intersect least len op.startswith str types.keys zip
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	read_bytes	520-528	T01 T07 T08	Grammar Grammar(p['tokens']).module Invalid inputs p.update scan str validate
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	read	531-533	T01 T07 T08	(Path(request).parent / envelope_fields(raw)['trace']).read_bytes Path Path(request).read_bytes envelope_fields read_bytes
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	scope	536-541	T01 T07 T08	Counter bases.values declaration_types len mandatory.values max set sum
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	close	544-550	T01 T07 T08	set
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	within	553-554	T01 T07 T08	""
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	conjuncts	557-562	T01 T07 T08	conjuncts
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	interpret	565-722	T01 T07 T08	Invalid a.startswith bool check choices close conjuncts credit dict directions.append enumerate evaluate go hits.add int it.product kind.endswith kind.startswith len list map max mult names.get names.items op.startswith range re.fullmatch reversed scores.setdefault scores.values set single sorted sum terms tuple values.update vector.append within zip
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	interpret.single	580-581	T01 T07 T08	""
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	interpret.credit	590-592	T01 T07 T08	scores.setdefault
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	interpret.terms	594-601	T01 T07 T08	credit terms
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	interpret.choices	603-612	T01 T07 T08	choices evaluate it.product len set tuple zip
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	interpret.evaluate	614-682	T01 T07 T08	Invalid a.startswith bool choices close credit dict evaluate go int len list map mult op.startswith set sum within zip
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	interpret.evaluate.go	616-617	T01 T07 T08	evaluate
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	interpret.evaluate.mult	645-646	T01 T07 T08	""
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	samples	725-767	T01 T07 T08	all if op == 'G' else any future.append int labels.append len list map op.startswith range route.append table zip
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	samples.table	738-763	T01 T07 T08	all if op == 'G' else any int list map op.startswith zip
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	samples.table.until	746-752	T01 T07 T08	""
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	verify_graph	770-802	T01 T07 T08	(types | p['optional']).items all bases.get check declaration_types enumerate interpret len p['names'].items p['names'].values p['optional'].keys samples scope set sum type types.keys used.setdefault
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	enumerate_graphs	805-832	T01 T07 T08	any bases.items bases.values chosen.count declaration_types dict dict.fromkeys enumerate eta.update grow it.product len list nodes.append nodes.pop p['names'].values range scope set sum zip
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	enumerate_graphs.grow	813-831	T01 T07 T08	bases.items chosen.count dict enumerate eta.update grow it.product len list nodes.append nodes.pop range set zip
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	gains	835-836	T01 T07 T08	tuple zip
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	truth	839-848	T01 T07 T08	Counter all dict enumerate_graphs feasible.append gains int interpret samples
+scripts/audit5/source.py	65197a9ce510910b1ed98013430c67999a4290cdcdd31f86d328c5496a1ddef8	optimum	851-852	T01 T07 T08	max
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	freeze	10-11	T02 T03	isinstance map tuple
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	op	14-15	T02 T03	isinstance
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	reduce_term	18-47	T02 T03	flatten isinstance op sorted stack.extend stack.pop
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	substitute	50-55	T02 T03	env.get isinstance reduce_term substitute t.partition tuple
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	roots	58-102	T02 T03	ancestors.append ancestors.pop count decls.append dict env.get expr int k.startswith len next p['bindings'].get proof.append range reduce_term seq.append str sub.update tuple zip
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	roots.expr	62-98	T02 T03	ancestors.append ancestors.pop decls.append dict env.get expr int k.startswith len next p['bindings'].get proof.append range reduce_term str sub.update tuple zip
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	flatten	105-107	T02 T03	flatten op
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	parts	110-113	T02 T03	op
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	split	116-119	T02 T03	op
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	test	122-123	T02 T03	""
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	intervals	126-152	T02 T03	any int max min named op parts range set split test
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	intervals.named	134-135	T02 T03	""
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	pair	155-156	T02 T03	sorted tuple
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	Context.__init__	160-177	T02 T03	a['aliases'].items a['types'].get a['types'].keys frozenset intervals pair range self.add set
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	Context.add	179-181	T02 T03	flatten intervals self.hard.update
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	Context.path	183-186	T02 T03	all isinstance x.split
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	Context.dom	188-195	T02 T03	map op self.labels.get self.path set
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	Context.same	197-198	T02 T03	pair
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	Context.apart	200-201	T02 T03	pair
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	Context.member	203-214	T02 T03	all any op self.dom self.member self.path self.same
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	Context.guard	216-225	T02 T03	all any map op self.bounds.get self.member self.same if t[0] == '=' else self.apart
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	Context.check_trigger	227-252	T02 T03	all check len op pair self.add self.apart self.fresh.add self.guard self.live.add self.member self.neq.update str substitute values.append
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	Context.separated	254-264	T02 T03	all flatten parts sorted
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	Context.prove	266-337	T02 T03	aliases.get any check labels.discard labels.intersection_update list op pair parts self.apart self.bounds.get self.bounds.items self.diff.add self.dom self.empty.add self.eq.add self.less.add self.live.add self.neq.add self.path self.reach.add self.same self.separated set sorted split x.rpartition y.rpartition z.startswith
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	Context.external	339-349	T02 T03	' '.join claims.add claims.update self.dom set sorted x.startswith y.startswith
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	Context.finish	351-380	T02 T03	any bool cats.update check combinations dict groups.items len max parts self.apart self.bounds.values self.dom self.external self.same set sum
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	replay	383-448	T02 T03	Context all ans.update arms.append branch check child.add consume ctx.check_trigger ctx.finish ctx.fresh.add ctx.live.add ctx.prove deepcopy dict ends.append enumerate freeze len list min op roots same set set.intersection sorted str type wire
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	replay.consume	392-399	T02 T03	dict same str wire
+scripts/audit5/inference.py	62da71ea0e1efad8097fd074b454bd4ab1895a5730cf9ad3f359d88d02ba249e	replay.branch	401-443	T02 T03	ans.update arms.append branch check child.add consume ctx.check_trigger ctx.finish ctx.fresh.add ctx.live.add ctx.prove deepcopy dict ends.append enumerate freeze list min op set set.intersection sorted str
+scripts/verify_source_certificate.py	aa25d6bf16fdb6c2ecc93d2073dfebdeee9b2276d1288f2e3d3eacaf0feebfa6	main	12-24	T11	argparse.ArgumentParser json.dumps p.add_argument p.parse_args print str type verify
+scripts/ReleaseSolver.java	b5452b5f09183b0581d22dd1cd89c5c79d0c7dbca9907ee3132c342f7a28766a	expect	16	T09 T11	private static void expect(boolean value) throws IOException {
+scripts/ReleaseSolver.java	b5452b5f09183b0581d22dd1cd89c5c79d0c7dbca9907ee3132c342f7a28766a	hash	19	T09 T11	private static String hash(byte[] bytes) throws Exception {
+scripts/ReleaseSolver.java	b5452b5f09183b0581d22dd1cd89c5c79d0c7dbca9907ee3132c342f7a28766a	hash	22	T09 T11	private static String hash(String text) throws Exception {
+scripts/ReleaseSolver.java	b5452b5f09183b0581d22dd1cd89c5c79d0c7dbca9907ee3132c342f7a28766a	nat	25	T09 T11	private static int nat(String s) throws IOException {
+scripts/ReleaseSolver.java	b5452b5f09183b0581d22dd1cd89c5c79d0c7dbca9907ee3132c342f7a28766a	literals	30	T09 T11	private VecInt literals(String line, boolean clause) throws IOException {
+scripts/ReleaseSolver.java	b5452b5f09183b0581d22dd1cd89c5c79d0c7dbca9907ee3132c342f7a28766a	load	47	T09 T11	private void load(byte[] payload, int count, boolean begin) throws Exception {
+scripts/ReleaseSolver.java	b5452b5f09183b0581d22dd1cd89c5c79d0c7dbca9907ee3132c342f7a28766a	solve	73	T09 T11	private String solve(byte[] payload, long ms, StringBuilder answer) throws Exception {
+scripts/ReleaseSolver.java	b5452b5f09183b0581d22dd1cd89c5c79d0c7dbca9907ee3132c342f7a28766a	operation	93	T09 T11	private void operation(String header, InputStream in) throws Exception {
+scripts/ReleaseSolver.java	b5452b5f09183b0581d22dd1cd89c5c79d0c7dbca9907ee3132c342f7a28766a	main	143	T09 T11	public static void main(String[] args) throws Exception {
+method/src/main/kotlin/cmu/s3d/ltl/app/CLI.kt	efc3b69ea38381ec695faf68bed3896ec674dba3ae98b5eeb6a59991d8cab17c	main	5	T01 T12	fun main(args: Array<String>) { ReleaseEntry.dispatch(args) }
+method/src/main/kotlin/cmu/s3d/ltl/experiment/ExperimentMain.kt	ec1cbe4a7df69989e579ef01fb4daab02e859ab906a8d3864e466b05fade76cd	main	6	T01 T12	@JvmStatic fun main(args: Array<String>) { ReleaseEntry.dispatch(args) }
+method/src/main/kotlin/cmu/s3d/ltl/extensions/ExtensionMain.kt	4b726f86fd2f1c857f3c36aa61663c15b96ede377c3ade400f07f4f3432c1df4	main	4	T01 T12	@JvmStatic fun main(args: Array<String>) { ReleaseEntry.dispatch(args) }
+method/src/main/kotlin/cmu/s3d/ltl/extensions/ReleaseEntry.kt	d26ba4f5039dbbe832fdb6120337b344ac1786513403e8d901055c2d04afaffd	dispatch	8	T01 T12	fun dispatch(args: Array<String>): Nothing {
