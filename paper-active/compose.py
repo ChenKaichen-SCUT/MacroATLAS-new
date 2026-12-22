@@ -31,4 +31,6 @@ put("method",text(base,"method").replace("width from the policy and available re
     .replace("M=B_s-n","C=B_s-n").replace("0,M-d+1","0,C-d+1")+"\n"+text(here,"method"))
 put("evidence",text(here,"evidence")+"\n")
 put("validation",text(base,"validation").replace("Correctness evidence and limits","Earlier validation and compatibility limits")
+    .replace("Only the search through its last deadline check is time limited, so process cleanup may extend the total elapsed time.",
+             "The earlier protocol could finish cleanup after its last deadline check. The active protocol checks the recorded duration after cleanup.")
     .replace("Current targeted checks.","Earlier targeted checks."))

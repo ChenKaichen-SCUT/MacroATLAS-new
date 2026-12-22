@@ -8,7 +8,7 @@ def save(path,obj):
     path.write_text(json.dumps(obj,indent=2,sort_keys=True)+"\n")
 
 
-def inputs(seed):
+def initial_inputs(seed):
     key=hashlib.sha256((seed+"/unseen").encode()).hexdigest()
     k=3+int(key[:4],16)
     a,b="Anchor"+key[5:11],"Other"+key[12:18]
@@ -25,10 +25,29 @@ soft[0] fact {{ #F=1 }}""",{},[0,1,-2]
     yield "inherit",3,"F,G",f"fact {{ root in G }} soft[{k+3}] fact {{ root.l=x0 }}",{},[1,1]
 
 
-def main(seed,folder):
+def inputs(seed):
+    key=hashlib.sha256((seed+"/second-review").encode()).hexdigest()
+    k=3+int(key[:4],16)
+    a,b="Base"+key[6:12],"Sub"+key[12:18]
+    yield "conditional",2,"F,G",f"""fact {{ root=x0 some F
+(some G implies (all z:F | maxsome[{k}] (G+F))) }}""",{},[2,2]
+    yield "alias",2,"G,U",f"""one sig {a} extends G {{}}
+one sig {b} extends {a} {{}}
+fact {{ root in Until root.l={a} root.r={b} {a}.l=x0 }}""",dict(objectives=[
+        dict(kind="retain-pairs",items=[[b,"x0"],[a,"x0"]]),
+        dict(kind="min-size"),
+        dict(kind="retain-ports",items=[[a,"C","x0"],[b,"C","x0"]])]),[1,3,1,2]
+    yield "empty-lock",2,"F,G,X",f"""fact {{ root=x0 no X (all z:X | maxsome[{k+1}] G) }}
+soft[1] fact {{ #(F+G)=2 }}
+soft[0] fact {{ some G }}""",{},[0,1,-1]
+    yield "inherit",3,"F,U",f"""fact {{ root.l=x0 root.r=x0 }}
+soft[{k+2}] fact {{ root in Until }}""",{},[1,1]
+
+
+def main(seed,folder,first=False):
     folder.mkdir()
     jobs=[]
-    for name,q,ops,expr,meta,hand in inputs(seed):
+    for name,q,ops,expr,meta,hand in (initial_inputs if first else inputs)(seed):
         f=folder/(name+".json")
         trace=f.with_suffix(".trace")
         trace.write_text(f"1::0\n---\n0::0\n---\n{ops}\n---\n[{q}]\n---\n\n---\n{expr}\n")
@@ -53,14 +72,14 @@ def main(seed,folder):
             assert r["objective"]==expected and r["status"]=="OPTIMAL",r.get("diagnostic")
             proof=verify(f,out,True,config=o,timeout_ms=120000)
             assert proof["proofLevel"]=="source-enumerated"
-            if name=="inherit":assert proof["deltas"]==["INHERIT","INHERIT"]
+            if name=="inherit":assert proof["deltas"]==([] if first else ["EXTEND"])+["INHERIT","INHERIT"]
             if name in ("conditional","empty-lock"):assert proof["deltas"]==["IMPROVE"]
             if name=="empty-lock":
                 a,b=r["scopes"][-1]["rounds"]
-                assert a["locked"]==[0,0,0] and b["locked"]==[0,1,-2]
+                assert a["locked"]==[0,0,0] and b["locked"]==[0,1,-2 if first else -1]
             save(folder/(name+".audit.json"),proof)
             print("verified",name,r["gains"],r["actualCalls"],proof["deltas"],flush=True)
     finally:worker.close()
 
 
-if __name__=="__main__":main(sys.argv[1],Path(sys.argv[2]))
+if __name__=="__main__":main(sys.argv[1],Path(sys.argv[2]),sys.argv[3:]==["--initial"])

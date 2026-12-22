@@ -1,7 +1,7 @@
 id	prior	assumptions	dependencies	producer	checker	challenge	grade
 A01	P01 P02 P03	bound request and disjoint siblings	original	frontend.identities domain.allocate search.Run.rectangles	source.scope model.allocation active.derive	raised late	proof
 A02	P04	acyclic all objects and hard global disjointness only	A01	domain.bound domain.verify active_bounds.derive active_bounds.floor	model.allocation source.verify_graph active.derive active.ceiling	hidden vacant	proof
-A03	P05	universal unary instances and canonical identity keys	A01	relations.Program.register relations.Program.credit active_bounds.derive active_bounds.evidence	active.derive active.wire source.interpret	json-count mixed scalars	proof
+A03	P05	universal unary instances and canonical identity keys	A01	relations.Program.register relations.Program.credit active_bounds.derive active_bounds.evidence	active.derive active.wire source.interpret	json-count mixed scalars registration alias	proof
 A04	P05 P11	attained higher ranks and final cost	A02 A03	active_bounds.optimistic active_bounds.outside	active.exterior	late-tie mixed	proof
 A05	P02 P03 P05 P09 P10	live domain and original caps	A01	encoding.skeleton encoding.bind encoding.temporal encoding.recover domain.verify	model.validate_model source.verify_graph source.interpret source.samples	hidden zero raised	proof
 A06	P06 P07 P09	contract and topologically order first	A05 A07	blocks.tile blocks.protect blocks.regions encoding.construct	model.segmentation model.check_layout	wide named u-chain	proof

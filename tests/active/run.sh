@@ -12,6 +12,7 @@ export E="$(realpath "$3")" REPO="$PWD"
 export BASE="$E/base" OUT="$E/out" RELEASE="$PWD/artifacts/active"
 imports(){ export PYTHONPATH="$PWD/method:$PWD/scripts:$PWD/baselines/atlas_b:$PWD/baselines/oracle"; }
 imports
+python3 -B tests/active/registration.py
 base=2020d48136598adfb323aa082ea6abe2eac589e2
 if test -f "$RELEASE/candidate.txt"; then
   rev=$(head -1 "$RELEASE/candidate.txt")
@@ -81,6 +82,7 @@ python3 -B "$t/failures.py" "$KIT" "$OUT/errors" > "$OUT/fail"
 python3 -B "$t/attacks.py" "$OUT/micro" > "$OUT/attacks-ok"
 python3 -B "$t/robots.py" "$KIT" "$OUT/robots" 2>&1 | tee "$OUT/robots.log"
 python3 -B "$t/index.py" "$OUT/reverse.tsv"
+python3 -B "$t/challenges.py" daa4ffea63ec73313296ff73662bbbd8138d0afc "$OUT/first-challenges" --initial
 python3 -B "$t/challenges.py" "$rev" "$OUT/B" 2>&1 | tee "$OUT/B.log"
 export REVIEW="$OUT/C"
 (cd "$E/clean"; bash tests/active/clean.sh) 2>&1 | tee "$OUT/C.log"
