@@ -1,0 +1,37 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=/mnt/e/MacroATLAS/bounds-evidence/javatmp
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for cmu.s3d:LTL-Learning:jar:1.0-SNAPSHOT
+[WARNING] 'dependencies.dependency.systemPath' for com.github.cmu-soda:AlloyMax:jar should not point at files within the project directory, ${project.basedir}/lib/AlloyMax-1.0.3.jar will be unresolvable by dependent projects @ line 74, column 25
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-compiler-plugin is missing. @ line 57, column 21
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] ------------------------< cmu.s3d:LTL-Learning >------------------------
+[INFO] Building LTL-Learning 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ LTL-Learning ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ LTL-Learning ---
+[INFO] Artifact com.thoughtworks.qdox:qdox:pom:2.0.3 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central-google-mirror (https://maven-central.storage-download.googleapis.com/maven2, default, releases), plexus.snapshots (https://oss.sonatype.org/content/repositories/plexus-snapshots, default, snapshots), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Artifact com.thoughtworks.qdox:qdox:pom:2.0.3 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central-google-mirror (https://maven-central.storage-download.googleapis.com/maven2, default, releases), plexus.snapshots (https://oss.sonatype.org/content/repositories/plexus-snapshots, default, snapshots), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Artifact com.thoughtworks.qdox:qdox:jar:2.0.3 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central-google-mirror (https://maven-central.storage-download.googleapis.com/maven2, default, releases), plexus.snapshots (https://oss.sonatype.org/content/repositories/plexus-snapshots, default, snapshots), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Artifact com.thoughtworks.qdox:qdox:jar:2.0.3 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central-google-mirror (https://maven-central.storage-download.googleapis.com/maven2, default, releases), plexus.snapshots (https://oss.sonatype.org/content/repositories/plexus-snapshots, default, snapshots), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- kotlin:1.7.0:compile (compile) @ LTL-Learning ---
+[INFO] 
+[INFO] --- dependency:3.6.1:build-classpath (default-cli) @ LTL-Learning ---
+[INFO] Wrote classpath file '/mnt/e/MacroATLAS/bounds-evidence/atlas/target/runtime-classpath.txt'.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  14.455 s
+[INFO] Finished at: 2026-12-22T17:36:23+08:00
+[INFO] ------------------------------------------------------------------------

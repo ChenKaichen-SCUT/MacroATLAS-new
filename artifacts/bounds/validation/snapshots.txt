@@ -1,0 +1,80 @@
+0 micro/alias/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+1 micro/arm/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+2 micro/basefalse/run {'status': 'UNSAT', 'calls': 0, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': None, 'directions': None, 'objective': None}
+3 micro/bind/run {'status': 'UNSAT', 'calls': 0, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': None, 'directions': None, 'objective': None}
+4 micro/choose/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+5 micro/cost/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-8], 'directions': ['MIN'], 'objective': [8]}
+6 micro/cycle/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+7 micro/disjunct/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+8 micro/double/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-4], 'directions': ['MIN'], 'objective': [4]}
+9 micro/either/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+10 micro/empty/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+11 micro/emptyarm/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+12 micro/emptynew/run {'status': 'OPTIMAL', 'calls': 3, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+13 micro/falseuntil/run {'status': 'UNSAT', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': None, 'directions': None, 'objective': None}
+14 micro/filter/run {'status': 'OPTIMAL', 'calls': 2, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+15 micro/guard/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+16 micro/helper/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-4], 'directions': ['MIN'], 'objective': [4]}
+17 micro/helperbind/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+18 micro/hidden/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+19 micro/immediate/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+20 micro/inclusion/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+21 micro/labels/run {'status': 'UNSAT', 'calls': 0, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': None, 'directions': None, 'objective': None}
+22 micro/late/run {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -2], 'directions': ['MAX', 'MIN'], 'objective': [1, 2]}
+23 micro/local/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+24 micro/locks/run {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, 4, 0, -1], 'directions': ['MAX', 'MAX', 'MAX', 'MIN'], 'objective': [1, 4, 0, 1]}
+25 micro/loop/run {'status': 'UNSAT', 'calls': 0, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': None, 'directions': None, 'objective': None}
+26 micro/missing/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+27 micro/nested/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-4], 'directions': ['MIN'], 'objective': [4]}
+28 micro/no/run {'status': 'UNSAT', 'calls': 0, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': None, 'directions': None, 'objective': None}
+29 micro/one/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+30 micro/outside/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+31 micro/over/run {'status': 'UNSAT', 'calls': 0, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': None, 'directions': None, 'objective': None}
+32 micro/owner/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+33 micro/path/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-4], 'directions': ['MIN'], 'objective': [4]}
+34 micro/propagate/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+35 micro/raised/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+36 micro/repeated/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+37 micro/same/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+38 micro/self/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+39 micro/selfguard/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+40 micro/shadow/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+41 micro/shadow2/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+42 micro/share/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-3], 'directions': ['MIN'], 'objective': [3]}
+43 micro/signed/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+44 micro/soft/run {'status': 'OPTIMAL', 'calls': 3, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-3], 'directions': ['MAX'], 'objective': [-3]}
+45 micro/strict/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+46 micro/strictalias/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+47 micro/swap/run {'status': 'OPTIMAL', 'calls': 2, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-3], 'directions': ['MIN'], 'objective': [3]}
+48 micro/three/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-4], 'directions': ['MIN'], 'objective': [4]}
+49 micro/two/run {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+50 micro/unknown/run {'status': 'OPTIMAL', 'calls': 2, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -1], 'directions': ['MAX', 'MIN'], 'objective': [1, 1]}
+51 micro/zero/run {'status': 'UNSAT', 'calls': 0, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': None, 'directions': None, 'objective': None}
+52 small/b-only {'status': 'OPTIMAL', 'calls': 2, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -1], 'directions': ['MAX', 'MIN'], 'objective': [1, 1]}
+53 small/hidden {'status': 'OPTIMAL', 'calls': 3, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-3], 'directions': ['MIN'], 'objective': [3]}
+54 small/json-count {'status': 'OPTIMAL', 'calls': 3, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [2, -2], 'directions': ['MAX', 'MIN'], 'objective': [2, 2]}
+55 small/late-tie {'status': 'OPTIMAL', 'calls': 2, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MAX'], 'objective': [-1]}
+56 small/late {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -2], 'directions': ['MAX', 'MIN'], 'objective': [1, 2]}
+57 small/m-only {'status': 'OPTIMAL', 'calls': 3, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -2], 'directions': ['MAX', 'MIN'], 'objective': [1, 2]}
+58 small/mixed {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [0], 'directions': ['MAX'], 'objective': [0]}
+59 small/must-g {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+60 small/never {'status': 'UNSAT', 'calls': 0, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': None, 'directions': None, 'objective': None}
+61 small/overlap {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+62 small/raised {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+63 small/root-eq {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+64 small/ties {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+65 small/unsat-sat {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+66 small/x-guard {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+67 small/zero {'status': 'UNSAT', 'calls': 0, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': None, 'directions': None, 'objective': None}
+68 entry/call0 {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -2], 'directions': ['MAX', 'MIN'], 'objective': [1, 2]}
+69 entry/call1 {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -2], 'directions': ['MAX', 'MIN'], 'objective': [1, 2]}
+70 entry/call2 {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -2], 'directions': ['MAX', 'MIN'], 'objective': [1, 2]}
+71 entry/call3 {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -2], 'directions': ['MAX', 'MIN'], 'objective': [1, 2]}
+72 guards/genuine {'status': 'OPTIMAL', 'calls': 7, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, 3, -2], 'directions': ['MAX', 'MAX', 'MAX'], 'objective': [1, 3, -2]}
+73 guards/inherit {'status': 'OPTIMAL', 'calls': 3, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -1], 'directions': ['MAX', 'MIN'], 'objective': [1, 1]}
+74 guards/optional {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -2, -1], 'directions': ['MAX', 'MIN', 'MIN'], 'objective': [1, 2, 1]}
+75 guards/static {'status': 'UNSAT', 'calls': 0, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': None, 'directions': None, 'objective': None}
+76 guards/unary {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+77 guards/literal {'status': 'UNSAT', 'calls': 0, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': None, 'directions': None, 'objective': None}
+78 guards/sentinel {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'no-negative-decision', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+79 accepted bundles 118 cold decisions

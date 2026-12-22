@@ -1,0 +1,32 @@
+{"status": "OPTIMAL", "objective": [1], "diagnostic": null, "elapsedNs": 316422362}
+overlap.json {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+{"status": "OPTIMAL", "objective": [1], "diagnostic": null, "elapsedNs": 294235575}
+must-g.json {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+{"status": "OPTIMAL", "objective": [2], "diagnostic": null, "elapsedNs": 306537493}
+root-eq.json {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+{"status": "OPTIMAL", "objective": [1, 2], "diagnostic": null, "elapsedNs": 348988791}
+late.json {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -2], 'directions': ['MAX', 'MIN'], 'objective': [1, 2]}
+{"status": "OPTIMAL", "objective": [1, 2], "diagnostic": null, "elapsedNs": 349755589}
+m-only.json {'status': 'OPTIMAL', 'calls': 3, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -2], 'directions': ['MAX', 'MIN'], 'objective': [1, 2]}
+{"status": "OPTIMAL", "objective": [1, 1], "diagnostic": null, "elapsedNs": 296457158}
+b-only.json {'status': 'OPTIMAL', 'calls': 2, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -1], 'directions': ['MAX', 'MIN'], 'objective': [1, 1]}
+{"status": "OPTIMAL", "objective": [1], "diagnostic": null, "elapsedNs": 278534349}
+ties.json {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MIN'], 'objective': [1]}
+{"status": "OPTIMAL", "objective": [2], "diagnostic": null, "elapsedNs": 306668594}
+unsat-sat.json {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+{"status": "UNSAT", "objective": null, "diagnostic": null, "elapsedNs": 24751144}
+never.json {'status': 'UNSAT', 'calls': 0, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': None, 'directions': None, 'objective': None}
+{"status": "OPTIMAL", "objective": [2], "diagnostic": null, "elapsedNs": 285082193}
+raised.json {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+{"status": "OPTIMAL", "objective": [0], "diagnostic": null, "elapsedNs": 348041666}
+mixed.json {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [0], 'directions': ['MAX'], 'objective': [0]}
+{"status": "OPTIMAL", "objective": [3], "diagnostic": null, "elapsedNs": 343244098}
+hidden.json {'status': 'OPTIMAL', 'calls': 3, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-3], 'directions': ['MIN'], 'objective': [3]}
+{"status": "OPTIMAL", "objective": [-1], "diagnostic": null, "elapsedNs": 296220158}
+late-tie.json {'status': 'OPTIMAL', 'calls': 2, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-1], 'directions': ['MAX'], 'objective': [-1]}
+{"status": "UNSAT", "objective": null, "diagnostic": null, "elapsedNs": 23482162}
+zero.json {'status': 'UNSAT', 'calls': 0, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': None, 'directions': None, 'objective': None}
+{"status": "OPTIMAL", "objective": [2], "diagnostic": null, "elapsedNs": 307786729}
+x-guard.json {'status': 'OPTIMAL', 'calls': 1, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [-2], 'directions': ['MIN'], 'objective': [2]}
+{"status": "OPTIMAL", "objective": [2, 2], "diagnostic": null, "elapsedNs": 335475564}
+json-count.json {'status': 'OPTIMAL', 'calls': 3, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [2, -2], 'directions': ['MAX', 'MIN'], 'objective': [2, 2]}

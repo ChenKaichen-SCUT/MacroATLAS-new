@@ -1,0 +1,6 @@
+selector and alias rejections 136
+forward 0 late.json {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -2], 'directions': ['MAX', 'MIN'], 'objective': [1, 2]}
+forward 1 late.trace {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -2], 'directions': ['MAX', 'MIN'], 'objective': [1, 2]}
+forward 2 late.json {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -2], 'directions': ['MAX', 'MIN'], 'objective': [1, 2]}
+forward 3 late.trace {'status': 'OPTIMAL', 'calls': 4, 'verificationScope': 'external-invocation', 'proofLevel': 'source-enumerated', 'gains': [1, -2], 'directions': ['MAX', 'MIN'], 'objective': [1, 2]}
+JSON, deadlines, duplicate flags, direct API, external cwd, immutable limits

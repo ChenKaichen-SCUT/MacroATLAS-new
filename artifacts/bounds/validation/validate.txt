@@ -1,0 +1,170 @@
+path
+swap
+missing
+share
+strict
+filter
+two
+three
+hidden
+double
+alias
+guard
+empty
+cycle
+shadow
+either
+arm
+choose
+one
+signed
+outside
+raised
+helper
+soft
+disjunct
+local
+same
+self
+propagate
+repeated
+owner
+inclusion
+strictalias
+helperbind
+selfguard
+emptyarm
+shadow2
+over
+loop
+no
+labels
+bind
+zero
+source cases 43 polarity mutations 8
+exact path 14906 2 45 3 1 4
+exact swap 1519 2 18 3 0 3
+exact missing 5 1 10 1 0 1
+exact share 14906 6 22 3 0 3
+exact strict 3 1 15 1 0 1
+exact filter 14 3 17 1 0 1
+exact two 14 2 5 1 1 2
+exact three 759 12 8 2 2 4
+exact hidden 8 2 6 1 0 1
+exact double 288 96 10 2 2 4
+exact alias 2 1 10 1 0 1
+exact guard 29 1 11 2 0 2
+exact empty 5 1 4 1 0 1
+exact cycle 5 1 4 1 0 1
+exact shadow 5 1 4 1 0 1
+exact either 5 2 9 1 0 1
+exact arm 5 2 9 1 0 1
+exact choose 9 6 7 2 0 2
+exact one 29 12 7 2 0 2
+exact signed 9 6 4 2 0 2
+exact outside 2 1 7 1 0 1
+exact raised 2 2 3 1 0 1
+exact helper 14906 2 45 3 1 4
+exact soft 14906 6 22 3 0 3
+exact disjunct 5 2 13 1 0 1
+exact local 14 2 17 1 1 2
+exact same 3 1 19 1 0 1
+exact self 3 1 5 1 0 1
+exact propagate 29 4 10 2 0 2
+exact repeated 9 1 10 2 0 2
+exact owner 26 1 15 2 0 2
+exact inclusion 5 2 6 1 0 1
+exact strictalias 3 1 4 1 0 1
+exact helperbind 29 1 10 2 0 2
+exact selfguard 5 1 4 1 0 1
+exact emptyarm 5 1 24 1 0 1
+exact shadow2 5 1 5 1 0 1
+exact over 3 0 16 1 0 1
+exact loop 9 0 16 1 0 1
+exact no 3 0 11 2 0 2
+exact labels 29 0 11 3 0 3
+exact bind 3 0 10 1 0 1
+exact zero 1 0 5 1 0 1
+structures, feasible 62530 190
+residue intervals 4737
+crossed inputs and graphs 60 18480
+gate truth 8
+integration path OPTIMAL 1 [4] None
+integration swap OPTIMAL 2 [3] None
+integration missing OPTIMAL 1 [1] None
+integration share OPTIMAL 1 [3] None
+integration strict OPTIMAL 1 [1] None
+integration filter OPTIMAL 2 [1] None
+integration two OPTIMAL 1 [2] None
+integration three OPTIMAL 1 [4] None
+integration hidden OPTIMAL 1 [1] None
+integration double OPTIMAL 1 [4] None
+integration alias OPTIMAL 1 [1] None
+integration guard OPTIMAL 1 [2] None
+integration empty OPTIMAL 1 [1] None
+integration cycle OPTIMAL 1 [1] None
+integration shadow OPTIMAL 1 [1] None
+integration either OPTIMAL 1 [1] None
+integration arm OPTIMAL 1 [1] None
+integration choose OPTIMAL 1 [2] None
+integration one OPTIMAL 1 [2] None
+integration signed OPTIMAL 1 [2] None
+integration outside OPTIMAL 1 [1] None
+integration raised OPTIMAL 1 [1] None
+integration helper OPTIMAL 1 [4] None
+integration soft OPTIMAL 3 [-3] None
+integration disjunct OPTIMAL 1 [1] None
+integration local OPTIMAL 1 [2] None
+integration same OPTIMAL 1 [1] None
+integration self OPTIMAL 1 [1] None
+integration propagate OPTIMAL 1 [2] None
+integration repeated OPTIMAL 1 [2] None
+integration owner OPTIMAL 1 [2] None
+integration inclusion OPTIMAL 1 [1] None
+integration strictalias OPTIMAL 1 [1] None
+integration helperbind OPTIMAL 1 [2] None
+integration selfguard OPTIMAL 1 [1] None
+integration emptyarm OPTIMAL 1 [1] None
+integration shadow2 OPTIMAL 1 [1] None
+integration over UNSAT 0 None None
+integration loop UNSAT 0 None None
+integration no UNSAT 0 None None
+integration labels UNSAT 0 None None
+integration bind UNSAT 0 None None
+integration zero UNSAT 0 None None
+integration locks OPTIMAL 4 [1, 4, 0, 1] None
+integration late OPTIMAL 4 [1, 2] None
+integration emptynew OPTIMAL 3 [2] None
+integration unknown OPTIMAL 2 [1, 1] None
+integration basefalse UNSAT 0 None None
+integration cost OPTIMAL 1 [8] None
+integration nested OPTIMAL 1 [4] None
+integration immediate OPTIMAL 1 [2] None
+integration falseuntil UNSAT 1 None None
+rejected path drop membership
+rejected path strict
+rejected path binding
+rejected path apart
+rejected path cycle
+rejected path cost
+rejected path local region
+rejected path double debit
+rejected path clause deletion
+rejected path hidden clause
+rejected path IFF polarity
+rejected path projection
+rejected path session
+rejected path dispatch
+rejected path status
+rejected path m
+rejected alias alias
+rejected soft omit reward
+rejected unknown unknown
+rejected unknown inherit
+rejected late better
+rejected locks EQ
+rejected locks persistent
+rejected locks missing append
+rejected locks duplicate append
+rejected locks id
+rejected locks sequence

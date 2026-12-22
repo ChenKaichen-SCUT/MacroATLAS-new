@@ -1,0 +1,3487 @@
+{
+  "C1": {
+    "A": {
+      "exit": -9,
+      "status": "TIMEOUT",
+      "wall": 30.000462974
+    },
+    "M": {
+      "calls": 1,
+      "directions": [
+        "MIN"
+      ],
+      "exit": 0,
+      "gains": [
+        -4
+      ],
+      "objective": [
+        4
+      ],
+      "proofLevel": "no-negative-decision",
+      "status": "OPTIMAL",
+      "verificationScope": "external-invocation",
+      "wall": 0.792362406
+    },
+    "S": {
+      "exit": 0,
+      "formula": "G(->(x6,F(x2)))",
+      "inputs": true,
+      "internalNs": 10428904290,
+      "objective": [
+        4
+      ],
+      "s": 18,
+      "samples": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "sourceValues": {
+        "APdeclared": 15,
+        "APused": 2,
+        "Eall": 4,
+        "Ereach": 4,
+        "Vall": 18,
+        "Vreach": 5,
+        "binaryAll": 1,
+        "binaryReach": 1,
+        "components": [
+          [
+            0,
+            -1,
+            4
+          ]
+        ],
+        "directions": [
+          "MIN"
+        ],
+        "mask": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "objective": [
+          4
+        ],
+        "operatorAll": 3,
+        "operatorReach": 3,
+        "samples": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "structural": true
+      },
+      "status": "SAT",
+      "verifiedGraph": true,
+      "wall": 11.316176203,
+      "witness": {
+        "names": {},
+        "nodes": [
+          [
+            "x0",
+            []
+          ],
+          [
+            "x1",
+            []
+          ],
+          [
+            "x2",
+            []
+          ],
+          [
+            "x3",
+            []
+          ],
+          [
+            "x4",
+            []
+          ],
+          [
+            "x5",
+            []
+          ],
+          [
+            "x6",
+            []
+          ],
+          [
+            "x7",
+            []
+          ],
+          [
+            "x8",
+            []
+          ],
+          [
+            "x9",
+            []
+          ],
+          [
+            "x10",
+            []
+          ],
+          [
+            "x11",
+            []
+          ],
+          [
+            "x12",
+            []
+          ],
+          [
+            "x13",
+            []
+          ],
+          [
+            "x14",
+            []
+          ],
+          [
+            "F",
+            [
+              2
+            ]
+          ],
+          [
+            "G",
+            [
+              17
+            ]
+          ],
+          [
+            "Imply",
+            [
+              6,
+              15
+            ]
+          ]
+        ],
+        "root": 16
+      }
+    },
+    "domain": {
+      "C": 3,
+      "caps": {
+        "And": 18,
+        "F": 18,
+        "G": 18,
+        "Imply": 18,
+        "Neg": 18,
+        "Or": 18,
+        "Until": 18
+      },
+      "effective": 18,
+      "exposed": [
+        "Until"
+      ],
+      "fixedNonSuccessor": 3,
+      "lengths": [
+        16,
+        17,
+        26,
+        27,
+        32
+      ],
+      "matched": true,
+      "n": 15,
+      "s": 18
+    },
+    "lower": {
+      "B": 1,
+      "D": 1,
+      "E": 4,
+      "L": 1,
+      "M": 3,
+      "U": 2
+    },
+    "mechanism": {
+      "actualCalls": 1,
+      "addedClauses": 0,
+      "addedVars": 0,
+      "alloyParseCalls": 0,
+      "alloyRenderCalls": 0,
+      "appendBatches": 0,
+      "appendNs": 0,
+      "assumptions": 0,
+      "baseBuilds": 1,
+      "baseClauses": 167494,
+      "baseLoads": 1,
+      "baseVars": 23148,
+      "buildNs": 65384276,
+      "certificate": {
+        "excluded": [
+          0,
+          2
+        ],
+        "fromCall": 1,
+        "proofIds": [
+          191
+        ],
+        "reason": "EMPTY"
+      },
+      "cleanupNs": 9474322,
+      "cnfNs": 75716726,
+      "completedCalls": 1,
+      "firstVerifiedNs": 611282033,
+      "inferenceNs": 15000908,
+      "kodkodTranslateCalls": 0,
+      "loadConflicts": 0,
+      "loadNs": 156979987,
+      "logicalQueries": 1,
+      "proofNs": 641125070,
+      "returnedCalls": 1,
+      "reusedProofs": 0,
+      "solveNs": 55151731,
+      "solverInstances": 1,
+      "staticDischarges": 0,
+      "steps": [
+        {
+          "C": 3,
+          "D_lb": 1,
+          "E_lb": 4,
+          "M_lb": 3,
+          "after": null,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "FEASIBLE": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "LEVEL": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "calls": 1,
+          "effectiveScope": 18,
+          "fromCall": 1,
+          "gains": [
+            -4
+          ],
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [
+            {
+              "attainer": 1,
+              "initial": -4,
+              "proofIds": [
+                191
+              ],
+              "rank": 0,
+              "reason": "BOUND_MET",
+              "value": -4
+            }
+          ],
+          "m": 3,
+          "outside": {
+            "edge": 5,
+            "h": 4,
+            "proofIds": [
+              191
+            ],
+            "reason": "EMPTY",
+            "region": "outside",
+            "upper": [
+              -5
+            ]
+          },
+          "proofIds": [
+            191
+          ],
+          "s": 18,
+          "stats": {
+            "actualCalls": 1,
+            "addedClauses": 0,
+            "addedVars": 0,
+            "appendBatches": 0,
+            "appendNs": 0,
+            "assumptions": 0,
+            "baseBuilds": 1,
+            "baseClauses": 167494,
+            "baseLoads": 1,
+            "baseVars": 23148,
+            "buildNs": 65384276,
+            "cnfNs": 75716726,
+            "completedCalls": 1,
+            "loadConflicts": 0,
+            "loadNs": 156979987,
+            "logicalQueries": 1,
+            "returnedCalls": 1,
+            "reusedProofs": 0,
+            "solveNs": 55151731,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 208077908,
+            "verifiedCalls": 1,
+            "verifyNs": 37420700
+          },
+          "step": 1,
+          "w": 18
+        }
+      ],
+      "transportNs": 208077908,
+      "verifiedCalls": 1,
+      "verifyNs": 37420700
+    },
+    "ratio": 14.281566259719797
+  },
+  "C2": {
+    "A": {
+      "exit": 0,
+      "formula": "G(!(&(x2,x8)))",
+      "internal": 23.576,
+      "samples": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "status": "SAT",
+      "verification": "formula-only",
+      "wall": 24.603523817
+    },
+    "M": {
+      "calls": 3,
+      "directions": [
+        "MIN"
+      ],
+      "exit": 0,
+      "gains": [
+        -4
+      ],
+      "objective": [
+        4
+      ],
+      "proofLevel": "conditional-on-decisions",
+      "status": "OPTIMAL",
+      "verificationScope": "external-invocation",
+      "wall": 0.955318831
+    },
+    "S": {
+      "exit": 0,
+      "formula": "G(!(&(x2,x8)))",
+      "inputs": true,
+      "internalNs": 8218045529,
+      "objective": [
+        4
+      ],
+      "s": 18,
+      "samples": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "sourceValues": {
+        "APdeclared": 15,
+        "APused": 2,
+        "Eall": 4,
+        "Ereach": 4,
+        "Vall": 18,
+        "Vreach": 5,
+        "binaryAll": 1,
+        "binaryReach": 1,
+        "components": [
+          [
+            0,
+            -1,
+            4
+          ]
+        ],
+        "directions": [
+          "MIN"
+        ],
+        "mask": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "objective": [
+          4
+        ],
+        "operatorAll": 3,
+        "operatorReach": 3,
+        "samples": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "structural": true
+      },
+      "status": "SAT",
+      "verifiedGraph": true,
+      "wall": 9.106859302,
+      "witness": {
+        "names": {},
+        "nodes": [
+          [
+            "x0",
+            []
+          ],
+          [
+            "x1",
+            []
+          ],
+          [
+            "x2",
+            []
+          ],
+          [
+            "x3",
+            []
+          ],
+          [
+            "x4",
+            []
+          ],
+          [
+            "x5",
+            []
+          ],
+          [
+            "x6",
+            []
+          ],
+          [
+            "x7",
+            []
+          ],
+          [
+            "x8",
+            []
+          ],
+          [
+            "x9",
+            []
+          ],
+          [
+            "x10",
+            []
+          ],
+          [
+            "x11",
+            []
+          ],
+          [
+            "x12",
+            []
+          ],
+          [
+            "x13",
+            []
+          ],
+          [
+            "x14",
+            []
+          ],
+          [
+            "And",
+            [
+              2,
+              8
+            ]
+          ],
+          [
+            "G",
+            [
+              17
+            ]
+          ],
+          [
+            "Neg",
+            [
+              15
+            ]
+          ]
+        ],
+        "root": 16
+      }
+    },
+    "domain": {
+      "C": 3,
+      "caps": {
+        "And": 18,
+        "F": 18,
+        "G": 18,
+        "Imply": 18,
+        "Neg": 18,
+        "Or": 18,
+        "Until": 18
+      },
+      "effective": 18,
+      "exposed": [
+        "Until"
+      ],
+      "fixedNonSuccessor": 1,
+      "lengths": [
+        15,
+        16,
+        26,
+        27,
+        32
+      ],
+      "matched": false,
+      "n": 15,
+      "s": 18
+    },
+    "lower": {
+      "B": 1,
+      "D": 1,
+      "E": 3,
+      "L": 2,
+      "M": 2,
+      "U": 1
+    },
+    "mechanism": {
+      "actualCalls": 3,
+      "addedClauses": 964,
+      "addedVars": 321,
+      "alloyParseCalls": 0,
+      "alloyRenderCalls": 0,
+      "appendBatches": 2,
+      "appendNs": 484885,
+      "assumptions": 2,
+      "baseBuilds": 2,
+      "baseClauses": 208366,
+      "baseLoads": 2,
+      "baseVars": 28118,
+      "buildNs": 80404652,
+      "certificate": {
+        "excluded": [
+          0,
+          1
+        ],
+        "fromCall": 2,
+        "proofIds": [
+          137
+        ],
+        "reason": "EMPTY"
+      },
+      "cleanupNs": 8976432,
+      "cnfNs": 92910786,
+      "completedCalls": 3,
+      "firstVerifiedNs": 743539165,
+      "inferenceNs": 15113551,
+      "kodkodTranslateCalls": 0,
+      "loadConflicts": 0,
+      "loadNs": 148093942,
+      "logicalQueries": 3,
+      "proofNs": 795674233,
+      "returnedCalls": 3,
+      "reusedProofs": 0,
+      "solveNs": 128834631,
+      "solverInstances": 2,
+      "staticDischarges": 0,
+      "steps": [
+        {
+          "C": 3,
+          "D_lb": 1,
+          "E_lb": 3,
+          "M_lb": 2,
+          "after": null,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "FEASIBLE": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "LEVEL": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "calls": 1,
+          "effectiveScope": 18,
+          "fromCall": null,
+          "gains": null,
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [],
+          "m": 2,
+          "outside": {
+            "edge": 4,
+            "h": 3,
+            "proofIds": [
+              137
+            ],
+            "reason": "OPEN",
+            "region": "outside",
+            "upper": [
+              -4
+            ]
+          },
+          "proofIds": [
+            137
+          ],
+          "s": 18,
+          "stats": {
+            "actualCalls": 1,
+            "addedClauses": 0,
+            "addedVars": 0,
+            "appendBatches": 0,
+            "appendNs": 0,
+            "assumptions": 0,
+            "baseBuilds": 1,
+            "baseClauses": 79210,
+            "baseLoads": 1,
+            "baseVars": 10429,
+            "buildNs": 31810949,
+            "cnfNs": 36419468,
+            "completedCalls": 1,
+            "loadConflicts": 0,
+            "loadNs": 121026107,
+            "logicalQueries": 1,
+            "returnedCalls": 1,
+            "reusedProofs": 0,
+            "solveNs": 39654156,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 199659006,
+            "verifiedCalls": 1,
+            "verifyNs": 667
+          },
+          "step": 1,
+          "w": 17
+        },
+        {
+          "C": 3,
+          "D_lb": 1,
+          "E_lb": 3,
+          "M_lb": 2,
+          "after": 2,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "FEASIBLE": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "LEVEL": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "calls": 2,
+          "effectiveScope": 18,
+          "fromCall": 2,
+          "gains": [
+            -4
+          ],
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [
+            {
+              "attainer": 2,
+              "initial": -3,
+              "proofIds": [
+                137
+              ],
+              "rank": 0,
+              "reason": "BISECTION",
+              "value": -4
+            }
+          ],
+          "m": 3,
+          "outside": {
+            "edge": 5,
+            "h": 4,
+            "proofIds": [
+              137
+            ],
+            "reason": "EMPTY",
+            "region": "outside",
+            "upper": [
+              -5
+            ]
+          },
+          "proofIds": [
+            137
+          ],
+          "s": 18,
+          "stats": {
+            "actualCalls": 2,
+            "addedClauses": 964,
+            "addedVars": 321,
+            "appendBatches": 2,
+            "appendNs": 484885,
+            "assumptions": 2,
+            "baseBuilds": 1,
+            "baseClauses": 129156,
+            "baseLoads": 1,
+            "baseVars": 17689,
+            "buildNs": 48593703,
+            "cnfNs": 56491318,
+            "completedCalls": 2,
+            "loadConflicts": 0,
+            "loadNs": 27067835,
+            "logicalQueries": 2,
+            "returnedCalls": 2,
+            "reusedProofs": 0,
+            "solveNs": 89180475,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 51361083,
+            "verifiedCalls": 2,
+            "verifyNs": 29310625
+          },
+          "step": 2,
+          "w": 18
+        }
+      ],
+      "transportNs": 251020089,
+      "verifiedCalls": 3,
+      "verifyNs": 29311292
+    },
+    "ratio": null
+  },
+  "C3": {
+    "A": {
+      "exit": 0,
+      "formula": "G(->(x5,x8))",
+      "internal": 2.731,
+      "samples": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "status": "SAT",
+      "verification": "formula-only",
+      "wall": 3.711987617
+    },
+    "M": {
+      "calls": 3,
+      "directions": [
+        "MIN"
+      ],
+      "exit": 0,
+      "gains": [
+        -3
+      ],
+      "objective": [
+        3
+      ],
+      "proofLevel": "conditional-on-decisions",
+      "status": "OPTIMAL",
+      "verificationScope": "external-invocation",
+      "wall": 0.635116613
+    },
+    "S": {
+      "exit": 0,
+      "formula": "G(->(x5,x8))",
+      "inputs": true,
+      "internalNs": 1492526952,
+      "objective": [
+        3
+      ],
+      "s": 13,
+      "samples": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "sourceValues": {
+        "APdeclared": 10,
+        "APused": 2,
+        "Eall": 3,
+        "Ereach": 3,
+        "Vall": 12,
+        "Vreach": 4,
+        "binaryAll": 1,
+        "binaryReach": 1,
+        "components": [
+          [
+            0,
+            -1,
+            3
+          ]
+        ],
+        "directions": [
+          "MIN"
+        ],
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "objective": [
+          3
+        ],
+        "operatorAll": 2,
+        "operatorReach": 2,
+        "samples": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "structural": true
+      },
+      "status": "SAT",
+      "verifiedGraph": true,
+      "wall": 2.298590346,
+      "witness": {
+        "names": {},
+        "nodes": [
+          [
+            "x0",
+            []
+          ],
+          [
+            "x1",
+            []
+          ],
+          [
+            "x2",
+            []
+          ],
+          [
+            "x3",
+            []
+          ],
+          [
+            "x4",
+            []
+          ],
+          [
+            "x5",
+            []
+          ],
+          [
+            "x6",
+            []
+          ],
+          [
+            "x7",
+            []
+          ],
+          [
+            "x8",
+            []
+          ],
+          [
+            "x9",
+            []
+          ],
+          [
+            "G",
+            [
+              11
+            ]
+          ],
+          [
+            "Imply",
+            [
+              5,
+              8
+            ]
+          ]
+        ],
+        "root": 10
+      }
+    },
+    "domain": {
+      "C": 3,
+      "caps": {
+        "And": 13,
+        "F": 13,
+        "G": 13,
+        "Imply": 13,
+        "Neg": 13,
+        "Or": 13,
+        "Until": 13
+      },
+      "effective": 13,
+      "exposed": [
+        "Until"
+      ],
+      "fixedNonSuccessor": 1,
+      "lengths": [
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        14,
+        16
+      ],
+      "matched": false,
+      "n": 10,
+      "s": 13
+    },
+    "lower": {
+      "B": 0,
+      "D": 0,
+      "E": 1,
+      "L": 1,
+      "M": 1,
+      "U": 1
+    },
+    "mechanism": {
+      "actualCalls": 3,
+      "addedClauses": 294,
+      "addedVars": 98,
+      "alloyParseCalls": 0,
+      "alloyRenderCalls": 0,
+      "appendBatches": 2,
+      "appendNs": 715936,
+      "assumptions": 2,
+      "baseBuilds": 2,
+      "baseClauses": 29289,
+      "baseLoads": 2,
+      "baseVars": 5206,
+      "buildNs": 13133635,
+      "certificate": {
+        "excluded": [
+          0,
+          0
+        ],
+        "fromCall": 2,
+        "proofIds": [
+          57
+        ],
+        "reason": "BOUND"
+      },
+      "cleanupNs": 19328013,
+      "cnfNs": 16862298,
+      "completedCalls": 3,
+      "firstVerifiedNs": 413839610,
+      "inferenceNs": 12141330,
+      "kodkodTranslateCalls": 0,
+      "loadConflicts": 0,
+      "loadNs": 110995320,
+      "logicalQueries": 3,
+      "proofNs": 477658287,
+      "returnedCalls": 3,
+      "reusedProofs": 0,
+      "solveNs": 37312526,
+      "solverInstances": 2,
+      "staticDischarges": 0,
+      "steps": [
+        {
+          "C": 3,
+          "D_lb": 0,
+          "E_lb": 1,
+          "M_lb": 1,
+          "after": null,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "FEASIBLE": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "LEVEL": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "calls": 1,
+          "effectiveScope": 13,
+          "fromCall": null,
+          "gains": null,
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [],
+          "m": 1,
+          "outside": {
+            "edge": 2,
+            "h": 2,
+            "proofIds": [
+              57
+            ],
+            "reason": "OPEN",
+            "region": "outside",
+            "upper": [
+              -2
+            ]
+          },
+          "proofIds": [
+            57
+          ],
+          "s": 13,
+          "stats": {
+            "actualCalls": 1,
+            "addedClauses": 0,
+            "addedVars": 0,
+            "appendBatches": 0,
+            "appendNs": 0,
+            "assumptions": 0,
+            "baseBuilds": 1,
+            "baseClauses": 8565,
+            "baseLoads": 1,
+            "baseVars": 1428,
+            "buildNs": 4600856,
+            "cnfNs": 5814006,
+            "completedCalls": 1,
+            "loadConflicts": 0,
+            "loadNs": 96604557,
+            "logicalQueries": 1,
+            "returnedCalls": 1,
+            "reusedProofs": 0,
+            "solveNs": 8481825,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 190522191,
+            "verifiedCalls": 1,
+            "verifyNs": 938
+          },
+          "step": 1,
+          "w": 11
+        },
+        {
+          "C": 3,
+          "D_lb": 0,
+          "E_lb": 1,
+          "M_lb": 1,
+          "after": 1,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "FEASIBLE": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "LEVEL": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "calls": 2,
+          "effectiveScope": 13,
+          "fromCall": 2,
+          "gains": [
+            -3
+          ],
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [
+            {
+              "attainer": 2,
+              "initial": -1,
+              "proofIds": [
+                57
+              ],
+              "rank": 0,
+              "reason": "BISECTION",
+              "value": -3
+            }
+          ],
+          "m": 2,
+          "outside": {
+            "edge": 3,
+            "h": 3,
+            "proofIds": [
+              57
+            ],
+            "reason": "BOUND",
+            "region": "outside",
+            "upper": [
+              -3
+            ]
+          },
+          "proofIds": [
+            57
+          ],
+          "s": 13,
+          "stats": {
+            "actualCalls": 2,
+            "addedClauses": 294,
+            "addedVars": 98,
+            "appendBatches": 2,
+            "appendNs": 715936,
+            "assumptions": 2,
+            "baseBuilds": 1,
+            "baseClauses": 20724,
+            "baseLoads": 1,
+            "baseVars": 3778,
+            "buildNs": 8532779,
+            "cnfNs": 11048292,
+            "completedCalls": 2,
+            "loadConflicts": 0,
+            "loadNs": 14390763,
+            "logicalQueries": 2,
+            "returnedCalls": 2,
+            "reusedProofs": 0,
+            "solveNs": 28830701,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 35051767,
+            "verifiedCalls": 2,
+            "verifyNs": 5361917
+          },
+          "step": 2,
+          "w": 12
+        }
+      ],
+      "transportNs": 225573958,
+      "verifiedCalls": 3,
+      "verifyNs": 5362855
+    },
+    "ratio": null
+  },
+  "C4": {
+    "A": {
+      "exit": 0,
+      "formula": "G(->(&(x0,x2),x1))",
+      "internal": 1.31,
+      "samples": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "status": "SAT",
+      "verification": "formula-only",
+      "wall": 2.254451383
+    },
+    "M": {
+      "calls": 3,
+      "directions": [
+        "MIN"
+      ],
+      "exit": 0,
+      "gains": [
+        -5
+      ],
+      "objective": [
+        5
+      ],
+      "proofLevel": "conditional-on-decisions",
+      "status": "OPTIMAL",
+      "verificationScope": "external-invocation",
+      "wall": 0.629546209
+    },
+    "S": {
+      "exit": 0,
+      "formula": "G(->(&(x0,x2),x1))",
+      "inputs": true,
+      "internalNs": 913665265,
+      "objective": [
+        5
+      ],
+      "s": 10,
+      "samples": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "sourceValues": {
+        "APdeclared": 3,
+        "APused": 3,
+        "Eall": 5,
+        "Ereach": 5,
+        "Vall": 6,
+        "Vreach": 6,
+        "binaryAll": 2,
+        "binaryReach": 2,
+        "components": [
+          [
+            0,
+            -1,
+            5
+          ]
+        ],
+        "directions": [
+          "MIN"
+        ],
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "objective": [
+          5
+        ],
+        "operatorAll": 3,
+        "operatorReach": 3,
+        "samples": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "structural": true
+      },
+      "status": "SAT",
+      "verifiedGraph": true,
+      "wall": 1.754841064,
+      "witness": {
+        "names": {
+          "G0": 4,
+          "Imply0": 5
+        },
+        "nodes": [
+          [
+            "x0",
+            []
+          ],
+          [
+            "x1",
+            []
+          ],
+          [
+            "x2",
+            []
+          ],
+          [
+            "And",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "G",
+            [
+              5
+            ]
+          ],
+          [
+            "Imply",
+            [
+              3,
+              1
+            ]
+          ]
+        ],
+        "root": 4
+      }
+    },
+    "domain": {
+      "C": 7,
+      "caps": {
+        "And": 10,
+        "G": 10,
+        "Imply": 10,
+        "Neg": 10,
+        "Or": 10
+      },
+      "effective": 10,
+      "exposed": [],
+      "fixedNonSuccessor": 2,
+      "lengths": [
+        10
+      ],
+      "matched": true,
+      "n": 3,
+      "s": 10
+    },
+    "lower": {
+      "B": 1,
+      "D": 1,
+      "E": 3,
+      "L": 2,
+      "M": 2,
+      "U": 1
+    },
+    "mechanism": {
+      "actualCalls": 3,
+      "addedClauses": 253,
+      "addedVars": 84,
+      "alloyParseCalls": 0,
+      "alloyRenderCalls": 0,
+      "appendBatches": 2,
+      "appendNs": 747485,
+      "assumptions": 2,
+      "baseBuilds": 2,
+      "baseClauses": 9294,
+      "baseLoads": 2,
+      "baseVars": 2623,
+      "buildNs": 19345032,
+      "certificate": {
+        "excluded": [
+          0,
+          1
+        ],
+        "fromCall": 2,
+        "proofIds": [
+          289
+        ],
+        "reason": "BOUND"
+      },
+      "cleanupNs": 19446478,
+      "cnfNs": 7641139,
+      "completedCalls": 3,
+      "firstVerifiedNs": 393973298,
+      "inferenceNs": 29556467,
+      "kodkodTranslateCalls": 0,
+      "loadConflicts": 0,
+      "loadNs": 107200037,
+      "logicalQueries": 3,
+      "proofNs": 456913589,
+      "returnedCalls": 3,
+      "reusedProofs": 0,
+      "solveNs": 24964323,
+      "solverInstances": 2,
+      "staticDischarges": 0,
+      "steps": [
+        {
+          "C": 7,
+          "D_lb": 1,
+          "E_lb": 3,
+          "M_lb": 2,
+          "after": null,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "FEASIBLE": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "LEVEL": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "calls": 1,
+          "effectiveScope": 10,
+          "fromCall": null,
+          "gains": null,
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [],
+          "m": 2,
+          "outside": {
+            "edge": 4,
+            "h": 3,
+            "proofIds": [
+              289
+            ],
+            "reason": "OPEN",
+            "region": "outside",
+            "upper": [
+              -4
+            ]
+          },
+          "proofIds": [
+            289
+          ],
+          "s": 10,
+          "stats": {
+            "actualCalls": 1,
+            "addedClauses": 0,
+            "addedVars": 0,
+            "appendBatches": 0,
+            "appendNs": 0,
+            "assumptions": 0,
+            "baseBuilds": 1,
+            "baseClauses": 2568,
+            "baseLoads": 1,
+            "baseVars": 710,
+            "buildNs": 6918098,
+            "cnfNs": 2848183,
+            "completedCalls": 1,
+            "loadConflicts": 0,
+            "loadNs": 103110224,
+            "logicalQueries": 1,
+            "returnedCalls": 1,
+            "reusedProofs": 0,
+            "solveNs": 5980848,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 170094751,
+            "verifiedCalls": 1,
+            "verifyNs": 890
+          },
+          "step": 1,
+          "w": 5
+        },
+        {
+          "C": 7,
+          "D_lb": 1,
+          "E_lb": 3,
+          "M_lb": 2,
+          "after": 2,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "FEASIBLE": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "LEVEL": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "calls": 2,
+          "effectiveScope": 10,
+          "fromCall": 2,
+          "gains": [
+            -5
+          ],
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [
+            {
+              "attainer": 2,
+              "initial": -3,
+              "proofIds": [
+                289
+              ],
+              "rank": 0,
+              "reason": "BISECTION",
+              "value": -5
+            }
+          ],
+          "m": 3,
+          "outside": {
+            "edge": 5,
+            "h": 4,
+            "proofIds": [
+              289
+            ],
+            "reason": "BOUND",
+            "region": "outside",
+            "upper": [
+              -5
+            ]
+          },
+          "proofIds": [
+            289
+          ],
+          "s": 10,
+          "stats": {
+            "actualCalls": 2,
+            "addedClauses": 253,
+            "addedVars": 84,
+            "appendBatches": 2,
+            "appendNs": 747485,
+            "assumptions": 2,
+            "baseBuilds": 1,
+            "baseClauses": 6726,
+            "baseLoads": 1,
+            "baseVars": 1913,
+            "buildNs": 12426934,
+            "cnfNs": 4792956,
+            "completedCalls": 2,
+            "loadConflicts": 0,
+            "loadNs": 4089813,
+            "logicalQueries": 2,
+            "returnedCalls": 2,
+            "reusedProofs": 0,
+            "solveNs": 18983475,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 36246894,
+            "verifiedCalls": 2,
+            "verifyNs": 2489751
+          },
+          "step": 2,
+          "w": 6
+        }
+      ],
+      "transportNs": 206341645,
+      "verifiedCalls": 3,
+      "verifyNs": 2490641
+    },
+    "ratio": 2.787469829716662
+  },
+  "U1": {
+    "A": {
+      "exit": 0,
+      "formula": "!(F(x0))",
+      "internal": 0.527,
+      "samples": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "status": "SAT",
+      "verification": "formula-only",
+      "wall": 1.569490862
+    },
+    "M": {
+      "calls": 3,
+      "directions": [
+        "MIN"
+      ],
+      "exit": 0,
+      "gains": [
+        -2
+      ],
+      "objective": [
+        2
+      ],
+      "proofLevel": "conditional-on-decisions",
+      "status": "OPTIMAL",
+      "verificationScope": "external-invocation",
+      "wall": 0.613115007
+    },
+    "S": {
+      "exit": 0,
+      "formula": "!(F(x0))",
+      "inputs": true,
+      "internalNs": 414572791,
+      "objective": [
+        2
+      ],
+      "s": 5,
+      "samples": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "sourceValues": {
+        "APdeclared": 2,
+        "APused": 1,
+        "Eall": 2,
+        "Ereach": 2,
+        "Vall": 4,
+        "Vreach": 3,
+        "binaryAll": 0,
+        "binaryReach": 0,
+        "components": [
+          [
+            0,
+            -1,
+            2
+          ]
+        ],
+        "directions": [
+          "MIN"
+        ],
+        "mask": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "objective": [
+          2
+        ],
+        "operatorAll": 2,
+        "operatorReach": 2,
+        "samples": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "structural": true
+      },
+      "status": "SAT",
+      "verifiedGraph": true,
+      "wall": 1.200694796,
+      "witness": {
+        "names": {},
+        "nodes": [
+          [
+            "x0",
+            []
+          ],
+          [
+            "x1",
+            []
+          ],
+          [
+            "F",
+            [
+              0
+            ]
+          ],
+          [
+            "Neg",
+            [
+              2
+            ]
+          ]
+        ],
+        "root": 3
+      }
+    },
+    "domain": {
+      "C": 3,
+      "caps": {
+        "And": 5,
+        "F": 5,
+        "G": 5,
+        "Imply": 5,
+        "Neg": 5,
+        "Or": 5,
+        "Until": 5,
+        "X": 5
+      },
+      "effective": 5,
+      "exposed": [
+        "Until",
+        "X"
+      ],
+      "fixedNonSuccessor": 0,
+      "lengths": [
+        5
+      ],
+      "matched": true,
+      "n": 2,
+      "s": 5
+    },
+    "lower": {
+      "B": 0,
+      "D": 0,
+      "E": 1,
+      "L": 1,
+      "M": 1,
+      "U": 0
+    },
+    "mechanism": {
+      "actualCalls": 3,
+      "addedClauses": 39,
+      "addedVars": 13,
+      "alloyParseCalls": 0,
+      "alloyRenderCalls": 0,
+      "appendBatches": 2,
+      "appendNs": 457080,
+      "assumptions": 2,
+      "baseBuilds": 2,
+      "baseClauses": 3685,
+      "baseLoads": 2,
+      "baseVars": 979,
+      "buildNs": 3647759,
+      "certificate": {
+        "excluded": [
+          0,
+          0
+        ],
+        "fromCall": 2,
+        "proofIds": [
+          2
+        ],
+        "reason": "BOUND"
+      },
+      "cleanupNs": 9336116,
+      "cnfNs": 5164669,
+      "completedCalls": 3,
+      "firstVerifiedNs": 375456458,
+      "inferenceNs": 13725879,
+      "kodkodTranslateCalls": 0,
+      "loadConflicts": 0,
+      "loadNs": 101139255,
+      "logicalQueries": 3,
+      "proofNs": 421268343,
+      "returnedCalls": 3,
+      "reusedProofs": 0,
+      "solveNs": 16999498,
+      "solverInstances": 2,
+      "staticDischarges": 0,
+      "steps": [
+        {
+          "C": 3,
+          "D_lb": 0,
+          "E_lb": 1,
+          "M_lb": 1,
+          "after": null,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "FEASIBLE": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "LEVEL": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "calls": 1,
+          "effectiveScope": 5,
+          "fromCall": null,
+          "gains": null,
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [],
+          "m": 1,
+          "outside": {
+            "edge": 2,
+            "h": 2,
+            "proofIds": [
+              2
+            ],
+            "reason": "OPEN",
+            "region": "outside",
+            "upper": [
+              -2
+            ]
+          },
+          "proofIds": [
+            2
+          ],
+          "s": 5,
+          "stats": {
+            "actualCalls": 1,
+            "addedClauses": 0,
+            "addedVars": 0,
+            "appendBatches": 0,
+            "appendNs": 0,
+            "assumptions": 0,
+            "baseBuilds": 1,
+            "baseClauses": 662,
+            "baseLoads": 1,
+            "baseVars": 168,
+            "buildNs": 1119058,
+            "cnfNs": 2363299,
+            "completedCalls": 1,
+            "loadConflicts": 0,
+            "loadNs": 97448663,
+            "logicalQueries": 1,
+            "returnedCalls": 1,
+            "reusedProofs": 0,
+            "solveNs": 4604238,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 188022278,
+            "verifiedCalls": 1,
+            "verifyNs": 799
+          },
+          "step": 1,
+          "w": 3
+        },
+        {
+          "C": 3,
+          "D_lb": 0,
+          "E_lb": 1,
+          "M_lb": 1,
+          "after": 1,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "FEASIBLE": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "LEVEL": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "calls": 2,
+          "effectiveScope": 5,
+          "fromCall": 2,
+          "gains": [
+            -2
+          ],
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [
+            {
+              "attainer": 2,
+              "initial": -1,
+              "proofIds": [
+                2
+              ],
+              "rank": 0,
+              "reason": "BISECTION",
+              "value": -2
+            }
+          ],
+          "m": 2,
+          "outside": {
+            "edge": 3,
+            "h": 3,
+            "proofIds": [
+              2
+            ],
+            "reason": "BOUND",
+            "region": "outside",
+            "upper": [
+              -3
+            ]
+          },
+          "proofIds": [
+            2
+          ],
+          "s": 5,
+          "stats": {
+            "actualCalls": 2,
+            "addedClauses": 39,
+            "addedVars": 13,
+            "appendBatches": 2,
+            "appendNs": 457080,
+            "assumptions": 2,
+            "baseBuilds": 1,
+            "baseClauses": 3023,
+            "baseLoads": 1,
+            "baseVars": 811,
+            "buildNs": 2528701,
+            "cnfNs": 2801370,
+            "completedCalls": 2,
+            "loadConflicts": 0,
+            "loadNs": 3690592,
+            "logicalQueries": 2,
+            "returnedCalls": 2,
+            "reusedProofs": 0,
+            "solveNs": 12395260,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 35046243,
+            "verifiedCalls": 2,
+            "verifyNs": 1150064
+          },
+          "step": 2,
+          "w": 4
+        }
+      ],
+      "transportNs": 223068521,
+      "verifiedCalls": 3,
+      "verifyNs": 1150863
+    },
+    "ratio": 1.958351666965477
+  },
+  "U2": {
+    "A": {
+      "exit": 0,
+      "formula": "U(x0,x1)",
+      "internal": 0.358,
+      "samples": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "status": "SAT",
+      "verification": "formula-only",
+      "wall": 1.316081778
+    },
+    "M": {
+      "calls": 2,
+      "directions": [
+        "MIN"
+      ],
+      "exit": 0,
+      "gains": [
+        -2
+      ],
+      "objective": [
+        2
+      ],
+      "proofLevel": "conditional-on-decisions",
+      "status": "OPTIMAL",
+      "verificationScope": "external-invocation",
+      "wall": 0.539869599
+    },
+    "S": {
+      "exit": 0,
+      "formula": "U(x0,x1)",
+      "inputs": true,
+      "internalNs": 372314789,
+      "objective": [
+        2
+      ],
+      "s": 6,
+      "samples": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "sourceValues": {
+        "APdeclared": 3,
+        "APused": 2,
+        "Eall": 2,
+        "Ereach": 2,
+        "Vall": 4,
+        "Vreach": 3,
+        "binaryAll": 1,
+        "binaryReach": 1,
+        "components": [
+          [
+            0,
+            -1,
+            2
+          ]
+        ],
+        "directions": [
+          "MIN"
+        ],
+        "mask": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "objective": [
+          2
+        ],
+        "operatorAll": 1,
+        "operatorReach": 1,
+        "samples": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "structural": true
+      },
+      "status": "SAT",
+      "verifiedGraph": true,
+      "wall": 1.158911046,
+      "witness": {
+        "names": {},
+        "nodes": [
+          [
+            "x0",
+            []
+          ],
+          [
+            "x1",
+            []
+          ],
+          [
+            "x2",
+            []
+          ],
+          [
+            "Until",
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        "root": 3
+      }
+    },
+    "domain": {
+      "C": 3,
+      "caps": {
+        "And": 6,
+        "F": 6,
+        "G": 6,
+        "Imply": 6,
+        "Neg": 6,
+        "Or": 6,
+        "Until": 6,
+        "X": 6
+      },
+      "effective": 6,
+      "exposed": [
+        "Until",
+        "X"
+      ],
+      "fixedNonSuccessor": 0,
+      "lengths": [
+        5
+      ],
+      "matched": true,
+      "n": 3,
+      "s": 6
+    },
+    "lower": {
+      "B": 0,
+      "D": 0,
+      "E": 1,
+      "L": 1,
+      "M": 1,
+      "U": 0
+    },
+    "mechanism": {
+      "actualCalls": 2,
+      "addedClauses": 15,
+      "addedVars": 5,
+      "alloyParseCalls": 0,
+      "alloyRenderCalls": 0,
+      "appendBatches": 1,
+      "appendNs": 317235,
+      "assumptions": 1,
+      "baseBuilds": 1,
+      "baseClauses": 1413,
+      "baseLoads": 1,
+      "baseVars": 353,
+      "buildNs": 1602985,
+      "certificate": {
+        "excluded": [
+          0,
+          0
+        ],
+        "fromCall": 1,
+        "proofIds": [
+          4
+        ],
+        "reason": "BOUND"
+      },
+      "cleanupNs": 7197783,
+      "cnfNs": 2496569,
+      "completedCalls": 2,
+      "firstVerifiedNs": 312767731,
+      "inferenceNs": 12453423,
+      "kodkodTranslateCalls": 0,
+      "loadConflicts": 0,
+      "loadNs": 95063344,
+      "logicalQueries": 2,
+      "proofNs": 345811885,
+      "returnedCalls": 2,
+      "reusedProofs": 0,
+      "solveNs": 12047528,
+      "solverInstances": 1,
+      "staticDischarges": 0,
+      "steps": [
+        {
+          "C": 3,
+          "D_lb": 0,
+          "E_lb": 1,
+          "M_lb": 1,
+          "after": null,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "FEASIBLE": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "LEVEL": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "calls": 2,
+          "effectiveScope": 6,
+          "fromCall": 1,
+          "gains": [
+            -2
+          ],
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [
+            {
+              "attainer": 1,
+              "initial": -1,
+              "proofIds": [
+                4
+              ],
+              "rank": 0,
+              "reason": "BISECTION",
+              "value": -2
+            }
+          ],
+          "m": 1,
+          "outside": {
+            "edge": 2,
+            "h": 2,
+            "proofIds": [
+              4
+            ],
+            "reason": "BOUND",
+            "region": "outside",
+            "upper": [
+              -2
+            ]
+          },
+          "proofIds": [
+            4
+          ],
+          "s": 6,
+          "stats": {
+            "actualCalls": 2,
+            "addedClauses": 15,
+            "addedVars": 5,
+            "appendBatches": 1,
+            "appendNs": 317235,
+            "assumptions": 1,
+            "baseBuilds": 1,
+            "baseClauses": 1413,
+            "baseLoads": 1,
+            "baseVars": 353,
+            "buildNs": 1602985,
+            "cnfNs": 2496569,
+            "completedCalls": 2,
+            "loadConflicts": 0,
+            "loadNs": 95063344,
+            "logicalQueries": 2,
+            "returnedCalls": 2,
+            "reusedProofs": 0,
+            "solveNs": 12047528,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 190825348,
+            "verifiedCalls": 2,
+            "verifyNs": 642205
+          },
+          "step": 1,
+          "w": 4
+        }
+      ],
+      "transportNs": 190825348,
+      "verifiedCalls": 2,
+      "verifyNs": 642205
+    },
+    "ratio": 2.1466499468513325
+  },
+  "U3": {
+    "A": {
+      "exit": -9,
+      "status": "TIMEOUT",
+      "wall": 30.001395301
+    },
+    "M": {
+      "calls": 7,
+      "directions": [
+        "MIN"
+      ],
+      "exit": 0,
+      "gains": [
+        -5
+      ],
+      "objective": [
+        5
+      ],
+      "proofLevel": "conditional-on-decisions",
+      "status": "OPTIMAL",
+      "verificationScope": "external-invocation",
+      "wall": 23.455762623
+    },
+    "S": {
+      "exit": 1,
+      "status": "OOM",
+      "wall": 13.908374691
+    },
+    "domain": {
+      "C": 15,
+      "caps": {
+        "And": 18,
+        "F": 18,
+        "G": 18,
+        "Imply": 18,
+        "Neg": 18,
+        "Or": 18,
+        "Until": 18,
+        "X": 18
+      },
+      "effective": 18,
+      "exposed": [
+        "Until",
+        "X"
+      ],
+      "fixedNonSuccessor": 0,
+      "lengths": [
+        10
+      ],
+      "matched": true,
+      "n": 3,
+      "s": 18
+    },
+    "lower": {
+      "B": 0,
+      "D": 0,
+      "E": 1,
+      "L": 1,
+      "M": 1,
+      "U": 0
+    },
+    "mechanism": {
+      "actualCalls": 7,
+      "addedClauses": 501,
+      "addedVars": 166,
+      "alloyParseCalls": 0,
+      "alloyRenderCalls": 0,
+      "appendBatches": 5,
+      "appendNs": 2216719,
+      "assumptions": 6,
+      "baseBuilds": 4,
+      "baseClauses": 833142,
+      "baseLoads": 4,
+      "baseVars": 178696,
+      "buildNs": 413978879,
+      "certificate": {
+        "excluded": [
+          0,
+          0
+        ],
+        "fromCall": 6,
+        "proofIds": [
+          4
+        ],
+        "reason": "BOUND"
+      },
+      "cleanupNs": 13993423,
+      "cnfNs": 383730426,
+      "completedCalls": 7,
+      "firstVerifiedNs": 14202442048,
+      "inferenceNs": 14381094,
+      "kodkodTranslateCalls": 0,
+      "loadConflicts": 0,
+      "loadNs": 245797824,
+      "logicalQueries": 7,
+      "proofNs": 23283706342,
+      "returnedCalls": 7,
+      "reusedProofs": 0,
+      "solveNs": 21468880985,
+      "solverInstances": 4,
+      "staticDischarges": 0,
+      "steps": [
+        {
+          "C": 15,
+          "D_lb": 0,
+          "E_lb": 1,
+          "M_lb": 1,
+          "after": null,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "FEASIBLE": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "LEVEL": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "calls": 1,
+          "effectiveScope": 18,
+          "fromCall": null,
+          "gains": null,
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [],
+          "m": 1,
+          "outside": {
+            "edge": 2,
+            "h": 2,
+            "proofIds": [
+              4
+            ],
+            "reason": "OPEN",
+            "region": "outside",
+            "upper": [
+              -2
+            ]
+          },
+          "proofIds": [
+            4
+          ],
+          "s": 18,
+          "stats": {
+            "actualCalls": 1,
+            "addedClauses": 0,
+            "addedVars": 0,
+            "appendBatches": 0,
+            "appendNs": 0,
+            "assumptions": 0,
+            "baseBuilds": 1,
+            "baseClauses": 21776,
+            "baseLoads": 1,
+            "baseVars": 3924,
+            "buildNs": 33039743,
+            "cnfNs": 11167793,
+            "completedCalls": 1,
+            "loadConflicts": 0,
+            "loadNs": 116774498,
+            "logicalQueries": 1,
+            "returnedCalls": 1,
+            "reusedProofs": 0,
+            "solveNs": 7888098,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 197125154,
+            "verifiedCalls": 1,
+            "verifyNs": 850
+          },
+          "step": 1,
+          "w": 4
+        },
+        {
+          "C": 15,
+          "D_lb": 0,
+          "E_lb": 1,
+          "M_lb": 1,
+          "after": 1,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "FEASIBLE": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "LEVEL": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "calls": 1,
+          "effectiveScope": 18,
+          "fromCall": null,
+          "gains": null,
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [],
+          "m": 2,
+          "outside": {
+            "edge": 3,
+            "h": 3,
+            "proofIds": [
+              4
+            ],
+            "reason": "OPEN",
+            "region": "outside",
+            "upper": [
+              -3
+            ]
+          },
+          "proofIds": [
+            4
+          ],
+          "s": 18,
+          "stats": {
+            "actualCalls": 1,
+            "addedClauses": 6,
+            "addedVars": 2,
+            "appendBatches": 1,
+            "appendNs": 405464,
+            "assumptions": 1,
+            "baseBuilds": 1,
+            "baseClauses": 136889,
+            "baseLoads": 1,
+            "baseVars": 28783,
+            "buildNs": 78526868,
+            "cnfNs": 65487710,
+            "completedCalls": 1,
+            "loadConflicts": 0,
+            "loadNs": 35175397,
+            "logicalQueries": 1,
+            "returnedCalls": 1,
+            "reusedProofs": 0,
+            "solveNs": 114582240,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 48320543,
+            "verifiedCalls": 1,
+            "verifyNs": 944
+          },
+          "step": 2,
+          "w": 5
+        },
+        {
+          "C": 15,
+          "D_lb": 0,
+          "E_lb": 1,
+          "M_lb": 1,
+          "after": 2,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "FEASIBLE": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "LEVEL": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "calls": 1,
+          "effectiveScope": 18,
+          "fromCall": null,
+          "gains": null,
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [],
+          "m": 3,
+          "outside": {
+            "edge": 4,
+            "h": 4,
+            "proofIds": [
+              4
+            ],
+            "reason": "OPEN",
+            "region": "outside",
+            "upper": [
+              -4
+            ]
+          },
+          "proofIds": [
+            4
+          ],
+          "s": 18,
+          "stats": {
+            "actualCalls": 1,
+            "addedClauses": 4,
+            "addedVars": 1,
+            "appendBatches": 1,
+            "appendNs": 896352,
+            "assumptions": 1,
+            "baseBuilds": 1,
+            "baseClauses": 267334,
+            "baseLoads": 1,
+            "baseVars": 57480,
+            "buildNs": 125064904,
+            "cnfNs": 120336065,
+            "completedCalls": 1,
+            "loadConflicts": 0,
+            "loadNs": 42347490,
+            "logicalQueries": 1,
+            "returnedCalls": 1,
+            "reusedProofs": 0,
+            "solveNs": 1234795854,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 62552260,
+            "verifiedCalls": 1,
+            "verifyNs": 559
+          },
+          "step": 3,
+          "w": 6
+        },
+        {
+          "C": 15,
+          "D_lb": 0,
+          "E_lb": 1,
+          "M_lb": 1,
+          "after": 3,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "FEASIBLE": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "LEVEL": [
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "calls": 4,
+          "effectiveScope": 18,
+          "fromCall": 6,
+          "gains": [
+            -5
+          ],
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [
+            {
+              "attainer": 6,
+              "initial": -1,
+              "proofIds": [
+                4
+              ],
+              "rank": 0,
+              "reason": "BISECTION",
+              "value": -5
+            }
+          ],
+          "m": 4,
+          "outside": {
+            "edge": 5,
+            "h": 5,
+            "proofIds": [
+              4
+            ],
+            "reason": "BOUND",
+            "region": "outside",
+            "upper": [
+              -5
+            ]
+          },
+          "proofIds": [
+            4
+          ],
+          "s": 18,
+          "stats": {
+            "actualCalls": 4,
+            "addedClauses": 491,
+            "addedVars": 163,
+            "appendBatches": 3,
+            "appendNs": 914903,
+            "assumptions": 4,
+            "baseBuilds": 1,
+            "baseClauses": 407143,
+            "baseLoads": 1,
+            "baseVars": 88509,
+            "buildNs": 177347364,
+            "cnfNs": 186738858,
+            "completedCalls": 4,
+            "loadConflicts": 0,
+            "loadNs": 51500439,
+            "logicalQueries": 4,
+            "returnedCalls": 4,
+            "reusedProofs": 0,
+            "solveNs": 20111614793,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 120669008,
+            "verifiedCalls": 4,
+            "verifyNs": 225447853
+          },
+          "step": 4,
+          "w": 7
+        }
+      ],
+      "transportNs": 428666965,
+      "verifiedCalls": 7,
+      "verifyNs": 225450206
+    },
+    "ratio": null
+  },
+  "U4": {
+    "A": {
+      "exit": 0,
+      "formula": "F(&(x0,F(x1)))",
+      "internal": 19.189,
+      "samples": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "status": "SAT",
+      "verification": "formula-only",
+      "wall": 20.200529989
+    },
+    "M": {
+      "calls": 5,
+      "directions": [
+        "MIN"
+      ],
+      "exit": 0,
+      "gains": [
+        -4
+      ],
+      "objective": [
+        4
+      ],
+      "proofLevel": "conditional-on-decisions",
+      "status": "OPTIMAL",
+      "verificationScope": "external-invocation",
+      "wall": 1.980823386
+    },
+    "S": {
+      "exit": 1,
+      "status": "OOM",
+      "wall": 16.690941603
+    },
+    "domain": {
+      "C": 15,
+      "caps": {
+        "And": 18,
+        "F": 18,
+        "G": 18,
+        "Imply": 18,
+        "Neg": 18,
+        "Or": 18,
+        "Until": 18,
+        "X": 18
+      },
+      "effective": 18,
+      "exposed": [
+        "Until",
+        "X"
+      ],
+      "fixedNonSuccessor": 0,
+      "lengths": [
+        10
+      ],
+      "matched": true,
+      "n": 3,
+      "s": 18
+    },
+    "lower": {
+      "B": 0,
+      "D": 0,
+      "E": 1,
+      "L": 1,
+      "M": 1,
+      "U": 0
+    },
+    "mechanism": {
+      "actualCalls": 5,
+      "addedClauses": 214,
+      "addedVars": 71,
+      "alloyParseCalls": 0,
+      "alloyRenderCalls": 0,
+      "appendBatches": 4,
+      "appendNs": 7656272,
+      "assumptions": 4,
+      "baseBuilds": 3,
+      "baseClauses": 433927,
+      "baseLoads": 3,
+      "baseVars": 92458,
+      "buildNs": 243123640,
+      "certificate": {
+        "excluded": [
+          0,
+          0
+        ],
+        "fromCall": 3,
+        "proofIds": [
+          4
+        ],
+        "reason": "BOUND"
+      },
+      "cleanupNs": 10434195,
+      "cnfNs": 198206415,
+      "completedCalls": 5,
+      "firstVerifiedNs": 1349885121,
+      "inferenceNs": 11803353,
+      "kodkodTranslateCalls": 0,
+      "loadConflicts": 0,
+      "loadNs": 187772876,
+      "logicalQueries": 5,
+      "proofNs": 1828086648,
+      "returnedCalls": 5,
+      "reusedProofs": 0,
+      "solveNs": 722495746,
+      "solverInstances": 3,
+      "staticDischarges": 0,
+      "steps": [
+        {
+          "C": 15,
+          "D_lb": 0,
+          "E_lb": 1,
+          "M_lb": 1,
+          "after": null,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "FEASIBLE": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "LEVEL": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "calls": 1,
+          "effectiveScope": 18,
+          "fromCall": null,
+          "gains": null,
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [],
+          "m": 1,
+          "outside": {
+            "edge": 2,
+            "h": 2,
+            "proofIds": [
+              4
+            ],
+            "reason": "OPEN",
+            "region": "outside",
+            "upper": [
+              -2
+            ]
+          },
+          "proofIds": [
+            4
+          ],
+          "s": 18,
+          "stats": {
+            "actualCalls": 1,
+            "addedClauses": 0,
+            "addedVars": 0,
+            "appendBatches": 0,
+            "appendNs": 0,
+            "assumptions": 0,
+            "baseBuilds": 1,
+            "baseClauses": 21427,
+            "baseLoads": 1,
+            "baseVars": 3897,
+            "buildNs": 33435123,
+            "cnfNs": 11086663,
+            "completedCalls": 1,
+            "loadConflicts": 0,
+            "loadNs": 106526828,
+            "logicalQueries": 1,
+            "returnedCalls": 1,
+            "reusedProofs": 0,
+            "solveNs": 7373067,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 174773120,
+            "verifiedCalls": 1,
+            "verifyNs": 1035
+          },
+          "step": 1,
+          "w": 4
+        },
+        {
+          "C": 15,
+          "D_lb": 0,
+          "E_lb": 1,
+          "M_lb": 1,
+          "after": 1,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "FEASIBLE": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "LEVEL": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "calls": 1,
+          "effectiveScope": 18,
+          "fromCall": null,
+          "gains": null,
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [],
+          "m": 2,
+          "outside": {
+            "edge": 3,
+            "h": 3,
+            "proofIds": [
+              4
+            ],
+            "reason": "OPEN",
+            "region": "outside",
+            "upper": [
+              -3
+            ]
+          },
+          "proofIds": [
+            4
+          ],
+          "s": 18,
+          "stats": {
+            "actualCalls": 1,
+            "addedClauses": 6,
+            "addedVars": 2,
+            "appendBatches": 1,
+            "appendNs": 401100,
+            "assumptions": 1,
+            "baseBuilds": 1,
+            "baseClauses": 139429,
+            "baseLoads": 1,
+            "baseVars": 29462,
+            "buildNs": 81747776,
+            "cnfNs": 64159841,
+            "completedCalls": 1,
+            "loadConflicts": 0,
+            "loadNs": 35946470,
+            "logicalQueries": 1,
+            "returnedCalls": 1,
+            "reusedProofs": 0,
+            "solveNs": 92546159,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 52200672,
+            "verifiedCalls": 1,
+            "verifyNs": 1148
+          },
+          "step": 2,
+          "w": 5
+        },
+        {
+          "C": 15,
+          "D_lb": 0,
+          "E_lb": 1,
+          "M_lb": 1,
+          "after": 2,
+          "byKind": {
+            "DELTA": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "EXTEND": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "FEASIBLE": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "LEVEL": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "calls": 3,
+          "effectiveScope": 18,
+          "fromCall": 3,
+          "gains": [
+            -4
+          ],
+          "inheritNs": 0,
+          "inherited": false,
+          "locks": [
+            {
+              "attainer": 3,
+              "initial": -1,
+              "proofIds": [
+                4
+              ],
+              "rank": 0,
+              "reason": "BISECTION",
+              "value": -4
+            }
+          ],
+          "m": 3,
+          "outside": {
+            "edge": 4,
+            "h": 4,
+            "proofIds": [
+              4
+            ],
+            "reason": "BOUND",
+            "region": "outside",
+            "upper": [
+              -4
+            ]
+          },
+          "proofIds": [
+            4
+          ],
+          "s": 18,
+          "stats": {
+            "actualCalls": 3,
+            "addedClauses": 208,
+            "addedVars": 69,
+            "appendBatches": 3,
+            "appendNs": 7255172,
+            "assumptions": 3,
+            "baseBuilds": 1,
+            "baseClauses": 273071,
+            "baseLoads": 1,
+            "baseVars": 59099,
+            "buildNs": 127940741,
+            "cnfNs": 122959911,
+            "completedCalls": 3,
+            "loadConflicts": 0,
+            "loadNs": 45299578,
+            "logicalQueries": 3,
+            "returnedCalls": 3,
+            "reusedProofs": 0,
+            "solveNs": 622576520,
+            "solverInstances": 1,
+            "staticDischarges": 0,
+            "transportNs": 89028725,
+            "verifiedCalls": 3,
+            "verifyNs": 72821489
+          },
+          "step": 3,
+          "w": 6
+        }
+      ],
+      "transportNs": 316002517,
+      "verifiedCalls": 5,
+      "verifyNs": 72823672
+    },
+    "ratio": null
+  }
+}

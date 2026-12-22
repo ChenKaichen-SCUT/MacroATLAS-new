@@ -6,11 +6,11 @@ MacroATLAS learns a bounded LTL graph from labelled lassos and relational constr
 
 ## Build and solve
 
-Use a clean checkout, Python 3.10 or later, JDK 21, a writable JVM temporary directory and Maven 3.9. The production process uses the repository AlloyMax JAR with SAT4J and the Python standard library. From the repository root build once with `sh scripts/build.sh`. Give every invocation a new output directory.
+Use a clean checkout, Python 3.10 or later, JDK 21, a writable JVM temporary directory and Maven 3.9. The production process uses SAT4J 2.3.4 directly from the pinned repository JAR and the Python standard library. From the repository root build once with `sh scripts/build.sh`. Give every invocation a new output directory.
 
 ~~~bash
 python3 -B scripts/solve_extensions.py \
-  --request datasets/original/robot/RAtrace/final21.trace \
+  --request tests/bounds/fixtures/reference/cases/late.json \
   --timeout-ms 30000 \
   --output runs/example
 ~~~
@@ -21,7 +21,7 @@ The deadline defaults to 120000 ms. The graph budget comes from the input. Only 
 
 ~~~bash
 python3 -I -B scripts/verify_source_certificate.py \
-  --request datasets/original/robot/RAtrace/final21.trace \
+  --request tests/bounds/fixtures/reference/cases/late.json \
   --timeout-ms 30000 --run runs/example
 ~~~
 
@@ -29,11 +29,13 @@ Use the original external input and the actual learning deadline. Only tiny synt
 
 ## Evidence and boundaries
 
-The direct learner certified all seven selection tasks and four of five holdouts. The comparator certified all twelve. PL2 timed out with a checked feasible graph. The study supports no general speed claim. This is a comparison within MacroATLAS.
+The single production path derives necessary structural bounds from typed hard facts, materializes the next operator prefix, and uses one incremental SAT4J instance per loaded prefix. A checked PL2 witness met the cost floor four with one feasibility decision. See the [Chinese delivery report](VALIDATION.md) for the eight-task protocol, the separate default and fixed-scope comparisons and the limits on interpreting ratios.
+
+Read-only replay of all eight measured MacroATLAS certificates and the recorded original outputs is available with `python3 -I -B research/bounds/recheck.py`. Add `--micro` to enumerate the bounded synthetic controls and check all archived query snapshots. No dataset learning is dispatched.
 
 - [Article](paper/main.pdf) and [single LaTeX source](paper/main.tex)
 - [Proof](theory/single/derivation.md) and [typeset supplement](theory/single/proof.pdf)
 - [Proof and code index](proof-map.md) and [validation report](VALIDATION.md)
-- [Reproduction and migration](REPRODUCING.md) and [paired measurement archive](artifacts/single/)
+- [Reproduction and migration](REPRODUCING.md) and [registered evidence](artifacts/bounds/)
 
 Historical papers, baselines, datasets, evidence and regression suites retain their original provenance. Their scripts can refer to APIs that are no longer installed in the release. Use their pinned commits in separate worktrees.

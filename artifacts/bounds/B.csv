@@ -1,0 +1,9 @@
+id,n,s,effective,label_caps,semantics,M,M_verified,S,S_graph,S_verified,agree,M_seconds,S_seconds,S_internal_ns,ratio
+C1,15,18,18,"{""And"": 18, ""F"": 18, ""G"": 18, ""Imply"": 18, ""Neg"": 18, ""Or"": 18, ""Until"": 18}",aligned,OPTIMAL,[4],SAT,True,[4],True,0.792362406,11.316176203,10428904290,14.281566259719797
+U1,2,5,5,"{""And"": 5, ""F"": 5, ""G"": 5, ""Imply"": 5, ""Neg"": 5, ""Or"": 5, ""Until"": 5, ""X"": 5}",aligned,OPTIMAL,[2],SAT,True,[2],True,0.613115007,1.200694796,414572791,1.958351666965477
+C2,15,18,18,"{""And"": 18, ""F"": 18, ""G"": 18, ""Imply"": 18, ""Neg"": 18, ""Or"": 18, ""Until"": 18}",UNVERIFIED-successor,OPTIMAL,[4],SAT,True,[4],True,0.955318831,9.106859302,8218045529,NA
+U2,3,6,6,"{""And"": 6, ""F"": 6, ""G"": 6, ""Imply"": 6, ""Neg"": 6, ""Or"": 6, ""Until"": 6, ""X"": 6}",aligned,OPTIMAL,[2],SAT,True,[2],True,0.539869599,1.158911046,372314789,2.1466499468513325
+C3,10,13,13,"{""And"": 13, ""F"": 13, ""G"": 13, ""Imply"": 13, ""Neg"": 13, ""Or"": 13, ""Until"": 13}",UNVERIFIED-successor,OPTIMAL,[3],SAT,True,[3],True,0.635116613,2.298590346,1492526952,NA
+U3,3,18,18,"{""And"": 18, ""F"": 18, ""G"": 18, ""Imply"": 18, ""Neg"": 18, ""Or"": 18, ""Until"": 18, ""X"": 18}",aligned,OPTIMAL,[5],OOM,NA,NA,NA,23.455762623,13.908374691,NA,NA
+C4,3,10,10,"{""And"": 10, ""G"": 10, ""Imply"": 10, ""Neg"": 10, ""Or"": 10}",aligned,OPTIMAL,[5],SAT,True,[5],True,0.629546209,1.754841064,913665265,2.787469829716662
+U4,3,18,18,"{""And"": 18, ""F"": 18, ""G"": 18, ""Imply"": 18, ""Neg"": 18, ""Or"": 18, ""Until"": 18, ""X"": 18}",aligned,OPTIMAL,[4],OOM,NA,NA,NA,1.980823386,16.690941603,NA,NA

@@ -1,0 +1,15 @@
+16 files 1890 lines 0 selectors []
+17 files 2570 lines 0 selectors []
+__init__ -> 
+active_bounds -> frontend, relations
+backends -> concurrent.futures, hashlib, os, pathlib, re, subprocess, time
+domain -> collections, frontend, gates, inference, relations
+encoding -> domain, frontend, gates, rectangles, relations
+frontend -> hashlib, json, pathlib, re
+gates -> 
+inference -> copy, frontend, itertools, operator
+rectangles -> frontend
+relations -> frontend, itertools
+search -> active_bounds, backends, domain, encoding, frontend, hashlib, json, pathlib, rectangles, sys, time
+solve_extensions -> argparse, json, pathlib, release.search, sys
+production graph, archive-only alternatives and launcher class inventory checked

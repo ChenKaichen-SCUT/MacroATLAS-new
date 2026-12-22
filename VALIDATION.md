@@ -1,114 +1,113 @@
-# Release review and limits
+# 结构下界、增量 SAT 与原版 ATLAS 对照交付报告
 
-The single implementation met the scoped engineering gates. It did **not** establish a uniform performance advantage. All seven T tasks and four of five H tasks were certified by the release. The comparator certified all twelve. On PL2 the release checked a cost-four graph after 17.169 seconds and then timed out on the last level test. The official result has no vector, witness, certificate or coverage claim.
+**原始 PL2 达标。** MacroATLAS 用 0.792 秒、一次可行性判定得到最终域最优成本 4，独立复核无需后端否定决定。一般推理在 C2、C4 上也推出至少 2 个算子、1 个左右孩子不同的父节点和 3 条边。实测 17 个物理前缀共 27 次 ASK，每个前缀只构建和装载一次基础电路。MacroATLAS 完成 8/8，原版默认 CLI 返回 6 个通过样本检查的公式，原版最终域 API 返回 6 张通过复核的图。能计算同域比值的四题中，MacroATLAS 本次用时均较少。C2、C3 的短轨迹后继语义未完全对齐，U3、U4 的原版最终域调用耗尽 Java 堆，四题均不计算比值。
 
-## Traceability
+## 版本与顺序
 
-The starting main branch and its remote agreed at [07f98be](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/07f98be2ce07f9ed824b96cc094b0a60418c76d9) without local edits. The baseline was a detached sparse worktree. Source and input bytes were compared to the supplied manifest before and after mechanism selection. One isolated branch of the experiment is reconstructed by patch only. The actual release was built on main.
+| 阶段 | 记录和验收 |
+|---|---|
+| G0–G1 | 起点、远端和指引基准均为 `a955fb0`。在 [448f0b0](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/commit/448f0b0) 固定[字节和次序](spec/single/study/plan.json)、[接口与结构反例](spec/single/study/README.md)及[语义](spec/single/contract.md)。未运行旧版 MacroATLAS |
+| G2 | [b623be0](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/commit/b623be0) 给出 P1–P12 和 R01–R10 证明。保留源域和局部双向对应，替换启动提示、Cell 翻译和旧协议证明 |
+| G3 | [450c9dd](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/commit/450c9dd) 建立外部源解释、反例、逐步证明回查、规范子句和查询重放判据 |
+| G4 | [df78fff](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/commit/df78fff) 切换唯一正式调用链到增量 SAT4J |
+| G5 | [7facfa4](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/commit/7facfa4) 补充分支会合及故障测试。[547ded7](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/547ded7554fc1f449f0e7e6ee4715c6d9db13969) 是完成干净构建和全部微域审核后实际测量的候选。原版观察器在合成输入上单独检查 |
+| G6 | 8 题 24 次独占登记，严格串行，全部有实测记录。原版 [e0cd7f8](https://github.com/cmu-soda/ATLAS/tree/e0cd7f88b309126421103d858617a0042138e39c) 实测前后工作树干净。超时和错误保留在分母中 |
+| G7 | [论文](paper/main.pdf)、[独立证明](theory/single/proof.pdf)、[正反向映射](spec/single/mapping.md)、[离线复验和重建](REPRODUCING.md)、[实测证据](artifacts/bounds/)随交付提交。实测后只更新文稿、索引、离线汇总与证据，求解器和 `scripts/audit5` 对照候选逐文件核验 |
 
-| Gate | Status | Evidence |
-|---|---|---|
-| G0 | Met | [Preflight](artifacts/single/preflight/) contains baseline and kit checks, environment, exact plan, smoke runs, fixed resources and independent readout tests. The original pilot was compared offline only. |
-| G1 | Met | 8450df2 fixed the source problem and decision rule. dab2b5d derived both possible schedules. 851073c independently compared projections including overlap, must-g and root-eq. All precede production changes. The control predicate was independently checked on 44 crossings before patching its encoder. |
-| G2 | Met | [14 rows](artifacts/single/axis.json) chose one axis. [26 rows](artifacts/single/quotient.json) chose direct slots. All 70 old-tree fixed-predicate builds and 14 direct builds were offline. |
-| G3 | Met | ddd219e bound proof replay. faa85c4 specialized the proof. [45ec3b2](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/45ec3b201d50b900ab5c108af44aed5b958f6169) froze the implementation. The clean [class and import inventory](artifacts/single/validation/index.txt) and [entry tests](artifacts/single/validation/entry.txt) cover all mains. |
-| G4 | Met | [Forward map](spec/single/mapping.md), [reverse map](artifacts/single/validation/reverse.tsv), [previous lemmas](spec/single/lineage.md), [checks](artifacts/single/validation/) and [small evidence](artifacts/single/micro.zip) |
-| G5 | Met with a holdout loss | [43 rows](artifacts/single/rows.jsonl), [original decisions](artifacts/single/raw.zip), [paired report](artifacts/single/pairs.csv) and [Robot](artifacts/single/robot.json). No additional 120 second learning runs. |
-| G6 | Met | [Single article](paper/main.pdf), [proof](theory/single/proof.pdf), [frozen source](artifacts/single/production.sha256), [clean build](artifacts/single/validation/build.txt), [unpacked review](artifacts/single/validation/offline.txt), [reproduction](REPRODUCING.md). Delivery commit and remote identity are reported separately to avoid self-reference. |
+## 数学结论与实现
 
-The timing preregistration uses the phrase “ten alternating held-out pairs” in one sentence. The binding CSV and the executed plan are unambiguous. Five pairs comprise ten holdout calls. The three stages contain 14, 12 and 17 new calls respectively. The two recorded timeouts count against coverage.
+原始分配固定在请求 `s=n+q`。先合并继承单例，取 `B_s=max(s,n+c)`，物理前缀只限制实际算子数 `M≤m`。每个算子贡献一个有序对，二元节点恰在左右目标不同时多贡献一个。故全图成本 `e=M+D`，包括所有不可达分量。高度归纳保证每个节点的反身子树至少含一个文字，左右子树的全部文字不相交才可据此分离端口。根可达子图连通，按父节点计边可得 `D≥L−1`。
 
-## What changed
+[推理器](method/release/inference.py) 在类型化 AST 上追踪存在、可能标签、别名、路径、可达性和守卫。存在证人只在相应环境中有效。全称实例需有已证成员。每个分支分别取互异团和标签下界，会合时只留下共同外部事实并对数值下界取最小。源 `#` 按 16 个剩余类计算可行区间。空域、严格后代、只覆盖一个 AP 的过滤器、软事实和未激活条件都不能提供更强的结构保证。分析限额只截断推导，原约束保留在完整电路中。
 
-| Measure | Before | After |
-|---|---:|---:|
-| Public selectors besides paths, deadline and help | 16 | 0 |
-| Independent within-scope expansion loops | 2 | 1 |
-| Release engine choices | 4 | 1 |
-| External transports | 2 | 1 |
-| Current manuscript method narratives | historical main plus appended method | one |
-| Directly maintained release Python, solve CLI, Java worker and main Kotlin files | 88 | 16 |
-| Lines across exactly those files, including comments and blanks | 8,637 | 1,890 |
+[搜索循环](method/release/search.py) 从已证 `M_*` 起步。首轮检查整个前缀，上一轮为空时只查新增部分，已有最优时只查新增部分是否严格改善。正决定触发整前缀重优化。负的严格改善决定配合来源与图重验，才能继承旧最优。等级上限来自实际位多重集和适用区域的结构界。默认项仅在优先级零扣一次边数，保留同级正奖励。未知高位阻止用低位排除。二分取上中点并用实得收益推进，相等直接锁定。达到完整容量或域外无严格改善即可停止。
 
-These code counts exclude validation, artifacts and baseline source in both trees. The expansion count excludes the old outer sequence of scopes, also removed. The old [path](spec/single/path.md) and the new [path](method/README.md) identify the transitions. Historical papers and their composition scripts remain snapshots. The release article is never assembled from them.
+[电路](method/release/gates.py) 为常量、AND 和 IFF 输出双向定义及永久单位子句。[查询](method/release/relations.py) 返回有符号临时假设。[Java 工作进程](scripts/ReleaseSolver.java) 只使用原 JAR 中的 SAT4J 2.3.4。每个前缀创建一个实例，按游标追加新的完整定义，切换布局即释放。对每个固定输入，按门号归纳给出唯一拓展，所以本次可满足性恰好对应基础源图谓词与本次查询。旧假设不进入下一次请求。见 [P1–P12](theory/single/derivation.md) 的投影等价式、逐等级区间不变量、扩张归纳和终止度量。
 
-The removed code includes the old configuration and validation tree, fixed_scope, rectangles scheduling, unused optimism, scopes, tiny, two-axis advancement and the Y exclusion, binary gate and old interval predicate, analyze, normal, profile_action, action, catalog, tile, protect, regions, action_kind, closed_time, the SMT serializer and transport, comparison-engine dispatch and the old Kotlin learning and diagnostic mains. The historical algorithms are available at their original Git revision. Existing datasets, comparisons, regression sources and prior evidence have no changes. See [all 16 removed options](REPRODUCING.md). The active interpreter can no longer select a proof protocol by inspecting an option key.
+## 表 A　默认工具表现
 
-## Validation and trust
+时间为完整进程树墙钟秒数，保留三位小数。M 全部提交独立复核的全图与最终域证优。A 的成功项只有公式和标签复核，无法从 CLI 恢复不可达分量或全局成本。其默认起点为 `min(max(q/2,3),6)`，步长 2，首次 SAT 返回。表 A 不计算证优速度比。
 
-The external truth table and second parser agree on every distinct projection in 16 tiny cases. They cover 45 prefixes, 65 rectangles, 120 rectangle transitions and 44 single-axis expansions. Direct circuit validation evaluates all 129,520 base valuations across the prefixes. The 153 satisfying assignments, counting a graph again at each eligible larger prefix, correspond exactly to the independently enumerated graphs with corresponding bindings and scores. It checks 379 actual predicates, including feasible and infeasible thresholds, negative values, activated occurrences and locks. The real CLI returned 14 optima and two infeasibility conclusions on the 16 tasks. Every such decision was checked against exhaustive source truth.
+| 题 | 组 | M 状态 | M 秒 | A 状态及验证 | A 秒 |
+|---|---|---|---:|---|---:|
+| C1 | 约束 | OPTIMAL | 0.792 | 外部超时 | 30.000 |
+| U1 | 无附加约束 | OPTIMAL | 0.613 | SAT，formula-only | 1.569 |
+| C2 | 约束 | OPTIMAL | 0.955 | SAT，formula-only | 24.604 |
+| U2 | 无附加约束 | OPTIMAL | 0.540 | SAT，formula-only | 1.316 |
+| C3 | 约束 | OPTIMAL | 0.635 | SAT，formula-only | 3.712 |
+| U3 | 无附加约束 | OPTIMAL | 23.456 | 外部超时 | 30.001 |
+| C4 | 约束 | OPTIMAL | 0.630 | SAT，formula-only | 2.254 |
+| U4 | 无附加约束 | OPTIMAL | 1.981 | SAT，formula-only | 20.201 |
 
-The migrated controls check 30,340 positions per tested temporal operation over all row lengths through five, 3,072 signed comparisons, 15,000 multiset threshold bits, 13 ordered registrations, conditional activation, scoped binders, ports and roots. The constrained 4097 sentinel uses two physical addresses, two port inputs and 32 estimated matrix bytes. The default thresholds remain 1,000,000 ports, 33,554,432 matrix bytes and 2,000,000 gates. No peak process-tree RSS measurement was taken.
+[A.csv](artifacts/bounds/A.csv) 同时保留公式、内部秒数和实测精度。两次超时为右删失观测，额外清理分别约 84.8 和 71.8 毫秒，未当作完成时间。
 
-Development logs in [development.zip](artifacts/single/validation/development.zip) include two rejected test-harness attempts. An over-early injection preceded input binding, and a reused test directory was correctly refused. Rewriting an unchanged envelope with a newline also masked downstream checks. The corrected controls preserve untouched bytes, reseal outer hashes and assert distinct rejection reasons. No reference, threshold, original measurement or input was changed to accommodate these fixes. A preliminary shell checksum command used a verification transcript as its input list. It was repeated with the supplied src.sha256 and compared with the transcript. The report reader now counts the terminal event kind because earlier failure rows also carry a status string. The unmodified event stream is authoritative.
+## 表 B　同一最终域的受控比较
 
-All 20 single mutations and 16 failure controls are in the [clean audit log](artifacts/single/validation/guards.txt). This includes four deadline boundaries, UNKNOWN, capacity, decoder failure, malformed or repeated field ids, incomplete and extra frames, worker exit and missing evidence. All 136 selector and alias cases stopped before dispatch. Earlier test expectations for removed variants are documented in the lineage review. No historical matrix was run.
+S 为未经修改的原版 `task.buildLearner(opts, minimized=true)` 后只调用一次 `learn(start=s)`。求解返回后从同一个对象导出全部签名、根、左右关系、时间次序和回环。对全部返回图独立检查硬事实、样本、全部对象、身份、端口、作用域与集合并集成本。S 的最优性依据原版 SAT4JMax 的返回，图复核证明其可行及成本。M 的一般否定决定也依赖 SAT4J。下表成本均按实际图复算。
 
-The ordinary proof grade is conditional-on-decisions. Positive graphs are interpreted on the original samples and checked for query membership. Model checking uses the shared finite grounding and independent serialization and evaluation. Backend negative answers must be correct. No general SAT refutation proof or independently attested timing is supplied. The larger study is outside the exhaustive domain. The supplied task-specific Robot reasoning independently checks both graph witnesses and the lower bound eight at full retention. The actual final prefixes end at six operators with a remaining edge floor eight. The independently checked vectors are [5,8] and [4,8] in retention/cost order.
+| 题 | s / 有效总域 | M 状态及成本 | S 状态及成本 | 对齐及目标 | M 秒 | S 秒 | S/M |
+|---|---:|---|---|---|---:|---:|---:|
+| C1 | 18 / 18 | OPTIMAL 4 | SAT 4 | 一致 | 0.792 | 11.316 | 14.282 |
+| U1 | 5 / 5 | OPTIMAL 2 | SAT 2 | 一致 | 0.613 | 1.201 | 1.958 |
+| C2 | 18 / 18 | OPTIMAL 4 | SAT 4 | 同值，语义待定 | 0.955 | 9.107 | NA |
+| U2 | 6 / 6 | OPTIMAL 2 | SAT 2 | 一致 | 0.540 | 1.159 | 2.147 |
+| C3 | 13 / 13 | OPTIMAL 3 | SAT 3 | 同值，语义待定 | 0.635 | 2.299 | NA |
+| U3 | 18 / 18 | OPTIMAL 5 | OOM | 无 S 结果 | 23.456 | 13.908 | NA |
+| C4 | 10 / 10 | OPTIMAL 5 | SAT 5 | 一致 | 0.630 | 1.755 | 2.787 |
+| U4 | 18 / 18 | OPTIMAL 4 | OOM | 无 S 结果 | 1.981 | 16.691 | NA |
 
-## Actual paired results
+[B.csv](artifacts/bounds/B.csv) 给出签名上限和未舍入的比值。8 题均未出现单例引起的总域抬升。C4 的 G0 和 Imply0 分别占用一个相应类型的算子位置。原始请求及语法字节、AP 顺序、正负样本、长度、回环、允许算子、默认非空边目标、四位整数和最终域逐项核对。原版 API 的原始解析输出还可在遇到 OOM 时从 stdout 读取。OOM 表示原版在 3 GiB Java 堆上抛出 Java heap space，不能推出其目标更差。
 
-Times are seconds. Each paired column is comparator K followed by direct F. The vector is the certified outcome on both sides except where explicitly split. First reports the one-based first checked SAT call for both and the direct verified time. No exact K verification timestamp is present. Proof is internal elapsed through successful closure. Wall includes Python launch and shutdown. Model size is cumulative dispatched Alloy bytes. Calls are returned / dispatched. Blank evidence is never assigned zero.
+**后继关系的边界。** 原版 `futureIdx` 使用受当前行 `seqRange` 限制的 next。X 和 Until 的递推却使用 `i.(next+lasso)`。异长短行的最后时刻可能同时连接回环入口和本行未用的下一时间点。关系包含要求两个元组都成立，而未用点不受本行同样的真值约束。例如短行长度 2、回环到 0、全局长度 3，令左件始终真，右件仅在 0 真。时刻 1 的强 Until 按套索应真，但若未用点 2 上该节点为假，原递推的集合包含可失败。这个例子说明为何不能从两个见证一致推出整个可行域相同。C2、C3 允许 Until 且有异长行，按 UNVERIFIED 处理。C1 的三个算子槽被 G、Imply、F 耗尽，差异不可触发。其余五题各自等长。没有修补原版或输入来制造对齐。
 
-| Split | Task | Status and vector | First calls and F time | Proof | Wall | Bytes | Calls | F/K |
-|---|---|---|---|---|---|---|---|---|
-| T | RA | OPT [5, 8] | 2 / 2 at 1.024 | 2.208 / 1.733 | 2.369 / 1.918 | 380086 / 311013 | 6/6 vs 5/5 | 0.8095 |
-| T | RR | OPT [4, 8] | 3 / 3 at 1.054 | 1.820 / 1.809 | 1.968 / 1.968 | 330144 / 321063 | 6/6 vs 6/6 | 0.9999 |
-| T | PS | OPT [4] | 3 / 3 at 8.017 | 18.577 / 19.053 | 18.710 / 19.209 | 5103020 / 5106539 | 5/5 vs 5/5 | 1.0267 |
-| T | PL | OPT [4] | 3 / 3 at 8.094 | 28.659 / 19.129 | 28.782 / 19.309 | 5133818 / 5111138 | 5/5 vs 5/5 | 0.6709 |
-| T | V | OPT [3] | 2 / 2 at 1.231 | 1.856 / 1.667 | 2.018 / 1.818 | 373592 / 372144 | 3/3 vs 3/3 | 0.9005 |
-| T | WA | OPT [5] | 3 / 2 at 0.945 | 2.700 / 1.616 | 2.820 / 1.818 | 626961 / 291014 | 7/7 vs 5/5 | 0.6446 |
-| T | WC | OPT [7] | 4 / 2 at 1.258 | 6.312 / 3.098 | 6.428 / 3.271 | 1963132 / 879659 | 9/9 vs 6/6 | 0.5089 |
-| H | RA2 | OPT [5, 8] | 2 / 2 at 1.065 | 2.094 / 1.768 | 2.219 / 1.968 | 384766 / 314878 | 6/6 vs 5/5 | 0.8867 |
-| H | RR2 | OPT [4, 8] | 3 / 3 at 1.026 | 1.910 / 1.656 | 2.068 / 1.818 | 323948 / 314897 | 6/6 vs 6/6 | 0.8787 |
-| H | PL2 | OPT [4] / TIMEOUT | 3 / 3 at 17.169 | 28.439 / NA | 28.580 / 30.185 | 6663352 / 6640712 | 5/5 vs 4/5 | NA |
-| H | V2 | OPT [3] | 2 / 2 at 0.959 | 1.270 / 1.231 | 1.417 / 1.417 | 193657 / 192142 | 3/3 vs 3/3 | 1.0001 |
-| H | WC2 | OPT [7] | 4 / 2 at 1.105 | 5.181 / 2.894 | 5.327 / 3.070 | 1523883 / 666306 | 9/9 vs 6/6 | 0.5764 |
+## 表 C　物化、判定与证优机制
 
-T has 7 / 7 optima for each algorithm. H has 5 / 5 for K and 4 / 5 for F. H has one verified feasible-only result for F, none for K, and one unilateral completion for K. Across both sets there are no proven-negative study tasks, other failures, new F completions or joint timeouts. The median F/K on 7 shared T completions is 0.8095. On 4 shared H completions it is 0.8827. T meets the preregistered engineering criterion. H fails it through lost coverage. PS is 2.67% slower and V2 is nearly tied with a small loss. These are single observations. No causal or universal performance ranking follows.
+下界列按 `M_*/D_*/E_*` 排列。追加列是批次、变量和子句。首次可行和证优使用内部秒数，后者已计入清理。EMPTY 表示已到完整作用域，BOUND 表示外部域收益上限不允许严格改善。
 
-On PL2 both learners first checked cost four on call three. F ruled out cost at most two and timed out asking whether cost at most three is attainable. Returned translation intervals for its first four calls total about 29.02 seconds, against 19.33 seconds for the first four K calls. Its total model bytes are slightly lower. A smaller model alone does not predict the deadline outcome. No unreturned phases were reconstructed. The other timeout was PS in the sample-only wide control, with checked cost five before a LEVEL test at gain −3. Both official vectors are null.
+| 题 | C | 下界 | m 序列 | 每轮 ASK | 总装载 | 追加 | 首次可行 | 证优 | 最大计时项 | 停止 |
+|---|---:|---|---|---|---:|---|---:|---:|---|---|
+| C1 | 3 | 3/1/4 | 3 | 1 | 1 | 0/0/0 | 0.611 | 0.641 | 传输及启动 | EMPTY |
+| U1 | 3 | 1/0/1 | 1,2 | 1,2 | 2 | 2/13/39 | 0.375 | 0.421 | 传输及启动 | BOUND |
+| C2 | 3 | 2/1/3 | 2,3 | 1,2 | 2 | 2/321/964 | 0.744 | 0.796 | 传输及启动 | EMPTY |
+| U2 | 3 | 1/0/1 | 1 | 2 | 1 | 1/5/15 | 0.313 | 0.346 | 传输及启动 | BOUND |
+| C3 | 3 | 1/0/1 | 1,2 | 1,2 | 2 | 2/98/294 | 0.414 | 0.478 | 传输及启动 | BOUND |
+| U3 | 15 | 1/0/1 | 1,2,3,4 | 1,1,1,4 | 4 | 5/166/501 | 14.202 | 23.284 | SAT | BOUND |
+| C4 | 7 | 2/1/3 | 2,3 | 1,2 | 2 | 2/84/253 | 0.394 | 0.457 | 传输及启动 | BOUND |
+| U4 | 15 | 1/0/1 | 1,2,3 | 1,1,3 | 3 | 4/71/214 | 1.350 | 1.828 | SAT | BOUND |
 
-For T the cumulative internal K / F times were 62.133 / 48.105 s. Translation intervals sum to 57.560 / 44.903 s, solving intervals to 0.972 / 1.019 s, construction to 2.318 / 1.217 s, internal verification to 0.060 / 0.033 s and external review to 5.183 / 3.017 s. Translation begins before file reading and includes parsing up to the solve callback. Solve runs from that boundary to execution return. JVM startup, transport and other uninstrumented work stay unassigned. They are not a separate measured startup cost. No timeout penalty imputation was used.
+[C.csv](artifacts/bounds/C.csv) 保留计数与纳秒值。每个实际前缀的基础构建、基础装载和求解器实例数均为 1。Python 渲染入口监测、JVM 类加载日志与构建调用图一致，生产 Alloy 文本生成、解析与 Kodkod 翻译均为零。计数仅覆盖真实发生的事件，未构造的二分轨迹不计为节约调用。
 
-## Mechanism decisions
+**PL2 逐项复核。** 从 [registered.zip](artifacts/bounds/registered.zip) 的 `registered/C1/M/run/bounds.json` 可回查节点 0 的硬事实，1–7 的 G、Imply、F 路径和元数，161–164 的严格祖先与可达，166 将绑定 28 代入 `root.l`，182 证明该父节点两个孩子不同，191 汇总互异类和下界。排除区间为 [0,2]，原始 `C=m=3`，物理宽度 18。23,148 个变量、167,494 条基础子句。FEASIBLE 派发、返回、决定、验证各一次，零 LEVEL，零负决定。实际全图 M=3、D=1，根 17，边为 (17,16)、(16,6)、(16,15)、(15,7)。MacroATLAS 给出 `G(->(x6,F(x7)))`，原版 API 给出 `G(->(x6,F(x2)))`。两图均正确分类 12 条正例和 4 条负例。前者的收益 [-4] 达到全域上限，BOUND_MET 即可锁定。输入中的注释和期望字段均未参与推理。
 
-K is the guided narrow Robot setting in the pinned baseline. M removes the independent axis there. The net excess is a paired difference in translated calls. Only the b-only column directly counts dispatches on steps that changed no other coordinate.
+**迁移和复用。** C2 的两个必达文字 x2、x8 与一元根足以证明 `M≥2,D≥1,e≥3`，最终提升到成本 4 还需样本判定。C3 的 Neg 全称体不产生 Neg 存在性。C4 在两组析取分支中都保留了两个必达文字和具名节点的必要计数。U3 的最后前缀基础为 88,509 个变量和 407,143 条子句。新增区首先给出成本 6，随后三个全前缀阈值依次为 −3、−5、−4，得到 UNSAT、SAT、UNSAT。整个前缀只追加 163 个变量和 491 条子句。最后成本 5 与域外最小成本相等，停止时无需继续物化到 15。
 
-| T | K wall | M wall | K/M | K calls | M calls | Excess | b-only steps / calls | K gate redundant by m−Umin |
-|---|---|---|---|---|---|---|---|---|
-| RA | 2.369 | 2.169 | 1.093 | 6 | 6 | 0 | 0 / 0 | 0 |
-| RR | 1.968 | 2.126 | 0.926 | 6 | 6 | 0 | 0 / 0 | 0 |
-| PS | 18.710 | 19.264 | 0.971 | 5 | 5 | 0 | 0 / 0 | 5 |
-| PL | 28.782 | 19.311 | 1.490 | 5 | 5 | 0 | 0 / 0 | 5 |
-| V | 2.018 | 1.868 | 1.081 | 3 | 3 | 0 | 0 / 0 | 3 |
-| WA | 2.820 | 1.868 | 1.510 | 7 | 5 | 2 | 1 / 1 | 1 |
-| WC | 6.428 | 3.472 | 1.851 | 9 | 6 | 3 | 2 / 2 | 1 |
+## 分组与局限
 
-K/M has median 1.093 with no new or lost completion. Fifteen of 41 K requests have a redundant gate by this sufficient test. The other 26 are inconclusive. K makes five extra calls in total, of which three are in b-only growth steps. The schedule decision is M. The one-dimensional control by itself was slower than K on RR and PS.
+| 组 | 分母 | M 完成/超时/异常 | A 返回公式/超时/异常 | S 完成/超时/异常 | M 与 S 共同完成 | 同域计比 | 配对 S/M 中位数 |
+|---|---:|---|---|---|---:|---:|---:|
+| 约束 | 4 | 4/0/0 | 3/1/0 | 4/0/0 | 4 | 2 | 8.535 |
+| 无附加约束 | 4 | 4/0/0 | 3/1/0 | 2/0/2 | 2 | 2 | 2.053 |
 
-The width-three controls use the winning schedule. The bits denote first and sample filters. Narrow is the corresponding M measurement. All shared completions agree in status, directions and scores. The wide-only benefit is insufficient to pay for the wider placement space.
+[分组原数](artifacts/bounds/groups.csv) 按未舍入的秒数先配对再求中位数。样本有目的地选取，包含已知难例。每格只测一次，不能外推稳定优势，也不能把差异归因于某一条下界或 SAT 接口。两套工具的优化控制和输出工作不同。M 在线复核并生成证据，S 导出图，A 还承担原版子 JVM 启动。三列统一计时到整棵进程树退出。WSL 环境与堆参数有记录，完整进程树峰值内存未可靠采集，记 NA。
 
-| Input | Narrow | Q00 | Q10 | Q01 | Q11 |
-|---|---|---|---|---|---|
-| RA | 2.169 | 5.176 | 4.574 | 3.521 | 3.823 |
-| RR | 2.126 | 5.777 | 4.975 | 4.273 | 4.273 |
-| PS | 19.264 | 28.884 | 29.335 | 30.189 timeout | 28.434 |
+## 独立验证与纠错记录
 
-| Ratio | RA | RR | PS | Shared median | New / lost | Supported |
-|---|---|---|---|---|---|---|
-| Q00/M | 2.387 | 2.717 | 1.499 | 2.387 | 0 / 0 | False |
-| Q10/M | 2.109 | 2.340 | 1.523 | 2.109 | 0 / 0 | False |
-| Q10/Q00 | 0.884 | 0.861 | 1.016 | 0.884 | 0 / 0 | True |
-| Q01/M | 1.624 | 2.010 | NA | 1.817 | 0 / 1 | False |
-| Q01/Q00 | 0.680 | 0.740 | NA | 0.710 | 0 / 1 | False |
-| Q11/M | 1.763 | 2.010 | 1.476 | 1.763 | 0 / 0 | False |
-| Q11/Q00 | 0.739 | 0.740 | 0.984 | 0.740 | 0 / 0 | True |
-| Q11/Q10 | 0.836 | 0.859 | 0.969 | 0.859 | 0 / 0 | True |
-| Q11/Q01 | 1.086 | 1.000 | NA | 1.043 | 1 / 0 | True |
+- [源真值与电路](artifacts/bounds/validation/cells.txt) 覆盖上一单轴版本的 16 个合成输入，45 个前缀、44 个前缀迁移、379 个谓词、129,520 个输入赋值、153 个满足赋值的图恢复。旧矩形作为离线参考数据的 65 个单元和 120 个迁移继续核对，生产代码没有第二个搜索轴。
+- [结构正反例](artifacts/bounds/validation/validate.txt) 覆盖指引 12 组要求。43 个结构用例共穷举 62,530 个图及绑定，190 个满足。60 个额外交叉程序穷举 18,480 个图及绑定。对每个可行图检查类别计数、各标签、区域界和收益上限，静态冲突要求真值池为空。另测深度 11、四位回绕 8/15/16/17、极大基数算术、成本 8 及 4097 总域仅物化宽度 2。
+- [时序和算术](artifacts/bounds/validation/semantics.txt) 覆盖每种操作 30,340 个套索位置，包括一步循环、非空前缀、立即右件、环内右件、永久缺失、共享和嵌套 U，另有 3,072 次有符号比较及 15,000 个多重集计数位。13 种多级目标注册和 136 项过时入口或别名拒绝通过。
+- [真实会话隔离](artifacts/bounds/validation/isolation.txt) 在同一实例执行正、负、矛盾和空假设，随后追加等价门，再执行隐含矛盾和反向可满足查询。多级合成任务在一个前缀依次得到 SAT、UNSAT、SAT、UNSAT。另有空前缀扩张成功、继承、严格改善后整前缀重证等测试。
+- [完整快照](artifacts/bounds/validation/snapshots.txt) 核对 79 份完成证据，118 次实际 ASK 在[新实例中逐次重解](artifacts/bounds/validation/cold.txt)。除 4097 哨兵外，检查每个逻辑查询和每轮最优值对源真值池的对应关系。冷重放只检查可重复性。一般否定决定仍以求解器正确为条件，无 DRAT/LRAT 证明。
+- 27 项新增证书变异和 [20 项移植攻击](artifacts/bounds/validation/guards.txt) 被拒绝，包括外层重新封印后的删改。[故障注入](artifacts/bounds/validation/faults.txt) 核对超时、未知、载入中断、异常退出、丢帧、重复投影、序号、尾随数据及非法负载。验证、继承、清理阶段超期也不能输出正式结论。
+- 研发期间独立检查发现 `count_bounds` 漏计强制基身份对 DAGNode 最低基数的影响，已改为读取原分配。`Context` 在无硬事实时漏初始化区间，已在入口初始化。工作进程初次试装载因 JAR 路径错误失败，已恢复锁定路径。会话账本原先从发送时刻计传输，遗漏启动部分，已单列起始时刻并核验。外部观察器的 next 名字与整数函数冲突，改为只读取 ordering/next。以上均在合成阶段修复并重测。交付复核另发现 CSV 列顺序依赖构造顺序，已在离线制表器固定列序并通过解包复验。没有修改测试参考真值或重新分派原始任务。
 
-The qualification set is empty. Width one has identity catalog counts throughout T. At fixed last predicates on both original and one-dimensional controls, Q01 and Q11 produce identical text for all seven T tasks. The first filter may save table work without reducing the resulting model. For M on RA, Q00 shrinks from 225,488 bytes to 128,598 with both filters. The narrow control takes 80,457 and the frozen direct model takes 79,806. Neither wide placements nor catalogs are used in production.
+## 实际执行与证据等级
 
-All cells ran serially on the same host. UTC intervals on the host date 2026-12-22 were 05:48:02–05:50:05 for the axis comparison, 05:52:23–05:55:08 for width three, 06:16:40–06:17:32 for final T and 06:17:32–06:18:56 for paired H. JDK, Python, JAR, limits and temporary storage were fixed. One-minute start-load readings varied from 0.12 to 1.23 across phases. T reused the earlier comparator measurements. Ordering, clock and machine load remain confounders. H shares families with T. This study compares two MacroATLAS implementations. It does not evaluate original ATLAS, establish a fastest method or constitute a large-scale experiment.
+构建与检查执行 `sh -x tests/single/check.sh`，其中调用 `sh scripts/build.sh`。原版按固定 Maven 命令构建，观察器单独编译。在冻结副本执行一次 `python3 -B research/bounds/registered.py`。下方三个命令模板对应 M、A、S，全部绝对实参、时钟和原始输出在登记包中。登记已关闭，复验请使用只读命令。
 
-[Full measurements, catalogs, calls, proofs and archived work](artifacts/single/) · [Reproduction](REPRODUCING.md)
+~~~text
+python3 -B "$MACRO/scripts/solve_extensions.py" --request "$MACRO/datasets/original/$REL" --timeout-ms 30000 --output "$CELL/run"
+java -Xms512m -Xmx3g -Djava.library.path="$ATLAS/lib" -cp "$ATLAS_CP" cmu.s3d.ltl.app.CLIKt -f "$ATLAS/benchmark/$REL" -s SAT4JMax -T 30
+java -Xms512m -Xmx3g -Djava.library.path="$ATLAS/lib" -cp "$DRIVER:$ATLAS_CP" FinalScopeKt "$ATLAS/benchmark/$REL"
+~~~
+
+只读复验使用 `python3 -I -B research/bounds/recheck.py --micro`。它对照外部原始字节验证完整证书、恢复图、比较表、微域和快照，不触发原始学习。见[完整复现步骤](REPRODUCING.md)、[协议与计费](spec/single/evidence.md)、[独立判据](scripts/audit5/)和[实测核查 JSON](artifacts/bounds/study/audit.json)。理论结论要求准确判定与充足资源。证书检查共享基础电路构造和门原语，独立实现结构推导核验、规范子句、假设、源解释和控制流。没有把有限测试当作一般证明。

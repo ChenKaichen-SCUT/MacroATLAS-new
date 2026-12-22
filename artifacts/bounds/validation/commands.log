@@ -1,0 +1,25 @@
++ set -eu
++ : /mnt/e/MacroATLAS/bounds-evidence/candidate-result /mnt/e/MacroATLAS/bounds-evidence/base
++ export KIT=/mnt/e/MacroATLAS/bounds-evidence/candidate/tests/bounds/fixtures
++ test ! -e /mnt/e/MacroATLAS/bounds-evidence/candidate-result/validation
++ mkdir -p /mnt/e/MacroATLAS/bounds-evidence/candidate-result/validation
++ logs=/mnt/e/MacroATLAS/bounds-evidence/candidate-result/validation
++ export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/mnt/e/MacroATLAS/bounds-evidence/candidate/method:/mnt/e/MacroATLAS/bounds-evidence/candidate/scripts
++ unset PYTHONOPTIMIZE
++ sh scripts/build.sh
++ python3 -I -B tests/single/index.py /mnt/e/MacroATLAS/bounds-evidence/base /mnt/e/MacroATLAS/bounds-evidence/candidate-result/validation
++ python3 -B tests/single/truth.py /mnt/e/MacroATLAS/bounds-evidence/candidate/tests/bounds/fixtures
++ python3 -B tests/single/cells.py /mnt/e/MacroATLAS/bounds-evidence/candidate/tests/bounds/fixtures
++ python3 -B tests/single/registration.py
++ python3 -B tests/single/semantics.py
++ python3 -B tests/single/live.py /mnt/e/MacroATLAS/bounds-evidence/candidate/tests/bounds/fixtures /mnt/e/MacroATLAS/bounds-evidence/candidate-result/small
++ python3 -B tests/single/guards.py /mnt/e/MacroATLAS/bounds-evidence/candidate-result/guards
++ python3 -B tests/single/entry.py /mnt/e/MacroATLAS/bounds-evidence/candidate/tests/bounds/fixtures /mnt/e/MacroATLAS/bounds-evidence/candidate-result/entry
++ python3 -B tests/bounds/validate.py /mnt/e/MacroATLAS/bounds-evidence/candidate-result/micro
++ python3 -B tests/bounds/faults.py /mnt/e/MacroATLAS/bounds-evidence/candidate-result/faults
++ python3 -B tests/bounds/isolation.py /mnt/e/MacroATLAS/bounds-evidence/candidate-result/isolation
++ python3 -B tests/bounds/snapshots.py /mnt/e/MacroATLAS/bounds-evidence/candidate-result
++ jar=/mnt/e/MacroATLAS/bounds-evidence/candidate/lib/AlloyMax-1.0.3.jar
++ javac -cp /mnt/e/MacroATLAS/bounds-evidence/candidate/lib/AlloyMax-1.0.3.jar -d /mnt/e/MacroATLAS/bounds-evidence/candidate-result tests/bounds/Cold.java
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=/mnt/e/MacroATLAS/bounds-evidence/javatmp
++ echo verified all small-domain, process, adversarial and selector checks

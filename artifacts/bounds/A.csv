@@ -1,0 +1,9 @@
+id,group,M,M_check,M_seconds,A,A_check,A_seconds,A_internal_seconds,A_formula
+C1,C,OPTIMAL,no-negative-decision,0.792362406,TIMEOUT,NA,30.000462974,NA,NA
+U1,U,OPTIMAL,conditional-on-decisions,0.613115007,SAT,formula-only,1.569490862,0.527,!(F(x0))
+C2,C,OPTIMAL,conditional-on-decisions,0.955318831,SAT,formula-only,24.603523817,23.576,"G(!(&(x2,x8)))"
+U2,U,OPTIMAL,conditional-on-decisions,0.539869599,SAT,formula-only,1.316081778,0.358,"U(x0,x1)"
+C3,C,OPTIMAL,conditional-on-decisions,0.635116613,SAT,formula-only,3.711987617,2.731,"G(->(x5,x8))"
+U3,U,OPTIMAL,conditional-on-decisions,23.455762623,TIMEOUT,NA,30.001395301,NA,NA
+C4,C,OPTIMAL,conditional-on-decisions,0.629546209,SAT,formula-only,2.254451383,1.31,"G(->(&(x0,x2),x1))"
+U4,U,OPTIMAL,conditional-on-decisions,1.980823386,SAT,formula-only,20.200529989,19.189,"F(&(x0,F(x1)))"

@@ -1,85 +1,76 @@
 # Reproduction and migration
 
-## Release invocation
+The measured code is [547ded7554fc1f449f0e7e6ee4715c6d9db13969](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/547ded7554fc1f449f0e7e6ee4715c6d9db13969). The delivery adds the report, proof cross-references, manuscript and read-only replay. The previous single-axis study remains at [a955fb0](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/a955fb0ff1a6f87f10da4c846b4c3933c89ea28c). Historical L4 commands use [07f98be](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/07f98be2ce07f9ed824b96cc094b0a60418c76d9). Keep their archived inputs and output directories separate. Unmarked requests here use the final atlas-release scope.
 
-Use the [root instructions](README.md) in a clean checkout. One Python command handles both input forms. The production entry no longer imports a comparison engine. Kotlin remains a forwarding launcher. Its classpath is `target/classes` plus the text of `target/runtime-classpath.txt`. The launcher class names are `cmu.s3d.ltl.app.CLIKt`, `cmu.s3d.ltl.extensions.ExtensionMain` and `cmu.s3d.ltl.experiment.ExperimentMain`. Their request and output paths stay relative to the caller.
+## Default verification without learning
 
-**Historical JSON without an explicit mode now means atlas-release, final-scope.** A previously implicit L4 request can have a different answer. Explicit selectors, including the release spelling, are rejected. Schema 1 binds a trace and exact nominal B. It optionally accepts typed handles and objectives. A trace path in JSON is relative to the envelope. The frozen source contract documents the supported grammar. Do not substitute an old nominal budget or compare a different objective.
+Run from a clean delivery checkout. Use Python 3.10 or later with the standard library. Disable automatic line-ending conversion when checking out the tree. These commands create only temporary working copies. No original input is solved. The optional micro pass takes longer because it also enumerates small source graphs.
 
-The removed options are `--semantics`, `--scope-policy`, `--engine`, `--materialization`, `--search`, `--stride`, `--b`, `--reuse`, `--stop-rule`, `--first-quotient`, `--sample-quotient`, `--block-width`, `--time-circuit`, `--findAny`, `--expected` and `--smt-session`. Short and historical Kotlin spellings are rejected. Reproduce those requests and the old full, fixed, first-sat, L4 or paper-cost protocols only at the [historical revision](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/07f98be2ce07f9ed824b96cc094b0a60418c76d9). Its [build and reproduction notes](https://github.com/ChenKaichen-SCUT/MacroATLAS-new/blob/07f98be2ce07f9ed824b96cc094b0a60418c76d9/REPRODUCING.md) apply to the old Kotlin suites, comparison engines, old audit and matrix drivers. Do not run those drivers as current validation. The repository retains their inputs and historical evidence unchanged.
-
-## Recheck without learning any original dataset
-
-Use Linux or WSL with the original, unmodified unification kit extracted outside the product. Set `KIT` to the absolute folder containing START.md, `BASE` to a separate checkout of the pinned commit, `OUT` to a fresh scratch directory. The commands below assume a POSIX shell. Use absolute paths.
-
-~~~sh
-export REPO="$PWD" ARCHIVE="$PWD/artifacts/single"
-export KIT=/absolute/path/to/MacroATLAS-unification
-export BASE=/absolute/path/to/checkout-07f98be
-export OUT="$(mktemp -d)"
-export TMPDIR="$OUT/tmp"
-mkdir "$TMPDIR"
-export JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=$TMPDIR"
-git worktree add --detach "$BASE" 07f98be2ce07f9ed824b96cc094b0a60418c76d9
-(cd "$KIT" && sha256sum -c SHA256SUMS)
-(cd "$BASE" && sha256sum -c "$KIT/src.sha256")
-sha256sum -c "$ARCHIVE/production.sha256"
-(cd "$ARCHIVE" && sha256sum -c SHA256SUMS)
-python3 -I -B -m zipfile -e "$ARCHIVE/research.zip" "$OUT"
-python3 -I -B "$OUT/research/offline.py"
+~~~bash
+python3 -I -B research/bounds/index.py
+python3 -I -B research/bounds/recheck.py
+python3 -I -B research/bounds/recheck.py --micro
 ~~~
 
-The base path for worktree creation must be new. Omit the worktree command when the checkout already exists. The actual baseline used a sparse worktree with the paths in `artifacts/single/preflight/paths.txt`. The offline script constructs the temporary checker in a scratch copy and verifies rows against external trace bytes. Independent source enumeration checks each tiny trace. It computes all three decisions from the original row prefixes, checks Robot witnesses and regenerates all paired tables. No SAT invocation is required. The source package contains the frozen production files. The checker's baseline comes from Git. The separate kit supplies the pinned independent answers. Neither comparison code nor reference answers are installed in the solver.
+The first command checks the production and checker hash inventory and theorem references. The next two check archive hashes, 24 registrations in order, invocation bytes, all eight MacroATLAS proofs, original CLI formulas, the six available original API graphs including their time axes, errors, PL2 and the four CSV files. The micro pass additionally checks 79 invocation records and all 118 reconstructed query snapshots against the cold log. It exhausts tiny sources, excluding the 4097 total-scope sentinel. No SAT4J invocation occurs in these three commands.
 
-For a clean rebuild and all current constrained synthetic tests only, use a separate new output directory. The script includes the Maven launchers, the Java worker, independent tiny source comparisons, actual circuit valuations, complete small CLI proofs, mutations, injected failures and argument tests. It requires the JDK, Maven and Python on PATH.
+To inspect the PL2 proof alone, unpack the existing evidence into an empty scratch directory and bind the original bytes externally.
 
-~~~sh
-export OUT="$(mktemp -d)"
-sh tests/single/check.sh
-cat "$OUT/validation/done.txt"
+~~~bash
+work=$(mktemp -d)
+python3 -m zipfile -e artifacts/bounds/registered.zip "$work"
+python3 -I -B scripts/verify_source_certificate.py \
+  --request datasets/original/peterson/extra_traces/liveness2.trace \
+  --run "$work/registered/C1/M/run" --timeout-ms 30000
 ~~~
 
-The 4097 sentinel is a generated constrained task. Its two actual positions are checked against the bound allocation. No process-tree RSS is inferred from matrix bytes. An all-input historical campaign is outside this test.
+## Clean build and synthetic checks
 
-## Recorded study protocol
+The measured environment was Ubuntu under WSL2, OpenJDK 21, Maven 3.9.9, Kotlin 1.7.0 and Python 3.14.4. See [environment](spec/single/study/environment.txt), [SAT4J interface](spec/single/study/sat4j.txt), [build](artifacts/bounds/validation/build.txt) and [commands](artifacts/bounds/validation/commands.log). Both compilation and execution of the worker use the pinned AlloyMax-1.0.3.jar with SAT4J 2.3.4. The launcher needs a writable JVM temporary directory. Use Git objects from this repository for the following clean export. The G0 export supplies only files for static inventory comparison.
 
-This section records the completed study for a separately authorized independent replication. The preceding offline check is sufficient for reviewing this delivery. Never append extra trials to the archive.
-
-The actual driver, control patch, fixed-question probes and schedules are isolated in [research.zip](artifacts/single/research.zip). The measurement driver requires environment variables `KIT BASE REPO TRIAL OUT`. The probe additionally uses the basename `trial` for the patched control. Keep the base at the pinned revision and create a separate copy named `trial` outside production with the same sparse paths and original bytes. In that copy apply only `git apply /absolute/path/to/research/remove-axis.patch`. Build the comparison trees with the following command from each root.
-
-~~~sh
-javac -cp lib/AlloyMax-1.0.3.jar -d target/classes scripts/ReleaseSolver.java
+~~~bash
+set -eu
+work=$(mktemp -d)
+export BASE="$work/base" OUT="$work/checks"
+mkdir "$BASE" "$OUT" "$work/source" "$work/java"
+export JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=$work/java"
+git archive a955fb0 method scripts lib pom.xml tests spec/single | tar -x -C "$BASE"
+git archive 547ded7 method scripts lib pom.xml tests spec/single research/bounds | tar -x -C "$work/source"
+(cd "$work/source" && sh -x tests/single/check.sh)
 ~~~
 
-For K, the fixed historical command recorded in every corresponding invoke.json is as follows. TASK and DEST are resolved by the driver.
+The actual Windows export used Git ZIP archives and Python zipfile with the same path sets. The shell driver builds the launcher and Java worker, checks the source inventory, runs the synthetic fixtures, tampering and fault tests, reconstructs snapshots and runs Cold.java in a separate offline process. The earlier reference/cases and expected.json bytes are vendored unchanged under tests/bounds/fixtures. No old learner is started. For one ordinary synthetic solve from the delivery checkout use
 
-~~~sh
-python3 -I -B scripts/solve_extensions.py --request "$TASK" --output "$DEST" --timeout-ms 30000 \
-  --semantics atlas-release --scope-policy final-scope --engine macro \
-  --materialization progressive --search guided --reuse both --stop-rule enhanced \
-  --first-quotient on --sample-quotient on --block-width narrow --time-circuit classic
+~~~bash
+sh scripts/build.sh
+python3 -B scripts/solve_extensions.py --request tests/bounds/fixtures/reference/cases/late.json \
+  --timeout-ms 30000 --output "$work/example"
 ~~~
 
-The actual phase commands below use `R` for the extracted research directory. Each measurement phase ran once. The driver creates the fresh directories and calls the original readout at 14, 26 and 43 records. For the final phase it expects copies of production.txt and production.sha256 in the scratch OUT. The published implementation must match that manifest. No H task was dispatched before this freeze.
+## Recorded study only
 
-~~~sh
-python3 -I -B "$R/measure.py" axis
-python3 -I -B "$R/measure.py" quotient
-python3 -I -B "$R/probe.py" "$BASE" "$OUT/raw" "$OUT/fixed-K.csv"
-python3 -I -B "$R/probe.py" "$TRIAL" "$OUT/raw" "$OUT/fixed-M.csv"
-python3 -I -B "$R/measure.py" final
-python3 -I -B "$R/direct.py" "$OUT/direct.csv"
-python3 -I -B "$R/report.py" "$OUT"
-python3 -I -B "$KIT/check_robot.py" "$REPO" --ra "$OUT/raw/27-RA-F/run/result.json" --rr "$OUT/raw/28-RR-F/run/result.json"
+The historical registration is **closed**. Do not redispatch or replace any cell. The following describes the executed commands. The exact argument vectors, cwd, process-group identifiers, monotonic start/end and cleanup, both output streams and dispatch times are in [registered.zip](artifacts/bounds/registered.zip) under `registered/<ID>/<column>`. Its freeze.json stores class and jar digests, candidate file digests, ordered input plan and environment. finish.json records original-tree cleanliness after all calls. [Observer build](artifacts/bounds/study/build-observer.log), [external build](artifacts/bounds/study/atlas-build.txt), [synthetic driver smoke](artifacts/bounds/study/smoke.log) and [external timings](artifacts/bounds/study/dispatch.log) accompany the archive.
+
+The external repository was cloned into a separate worktree with autocrlf disabled and detached at [e0cd7f8](https://github.com/cmu-soda/ATLAS/tree/e0cd7f88b309126421103d858617a0042138e39c). Both raw copies of each allowed file were matched against the [preregistered plan](spec/single/study/plan.json). The study root was `/mnt/e/MacroATLAS/bounds-evidence`. The source export, original checkout, observer and registry used sibling names candidate, atlas, observer and registered. The local build cache and Java temporary directory were outside either checkout. Environment variables below stand for those actual absolute directories. The original build used the project's Maven mirror settings.
+
+~~~text
+(cd "$ATLAS" && mvn -B -ntp -s "$REPO/scripts/maven-settings.xml" -DskipTests compile org.apache.maven.plugins:maven-dependency-plugin:3.6.1:build-classpath -Dmdep.outputFile=target/runtime-classpath.txt -DincludeScope=runtime)
+cd "$E/candidate"
+sh -x research/bounds/build-observer.sh
+python3 -B research/bounds/smoke.py "$OUT/smoke"
+python3 -B research/bounds/registered.py
 ~~~
 
-The measurement command in each cell and its UTC timestamp are in `raw.zip`. The control prefix retains a derived legacy field for logging only. Its independent verifier uses the distinct temporary protocol and checks a single count crossing. Q changes width and the two filters on that tree. The public release has none of these settings. The original supplied pilot is an offline preflight only. It contributes no measured rows here.
+Only the last command dispatched original inputs. The study launcher required the clean verification marker, pinned plan digest, two identical raw trees for those inputs, clean external revision and matching candidate inventory. It created one exclusive registry and a flushed exclusive dispatch file before every invocation. It used a new Linux session per cell with the parent as a child subreaper, timed process creation through group termination and separately charged timeout cleanup. There was no data warmup, retry or heap increase. The default CLI's internal child inherited its heap flags. The observer uses one public learn call and reads the existing model. The official command templates and interpretations are in the [Chinese report](VALIDATION.md).
 
-## Typeset the manuscripts
+## Manuscripts
 
-~~~sh
-(cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex)
+The actual build used TeX Live 2026 on Windows with pdflatex, latexmk and Poppler. The following shell equivalents regenerate the same documents. The proof is typeset directly from its Markdown source.
+
+~~~bash
 sh scripts/build_theory.sh
+cp target/supplement/proof.pdf theory/single/proof.pdf
+(cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex)
+pdftoppm -png -scale-to-x 1000 -scale-to-y -1 paper/main.pdf "$work/article"
+pdftoppm -png -scale-to-x 1000 -scale-to-y -1 theory/single/proof.pdf "$work/proof"
 ~~~
-
-The article has a single source. The theory renderer reads the frozen Markdown derivation and writes `target/supplement/proof.pdf`. Historical composition scripts and manuscript snapshots are not part of either build. This release used TeX Live 2026. The study used OpenJDK 21.0.13.1, Python 3.14.4, Maven 3.9.9, Linux under WSL, the repository JAR, `-Xss16m` and `-Xmx3g`. Writable temporary storage is essential.
