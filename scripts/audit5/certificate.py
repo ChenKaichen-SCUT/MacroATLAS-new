@@ -144,7 +144,7 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
         same(read(sd/"goals.json"),goals,"goals")
         base,count=encoded(c)
         bh=chain=sha(base)
-        desc=dict(inputs=c.inputs,definitions=c.defs,assertions=c.facts)
+        desc=dict(inputs=c.inputs,definitions=tuple(c.defs),assertions=c.facts)
         info=dict(requestId=rid,allocation=a,layout=layout,baseHash=bh,
                   descriptor=sha(canonical(desc)),goals=sha(canonical(goals)),inputs=c.inputs)
         sid=sha(canonical(info))
@@ -188,7 +188,7 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
             status=b["status"]
             conflict=status=="LOAD_CONFLICT"
             if conflict:
-                check(op=="BEGIN" and natural(b["index"]) and 0<b["index"]<=number,"conflict")
+                check(op=="BEGIN" and natural(b["index"]) and number-len(c.facts)<b["index"]<=number,"conflict")
                 stats["loadConflicts"]+=1
             if op=="ASK":
                 check(status in ("SAT","UNSAT"),"incomplete ASK")

@@ -8,6 +8,7 @@ from time import monotonic_ns
 from . import frontend, domain, rectangles, active_bounds
 from .backends import Worker, MissingDecision, ROOT
 from .encoding import construct, recover
+from .gates import verify_segment
 
 
 def data(x):
@@ -112,6 +113,14 @@ class Run:
         self.add(key)
         self.by[self.kind][1+CALLS.index(key)]+=1
 
+    def segment(self):
+        c=self.program.c
+        start=self.high+1
+        raw,count=c.cnf(start)
+        verify_segment(c,start,raw,count)
+        self.pending=(raw,count,start,len(c.defs)-1)
+        return raw,count
+
     def exchange(self,op,body=b"",count=0):
         self.stage=op
         self.time_check()
@@ -124,8 +133,11 @@ class Run:
         require(growing==(top>self.high),"cursor drift")
         file=None
         if growing:
+            sealed,n,first,last=self.pending
+            require(body is sealed and (count,self.high+1,top)==(n,first,last),"unverified segment")
+            self.pending=None
             path=self.folder/f"{self.sequence}.cnf"
-            path.write_bytes(body)
+            require(path.write_bytes(body)==len(body),"incomplete segment write")
             file=path.relative_to(self.path).as_posix()
         elif ask: file=body.decode()
         hashed=digest(body)
@@ -148,18 +160,20 @@ class Run:
         status=response["status"]
         if ask: self.counted("returnedCalls")
         work=response["workNs"]
-        require(0<=work<=now-stamp,"worker clock")
+        require(type(work) is int and 0<=work<=now-stamp,"worker clock")
+        require(type(response["index"]) is int and (status=="LOAD_CONFLICT" or response["index"]==0),
+                "conflict index")
         self.add("transportNs",now-start-work)
         self.add({"ASK":"solveNs","BEGIN":"loadNs","APPEND":"appendNs","END":"transportNs"}[op],work)
         if status in ("TIMEOUT","UNKNOWN"): raise MissingDecision(status,"SAT4J "+op)
         if ask:
             require(status in ("SAT","UNSAT"),"decision frame")
             ids=response["assignment"]
-            require([abs(x) for x in ids]==(self.ids if status=="SAT" else []),"invalid input coverage")
+            require(type(ids) is list and all(type(x) is int and x!=0 for x in ids) and [abs(x) for x in ids]==(self.ids if status=="SAT" else []),"invalid input coverage")
             self.counted("completedCalls")
         else:
             if status=="LOAD_CONFLICT":
-                require(op=="BEGIN" and 0<response["index"]<=count,"invalid load conflict")
+                require(op=="BEGIN" and count-len(self.program.c.facts)<response["index"]<=count,"invalid load conflict")
                 self.add("loadConflicts")
             else: require(status=="OK","session acknowledgement")
         if status in ("LOAD_CONFLICT","UNSAT"): self.negatives+=1
@@ -191,6 +205,7 @@ class Run:
         c.poll()
         self.ids=list(c.inputs.values())
         require(sum(k.startswith("port/") for k in c.inputs)==self.layout["estimatedPorts"],"ports")
+        self.program.seal()
         self.levels=self.program.levels
         require([x["priority"] for x in self.levels]==self.f["ranks"],"rank registration")
         goals=dict(levels=self.levels,terms=list(self.program.terms.values()))
@@ -198,7 +213,7 @@ class Run:
         self.stage="base CNF"
         before=monotonic_ns()
         try:
-            raw,count=c.cnf(1)
+            raw,count=self.segment()
             self.chain=self.base=digest(raw)
             info=dict(requestId=self.rid,allocation=self.a,layout=self.layout,baseHash=self.base,
                       descriptor=digest(data(c.descriptor())),goals=digest(data(goals)),inputs=c.inputs)
@@ -213,9 +228,10 @@ class Run:
 
     def check_sat(self,program,q,ids,assumptions):
         c=program.c
+        require(c.frozen and program.sealed and self.high==len(c.defs)-1 and
+                all(type(x) is int and 0<abs(x)<=self.high for x in assumptions),"unconfirmed cursor")
         bit=c.evaluate(i for i in ids if i>0)
-        require(all(bit(x) for x in assumptions) and all(any(map(bit,row)) for row in c.clauses(1)),
-                "definition, unit or assumption")
+        require(all(bit(x) for x in assumptions),"unsatisfied assumption")
         graph,measured=recover(program,self.a,bit)
         values=domain.verify(self.p,self.a,graph,checkpoint=self.time_check)
         require(all(values[k]==v for k,v in measured.items()),"recovered scores")
@@ -244,7 +260,7 @@ class Run:
         try:
             assumptions=[] if self.conflict else self.program.query_literals(q)
             c=self.program.c
-            if self.high<len(c.defs)-1: inc=c.cnf(self.high+1)
+            if self.high<len(c.defs)-1: inc=self.segment()
         finally: self.add("cnfNs",monotonic_ns()-start)
         if inc: self.exchange("APPEND",*inc)
         candidate=call=None

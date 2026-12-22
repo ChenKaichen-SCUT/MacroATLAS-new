@@ -20,6 +20,7 @@ FAMILIES=[
 ("relations","T01 T08","rel combine union product_join closure inverse operands atoms Program","typed supports, lexical guard, rank","tuple algebra and occurrence scoring","cells, D06, A04/A05"),
 ("relations","T05 T06","Program.query_literals","query, threshold cache by rank and number","multiset thresholds","locks"),
 ("gates","T08 T09","*","signed literal lists, gate keys, limits","total definitions, counters, exact bytes","cells, segment attacks"),
+("gates","T09","Fixed freeze Definitions verify_segment","sealed bytes","independent signed row recognition","segment attacks"),
 ("gates","T10","Circuit.evaluate","ordered projection","one topological pass","projection faults"),
 ("search","T11","data digest save append require Monitor Run solve","command, clocks, stage, counters","integrity, deadline, failure closure","clock and frame mutations"),
 ("search","T05 T06 T12","Run.execute Run.lex Run.decide Run.inherit","closed previous proof, gain and rank","one expansion, gap-free k and exact predicates","D01-08, locks"),

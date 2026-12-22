@@ -65,6 +65,18 @@ def atoms(nodes,root,names,ops):
 
 
 class Program:
+    def __setattr__(self,k,v):
+        if k in ("levels","terms","v","scope","c","sealed") and getattr(self,"sealed",False):
+            raise TypeError("sealed program")
+        object.__setattr__(self,k,v)
+
+    def seal(self):
+        from .gates import freeze
+        self.levels=freeze(self.levels)
+        self.terms=freeze(self.terms)
+        self.v=freeze(self.v)
+        self.sealed=True
+
     def __init__(self, c, p, tables):
         self.c,self.p,self.v = c,p,tables.copy()
         self.terms = {}

@@ -6,12 +6,97 @@ and an ordered manifest of required literals. No raw source text is emitted.
 
 
 
+from io import BytesIO
+
+
+class Fixed(dict):
+    """JSON-compatible read-only snapshot. Values are recursively frozen."""
+    def reject(self,*args,**kwargs):
+        raise TypeError("frozen mapping")
+    __setitem__=__delitem__=clear=pop=popitem=setdefault=update=__ior__=reject
+
+
+def freeze(x):
+    if isinstance(x,dict): return Fixed((k,freeze(v)) for k,v in x.items())
+    if isinstance(x,(list,tuple)): return tuple(map(freeze,x))
+    return x
+
+
+class Definitions:
+    """Read-only public sequence. The circuit only adds immutable entries."""
+    def __init__(self):
+        self.__rows=[None,("true",())]
+
+    def __len__(self): return len(self.__rows)
+
+    def __getitem__(self,i): return self.__rows[i]
+
+    def _push(self,key):
+        self.__rows.append(key)
+
+
+def verify_segment(c,start,payload,count):
+    """Recognize the wire bytes once using the signed clause specification."""
+    def demand(ok):
+        if not ok: raise ValueError("segment mismatch")
+    demand(type(payload) is bytes and type(count) is int and count>0 and c.frozen)
+    stream=BytesIO(payload)
+    def line():
+        b=stream.readline()
+        demand(b.endswith(b"\n"))
+        fields=b[:-1].split(b" ") if b!=b"\n" else []
+        values=tuple(map(int,fields))
+        demand(all(str(x).encode()==field for x,field in zip(values,fields)))
+        return values
+    seen=0
+    def clause(*terms):
+        nonlocal seen
+        demand(line()==(*terms,0))
+        seen+=1
+    top=len(c.defs)-1
+    base=start==1
+    demand(1<=start<=top)
+    if base:
+        ids=tuple(c.inputs.values())
+        demand(all(type(x) is int for x in ids) and line()==ids)
+        available=iter(ids)
+    for v in range(start,top+1):
+        c.poll()
+        kind,terms=c.defs[v]
+        demand(type(terms) is tuple and all(type(x) is int and 0<abs(x)<v for x in terms))
+        if v==1:
+            demand(kind=="true" and not terms)
+            clause(1)
+        elif kind=="var":
+            demand(base and not terms and next(available,None)==v)
+        elif kind=="and":
+            demand(len(terms)>=2)
+            for x in terms:clause(-v,x)
+            clause(v,*map(int.__neg__,terms))
+        else:
+            demand(kind=="iff" and len(terms)==2)
+            a,b=terms
+            for x,y in ((-a,b),(a,-b),(a,b),(-a,-b)):
+                clause(v if (x==a)==(y==b) else -v,x,y)
+    if base:
+        demand(next(available,None) is None)
+        for _,lit in c.facts:
+            demand(type(lit) is int and 0<abs(lit)<=top)
+            clause(lit)
+    demand(seen==count and not stream.read(1))
+
+
 class Circuit:
+    def __setattr__(self,key,value):
+        if key in ("inputs","facts","defs","frozen") and getattr(self,"frozen",False):
+            raise TypeError("sealed base")
+        object.__setattr__(self,key,value)
+
     def __init__(self,checkpoint=None,gate_limit=None):
         self.checkpoint=checkpoint
         self.gate_limit=gate_limit
         self.ticks=0
-        self.defs = [None, ("true", ())]
+        self.defs = Definitions()
         self.memo = {}
         self.frozen = False
         self.inputs = {}
@@ -29,7 +114,7 @@ class Circuit:
         if self.frozen or name in self.inputs:
             raise ValueError(name)
         i = self.inputs[name] = len(self.defs)
-        self.defs.append(("var", ()))
+        self.defs._push(("var", ()))
         return i
 
     def gate(self, op, args):
@@ -37,8 +122,10 @@ class Circuit:
         key = op, tuple(args)
         if key not in self.memo:
             self.memo[key] = len(self.defs)
-            self.defs.append(key)
-        return self.memo[key]
+            self.defs._push(key)
+        v=self.memo[key]
+        if self.defs[v]!=key: raise ValueError("memo mismatch")
+        return v
 
     def all(self, xs):
         self.poll()
@@ -122,7 +209,8 @@ class Circuit:
         values = [False,True]
         def bit(x):
             return values[abs(x)] == (x>0)
-        for i,(op,args) in enumerate(self.defs[2:],2):
+        for i in range(2,len(self.defs)):
+            op,args=self.defs[i]
             self.poll()
             if op=="var": value=i in active
             elif op=="and": value=all(map(bit,args))
@@ -154,7 +242,10 @@ class Circuit:
             for _,lit in self.facts: yield [lit]
 
     def cnf(self,start):
-        self.frozen=True
+        if not self.frozen:
+            self.facts=tuple(self.facts)
+            self.inputs=Fixed(self.inputs)
+            self.frozen=True
         out=bytearray()
         if start==1:
             out.extend((" ".join(map(str,self.inputs.values()))+"\n").encode())
@@ -164,4 +255,4 @@ class Circuit:
         return bytes(out),n
 
     def descriptor(self):
-        return dict(inputs=self.inputs,definitions=self.defs,assertions=self.facts)
+        return dict(inputs=self.inputs,definitions=tuple(self.defs),assertions=self.facts)
