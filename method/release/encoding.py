@@ -41,15 +41,26 @@ def operation(c,op,l,r,j):
     suc=list(range(1,h))+[j]
     if op=="X": return [l[i] for i in suc]
     if op=="Neg": return [-b for b in l]
-    if op in ("F","G","Until"):
+    if op=="Until":
+        def step(i,tail):
+            return c.any((r[i],c.all((l[i],tail))))
+        # The first lap from bottom fixes the least entry (T07).
+        entry=-1
+        for i in range(h-1,j-1,-1):
+            entry=step(i,entry)
+        out=[entry]*h
+        tail=entry
+        for i in range(h-1,j,-1):
+            tail=out[i]=step(i,tail)
+        tail=entry
+        for i in range(j-1,-1,-1):
+            tail=out[i]=step(i,tail)
+        return out
+    if op in ("F","G"):
         table=[]
         for i in range(h):
-            # Witness sum over each first visit, with its entire left prefix.
             orbit=list(range(i,h))+list(range(j,i))
-            if op=="Until":
-                table.append(c.any(c.all([r[y]]+[l[z] for z in orbit[:k]]) for k,y in enumerate(orbit)))
-            else:
-                table.append((c.all if op=="G" else c.any)(l[y] for y in orbit))
+            table.append((c.all if op=="G" else c.any)(l[y] for y in orbit))
         return table
     if op=="And": return [c.all(pair) for pair in zip(l,r)]
     if op=="Or": return [c.any(pair) for pair in zip(l,r)]
