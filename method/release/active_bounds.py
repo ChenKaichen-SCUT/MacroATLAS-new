@@ -1,5 +1,5 @@
 """A01--A04, A10. All inputs to this analysis precede physical grounding."""
-from .frontend import BINARY,OBJECTIVE
+from .frontend import OBJECTIVE
 from .relations import operands
 
 
@@ -7,8 +7,6 @@ def derive(p,a,bd):
     total=a["effective"]
     C=total-p["n"]
     alias=a["aliases"]
-    bases=set(alias.values())
-    binary=sum(a["types"][k] in BINARY for k in bases)
     endpoints=set(alias).union(p["optional"],{"root"},(f"x{i}" for i in range(p["n"])))
 
     def free(node):
@@ -62,17 +60,12 @@ def derive(p,a,bd):
             for part in t[2:] if op=="and" else t[3:]:
                 collect(part,owner,depth)
 
-    distinct=[]
     for i,rank,owner,expr in p["facts"]:
         if rank is not None:
             for j,_ in enumerate(operands(expr)):
                 add(["soft",i,j],rank,"soft",1,1)
         else:
             collect(expr,owner,0)
-            if not owner:
-                for h in operands(expr):
-                    if h[0]=="no" and h[2][0]=="&" and tuple(map(free,h[2][2:])) in (("l","r"),("r","l")):
-                        distinct.append(h[1])
     add(["default"],0,"minsome",-1,0)
     start=max(ceilings,default=0)
     for i,j in enumerate(reversed(p["objectives"]),1):
@@ -85,24 +78,25 @@ def derive(p,a,bd):
         else: hi=0
         add(["json",i],start+i,op,-1 if op.startswith("min") else 1,hi,keys=keys)
     ranks=sorted(ceilings,reverse=True)
-    d=bd["L"]-1
-    if distinct: d=max(d,binary,bd["low"])
-    return dict(C=C,scope=a["request"],low=bd["low"],mandatory=len(bases),
-                binaryBases=binary,distinct=distinct,U=bd["Uall"],d=d,operators=bool(p["ops"]),
-                need=int(bd["needEdge"]),terms=terms,
-                ranks=ranks,upper=[ceilings[k] for k in ranks],uses=list(range(len(bd["facts"]))),
-                impossible=bd["conflict"])
+    return dict(C=C,scope=a["request"],M=bd.get("M"),D=bd.get("D"),E=bd.get("E"),
+                operators=bool(p["ops"]),impossible=bd["conflict"],terms=terms,ranks=ranks,
+                upper=[ceilings[k] for k in ranks],proofIds=[bd["root"]])
 
 
-def floor(f):
-    return max(f["need"],f["mandatory"]+f["d"],f["low"]+f["U"]+f["d"])
+def floor(f,h=0):
+    return max(f["E"],max(f["M"],h)+f["D"])
 
 
 def optimistic(f,edge):
     gains=f["upper"].copy()
-    if gains[-1] is not None:
-        gains[-1]-=edge
+    index=f["ranks"].index(0)
+    if gains[index] is not None: gains[index]-=edge
     return gains
+
+
+def region(f,h,area):
+    edge=floor(f,h)
+    return dict(edge=edge,h=h,region=area,upper=optimistic(f,edge),proofIds=f["proofIds"])
 
 
 def excludes(vector,gains):
@@ -113,14 +107,14 @@ def excludes(vector,gains):
 
 
 def outside(f,m,gains):
-    edge=max(m+1+f["d"],floor(f))
+    edge=floor(f,m+1)
     upper=optimistic(f,edge)
     reason="OPEN"
     if m==f["C"] or not f["operators"]:
         reason="EMPTY"
     elif gains is not None and excludes(upper,gains):
         reason="BOUND"
-    return dict(edge=edge,upper=upper,reason=reason)
+    return region(f,m+1,"outside")|dict(reason=reason)
 
 
 def evidence(proof):

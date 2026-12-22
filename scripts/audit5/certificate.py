@@ -169,7 +169,7 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
             budget=a0["budgetMs"]
             stamp=a0["atNs"]
             check(natural(budget) and 1<=budget<=timeout_ms and natural(stamp)
-                  and last<=stamp<=b["atNs"]<=r["elapsedNs"],"sequence clock")
+                  and last<=a0["startedNs"]<=stamp<=b["atNs"]<=r["elapsedNs"],"sequence clock")
             path=None
             if growing:
                 path=f"{folder}/{seq}.cnf"
@@ -178,11 +178,11 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
             elif op=="ASK": path=payload.decode()
             header=[op,rid,sid,index,m,seq,call,bh,chain,high+1 if growing else 0,top,number,sha(payload),budget]
             key=sha((" ".join(map(str,header))+" "+str(len(payload))).encode())
-            same(a0,dict(event="START",atNs=stamp,budgetMs=budget,header=header,payload=path),"request frame")
+            same(a0,dict(event="START",atNs=stamp,startedNs=a0["startedNs"],budgetMs=budget,header=header,payload=path),"request frame")
             work=b["workNs"]
             check(natural(work) and natural(b["atNs"]) and stamp+work<=b["atNs"],"worker cost")
             last=b["atNs"]
-            stats["transportNs"]+=last-stamp-work
+            stats["transportNs"]+=last-a0["startedNs"]-work
             stats[{"BEGIN":"loadNs","APPEND":"appendNs","ASK":"solveNs","END":"transportNs"}[op]]+=work
             status=b["status"]
             conflict=status=="LOAD_CONFLICT"
@@ -308,7 +308,7 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
     status="OPTIMAL" if best else "UNSAT"
     fields={k:best["values"][k] if best else None for k in ("gains","directions","objective")}
     expect.update(fields,**totals,**monitor,status=status,diagnostic=None,steps=steps,firstVerifiedNs=first,
-        elapsedNs=r["elapsedNs"],cleanupNs=r["cleanupNs"],inferenceNs=r["inferenceNs"],failedStage=None,
+        proofNs=r["elapsedNs"],elapsedNs=r["elapsedNs"],cleanupNs=r["cleanupNs"],inferenceNs=r["inferenceNs"],failedStage=None,
         effectiveScope=a["effective"],domain="COMPLETE@final-scope",uncovered=[],
         proofLevel="conditional-on-decisions" if negative else "no-negative-decision",
         witness=best["witness"] if best else None,certificate=dict(proofIds=f["proofIds"],

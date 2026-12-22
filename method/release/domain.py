@@ -42,52 +42,9 @@ def allocate(p):
                 impossible=any(v>1 and u in types for u,v in Counter(d[1] for d in p["names"].values()).items()))
 
 
-def bound(p,a):
-    facts = []
-    def add(kind,what,domain,tok=None,parents=()):
-        key=len(facts)
-        layer=max((facts[i]["layer"] for i in parents),default=-1)+1
-        facts.append(dict(id=key,kind=kind,value=what,domain=domain,scope=a["request"],
-                          semantics="atlas-release",layer=layer,token=tok,parents=list(parents),
-                          consumer="binary bounds" if kind=="RootType" else "typing"))
-        return key
-    known = {name:add("ExistsGlobal",name,"V",p["names"][name][0]) for name in a["types"]}
-    roots, required, named = set(),set(),set()
-    leaves = {f"x{i}" for i in range(p["n"])}
-    for _,soft,owner,expr in p["facts"]:
-        if soft is not None or owner: continue
-        for x in operands(expr):
-            if x[0] not in ("in","="): continue
-            left,right=x[2:]
-            if left[0]!="id": continue
-            if left[2]=="root" and right[0]=="id":
-                target=right[2]
-                if target in known or target in leaves:
-                    f=add("RootIs",target,"A",x[1])
-                    deps=(f,known[target]) if target in known else (f,)
-                    op=a["types"].get(target,"Literal")
-                    named.add(a["aliases"].get(target,target))
-                    add("Reach",target,"A",x[1],deps)
-                elif target in p["ops"] or target=="Literal":
-                    op=target
-                    deps=()
-                else:
-                    continue
-                add("RootType",op,"A",x[1],deps)
-                roots.add(op)
-            if left[2] in leaves and right[0]=="call" and right[2] in ("childrenAndSelfOf","subNodes") and right[3][0][0]=="id" and right[3][0][2]=="root":
-                add("Reach",left[2],"A",x[1])
-                required.add(left[2])
-    u = int(bool(roots & set(UNARY)))
-    k = int(bool(roots & set(BINARY)))
-    la = max(1,len(required))
-    m = a["mandatory"]
-    ua = max(u,sum(m.get(o,0) for o in UNARY))
-    ceiling = a["effective"]-p["n"] if set(p["ops"])&set(BINARY) else 0
-    lo,hi = max(k,la-1),min(ceiling,a["effective"]-p["n"]-ua)
-    return dict(facts=facts,L=la,U=u,Uall=ua,D=k,low=lo,
-                needEdge=True,
-                conflict=a["impossible"] or len(roots)>1 or len(named)>1 or hi<lo)
+def bound(p,a,checkpoint=None):
+    from .inference import Analysis
+    return Analysis(p,a,checkpoint).run()
 
 
 def normalize(traces):

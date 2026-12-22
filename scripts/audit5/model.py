@@ -109,6 +109,7 @@ def encoded(c,first=1):
 
 
 def validate_model(m,r,cand,assumptions):
+    p=m.p
     c=m.c
     ids=r["assignment"]
     if r["status"]=="UNSAT":

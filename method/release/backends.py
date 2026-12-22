@@ -1,4 +1,5 @@
-"""One Alloy transport. One SAT invocation per recorded query."""
+"""One deadline-bound SAT4J transport per invocation."""
+from hashlib import sha256
 from concurrent.futures import ThreadPoolExecutor
 import os
 from pathlib import Path
@@ -16,7 +17,7 @@ class MissingDecision(Exception):
         self.status=status
 
 
-class Alloy:
+class Worker:
     def __init__(self,log):
         self.log=log
         self.worker=None
@@ -29,7 +30,7 @@ class Alloy:
                 return pool.submit(job).result(timeout=min(max(0,seconds),1e9))
             except TimeoutError as err:
                 self.worker.kill()
-                raise MissingDecision("TIMEOUT","Alloy deadline") from err
+                raise MissingDecision("TIMEOUT","Worker deadline") from err
 
     def close(self,deadline,abort=False):
         proc=self.worker
@@ -37,10 +38,10 @@ class Alloy:
         def finish():
             proc.stdin.close()
             if proc.stdout.read(1):
-                raise MissingDecision("BACKEND_ERROR","trailing Alloy frame")
+                raise MissingDecision("BACKEND_ERROR","trailing Worker frame")
             code=proc.wait()
             if code:
-                raise MissingDecision("BACKEND_ERROR",f"Alloy exit {code}")
+                raise MissingDecision("BACKEND_ERROR",f"Worker exit {code}")
         try:
             if not abort: self.timed(finish,deadline)
         finally:
@@ -52,33 +53,32 @@ class Alloy:
                 except BrokenPipeError: pass
             self.worker=None
 
-    def execute(self,path,deadline,call):
-        name=str(path.absolute())
-        if "\n" in name or "\r" in name:
-            raise MissingDecision("BACKEND_ERROR","unsafe transport path")
-        if time.monotonic_ns()>=deadline:
-            raise MissingDecision("TIMEOUT","dispatch deadline")
-        if self.worker is None:
-            cp=os.pathsep.join(map(str,[ROOT/"target/classes",JAR]))
-            with Path(self.log).open("xb") as err:
-                self.worker=subprocess.Popen(["java","-Xss16m","-Xmx3g","-cp",cp,"ReleaseSolver"],
-                        stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=err)
+    def launch(self):
+        if self.worker is not None: return
+        cp=os.pathsep.join(map(str,[ROOT/"target/classes",JAR]))
+        with self.log.open("xb") as err:
+            self.worker=subprocess.Popen(["java","-Xms512m","-Xmx3g","-Xss16m",
+                "-Xlog:class+load=info:file=classes.log","-cp",cp,"ReleaseSolver"],
+                cwd=self.log.parent,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=err)
 
-        def exchange():
-            self.worker.stdin.write((name+"\n").encode())
+    def execute(self,header,body,deadline,sent):
+        raw=(" ".join(map(str,header))+" "+str(len(body))).encode("ascii")
+        def send():
+            self.worker.stdin.write(raw+b"\n")
+            self.worker.stdin.write(body)
             self.worker.stdin.flush()
+            sent()
             return self.worker.stdout.readline().decode("ascii")
         try:
-            return frame(self.timed(exchange,deadline),call)
-        except (OSError,UnicodeError) as err:
-            raise MissingDecision("BACKEND_ERROR",err) from err
+            return frame(self.timed(send,deadline),sha256(raw).hexdigest())
+        except (OSError,UnicodeError,ValueError) as error:
+            raise MissingDecision("BACKEND_ERROR",error) from error
 
 
-def frame(line,call):
-    if not re.fullmatch(fr"{call} (?:SAT|UNSAT) [0-9]+ [0-9]+(?: [0-9]+)*\n",line):
-        raise MissingDecision("BACKEND_ERROR","missing or malformed Alloy frame")
-    _,status,translate,solve,*values=line.split()
-    ids=sorted(map(int,values))
-    if (ids and (status=="UNSAT" or ids[0]<2)) or len(set(ids))!=len(ids):
-        raise MissingDecision("BACKEND_ERROR","invalid Alloy valuation")
-    return dict(status=status,translateNs=int(translate),solveNs=int(solve),assignment=ids)
+def frame(line,key):
+    if not re.fullmatch(key+r" (?:OK|SAT|UNSAT|TIMEOUT|UNKNOWN|LOAD_CONFLICT) (?:0|[1-9][0-9]*) (?:0|[1-9][0-9]*)(?: -?[1-9][0-9]*)*\n",line):
+        raise MissingDecision("BACKEND_ERROR","unmatched or damaged frame")
+    _,status,work,index,*bits=line.split()
+    if (bool(int(index))!=(status=="LOAD_CONFLICT") or (status!="SAT" and bits)):
+        raise MissingDecision("BACKEND_ERROR","response payload")
+    return dict(reply=key,status=status,workNs=int(work),index=int(index),assignment=list(map(int,bits)))

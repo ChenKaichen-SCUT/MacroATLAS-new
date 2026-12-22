@@ -7,9 +7,7 @@ def limits():
 
 
 def start(f):
-    # A named binary can already be counted in low. This is a hint only.
-    if not f["operators"]: return 0
-    return min(f["C"],max(1,f["mandatory"]+f["low"]))
+    return f["M"]
 
 
 def layout(p,a,step,m):

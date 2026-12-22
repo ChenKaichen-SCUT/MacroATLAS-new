@@ -3,7 +3,7 @@
 The only structure accepted by the serializers is a numbered acyclic circuit
 and an ordered manifest of required literals. No raw source text is emitted.
 """
-from collections import Counter
+
 
 
 class Circuit:
@@ -13,6 +13,7 @@ class Circuit:
         self.ticks=0
         self.defs = [None, ("true", ())]
         self.memo = {}
+        self.frozen = False
         self.inputs = {}
         self.facts = []
 
@@ -25,7 +26,7 @@ class Circuit:
 
     def variable(self, name):
         self.poll()
-        if name in self.inputs:
+        if self.frozen or name in self.inputs:
             raise ValueError(name)
         i = self.inputs[name] = len(self.defs)
         self.defs.append(("var", ()))
@@ -65,6 +66,7 @@ class Circuit:
         return self.any((self.all((c,a)), self.all((-c,b))))
 
     def add(self, reason, value):
+        if self.frozen: raise ValueError('permanent query')
         self.facts.append((reason,value))
 
     def unique(self, name, bits, present=1):
@@ -132,38 +134,34 @@ class Circuit:
                 raise ValueError(("unsatisfied decision",origin))
         return bit
 
-    def reachable(self):
-        used = Counter(abs(x) for _,x in self.facts)
-        for i in range(len(self.defs)-1,1,-1):
-            if i in used:
-                used.update(abs(g) for g in self.defs[i][1])
-        return used
-
-    def alloy(self):
-        """A singleton carrier, one optional self edge per input or shared gate."""
-        used = self.reachable()
-        def lit(x):
-            return expr[x] if x>0 else "(! "+expr[-x]+")"
-        expr = {1:"(some Cell)"}
-        declared, req = [], []
-        for i,(op,args) in enumerate(self.defs[2:],2):
+    def clauses(self,start):
+        for v in range(start,len(self.defs)):
             self.poll()
-            name = f"b{i}"
-            if op!="var" and i not in used:
-                continue
-            if op!="var":
-                join = " && " if op=="and" else " <=> "
-                text = "("+join.join(map(lit,args))+")"
-                if used[i]==1 and len(text)<400:
-                    expr[i]=text
-                    continue
-                req.append(f"((some {name}) <=> {text})")
-            declared.append(name)
-            expr[i]=f"(some {name})"
-        req.extend(lit(x) for _,x in self.facts if x!=1)
-        fields = ", ".join(declared)+": set Cell" if declared else ""
-        body = "\n".join("  "+line for line in req)
-        return f"one sig Cell {{ {fields} }}\nfact {{\n{body}\n}}\nrun {{}} for 1 Cell, 2 Int\n"
+            op,args=self.defs[v]
+            if op=="true" and v==1: yield [1]
+            elif op=="var" and start==1: continue
+            elif op=="and":
+                for x in args: yield [-v,x]
+                yield [v,*(-x for x in args)]
+            elif op=="iff":
+                a,b=args
+                yield [-v,-a,b]
+                yield [-v,a,-b]
+                yield [v,a,b]
+                yield [v,-a,-b]
+            else: raise ValueError("unexpected definition")
+        if start==1:
+            for _,lit in self.facts: yield [lit]
+
+    def cnf(self,start):
+        self.frozen=True
+        out=bytearray()
+        if start==1:
+            out.extend((" ".join(map(str,self.inputs.values()))+"\n").encode())
+        n=0
+        for n,row in enumerate(self.clauses(start),1):
+            out.extend((" ".join(map(str,row))+" 0\n").encode())
+        return bytes(out),n
 
     def descriptor(self):
         return dict(inputs=self.inputs,definitions=self.defs,assertions=self.facts)

@@ -133,6 +133,7 @@ class Context:
         self.branches=set()
         self.fresh=set()
         for _,_,t in source: self.add(t)
+        self.bounds=intervals(p,a,self.hard)
 
     def add(self,t):
         self.hard.update(flatten(t,"and"))

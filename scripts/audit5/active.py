@@ -43,17 +43,11 @@ def derive(p,a,bd):
         sign=1 if op in {"maxsome","soft","max-count","retain-pairs","retain-ports"} else -1
         terms.append(dict(origin=list(key),priority=rank,kind=op,direction=sign,keys=keys,
                           instances=instances,upper=0 if sign<0 else None if cap is None else instances*cap))
-    distinct=[]
     for token,rank,owner,t in p["facts"]:
         if rank is not None:
             for index,_ in enumerate(conjuncts(t)):
                 record(("soft",token,index),rank,"soft",1)
             continue
-        if not owner:
-            for part in conjuncts(t):
-                if (part[0]=="no" and part[2][0]=="&" and
-                        {var(arg) for arg in part[2][2:]}=={"l","r"}):
-                    distinct.append(part[1])
         stack=[(t,1)]
         while stack:
             expr,mult=stack.pop()

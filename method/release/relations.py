@@ -244,27 +244,33 @@ class Program:
             v if row["direction"]=="MAX" else -v for v,row in zip(gains,self.levels)],
             directions=[x["direction"] for x in self.levels])
 
-    def request(self,q):
+    def query_literals(self,q):
+        assumptions=[]
+        cache=vars(self).setdefault('thresholds',{})
         c = self.c
         def at(i,number):
             row = self.levels[i]
-            return c.at_least(row["bits"],row["shift"]+number)
+            if (i,number) not in cache:
+                cache[i,number]=c.at_least(row["bits"],row["shift"]+number)
+            return cache[i,number]
         if set(q)!={"kind","m","step","after","incumbent","locks","threshold"} or q["m"]!=self.scope-self.p["n"]:
             raise ValueError("physical query")
         for i,val in enumerate(q["locks"]):
-            c.add(f"lock/{i}",c.all((at(i,val),-at(i,val+1))))
+            assumptions.append(c.all((at(i,val),-at(i,val+1))))
         if q["kind"]=="LEVEL":
-            c.add("threshold",at(len(q["locks"]),q["threshold"]))
+            assumptions.append(at(len(q["locks"]),q["threshold"]))
         if q["kind"] in ("DELTA","EXTEND"):
             live=(self.v["DAGNode"][j,] for j in range(self.p["n"],self.scope))
-            c.add("prefix difference",c.at_least(live,q["after"]+1))
+            assumptions.append(c.at_least(live,q["after"]+1))
         if q["kind"]=="DELTA":
             equal,better = 1,-1
             for i,val in enumerate(q["incumbent"]):
                 strict = at(i,val+1)
                 better = c.any((better,c.all((equal,strict))))
                 equal = c.all((equal,at(i,val),-strict))
-            c.add("strict",better)
+            assumptions.append(better)
+        c.poll()
+        return assumptions
 
 
 QUANTIFIERS = ("one","lone","some","no")

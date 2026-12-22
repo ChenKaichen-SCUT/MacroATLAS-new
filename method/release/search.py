@@ -1,11 +1,12 @@
 """Progressive exact learning on the original final allocation."""
 from hashlib import sha256
 import json
+import sys
 from pathlib import Path
 from time import monotonic_ns
 
 from . import frontend, domain, rectangles, active_bounds
-from .backends import Alloy, MissingDecision, ROOT
+from .backends import Worker, MissingDecision, ROOT
 from .encoding import construct, recover
 
 
@@ -30,22 +31,53 @@ def require(ok,why):
     if not ok: raise MissingDecision("CHECK_FAILED",why)
 
 
-def validate_return(answer):
-    if answer.get("status")=="UNKNOWN":
-        raise MissingDecision("UNKNOWN","undecided backend")
-    if set(answer)!={"assignment","translateNs","solveNs","status"} or answer["status"] not in ("SAT","UNSAT"):
-        raise MissingDecision("BACKEND_ERROR","decision schema")
-    ids=answer["assignment"]
-    require(all(type(t) is int and t>=0 for t in (answer["translateNs"],answer["solveNs"])),"timing")
-    require(type(ids) is list and all(type(i) is int and i>=2 for i in ids)
-            and ids==sorted(set(ids)) and (not ids or answer["status"]=="SAT"),"assignment")
+KINDS=("FEASIBLE","EXTEND","DELTA","LEVEL")
+CLOCKS=("buildNs","cnfNs","loadNs","appendNs","solveNs","transportNs","verifyNs")
+COUNTS=("logicalQueries","staticDischarges","reusedProofs","actualCalls","returnedCalls",
+        "completedCalls","verifiedCalls","baseBuilds","baseLoads","solverInstances","baseVars",
+        "baseClauses","appendBatches","addedVars","addedClauses","assumptions","loadConflicts")
+CALLS=("actualCalls","returnedCalls","completedCalls","verifiedCalls")
 
 
-def metrics(c,layout,count):
-    ports=sum(key.startswith("port/") for key in c.inputs)
-    require(ports==layout["estimatedPorts"],"port preflight")
-    return layout|dict(bytes=count,inputs=len(c.inputs),portInputs=ports,gates=len(c.defs)-2,
-                       temporalGates=c.temporal_count,labels=sum(key.startswith("label/") for key in c.inputs))
+class Monitor:
+    """Measure Python rendering entries and the loading of translation classes."""
+    def __init__(self):
+        self.renders=0
+        self.last=sys.getprofile()
+        self.tool=None
+        if hasattr(sys,"monitoring"):
+            mon=sys.monitoring
+            for i in range(5,-1,-1):
+                if mon.get_tool(i) is None:
+                    mon.use_tool_id(i,"cnf-render-audit")
+                    self.tool=i
+                    mon.register_callback(i,mon.events.PY_START,self.entry)
+                    mon.set_events(i,mon.events.PY_START)
+                    return
+        sys.setprofile(self.profile)
+
+    def entry(self,code,*_):
+        if code.co_name=="alloy": self.renders+=1
+        else: return sys.monitoring.DISABLE
+
+    def profile(self,frame,event,arg):
+        if event=="call" and frame.f_code.co_name=="alloy": self.renders+=1
+        if self.last: self.last(frame,event,arg)
+
+    def finish(self,path):
+        if self.tool is None: sys.setprofile(self.last)
+        else:
+            mon=sys.monitoring
+            mon.set_events(self.tool,0)
+            mon.register_callback(self.tool,mon.events.PY_START,None)
+            mon.free_tool_id(self.tool)
+        deps=path/"classes.log"
+        classes=deps.read_text(errors="replace") if deps.exists() else ""
+        counts=dict(alloyRenderCalls=self.renders,alloyParseCalls=classes.count(".CompUtil "),
+                    kodkodTranslateCalls=classes.count(".TranslateAlloyToKodkod "))
+        save(path/"monitor.json",counts)
+        require(not any(counts.values()),"unexpected legacy translation")
+        return counts
 
 
 class Run:
@@ -55,26 +87,133 @@ class Run:
         self.path=path
         self.events=path/"events.jsonl"
         self.events.touch(exist_ok=False)
-        self.worker=Alloy(path/"worker.log")
-        command=dict(protocol="prefix-evidence-1",semantics="atlas-release",scopePolicy="final-scope",
+        self.worker=Worker(path/"worker.log")
+        self.command=dict(protocol="prefix-cnf-2",semantics="atlas-release",scopePolicy="final-scope",
                      engine="macro",fallback=False,timeoutMs=timeout_ms,limits=rectangles.limits())
-        save(path/"command.json",command)
-        self.r=command|dict(steps=[],actualCalls=0,completedCalls=0,firstVerifiedNs=None,
-                            compileNs=0,translateNs=0,solveNs=0,verifyNs=0)
+        save(path/"command.json",self.command)
+        self.r=self.command|dict(steps=[],firstVerifiedNs=None,inferenceNs=0,cleanupNs=0,
+                            **dict.fromkeys(CLOCKS+COUNTS,0))
+        self.monitor=Monitor()
+        self.stage="read"
+        self.sequence=self.negatives=0
+        self.stats=None
 
     def elapsed(self):
         return monotonic_ns()-self.begin
 
     def time_check(self):
-        if monotonic_ns()>=self.deadline:
-            raise MissingDecision("TIMEOUT","learning deadline")
+        if monotonic_ns()>=self.deadline: raise MissingDecision("TIMEOUT","learning deadline")
 
-    def check_sat(self,program,q,ids,text):
+    def add(self,key,v=1):
+        self.r[key]+=v
+        self.stats[key]+=v
+
+    def counted(self,key):
+        self.add(key)
+        self.by[self.kind][1+CALLS.index(key)]+=1
+
+    def exchange(self,op,body=b"",count=0):
+        self.stage=op
+        self.time_check()
+        start=self.elapsed()
+        if op=="BEGIN": self.worker.launch()
+        growing=op in ("BEGIN","APPEND")
+        ask=op=="ASK"
+        self.sequence+=1
+        top=len(self.program.c.defs)-1
+        require(growing==(top>self.high),"cursor drift")
+        file=None
+        if growing:
+            path=self.folder/f"{self.sequence}.cnf"
+            path.write_bytes(body)
+            file=path.relative_to(self.path).as_posix()
+        elif ask: file=body.decode()
+        hashed=digest(body)
+        call=self.r["actualCalls"]+1 if ask else 0
+        self.time_check()
+        budget=max(1,(self.deadline-monotonic_ns())//10**6)
+        header=[op,self.rid,self.sid,self.layout["step"],self.layout["slots"],self.sequence,call,
+                self.base,self.chain,self.high+1 if growing else 0,top,count,hashed,budget]
+        stamp=self.elapsed()
+        append(self.events,dict(event="START",atNs=stamp,startedNs=start,header=header,budgetMs=budget,payload=file))
+        def sent():
+            if ask: self.counted("actualCalls")
+        try:
+            response=self.worker.execute(header,body,self.deadline,sent)
+        except Exception as err:
+            append(self.events,dict(event="FAILURE",atNs=self.elapsed(),error=str(err)))
+            raise
+        now=self.elapsed()
+        append(self.events,response|dict(event="RETURN",atNs=now))
+        status=response["status"]
+        if ask: self.counted("returnedCalls")
+        work=response["workNs"]
+        require(0<=work<=now-stamp,"worker clock")
+        self.add("transportNs",now-start-work)
+        self.add({"ASK":"solveNs","BEGIN":"loadNs","APPEND":"appendNs","END":"transportNs"}[op],work)
+        if status in ("TIMEOUT","UNKNOWN"): raise MissingDecision(status,"SAT4J "+op)
+        if ask:
+            require(status in ("SAT","UNSAT"),"decision frame")
+            ids=response["assignment"]
+            require([abs(x) for x in ids]==(self.ids if status=="SAT" else []),"invalid input coverage")
+            self.counted("completedCalls")
+        else:
+            if status=="LOAD_CONFLICT":
+                require(op=="BEGIN" and 0<response["index"]<=count,"invalid load conflict")
+                self.add("loadConflicts")
+            else: require(status=="OK","session acknowledgement")
+        if status in ("LOAD_CONFLICT","UNSAT"): self.negatives+=1
+        if op=="BEGIN":
+            self.add("solverInstances")
+            self.add("baseLoads")
+        elif op=="APPEND":
+            self.chain=digest((self.chain+hashed).encode())
+            self.add("appendBatches")
+            self.add("addedVars",top-self.high)
+            self.add("addedClauses",count)
+        self.high=top
+        self.time_check()
+        return response
+
+    def begin_prefix(self):
+        self.history=[]
+        self.locks=[]
+        self.high=0
+        self.stats=dict.fromkeys(COUNTS+CLOCKS,0)
+        self.by={k:[0]*5 for k in KINDS}
+        self.stage="construct"
+        before=monotonic_ns()
+        try:
+            self.program=construct(self.p,self.a,self.layout["w"],self.time_check)
+            self.add("baseBuilds")
+        finally: self.add("buildNs",monotonic_ns()-before)
+        c=self.program.c
+        c.poll()
+        self.ids=list(c.inputs.values())
+        require(sum(k.startswith("port/") for k in c.inputs)==self.layout["estimatedPorts"],"ports")
+        self.levels=self.program.levels
+        require([x["priority"] for x in self.levels]==self.f["ranks"],"rank registration")
+        goals=dict(levels=self.levels,terms=list(self.program.terms.values()))
+        save(self.folder/"goals.json",goals)
+        self.stage="base CNF"
+        before=monotonic_ns()
+        try:
+            raw,count=c.cnf(1)
+            self.chain=self.base=digest(raw)
+            info=dict(requestId=self.rid,allocation=self.a,layout=self.layout,baseHash=self.base,
+                      descriptor=digest(data(c.descriptor())),goals=digest(data(goals)),inputs=c.inputs)
+            self.sid=digest(data(info))
+            save(self.folder/"manifest.json",info|dict(sessionId=self.sid))
+            self.add("baseVars",len(c.defs)-1)
+            self.add("baseClauses",count)
+        finally: self.add("cnfNs",monotonic_ns()-before)
+        self.conflict=self.exchange("BEGIN",raw,count)["status"]=="LOAD_CONFLICT"
+
+    def check_sat(self,program,q,ids,assumptions):
         c=program.c
-        bit=c.evaluate(set(ids).intersection(c.inputs.values()))
-        header=text.split("{",1)[1].split("}")[0].split(":")[0]
-        fields=[int(k[1:]) for k in header.replace(","," ").split()]
-        require(ids==[i for i in fields if bit(i)],"declared assignment")
+        bit=c.evaluate(i for i in ids if i>0)
+        require(all(bit(x) for x in assumptions) and all(any(map(bit,row)) for row in c.clauses(1)),
+                "definition, unit or assumption")
         graph,measured=recover(program,self.a,bit)
         values=domain.verify(self.p,self.a,graph,checkpoint=self.time_check)
         require(all(values[k]==v for k,v in measured.items()),"recovered scores")
@@ -87,60 +226,56 @@ class Run:
         return dict(witness=graph,values=values,fromCall=self.r["actualCalls"])
 
     def decide(self,kind,locks=(),threshold=None):
+        self.kind=kind
+        self.add("logicalQueries")
+        self.by[kind][0]+=1
         self.time_check()
-        r=self.r
-        start=monotonic_ns()
-        i=r["actualCalls"]+1
-        path=self.folder/f"decision-{i}.als"
+        self.stage="predicate"
         q=dict(kind=kind,m=self.layout["slots"],step=self.layout["step"],locks=list(locks),
                threshold=threshold,after=self.prev["m"] if kind in ("EXTEND","DELTA") else None,
                incumbent=self.prev["gains"] if kind=="DELTA" else None)
+        area=active_bounds.region(self.f,0,"global") if q["after"] is None else (
+             active_bounds.region(self.f,q["after"]+1,"difference"))
+        reference=next((j for j,v in enumerate(self.history,1) if v["query"]==q),None)
+        start=monotonic_ns()
+        inc=None
         try:
-            program=construct(self.p,self.a,self.layout["w"],self.time_check)
-            program.request(q)
-            c=program.c
-            c.poll()
-            if not self.levels:
-                self.levels=program.levels
-                require([x["priority"] for x in self.levels]==self.f["ranks"],"rank registration")
-                save(self.folder/"goals.json",dict(levels=self.levels,terms=list(program.terms.values())))
-            text=c.alloy()
-            content=text.encode()
-            path.write_bytes(content)
-            dispatch=dict(call=i,event="START",query=q,model=path.relative_to(self.path).as_posix(),
-                          modelHash=digest(content),circuit=digest(data(c.descriptor())),
-                          layout=metrics(c,self.layout,len(content)))
-        finally:
-            compile_ns=monotonic_ns()-start
-            r["compileNs"]+=compile_ns
-        self.time_check()
-        sent=self.elapsed()
-        append(self.events,dispatch|dict(atNs=sent,compileNs=compile_ns))
-        r["actualCalls"]=i
-        try:
-            answer=self.worker.execute(path,self.deadline,i)
-            validate_return(answer)
-            returned=self.elapsed()
-            require(answer["translateNs"]+answer["solveNs"]<=returned-sent,"backend clock")
-        except Exception as error:
-            append(self.events,dict(call=i,event="FAILURE",atNs=self.elapsed(),error=str(error)))
-            raise
-        append(self.events,answer|dict(call=i,event="RETURN",atNs=returned))
-        r["completedCalls"]+=1
-        for key in ("translateNs","solveNs"): r[key]+=answer[key]
-        self.time_check()
+            assumptions=[] if self.conflict else self.program.query_literals(q)
+            c=self.program.c
+            if self.high<len(c.defs)-1: inc=c.cnf(self.high+1)
+        finally: self.add("cnfNs",monotonic_ns()-start)
+        if inc: self.exchange("APPEND",*inc)
+        candidate=call=None
+        if self.conflict or -1 in assumptions:
+            action="LOAD_CONFLICT" if self.conflict else "FALSE"
+            self.add("staticDischarges")
+        elif reference:
+            action="REUSE"
+            self.add("reusedProofs")
+            candidate=self.history[reference-1]["candidate"]
+        else:
+            action="ASK"
+            payload=" ".join([digest(data(q)),*map(str,assumptions)]).encode()
+            self.add("assumptions",len(assumptions))
+            result=self.exchange("ASK",payload)
+            call=self.r["actualCalls"]
+        self.stage="verify"
         start=monotonic_ns()
         try:
-            candidate=None
-            if answer["status"]=="SAT":
-                candidate=self.check_sat(program,q,answer["assignment"],text)
+            if call:
+                if result["status"]=="SAT":
+                    candidate=self.check_sat(self.program,q,result["assignment"],assumptions)
+                self.counted("verifiedCalls")
         finally:
             cost=monotonic_ns()-start
-            r["verifyNs"]+=cost
+            self.add("verifyNs",cost)
         checked=self.elapsed()
-        if candidate and r["firstVerifiedNs"] is None: r["firstVerifiedNs"]=checked
-        append(self.folder/"queries.jsonl",dict(query=q,status=answer["status"],call=i,candidate=candidate,
-                                                  verifyNs=cost,checkedNs=checked))
+        if candidate and self.r["firstVerifiedNs"] is None: self.r["firstVerifiedNs"]=checked
+        row=dict(query=q,action=action,call=call,reference=reference,status="SAT" if candidate else "UNSAT",
+                 assumptions=assumptions,cursor=self.high,chain=self.chain,region=active_bounds.evidence(area),
+                 candidate=candidate,verifyNs=cost,checkedNs=checked)
+        self.history.append(row)
+        append(self.folder/"queries.jsonl",row)
         self.time_check()
         return candidate
 
@@ -153,6 +288,8 @@ class Run:
             if ceiling[i] is not None: hi=min(hi,ceiling[i])
             lo=seed["values"]["gains"][i]
             require(lo<=hi,"unsound ceiling")
+            initial=hi
+            reason="BOUND_MET" if lo==hi else "BISECTION"
             while lo<hi:
                 mid=(lo+hi+1)//2
                 hit=self.decide("LEVEL",locks,mid)
@@ -162,6 +299,8 @@ class Run:
                     seed=hit
                     lo=seed["values"]["gains"][i]
                     require(lo<=hi,"decision exceeds ceiling")
+            self.locks.append(dict(rank=i,initial=initial,value=lo,reason=reason,
+                                   proofIds=self.f["proofIds"],attainer=seed["fromCall"]))
             locks.append(lo)
         return seed
 
@@ -181,21 +320,28 @@ class Run:
         self.r.update({k:p[k] for k in ("B","budget","sourceHash","requestHash")})
         self.a=domain.allocate(p)
         self.r.update(normalized=domain.normalize(p["traces"]),effectiveScope=self.a["effective"])
-        bd=domain.bound(p,self.a)
-        save(self.path/"bounds.json",dict(allocation=self.a,bounds=bd))
-        self.f=active_bounds.derive(p,self.a,bd)
-        save(self.path/"target.json",active_bounds.evidence(self.f))
+        self.rid=digest(data([p["sourceHash"],p["requestHash"],self.command]))
+        self.stage="inference"
+        start=monotonic_ns()
+        try:
+            bd=domain.bound(p,self.a,self.time_check)
+            save(self.path/"bounds.json",dict(allocation=self.a,bounds=active_bounds.evidence(bd)))
+            self.f=active_bounds.derive(p,self.a,bd)
+            save(self.path/"target.json",active_bounds.evidence(self.f))
+        finally: self.r["inferenceNs"]=monotonic_ns()-start
+        self.time_check()
         if self.f["impossible"]: return None,"CONFLICT"
         m=rectangles.start(self.f)
         best=self.prev=None
         while True:
             self.time_check()
             step=len(self.r["steps"])+1
+            self.stage="layout"
             self.layout=rectangles.layout(p,self.a,step,m)
             self.folder=self.path/f"step-{step}-{m}"
             self.folder.mkdir()
             before=self.r["actualCalls"]
-            self.levels=None
+            self.begin_prefix()
             seed=self.decide("FEASIBLE" if not self.prev else "DELTA" if best else "EXTEND")
             inherited=seed is None and best is not None
             cost=0
@@ -204,14 +350,19 @@ class Run:
                 try: self.inherit(best)
                 finally:
                     cost=monotonic_ns()-start
-                    self.r["verifyNs"]+=cost
+                    self.add("verifyNs",cost)
             elif seed:
                 best=self.lex(seed)
+            self.exchange("END")
+            self.program=self.history=self.levels=None
             vector=best["values"]["gains"] if best else None
             residual=active_bounds.outside(self.f,m,vector)
             self.prev=dict(step=step,m=m,after=self.prev["m"] if self.prev else None,gains=vector,
                            fromCall=best["fromCall"] if best else None,calls=self.r["actualCalls"]-before,
-                           inherited=inherited,inheritNs=cost,outside=active_bounds.evidence(residual))
+                           inherited=inherited,inheritNs=cost,outside=active_bounds.evidence(residual),stats=self.stats,
+                           byKind=self.by,locks=self.locks,M_lb=self.f["M"],D_lb=self.f["D"],E_lb=self.f["E"],
+                           proofIds=self.f["proofIds"],w=self.layout["w"],s=p["B"],effectiveScope=self.a["effective"],
+                           C=self.f["C"])
             self.r["steps"].append(self.prev)
             save(self.folder/"result.json",self.prev)
             if residual["reason"]!="OPEN": return best,residual["reason"]
@@ -236,23 +387,31 @@ def solve(request,output,timeout_ms=120000):
     except Exception as error:
         problem=error
     finally:
+        start=monotonic_ns()
+        if problem is None: run.stage="cleanup"
         try: run.worker.close(run.deadline,abort=problem is not None)
         except Exception as error: problem=error
+        try: state.update(run.monitor.finish(path))
+        except Exception as error: problem=error
+        state["cleanupNs"]=monotonic_ns()-start
     elapsed=run.elapsed()
     if elapsed>=timeout_ms*10**6:
         problem=MissingDecision("TIMEOUT","total deadline including cleanup")
-    state.update(elapsedNs=elapsed,objective=None,gains=None,directions=None,witness=None,diagnostic=None,
+    state.update(proofNs=elapsed if problem is None else None,elapsedNs=elapsed,objective=None,gains=None,directions=None,witness=None,diagnostic=None,
                  certificate=None,proofLevel=None,domain=None,uncovered=["unproved"])
+    state["failedStage"]=run.stage if problem is not None else None
     if problem is not None:
         if isinstance(problem,(MemoryError,OverflowError,RecursionError)): status="CAPACITY"
         elif isinstance(problem,(MissingDecision,frontend.Rejected)): status=problem.status
         elif isinstance(problem,(OSError,UnicodeError)) and "B" not in state: status="INVALID_INPUT"
         else: status="CHECK_FAILED"
+        state["partial"]=run.stats
         state.update(status=status,diagnostic=type(problem).__name__+" "+str(problem))
     else:
         state.update(status="OPTIMAL" if best else "UNSAT",domain="COMPLETE@final-scope",uncovered=[],
-                     proofLevel="conditional-on-decisions",
-                     certificate=dict(reason=reason,fromCall=best["fromCall"] if best else None))
+                     proofLevel="conditional-on-decisions" if run.negatives else "no-negative-decision",
+                     certificate=dict(proofIds=run.f["proofIds"],
+                         excluded=[0,run.f["C"] if run.f["impossible"] else run.f["M"]-1],reason=reason,fromCall=best["fromCall"] if best else None))
         if best:
             state.update(witness=best["witness"])
             state.update({key:best["values"][key] for key in ("objective","directions","gains")})
