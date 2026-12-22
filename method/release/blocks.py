@@ -182,8 +182,8 @@ def catalog(p,plan):
                 records=mapping,words=list(second.values()))
 
 
-def tile(c,p,a,v,plan,book):
-    n,capacity=p["n"],a["effective"]
+def tile(c,p,a,v,plan,book,physical=None):
+    n,capacity=p["n"],a["effective"] if physical is None else physical
     heads,occupancy,blocks={},[[] for _ in range(capacity)],{}
     internal=[]
     labels={o:[] for o in p["ops"]}

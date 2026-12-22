@@ -260,8 +260,16 @@ class Program:
             c.add(f"lock/{i}",c.all((at(i,val),-at(i,val+1))))
         if q["kind"]=="LEVEL":
             c.add("threshold",at(len(q["locks"]),q["threshold"]))
-        if q["kind"]=="DELTA":
+        if "m" in q:
+            if q["m"]!=self.scope-self.p["n"]:
+                raise ValueError("physical query")
+            if q["kind"] in ("DELTA","EXTEND"):
+                m,b=q["after"]
+                live=(self.v["DAGNode"][j,] for j in range(self.p["n"],self.scope))
+                c.add("rectangle difference",c.any((c.at_least(live,m+1),c.at_least(self.k,b+1))))
+        elif q["kind"]=="DELTA":
             c.add("new interval",c.at_least(self.k,q["after"]+1))
+        if q["kind"]=="DELTA":
             equal,better = 1,-1
             for i,val in enumerate(q["incumbent"]):
                 strict = at(i,val+1)

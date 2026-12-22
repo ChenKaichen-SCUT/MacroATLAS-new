@@ -7,15 +7,15 @@ from .frontend import UNARY,BINARY
 
 
 def skeleton(c,p,a):
-    n,B=p["n"],a["effective"]
+    n=p["n"]
     fixed={f"x{i}":{(i,):1} for i in range(n)}
     fixed.update({o:{} for o in p["ops"]})
     fixed.update(Literal={(i,):1 for i in range(n)},DAGNode={(i,):1 for i in range(n)},l={},r={})
     return fixed
 
 
-def bind(c,p,a,v):
-    n,B=p["n"],a["effective"]
+def bind(c,p,a,v,physical=None):
+    n,B=p["n"],a["effective"] if physical is None else physical
     if a["impossible"]: c.add("inconsistent hierarchy",-1)
     for op in p["ops"]:
         c.add("capacity/"+op,-c.at_least(v[op].values(),a["signatures"][op]["cap"]+1))
@@ -91,11 +91,13 @@ def closed_time(c,word,child,j):
     return [-v for v in values] if invert else values
 
 
-def temporal(c,p,a,v,blocks=None,profile=False):
+def temporal(c,p,a,v,blocks=None,profile=False,physical=None):
+    c.profile_count=0
+    before=len(c.defs)
     for sample,(sign,j,rows) in enumerate(normalize(p["traces"])):
         ticks=range(len(rows))
         result=[[1 if s[i]=="1" else -1 for s in rows] for i in range(p["n"])]
-        for i in range(p["n"],a["effective"]):
+        for i in range(p["n"],a["effective"] if physical is None else physical):
             def child(side,src):
                 return [c.any(c.all((v[side].get((src,k),-1),result[k][h])) for k in range(src)) for h in ticks]
             choices=[]
@@ -105,6 +107,7 @@ def temporal(c,p,a,v,blocks=None,profile=False):
                     if len(word)==1 and word[0] in BINARY:
                         values=operation(c,word[0],left,child("r",start),j)
                     elif profile and "X" not in p["ops"]:
+                        c.profile_count+=1
                         values=closed_time(c,word,left,j)
                     else:
                         values=left
@@ -119,8 +122,13 @@ def temporal(c,p,a,v,blocks=None,profile=False):
         c.add("sample/"+str(sample),hit if sign else -hit)
 
 
-def construct(p,a,options,plan,catalog,checkpoint=None,gate_limit=None):
+    c.temporal_count=len(c.defs)-before
+
+
+def construct(p,a,options,plan,catalog,checkpoint=None,gate_limit=None,physical=None):
     engine=options["engine"]
+    if physical is not None and (engine!="macro" or not p["n"]<=physical<=a["effective"]):
+        raise ValueError("physical width")
     c=Circuit(checkpoint,gate_limit)
     v=skeleton(c,p,a)
     blocks=None
@@ -132,10 +140,10 @@ def construct(p,a,options,plan,catalog,checkpoint=None,gate_limit=None):
         explicit(c,p,a,v)
     elif engine=="macro":
         from .blocks import tile
-        blocks=tile(c,p,a,v,plan,catalog)
+        blocks=tile(c,p,a,v,plan,catalog,physical)
     else:
         raise ValueError(engine)
-    bind(c,p,a,v)
+    bind(c,p,a,v,physical)
     program=Program(c,p,v,options["semantics"],not options["findAny"])
     if engine=="smt":
         equations(c,p,a,v,program.plus)
@@ -143,7 +151,7 @@ def construct(p,a,options,plan,catalog,checkpoint=None,gate_limit=None):
         if engine=="macro":
             from .blocks import protect
             protect(c,p,a,v,program,blocks,plan,catalog)
-        temporal(c,p,a,v,blocks,options.get("timeCircuit")=="profile")
+        temporal(c,p,a,v,blocks,options.get("timeCircuit")=="profile",physical)
     return program
 
 
