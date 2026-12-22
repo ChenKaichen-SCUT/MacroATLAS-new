@@ -50,3 +50,7 @@ For new evidence only, replace a scope component longer than 128 decimal digits 
 ## Completion boundary
 
 The successful decision cutoff is the single measured elapsed-nanosecond value at logical commitment after worker cleanup and verification. It must be strictly below the specified timeout in nanoseconds. The filesystem publication of this result occurs afterward. Even a static zero-call conflict cannot publish UNSAT if that final measurement has expired. A clock at 999999 ns on the last poll and 1000001 ns at commitment separates the two events for a 1 ms limit.
+
+## Registration order and comparison order
+
+The first frozen review exposed a false certificate rejection. A single AP with one compulsory F root, budget [1] and JSON [min-size, max-count(F)] has exactly one admissible graph. Its default, count and size contribution records occur in that order. Its reported vector is [2,1,1], ordered by size, count and then default. Define registration order for A03 and A12 precisely. For N JSON entries and maximum earlier rank h (at least zero), entry j in source order starting at zero is identified as ["json",N−j] at priority h+N−j. Append these records after the implicit term, in increasing identifier order. Compare by decreasing priority. Both orders are mandatory, including for duplicate goal kinds and empty activations. The rejected alias certificate and reduced two-goal example are retained as regressions.
