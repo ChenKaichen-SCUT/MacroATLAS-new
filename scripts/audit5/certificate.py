@@ -1,4 +1,5 @@
 """Verify inputs, all actual witnesses and whole decision files, then prove search."""
+from . import active
 from functools import lru_cache
 from pathlib import Path
 from copy import deepcopy
@@ -111,11 +112,17 @@ def natural(v):
 
 
 def invocation(cmd,r,config,timeout_ms):
-    check(cmd.get("protocol")==PROTOCOL,"unsupported evidence version, use the pinned historical verifier")
-    fields(cmd,BASE,"command")
+    progressive=cmd.get("protocol")==active.VERSION
+    if progressive:
+        check(config is not None and timeout_ms is not None,"external invocation required")
+        same(cmd["limits"],active.limits(),"resource settings")
+    check(progressive or cmd.get("protocol")==PROTOCOL,"unsupported evidence version, use the pinned historical verifier")
+    fields(cmd,BASE|({"limits"} if progressive else set()),"command")
     for key,v in cmd.items(): same(r[key],v,"option "+key)
     o=cmd["options"]
-    fields(o,{"semantics","engine","search","scopePolicy","b","firstQuotient","sampleQuotient",
+    if progressive:
+        check(o["engine"]=="macro" and o["materialization"] in ("full","progressive"),"materialization route")
+    fields(o,({"materialization"} if progressive else set())|{"semantics","engine","search","scopePolicy","b","firstQuotient","sampleQuotient",
               "reuse","stopRule","smtSession","expected","findAny","stride","blockWidth","timeCircuit"},"configuration")
     if config is not None: same(o,config,"requested options")
     if timeout_ms is not None: same(timeout_ms,cmd["timeoutMs"],"requested timeout")
@@ -154,13 +161,13 @@ def inventory(run,allowed):
 
 def incomplete(r,run):
     """No incomplete state can establish either truth value or a bound."""
-    fields(r,COMMON|{"diagnostic"}|(IDENTITY if "sourceHash" in r else set()),"failed result")
+    fields(r,COMMON|({"limits","attempt"} if r["protocol"]==active.VERSION else set())|{"diagnostic"}|(IDENTITY if "sourceHash" in r else set()),"failed result")
     same([r[k] for k in ("witness","objective","certificate","proofLevel")],[None,None,None,"none"],"failed claim")
     check(isinstance(r["diagnostic"],str) and (run/"failure.txt").is_file(),"failure diagnostic")
     journal=run/"events.jsonl"
     records=lines(journal) if journal.exists() else []
     for i,h in enumerate(records):
-        same((h["protocol"],h["call"],h["engine"]),(PROTOCOL,1+i//2,r["engine"]),"failed call")
+        same((h["protocol"],h["call"],h["engine"]),(r["protocol"],1+i//2,r["engine"]),"failed call")
         if i%2==0:
             check(h["event"]=="START","failed start")
             fields(h,EVENT|START,"failed start")
@@ -180,6 +187,9 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
     r=read(run/"result.json")
     cmd=read(run/"command.json")
     identity=invocation(cmd,r,config,timeout_ms)
+    protocol=cmd["protocol"]
+    new=protocol==active.VERSION
+    extra={"limits"} if new else set()
     same(cmd["caseId"],request.stem,"case")
     o=cmd["options"]
     engine,mode=o["engine"],o["semantics"]
@@ -231,7 +241,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
             allowed.add("request.json")
     if error is not None:
         same(r["status"],"UNSUPPORTED" if isinstance(error,Outside) else "INVALID_INPUT","reject")
-        fields(r,COMMON|{"diagnostic"},"source rejection")
+        fields(r,COMMON|extra|{"diagnostic"},"source rejection")
         same([r[k] for k in ("actualCalls","completedCalls","controlCalls","lastRoundCalls",
                               "certificate","objective","witness","proofLevel","scopes")],
              [0,0,0,0,None,None,None,"none",[]],"invalid dispatch")
@@ -288,22 +298,38 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
         if plan:
             allowed.add(sd.name+"/observation-plan.json")
             if stage["rounds"]: allowed.add(sd.name+"/representative-proof.json")
-        if stage["rounds"] and engine!="tiny": allowed.add(sd.name+"/goals.json")
+        if stage["rounds"] and engine!="tiny" and not new: allowed.add(sd.name+"/goals.json")
         search=o["search"]
         high=bd["high"] if search=="guided" else bd["ceiling"]
         low=bd["low"] if search=="guided" else 0
         if search=="fixed": low=high=min(bd["ceiling"],o["b"])
         if search=="full": low=high
         stop="STATIC_UNSAT" if search=="guided" and bd["conflict"] else "CONTINUE"
-        if stop=="STATIC_UNSAT": check(not stage["rounds"] and not pool,"false static exclusion")
+        if new:
+            f=active.derive(p,a,bd,o)
+            same(read(sd/"target.json"),f,"global proof")
+            allowed.add(sd.name+"/target.json")
+            high=f["target"]
+            stop="STATIC_UNSAT" if f["impossible"] else "CONTINUE"
+        if stop=="STATIC_UNSAT": check(not stage["rounds"] and not any(z[0]<=high for z in pool or []),"false static exclusion")
         before_scope=call
         last=None
         b=low
         planned=set()
-        for summary in stage["rounds"]:
+        for ordinal,summary in enumerate(stage["rounds"],1):
+            extra_step=set()
+            if new:
+                m,b=active.next_step(f,o,last)
+                rd=sd/f"step-{ordinal}-{m}-{b}"
+                extra_step={"m","step","prev","outside","preflight"}
+                same([summary["m"],summary["step"],summary["prev"]],[m,ordinal,ordinal-1 or None],"rectangle predecessor")
+                allowed.add((rd/"goals.json").relative_to(run).as_posix())
+                pre=active.physical(p,a,dict(m=m,b=b,step=ordinal),plan)
+                same(summary["preflight"],dict(**pre,m=m,b=b,matrixBytes=8*pre["w"]**2),"physical layout")
+            else:
+                rd=sd/f"round-{b}"
             check(stop=="CONTINUE" and b<=high and summary["b"]==b,"prefix order")
-            rd=sd/f"round-{b}"
-            fields(summary,COST|{"b","request","candidate","locked","method","actualCalls","firstCall",
+            fields(summary,COST|extra_step|{"b","request","candidate","locked","method","actualCalls","firstCall",
                                  "lastCall","certificate","optimistic","elapsedNs"},"round")
             check(all(natural(summary[k]) for k in COST|{"elapsedNs","b","firstCall","lastCall","actualCalls"}),"round counters")
             planned.add(rd.name)
@@ -317,6 +343,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
             def consume(kind,locks=(),threshold=None,after=None,incumbent=None):
                 nonlocal call,template,replayed,prior_verify
                 q=dict(kind=kind,b=b,locks=list(locks),threshold=threshold,after=after,incumbent=incumbent)
+                if new: q.update(m=m,step=ordinal)
                 z=next(cursor,None)
                 check(z is not None,"missing decision")
                 same(z["query"],q,"exact lock, threshold or slice")
@@ -329,7 +356,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
                 fields(start,START|EVENT,"start")
                 fields(end,returned|EVENT,"return")
                 fields(z,START|returned|{"candidate","verifyNs"},"decision")
-                same(z["protocol"],PROTOCOL,"journal version")
+                same(z["protocol"],protocol,"journal version")
                 check(all(natural(z[k]) for k in COST),"negative time")
                 for item,tag in ((start,"START"),(end,"RETURN")):
                     same([item[k] for k in ("request","engine","call","event")],[s,engine,call,tag],"journal")
@@ -357,13 +384,17 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
                     same((z["session"],z["frames"]),(o["smtSession"],[0,1,0]) if engine=="smt" else
                          ("fresh",[0,0]),"active stack")
                     check("assignment" in end,"missing valuation")
-                    template=validate_model(p,a,o,plan,book,q,file.read_bytes(),z,sd)
+                    template=validate_model(p,a,o,plan,book,q,file.read_bytes(),z,rd if new else sd)
+                    if new:
+                        for key in ("origin","priority","kind","direction"):
+                            same([x[key] for x in template.terms.values()],[x[key] for x in f["terms"]],"source rank "+key)
                     if replay:
                         verdict=replay(file,status)
                         check(verdict is None or verdict is True,"replay disagreement")
                         replayed+=1
+                match=active.accepts if new else matches
                 if pool is not None:
-                    same(status=="SAT",any(matches(u,q) for u in pool),"independent query truth")
+                    same(status=="SAT",any(match(u,q) for u in pool),"independent query truth")
                 candidate=z["candidate"]
                 same(candidate is not None,status=="SAT","decode status")
                 if candidate is not None:
@@ -378,7 +409,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
                     v=list(gains(values["objective"],values["directions"]))
                     same(candidate["values"],dict(values,gains=v),"graph and measures")
                     check(values["structural"] and all(values["samples"]) and
-                          matches((values["binaryReach"],tuple(v),None,None),q),"source witness")
+                          match((values["binaryReach"],tuple(v),None,g),q),"source witness")
                     if template:
                         # Every grounded contribution must agree with an actual source occurrence.
                         same([z["priority"] for z in template.terms.values()],[u[0] for u in values["components"]],"components")
@@ -389,16 +420,25 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
             else:
                 how="FRESH"
                 if last and last["candidate"] and o["reuse"] in ("delta","both"):
-                    winner=consume("DELTA",after=last["b"],incumbent=last["candidate"]["values"]["gains"])
+                    winner=consume("DELTA",after=[last["m"],last["b"]] if new else last["b"],incumbent=last["candidate"]["values"]["gains"])
                     how="IMPROVE" if winner else "INHERIT"
                     deltas.append(how)
-                    if not winner: winner=last["candidate"]
+                    if not winner:
+                        winner=last["candidate"]
+                        if new:
+                            point=verify_graph(p,s,winner["witness"],mode,implicit)
+                            check(point["operatorAll"]<=m and point["binaryReach"]<=b,"inherited point")
+                            same(point|dict(gains=gains(point["objective"],point["directions"])),winner["values"],"inherited scores")
+                elif new and last and o["reuse"] in ("delta","both"):
+                    check(last["candidate"] is None,"extension requires empty domain")
+                    winner=consume("EXTEND",after=[last["m"],last["b"]])
+                    how="EXTEND"
                 else:
                     winner=consume("FEASIBLE")
                 if winner and how!="INHERIT":
                     for j,lev in enumerate(template.levels):
                         lo=winner["values"]["gains"][j]
-                        hi=lev["hi"]
+                        hi=active.ceiling(f,j,lev) if new else lev["hi"]
                         check(lev["lo"]<=lo<=hi,"endpoints")
                         while lo!=hi:
                             check(lo<hi,"inconsistent exclusion")
@@ -412,9 +452,15 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
             check(next(cursor,None) is None,"unaccounted query")
             same([summary["method"],summary["candidate"],summary["locked"]],[how,winner,locked],"inheritance and locks")
             if pool is not None:
-                same(winner and winner["values"]["objective"],optimum(pool,b),"prefix optimum")
+                same(winner and winner["values"]["objective"],optimum([z for z in pool if not new or len(z[3]["nodes"])<=m+p["n"]],b),"prefix optimum")
             optimistic=None
-            if search=="fixed": stop="FIXED"
+            if new:
+                gain=winner["values"]["gains"] if winner else None
+                outside=active.exterior(f,m,b,gain,o["stopRule"]=="enhanced")
+                same(summary["outside"],outside,"exterior coverage")
+                reasons={outside[z]["reason"] for z in "XY"}
+                stop="CONTINUE" if "OPEN" in reasons else "BOUND" if "BOUND" in reasons else "EXHAUSTED"
+            elif search=="fixed": stop="FIXED"
             elif b==high: stop="EXHAUSTED"
             elif winner and template:
                 optimistic=[v["hi"] for v in template.levels]
@@ -438,7 +484,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
         check(stop!="CONTINUE" and stage["certificate"]==stop,"truncated scope")
         same(stage["lastCall"],call,"scope end")
         same(stage["status"],"SAT" if final else "UNSAT","step outcome")
-        same(sorted(planned),sorted(v.name for v in sd.glob("round-*")),"round folders")
+        same(sorted(planned),sorted(v.name for v in sd.glob("step-*" if new else "round-*")),"round folders")
         if pool is not None:
             same(final and final["values"]["objective"],optimum(pool,high),"covering optimum")
     check(final or at(len(tested)) is None,"scope coverage")
@@ -455,7 +501,11 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
     same((r["actualCalls"],r["completedCalls"],len(events),r["lastRoundCalls"]),
          (call,call,2*call,last["actualCalls"] if last else 0),"accounting")
     for k,n in total.items(): same(r[k],n,"total "+k)
-    keys=COMMON|IDENTITY|CLAIM
+    keys=COMMON|IDENTITY|CLAIM|extra
+    if new:
+        keys.update(("m","uncovered"))
+        same((r["m"],r["uncovered"]),(last["m"] if last else None,[]),"final rectangle")
+        check(r["elapsedNs"]<=r["timeoutMs"]*1_000_000,"total deadline")
     if final:
         keys.update(final,final["values"],{"formula"})
         if engine=="macro": allowed.add("explicit-regions.json")
@@ -494,7 +544,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
             best=max((v[1] for v in pool if v[0]<=limit),default=None)
             matches_text=[g for k,score,_,g in pool if k<=limit and score==best and formula(g) in names]
             same((row["visited"],row["gains"],row["b"]),(sum(hist.values()),best,limit),"text enumeration")
-            transcript.extend([dict(request=at(i),b=limit,event="START",protocol=PROTOCOL),dict(row,event="RETURN",protocol=PROTOCOL)])
+            transcript.extend([dict(request=at(i),b=limit,event="START",protocol=protocol),dict(row,event="RETURN",protocol=protocol)])
             found=bool(matches_text)
             check(any(json.dumps(row["match"],sort_keys=True)==json.dumps(g,sort_keys=True)
                       for g in matches_text) if found else row["match"] is None,"text match")

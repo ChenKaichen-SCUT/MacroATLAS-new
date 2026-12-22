@@ -1389,7 +1389,7 @@ def signature(s,r):
 
 
 def versioned(run, result):
-    if result.get("protocol") or result.get("semantics") in ("atlas-release","atlas-paper-cost"):
+    if "materialization" in (result.get("options") or {}) or result.get("protocol") or result.get("semantics") in ("atlas-release","atlas-paper-cost"):
         return True
     # L4 commands are argv lists. A versioned command cannot be downgraded
     # by deleting the tags on its result.

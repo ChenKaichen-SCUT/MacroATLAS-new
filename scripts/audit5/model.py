@@ -4,6 +4,7 @@ The audited grounding schema (construct) is in the trust base. Its inputs
 come from the second source parser and verified allocation and catalog.
 No solver, serializer, search driver or decision decoder is used as an oracle.
 """
+from . import active
 from collections import Counter
 from functools import lru_cache
 from itertools import product
@@ -261,7 +262,11 @@ def directory(p,a,o,sd,used):
                        tableHash=sha(json.dumps(sem).encode())),"representative proof")
     kept=list(h.values())
     saved=[(op,) for op in alpha if (op,) not in kept]
-    same(book,dict(words=kept,raw=len(words),globalCount=len(g),sampleCount=len(h),
+    original=book
+    if "materialization" in o:
+        same(book["work"],active.work(plan,book),"table constructions")
+        original={k:v for k,v in book.items() if k!="work"}
+    same(original,dict(words=kept,raw=len(words),globalCount=len(g),sampleCount=len(h),
                    records=book["records"],exterior=saved,
                    allEightCount=len(global_keys) if types else None),"classes")
     return plan,book
@@ -312,7 +317,8 @@ def render(definitions,facts,language):
 
 def check_layout(p,a,o,plan,book,q,c,actual,r):
     n,B=p["n"],a["effective"]
-    count=B-n
+    count=q.get("m",B-n)
+    B=n+count
     keys=list(c.inputs)
     ports={"macro":("port/",),"atlas-b":("l/","r/"),"smt":("arc/",)}
     expected=dict(scope=a["request"],effective=B,slots=count,inputs=len(keys),
@@ -339,6 +345,13 @@ def check_layout(p,a,o,plan,book,q,c,actual,r):
                         internalIncidences=internal,
                         blockGuards=sum(t.split("/")[-1] in {"packed","private","exterior"} for t,_ in c.facts),
                         temporalAssertions=len(normalize(p)))
+    if "materialization" in o:
+        extra=active.physical(p,a,q,plan)
+        check(expected["portInputs"]==extra["estimatedPorts"],"ports")
+        gates=len(c.defs)-2
+        check(gates<=active.limits()["GATE_LIMIT"],"gate capacity")
+        expected.update(**extra,gates=gates,temporalGates=c.temporal_count,
+                        symbolicProfiles=c.profile_count,semanticB=a["effective"])
     same(r["layout"],expected,"decision layout")
 
 
@@ -382,8 +395,13 @@ def segmentation(g,mask,c,bit,plan,book):
 
 
 def validate_model(p,a,o,plan,book,q,actual,r,sd):
-    m=construct(p,a,o,plan,book)
-    m.request(q)
+    if "materialization" in o:
+        width=active.physical(p,a,q,plan)["w"]
+        m=construct(p,a,o,plan,book,physical=width,gate_limit=active.limits()["GATE_LIMIT"])
+        active.predicate(m,q)
+    else:
+        m=construct(p,a,o,plan,book)
+        m.request(q)
     same(read(sd/"goals.json"),dict(levels=m.levels,terms=list(m.terms.values())),"ranks and occurrences")
     c=m.c
     check_layout(p,a,o,plan,book,q,c,actual,r)
@@ -396,10 +414,11 @@ def validate_model(p,a,o,plan,book,q,actual,r,sd):
         check(ids==[],"unexpected assignment")
         return m
     check(ids==sorted(set(ids)) and all(type(i) is int and 2<=i<len(c.defs) for i in ids),"assignment domain")
+    inputs=set(ids)
     values={1}
     def bit(x): return (abs(x) in values)==(x>0)
     for j,(op,ins) in enumerate(c.defs[2:],2):
-        if (j in ids if op=="var" else all(map(bit,ins)) if op=="and" else bit(ins[0])==bit(ins[1])):
+        if (j in inputs if op=="var" else all(map(bit,ins)) if op=="and" else bit(ins[0])==bit(ins[1])):
             values.add(j)
     check(all(bit(x) for _,x in c.facts),"assignment violates model")
     if o["engine"]!="smt":
