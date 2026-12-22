@@ -1,0 +1,4 @@
+hand graph only RA {"K": 2, "M": 6, "objective": [5, 8], "verified": true}
+rejected RA same-cost negative control
+hand graph only RR {"K": 2, "M": 6, "objective": [4, 8], "verified": true}
+rejected RR same-cost negative control

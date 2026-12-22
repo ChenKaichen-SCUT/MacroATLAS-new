@@ -1,0 +1,14 @@
+b-only OK
+hidden OK
+json-count OK
+late OK
+late-tie OK
+m-only OK
+mixed OK
+never OK
+raised OK
+ties OK
+unsat-sat OK
+x-guard OK
+zero OK
+source-only 168 cells 333 nestedTransitions

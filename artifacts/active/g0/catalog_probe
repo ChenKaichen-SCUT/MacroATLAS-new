@@ -1,0 +1,5 @@
+{"all8": 11, "baselineCalls": {"profile_action": 30}, "case": "ring-3", "first": 13, "raw": 15, "referenceDistinctTables": 13, "second": 4, "shapes": [[1, 0]], "width": 3}
+{"all8": 15, "baselineCalls": {"profile_action": 62}, "case": "ring-4", "first": 21, "raw": 31, "referenceDistinctTables": 21, "second": 5, "shapes": [[1, 0]], "width": 4}
+{"all8": 29, "baselineCalls": {"profile_action": 242}, "case": "fgneg-4", "first": 79, "raw": 121, "referenceDistinctTables": 79, "second": 29, "shapes": [[3, 2], [4, 2]], "width": 4}
+{"all8": null, "baselineCalls": {"action": 40}, "case": "x-short", "first": 38, "raw": 40, "referenceDistinctTables": 38, "second": 10, "shapes": [[2, 0]], "width": 3}
+{"all8": null, "baselineCalls": {"action": 40}, "case": "x-long", "first": 38, "raw": 40, "referenceDistinctTables": 38, "second": 38, "shapes": [[1, 0], [9, 0]], "width": 3}

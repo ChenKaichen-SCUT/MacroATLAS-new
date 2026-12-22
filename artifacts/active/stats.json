@@ -1,0 +1,8440 @@
+{
+ "baseline": [
+  {
+   "all8": 11,
+   "baselineCalls": {
+    "profile_action": 30
+   },
+   "case": "ring-3",
+   "first": 13,
+   "raw": 15,
+   "referenceDistinctTables": 13,
+   "second": 4,
+   "shapes": [
+    [
+     1,
+     0
+    ]
+   ],
+   "width": 3
+  },
+  {
+   "all8": 15,
+   "baselineCalls": {
+    "profile_action": 62
+   },
+   "case": "ring-4",
+   "first": 21,
+   "raw": 31,
+   "referenceDistinctTables": 21,
+   "second": 5,
+   "shapes": [
+    [
+     1,
+     0
+    ]
+   ],
+   "width": 4
+  },
+  {
+   "all8": 29,
+   "baselineCalls": {
+    "profile_action": 242
+   },
+   "case": "fgneg-4",
+   "first": 79,
+   "raw": 121,
+   "referenceDistinctTables": 79,
+   "second": 29,
+   "shapes": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "width": 4
+  },
+  {
+   "all8": null,
+   "baselineCalls": {
+    "action": 40
+   },
+   "case": "x-short",
+   "first": 38,
+   "raw": 40,
+   "referenceDistinctTables": 38,
+   "second": 10,
+   "shapes": [
+    [
+     2,
+     0
+    ]
+   ],
+   "width": 3
+  },
+  {
+   "all8": null,
+   "baselineCalls": {
+    "action": 40
+   },
+   "case": "x-long",
+   "first": 38,
+   "raw": 40,
+   "referenceDistinctTables": 38,
+   "second": 38,
+   "shapes": [
+    [
+     1,
+     0
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   "width": 3
+  }
+ ],
+ "catalogs": [
+  {
+   "cold": 13,
+   "counts": [
+    15,
+    13,
+    11,
+    4
+   ],
+   "duplicates": 0,
+   "first": "on",
+   "hits": 2,
+   "literals": 0,
+   "misses": 13,
+   "projections": 13,
+   "sample": "on",
+   "sampleOnly": 7,
+   "tables": 13,
+   "tag": "ring-3",
+   "transitions": 224,
+   "warm": 0
+  },
+  {
+   "cold": 13,
+   "counts": [
+    15,
+    13,
+    11,
+    13
+   ],
+   "duplicates": 0,
+   "first": "on",
+   "hits": 2,
+   "literals": 0,
+   "misses": 13,
+   "projections": 0,
+   "sample": "off",
+   "sampleOnly": null,
+   "tables": 13,
+   "tag": "ring-3",
+   "transitions": 224,
+   "warm": 0
+  },
+  {
+   "cold": 15,
+   "counts": [
+    15,
+    15,
+    11,
+    4
+   ],
+   "duplicates": 0,
+   "first": "off",
+   "hits": 0,
+   "literals": 0,
+   "misses": 15,
+   "projections": 15,
+   "sample": "on",
+   "sampleOnly": 7,
+   "tables": 15,
+   "tag": "ring-3",
+   "transitions": 272,
+   "warm": 0
+  },
+  {
+   "cold": 15,
+   "counts": [
+    15,
+    15,
+    11,
+    15
+   ],
+   "duplicates": 0,
+   "first": "off",
+   "hits": 0,
+   "literals": 0,
+   "misses": 15,
+   "projections": 0,
+   "sample": "off",
+   "sampleOnly": null,
+   "tables": 15,
+   "tag": "ring-3",
+   "transitions": 272,
+   "warm": 0
+  },
+  {
+   "cold": 21,
+   "counts": [
+    31,
+    21,
+    15,
+    5
+   ],
+   "duplicates": 0,
+   "first": "on",
+   "hits": 10,
+   "literals": 0,
+   "misses": 21,
+   "projections": 21,
+   "sample": "on",
+   "sampleOnly": 10,
+   "tables": 21,
+   "tag": "ring-4",
+   "transitions": 480,
+   "warm": 0
+  },
+  {
+   "cold": 21,
+   "counts": [
+    31,
+    21,
+    15,
+    21
+   ],
+   "duplicates": 0,
+   "first": "on",
+   "hits": 10,
+   "literals": 0,
+   "misses": 21,
+   "projections": 0,
+   "sample": "off",
+   "sampleOnly": null,
+   "tables": 21,
+   "tag": "ring-4",
+   "transitions": 480,
+   "warm": 0
+  },
+  {
+   "cold": 31,
+   "counts": [
+    31,
+    31,
+    15,
+    5
+   ],
+   "duplicates": 0,
+   "first": "off",
+   "hits": 0,
+   "literals": 0,
+   "misses": 31,
+   "projections": 31,
+   "sample": "on",
+   "sampleOnly": 10,
+   "tables": 31,
+   "tag": "ring-4",
+   "transitions": 784,
+   "warm": 0
+  },
+  {
+   "cold": 31,
+   "counts": [
+    31,
+    31,
+    15,
+    31
+   ],
+   "duplicates": 0,
+   "first": "off",
+   "hits": 0,
+   "literals": 0,
+   "misses": 31,
+   "projections": 0,
+   "sample": "off",
+   "sampleOnly": null,
+   "tables": 31,
+   "tag": "ring-4",
+   "transitions": 784,
+   "warm": 0
+  },
+  {
+   "cold": 79,
+   "counts": [
+    121,
+    79,
+    29,
+    29
+   ],
+   "duplicates": 0,
+   "first": "on",
+   "hits": 42,
+   "literals": 0,
+   "misses": 79,
+   "projections": 79,
+   "sample": "on",
+   "sampleOnly": 0,
+   "tables": 79,
+   "tag": "fgneg-4",
+   "transitions": 2112,
+   "warm": 0
+  },
+  {
+   "cold": 79,
+   "counts": [
+    121,
+    79,
+    29,
+    79
+   ],
+   "duplicates": 0,
+   "first": "on",
+   "hits": 42,
+   "literals": 0,
+   "misses": 79,
+   "projections": 0,
+   "sample": "off",
+   "sampleOnly": null,
+   "tables": 79,
+   "tag": "fgneg-4",
+   "transitions": 2112,
+   "warm": 0
+  },
+  {
+   "cold": 121,
+   "counts": [
+    121,
+    121,
+    29,
+    29
+   ],
+   "duplicates": 0,
+   "first": "off",
+   "hits": 0,
+   "literals": 0,
+   "misses": 121,
+   "projections": 121,
+   "sample": "on",
+   "sampleOnly": 0,
+   "tables": 121,
+   "tag": "fgneg-4",
+   "transitions": 3408,
+   "warm": 0
+  },
+  {
+   "cold": 121,
+   "counts": [
+    121,
+    121,
+    29,
+    121
+   ],
+   "duplicates": 0,
+   "first": "off",
+   "hits": 0,
+   "literals": 0,
+   "misses": 121,
+   "projections": 0,
+   "sample": "off",
+   "sampleOnly": null,
+   "tables": 121,
+   "tag": "fgneg-4",
+   "transitions": 3408,
+   "warm": 0
+  },
+  {
+   "cold": 38,
+   "counts": [
+    40,
+    38,
+    null,
+    10
+   ],
+   "duplicates": 0,
+   "first": "on",
+   "hits": 2,
+   "literals": 0,
+   "misses": 38,
+   "projections": 0,
+   "sample": "on",
+   "sampleOnly": null,
+   "tables": 38,
+   "tag": "x-short",
+   "transitions": 768,
+   "warm": 0
+  },
+  {
+   "cold": 0,
+   "counts": [
+    40,
+    38,
+    null,
+    38
+   ],
+   "duplicates": 0,
+   "first": "on",
+   "hits": 0,
+   "literals": 0,
+   "misses": 0,
+   "projections": 0,
+   "sample": "off",
+   "sampleOnly": null,
+   "tables": 0,
+   "tag": "x-short",
+   "transitions": 0,
+   "warm": 0
+  },
+  {
+   "cold": 40,
+   "counts": [
+    40,
+    40,
+    null,
+    10
+   ],
+   "duplicates": 0,
+   "first": "off",
+   "hits": 0,
+   "literals": 0,
+   "misses": 40,
+   "projections": 0,
+   "sample": "on",
+   "sampleOnly": null,
+   "tables": 40,
+   "tag": "x-short",
+   "transitions": 816,
+   "warm": 0
+  },
+  {
+   "cold": 0,
+   "counts": [
+    40,
+    40,
+    null,
+    40
+   ],
+   "duplicates": 0,
+   "first": "off",
+   "hits": 0,
+   "literals": 0,
+   "misses": 0,
+   "projections": 0,
+   "sample": "off",
+   "sampleOnly": null,
+   "tables": 0,
+   "tag": "x-short",
+   "transitions": 0,
+   "warm": 0
+  },
+  {
+   "cold": 0,
+   "counts": [
+    40,
+    38,
+    null,
+    38
+   ],
+   "duplicates": 0,
+   "first": "on",
+   "hits": 2,
+   "literals": 38,
+   "misses": 38,
+   "projections": 0,
+   "sample": "on",
+   "sampleOnly": null,
+   "tables": 0,
+   "tag": "x-long",
+   "transitions": 0,
+   "warm": 0
+  },
+  {
+   "cold": 0,
+   "counts": [
+    40,
+    38,
+    null,
+    38
+   ],
+   "duplicates": 0,
+   "first": "on",
+   "hits": 0,
+   "literals": 0,
+   "misses": 0,
+   "projections": 0,
+   "sample": "off",
+   "sampleOnly": null,
+   "tables": 0,
+   "tag": "x-long",
+   "transitions": 0,
+   "warm": 0
+  },
+  {
+   "cold": 0,
+   "counts": [
+    40,
+    40,
+    null,
+    40
+   ],
+   "duplicates": 0,
+   "first": "off",
+   "hits": 0,
+   "literals": 40,
+   "misses": 40,
+   "projections": 0,
+   "sample": "on",
+   "sampleOnly": null,
+   "tables": 0,
+   "tag": "x-long",
+   "transitions": 0,
+   "warm": 0
+  },
+  {
+   "cold": 0,
+   "counts": [
+    40,
+    40,
+    null,
+    40
+   ],
+   "duplicates": 0,
+   "first": "off",
+   "hits": 0,
+   "literals": 0,
+   "misses": 0,
+   "projections": 0,
+   "sample": "off",
+   "sampleOnly": null,
+   "tables": 0,
+   "tag": "x-long",
+   "transitions": 0,
+   "warm": 0
+  }
+ ],
+ "challenges": {
+  "alias": {
+   "B": 3,
+   "Eall": 2,
+   "actualCalls": 4,
+   "binaryAll": 1,
+   "binaryReach": 1,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 16350444,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN",
+    "MAX",
+    "MIN",
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 113210208,
+   "gains": [
+    3,
+    -1,
+    1,
+    -3,
+    -2
+   ],
+   "modelBytes": 12229,
+   "objective": [
+    3,
+    1,
+    1,
+    3,
+    2
+   ],
+   "operatorAll": 2,
+   "peakGates": 134,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 4,
+     "b": 1,
+     "calls": [
+      {
+       "bytes": 2746,
+       "call": 1,
+       "gates": 128,
+       "inputs": 17,
+       "portInputs": 6,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": false
+      },
+      {
+       "bytes": 3073,
+       "call": 2,
+       "gates": 131,
+       "inputs": 17,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": true
+      },
+      {
+       "bytes": 3199,
+       "call": 3,
+       "gates": 134,
+       "inputs": 17,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": true
+      },
+      {
+       "bytes": 3211,
+       "call": 4,
+       "gates": 133,
+       "inputs": 17,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 16350444,
+     "elapsedNs": 92554620,
+     "firstCall": 1,
+     "lastCall": 4,
+     "locked": [
+      3,
+      -1,
+      1,
+      -3,
+      -2
+     ],
+     "m": 2,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        3,
+        0,
+        1,
+        0,
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        3,
+        0,
+        1,
+        0,
+        -3
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 1,
+      "estimatedPorts": 6,
+      "layoutHash": "67911fd51b627dd028c9579aac17329905e3e870341bf97e74bc5fcc5613b2df",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 1,
+      "w": 3
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 946549,
+     "step": 1,
+     "translateNs": 51110633,
+     "verifyNs": 289004
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 946549,
+   "status": "OPTIMAL",
+   "translateNs": 51110633,
+   "verifyNs": 289004
+  },
+  "conditional": {
+   "B": 4,
+   "Eall": 3,
+   "actualCalls": 11,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[3]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 39179059,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 4,
+   "elapsedNs": 910525956,
+   "gains": [
+    2,
+    -3
+   ],
+   "modelBytes": 31326,
+   "objective": [
+    2,
+    3
+   ],
+   "operatorAll": 3,
+   "peakGates": 189,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 573,
+       "call": 1,
+       "gates": 26,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      },
+      {
+       "bytes": 617,
+       "call": 2,
+       "gates": 26,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 7852833,
+     "elapsedNs": 621742430,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      0,
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        12,
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        12,
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "1221a60bb5a01b4c5974cbfbbd57dafcd5a9b65def1bba31b57a1b1a9c2e8ba0",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 4,
+     "solveNs": 9998258,
+     "step": 1,
+     "translateNs": 484801170,
+     "verifyNs": 200360
+    },
+    {
+     "actualCalls": 4,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 1854,
+       "call": 3,
+       "gates": 81,
+       "inputs": 10,
+       "portInputs": 3,
+       "query": "DELTA",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 11,
+       "warm": true
+      },
+      {
+       "bytes": 1937,
+       "call": 4,
+       "gates": 81,
+       "inputs": 10,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 11,
+       "warm": true
+      },
+      {
+       "bytes": 1937,
+       "call": 5,
+       "gates": 78,
+       "inputs": 10,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 11,
+       "warm": true
+      },
+      {
+       "bytes": 2151,
+       "call": 6,
+       "gates": 85,
+       "inputs": 10,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 11,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 13197374,
+     "elapsedNs": 116017507,
+     "firstCall": 3,
+     "lastCall": 6,
+     "locked": [
+      1,
+      -2
+     ],
+     "m": 2,
+     "method": "IMPROVE",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "OPEN",
+       "upper": [
+        12,
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        12,
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "50aa7e5cd2c508866f85b4ab08d344914d0e00b784f87b35b129e0e9c10bddaf",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 4,
+     "solveNs": 5649259,
+     "step": 2,
+     "translateNs": 70560505,
+     "verifyNs": 241244
+    },
+    {
+     "actualCalls": 5,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 4478,
+       "call": 7,
+       "gates": 189,
+       "inputs": 16,
+       "portInputs": 6,
+       "query": "DELTA",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 18,
+       "warm": true
+      },
+      {
+       "bytes": 4406,
+       "call": 8,
+       "gates": 171,
+       "inputs": 16,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 18,
+       "warm": true
+      },
+      {
+       "bytes": 4358,
+       "call": 9,
+       "gates": 171,
+       "inputs": 16,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 18,
+       "warm": true
+      },
+      {
+       "bytes": 4121,
+       "call": 10,
+       "gates": 160,
+       "inputs": 16,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 18,
+       "warm": true
+      },
+      {
+       "bytes": 4894,
+       "call": 11,
+       "gates": 187,
+       "inputs": 16,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 18,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 18128852,
+     "elapsedNs": 143992420,
+     "firstCall": 7,
+     "lastCall": 11,
+     "locked": [
+      2,
+      -3
+     ],
+     "m": 3,
+     "method": "IMPROVE",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 4,
+       "reason": "EMPTY",
+       "upper": [
+        12,
+        -4
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        12,
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 6,
+      "layoutHash": "9701c9c31c18426a258bf6061255b902ea927bfbd55f9f8a2fbe8eaed6f02481",
+      "m": 3,
+      "matrixBytes": 128,
+      "step": 3,
+      "w": 4
+     },
+     "prev": 2,
+     "request": 4,
+     "solveNs": 9049440,
+     "step": 3,
+     "translateNs": 84667911,
+     "verifyNs": 295173
+    }
+   ],
+   "scopeSequence": [
+    4
+   ],
+   "solveNs": 24696957,
+   "status": "OPTIMAL",
+   "translateNs": 640029586,
+   "verifyNs": 736777
+  },
+  "empty-lock": {
+   "B": 3,
+   "Eall": 2,
+   "actualCalls": 7,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 23156227,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MAX",
+    "MAX"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 152580454,
+   "gains": [
+    0,
+    1,
+    -2
+   ],
+   "modelBytes": 10779,
+   "objective": [
+    0,
+    1,
+    -2
+   ],
+   "operatorAll": 2,
+   "peakGates": 104,
+   "private": [
+    1,
+    1
+   ],
+   "rounds": [
+    {
+     "actualCalls": 3,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 731,
+       "call": 1,
+       "gates": 32,
+       "inputs": 6,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 6,
+       "warm": false
+      },
+      {
+       "bytes": 758,
+       "call": 2,
+       "gates": 32,
+       "inputs": 6,
+       "portInputs": 1,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 6,
+       "warm": true
+      },
+      {
+       "bytes": 795,
+       "call": 3,
+       "gates": 32,
+       "inputs": 6,
+       "portInputs": 1,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 6,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 10463843,
+     "elapsedNs": 52802768,
+     "firstCall": 1,
+     "lastCall": 3,
+     "locked": [
+      0,
+      0,
+      0
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        6,
+        1,
+        -1
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        6,
+        1,
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "cfbeceb3df5e688144420220c6266d80b7df766f185ba002940ff85745863757",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 495084,
+     "step": 1,
+     "translateNs": 24798557,
+     "verifyNs": 197649
+    },
+    {
+     "actualCalls": 4,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 2299,
+       "call": 4,
+       "gates": 104,
+       "inputs": 12,
+       "portInputs": 3,
+       "query": "DELTA",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": true
+      },
+      {
+       "bytes": 2065,
+       "call": 5,
+       "gates": 91,
+       "inputs": 12,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": true
+      },
+      {
+       "bytes": 1841,
+       "call": 6,
+       "gates": 84,
+       "inputs": 12,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": true
+      },
+      {
+       "bytes": 2290,
+       "call": 7,
+       "gates": 92,
+       "inputs": 12,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 12692384,
+     "elapsedNs": 77866427,
+     "firstCall": 4,
+     "lastCall": 7,
+     "locked": [
+      0,
+      1,
+      -2
+     ],
+     "m": 2,
+     "method": "IMPROVE",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        6,
+        1,
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        6,
+        1,
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "32edd34fbe9c296a18e4049483374d7fe82c4c0d8e698fae6e1e2483b3d212a9",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 976768,
+     "step": 2,
+     "translateNs": 31953790,
+     "verifyNs": 250583
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 1471852,
+   "status": "OPTIMAL",
+   "translateNs": 56752347,
+   "verifyNs": 448232
+  },
+  "inherit": {
+   "B": 4,
+   "Eall": 1,
+   "actualCalls": 3,
+   "binaryAll": 1,
+   "binaryReach": 1,
+   "budget": "[3]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 15525529,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 4,
+   "elapsedNs": 87999649,
+   "gains": [
+    1,
+    -1
+   ],
+   "modelBytes": 9706,
+   "objective": [
+    1,
+    1
+   ],
+   "operatorAll": 1,
+   "peakGates": 217,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 1,
+     "calls": [
+      {
+       "bytes": 902,
+       "call": 1,
+       "gates": 40,
+       "inputs": 7,
+       "portInputs": 2,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 6,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 5437475,
+     "elapsedNs": 20117533,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [
+      1,
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "competitive": [
+       1,
+       0
+      ]
+     },
+     "preflight": {
+      "b": 1,
+      "estimatedPorts": 2,
+      "layoutHash": "768630aab0e7d981d6c156f8c0d5462cfd40676f3a57963c5a51d7d0da075e4f",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 4,
+     "solveNs": 384288,
+     "step": 1,
+     "translateNs": 6462824,
+     "verifyNs": 187688
+    },
+    {
+     "actualCalls": 1,
+     "b": 2,
+     "calls": [
+      {
+       "bytes": 3037,
+       "call": 2,
+       "gates": 119,
+       "inputs": 15,
+       "portInputs": 6,
+       "query": "DELTA",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 15,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 4549460,
+     "elapsedNs": 22132227,
+     "firstCall": 2,
+     "lastCall": 2,
+     "locked": [],
+     "m": 2,
+     "method": "INHERIT",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "OPEN",
+       "upper": [
+        1,
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -3
+       ]
+      },
+      "competitive": [
+       1,
+       0
+      ]
+     },
+     "preflight": {
+      "b": 2,
+      "estimatedPorts": 6,
+      "layoutHash": "49bc1063f08a3fd0e134222bc7e6b790b7873a2d8dbd82e24b654c5dd03d5ac5",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 4,
+     "solveNs": 25623,
+     "step": 2,
+     "translateNs": 9291552,
+     "verifyNs": 1008
+    },
+    {
+     "actualCalls": 1,
+     "b": 3,
+     "calls": [
+      {
+       "bytes": 5767,
+       "call": 3,
+       "gates": 217,
+       "inputs": 25,
+       "portInputs": 12,
+       "query": "DELTA",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 26,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 5538594,
+     "elapsedNs": 24642079,
+     "firstCall": 3,
+     "lastCall": 3,
+     "locked": [],
+     "m": 3,
+     "method": "INHERIT",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 4,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -4
+       ]
+      },
+      "Y": {
+       "edge": 4,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -4
+       ]
+      },
+      "competitive": [
+       1,
+       0
+      ]
+     },
+     "preflight": {
+      "b": 3,
+      "estimatedPorts": 12,
+      "layoutHash": "5a2fc1ca74badf1577bc4aa7aed7b25236b6bf5e8785b8bbd0eafc88f331f499",
+      "m": 3,
+      "matrixBytes": 128,
+      "step": 3,
+      "w": 4
+     },
+     "prev": 2,
+     "request": 4,
+     "solveNs": 37010,
+     "step": 3,
+     "translateNs": 13078073,
+     "verifyNs": 1237
+    }
+   ],
+   "scopeSequence": [
+    4
+   ],
+   "solveNs": 446921,
+   "status": "OPTIMAL",
+   "translateNs": 28832449,
+   "verifyNs": 189933
+  }
+ },
+ "encodingOnly": [
+  {
+   "bytes": 3295,
+   "finalCount": 2,
+   "first": "on",
+   "firstCount": 3,
+   "gates": 130,
+   "inputs": 16,
+   "raw": 3,
+   "sample": "on",
+   "width": "1",
+   "work": {
+    "duplicates": 0,
+    "hits": 0,
+    "literals": 0,
+    "misses": 3,
+    "projections": 3,
+    "sampleOnly": 1,
+    "tables": 3,
+    "transitions": 16
+   }
+  },
+  {
+   "bytes": 11600,
+   "finalCount": 15,
+   "first": "off",
+   "firstCount": 15,
+   "gates": 286,
+   "inputs": 32,
+   "raw": 15,
+   "sample": "off",
+   "width": "3",
+   "work": {
+    "duplicates": 0,
+    "hits": 0,
+    "literals": 0,
+    "misses": 15,
+    "projections": 0,
+    "sampleOnly": null,
+    "tables": 15,
+    "transitions": 272
+   }
+  },
+  {
+   "bytes": 10542,
+   "finalCount": 13,
+   "first": "on",
+   "firstCount": 13,
+   "gates": 268,
+   "inputs": 30,
+   "raw": 15,
+   "sample": "off",
+   "width": "3",
+   "work": {
+    "duplicates": 0,
+    "hits": 2,
+    "literals": 0,
+    "misses": 13,
+    "projections": 0,
+    "sampleOnly": null,
+    "tables": 13,
+    "transitions": 224
+   }
+  },
+  {
+   "bytes": 5344,
+   "finalCount": 4,
+   "first": "off",
+   "firstCount": 15,
+   "gates": 179,
+   "inputs": 19,
+   "raw": 15,
+   "sample": "on",
+   "width": "3",
+   "work": {
+    "duplicates": 0,
+    "hits": 0,
+    "literals": 0,
+    "misses": 15,
+    "projections": 15,
+    "sampleOnly": 7,
+    "tables": 15,
+    "transitions": 272
+   }
+  },
+  {
+   "bytes": 5344,
+   "finalCount": 4,
+   "first": "on",
+   "firstCount": 13,
+   "gates": 179,
+   "inputs": 19,
+   "raw": 15,
+   "sample": "on",
+   "width": "3",
+   "work": {
+    "duplicates": 0,
+    "hits": 2,
+    "literals": 0,
+    "misses": 13,
+    "projections": 13,
+    "sampleOnly": 7,
+    "tables": 13,
+    "transitions": 224
+   }
+  }
+ ],
+ "forward": {
+  "B": 3,
+  "Eall": 2,
+  "actualCalls": 4,
+  "binaryAll": 1,
+  "binaryReach": 1,
+  "budget": "[2]",
+  "certificate": "EXHAUSTED",
+  "compileNs": 13616120,
+  "controlCalls": 0,
+  "directions": [
+   "MAX",
+   "MIN"
+  ],
+  "domain": "COMPLETE@final-scope",
+  "effectiveScope": 3,
+  "elapsedNs": 662768034,
+  "gains": [
+   1,
+   -2
+  ],
+  "modelBytes": 7492,
+  "objective": [
+   1,
+   2
+  ],
+  "operatorAll": 2,
+  "peakGates": 124,
+  "private": [],
+  "rounds": [
+   {
+    "actualCalls": 2,
+    "b": 0,
+    "calls": [
+     {
+      "bytes": 952,
+      "call": 1,
+      "gates": 40,
+      "inputs": 7,
+      "portInputs": 2,
+      "query": "FEASIBLE",
+      "status": "SAT",
+      "symbolicProfiles": 0,
+      "temporalGates": 5,
+      "warm": false
+     },
+     {
+      "bytes": 965,
+      "call": 2,
+      "gates": 40,
+      "inputs": 7,
+      "portInputs": 2,
+      "query": "LEVEL",
+      "status": "UNSAT",
+      "symbolicProfiles": 0,
+      "temporalGates": 5,
+      "warm": true
+     }
+    ],
+    "certificate": "CONTINUE",
+    "compileNs": 7524050,
+    "elapsedNs": 559029422,
+    "firstCall": 1,
+    "lastCall": 2,
+    "locked": [
+     0,
+     -1
+    ],
+    "m": 1,
+    "method": "FRESH",
+    "optimistic": null,
+    "outside": {
+     "X": {
+      "edge": 2,
+      "reason": "OPEN",
+      "upper": [
+       1,
+       -2
+      ]
+     },
+     "Y": {
+      "edge": 2,
+      "reason": "EMPTY",
+      "upper": [
+       1,
+       -2
+      ]
+     },
+     "competitive": null
+    },
+    "preflight": {
+     "b": 0,
+     "estimatedPorts": 2,
+     "layoutHash": "b37f2980cf44e62c3e95d2dd28511f1cb055aefad652953512dbe33162d31371",
+     "m": 1,
+     "matrixBytes": 32,
+     "step": 1,
+     "w": 2
+    },
+    "prev": null,
+    "request": 3,
+    "solveNs": 10753543,
+    "step": 1,
+    "translateNs": 481328470,
+    "verifyNs": 242065
+   },
+   {
+    "actualCalls": 2,
+    "b": 1,
+    "calls": [
+     {
+      "bytes": 2820,
+      "call": 3,
+      "gates": 124,
+      "inputs": 15,
+      "portInputs": 6,
+      "query": "DELTA",
+      "status": "SAT",
+      "symbolicProfiles": 0,
+      "temporalGates": 13,
+      "warm": true
+     },
+     {
+      "bytes": 2755,
+      "call": 4,
+      "gates": 118,
+      "inputs": 15,
+      "portInputs": 6,
+      "query": "LEVEL",
+      "status": "UNSAT",
+      "symbolicProfiles": 0,
+      "temporalGates": 13,
+      "warm": true
+     }
+    ],
+    "certificate": "EXHAUSTED",
+    "compileNs": 6092070,
+    "elapsedNs": 63651593,
+    "firstCall": 3,
+    "lastCall": 4,
+    "locked": [
+     1,
+     -2
+    ],
+    "m": 2,
+    "method": "IMPROVE",
+    "optimistic": null,
+    "outside": {
+     "X": {
+      "edge": 3,
+      "reason": "EMPTY",
+      "upper": [
+       1,
+       -3
+      ]
+     },
+     "Y": {
+      "edge": 3,
+      "reason": "EMPTY",
+      "upper": [
+       1,
+       -3
+      ]
+     },
+     "competitive": [
+      2,
+      1
+     ]
+    },
+    "preflight": {
+     "b": 1,
+     "estimatedPorts": 6,
+     "layoutHash": "f7f96625e5e4949884e2dbf63888cda58b79d19dda7fea92beaecea5c4ef80d0",
+     "m": 2,
+     "matrixBytes": 72,
+     "step": 2,
+     "w": 3
+    },
+    "prev": 1,
+    "request": 3,
+    "solveNs": 1810928,
+    "step": 2,
+    "translateNs": 44825203,
+    "verifyNs": 270194
+   }
+  ],
+  "scopeSequence": [
+   3
+  ],
+  "solveNs": 12564471,
+  "status": "OPTIMAL",
+  "translateNs": 526153673,
+  "verifyNs": 512259
+ },
+ "incompleteAndForgeries": 25,
+ "methods": {
+  "EXTEND": 13,
+  "FRESH": 39,
+  "IMPROVE": 9,
+  "INHERIT": 4
+ },
+ "micro": {
+  "K-step": {
+   "B": 2,
+   "Eall": 1,
+   "actualCalls": 3,
+   "binaryAll": 1,
+   "binaryReach": 1,
+   "budget": "[1]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 12301712,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 2,
+   "elapsedNs": 71733983,
+   "gains": [
+    1,
+    -1
+   ],
+   "modelBytes": 2395,
+   "objective": [
+    1,
+    1
+   ],
+   "operatorAll": 1,
+   "peakGates": 34,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 740,
+       "call": 1,
+       "gates": 31,
+       "inputs": 6,
+       "portInputs": 2,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      },
+      {
+       "bytes": 788,
+       "call": 2,
+       "gates": 31,
+       "inputs": 6,
+       "portInputs": 2,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 8030186,
+     "elapsedNs": 32935448,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      0,
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "OPEN",
+       "upper": [
+        1,
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 2,
+      "layoutHash": "4c0e478a23eddf7b0442b5b74272f5725e9fc514fbf645d63cda0da98beb6a9a",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 2,
+     "solveNs": 361367,
+     "step": 1,
+     "translateNs": 13487737,
+     "verifyNs": 182271
+    },
+    {
+     "actualCalls": 1,
+     "b": 1,
+     "calls": [
+      {
+       "bytes": 867,
+       "call": 3,
+       "gates": 34,
+       "inputs": 6,
+       "portInputs": 2,
+       "query": "DELTA",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 4271526,
+     "elapsedNs": 17039654,
+     "firstCall": 3,
+     "lastCall": 3,
+     "locked": [
+      1,
+      -1
+     ],
+     "m": 1,
+     "method": "IMPROVE",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "competitive": [
+       1,
+       0
+      ]
+     },
+     "preflight": {
+      "b": 1,
+      "estimatedPorts": 2,
+      "layoutHash": "dfa1ca5344742403f7e6f90d246383652bb74c7f7f3c997a5a91a937a35a34bc",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 2,
+      "w": 2
+     },
+     "prev": 1,
+     "request": 2,
+     "solveNs": 291890,
+     "step": 2,
+     "translateNs": 7104196,
+     "verifyNs": 182854
+    }
+   ],
+   "scopeSequence": [
+    2
+   ],
+   "solveNs": 653257,
+   "status": "OPTIMAL",
+   "translateNs": 20591933,
+   "verifyNs": 365125
+  },
+  "adaptive": {
+   "B": 3,
+   "Eall": 2,
+   "actualCalls": 5,
+   "binaryAll": 1,
+   "binaryReach": 1,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 17144072,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 112593407,
+   "gains": [
+    1,
+    -2
+   ],
+   "modelBytes": 9827,
+   "objective": [
+    1,
+    2
+   ],
+   "operatorAll": 2,
+   "peakGates": 118,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 952,
+       "call": 1,
+       "gates": 40,
+       "inputs": 7,
+       "portInputs": 2,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      },
+      {
+       "bytes": 965,
+       "call": 2,
+       "gates": 40,
+       "inputs": 7,
+       "portInputs": 2,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 7434240,
+     "elapsedNs": 33764627,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      0,
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 2,
+      "layoutHash": "8472c67c64433191851870db18f5eb572f2eea342de29b8144f46e9b53ce8643",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 902005,
+     "step": 1,
+     "translateNs": 12694571,
+     "verifyNs": 255401
+    },
+    {
+     "actualCalls": 3,
+     "b": 1,
+     "calls": [
+      {
+       "bytes": 2571,
+       "call": 3,
+       "gates": 113,
+       "inputs": 15,
+       "portInputs": 6,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": false
+      },
+      {
+       "bytes": 2584,
+       "call": 4,
+       "gates": 113,
+       "inputs": 15,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": false
+      },
+      {
+       "bytes": 2755,
+       "call": 5,
+       "gates": 118,
+       "inputs": 15,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": false
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 9709832,
+     "elapsedNs": 56878404,
+     "firstCall": 3,
+     "lastCall": 5,
+     "locked": [
+      1,
+      -2
+     ],
+     "m": 2,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -3
+       ]
+      },
+      "competitive": [
+       2,
+       1
+      ]
+     },
+     "preflight": {
+      "b": 1,
+      "estimatedPorts": 6,
+      "layoutHash": "4aabef6118a02eb31e4b8f1d16ad2e52ba81a259d2878f7f39f16bf8c1b120d7",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 1030146,
+     "step": 2,
+     "translateNs": 30953856,
+     "verifyNs": 515331
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 1932151,
+   "status": "OPTIMAL",
+   "translateNs": 43648427,
+   "verifyNs": 770732
+  },
+  "b-only": {
+   "B": 3,
+   "Eall": 1,
+   "actualCalls": 3,
+   "binaryAll": 1,
+   "binaryReach": 1,
+   "budget": "[2]",
+   "certificate": "BOUND",
+   "compileNs": 13961928,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 727002393,
+   "gains": [
+    1,
+    -1
+   ],
+   "modelBytes": 3757,
+   "objective": [
+    1,
+    1
+   ],
+   "operatorAll": 1,
+   "peakGates": 102,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 740,
+       "call": 1,
+       "gates": 31,
+       "inputs": 6,
+       "portInputs": 2,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      },
+      {
+       "bytes": 788,
+       "call": 2,
+       "gates": 31,
+       "inputs": 6,
+       "portInputs": 2,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 9186256,
+     "elapsedNs": 669523870,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      0,
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "OPEN",
+       "upper": [
+        1,
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 2,
+      "layoutHash": "1d466ae6a74ada97214fb6ebfbbb648165931f9750e42c0f1c1a64ccfb4aabfc",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 14155623,
+     "step": 1,
+     "translateNs": 520503402,
+     "verifyNs": 251224
+    },
+    {
+     "actualCalls": 1,
+     "b": 1,
+     "calls": [
+      {
+       "bytes": 2229,
+       "call": 3,
+       "gates": 102,
+       "inputs": 13,
+       "portInputs": 6,
+       "query": "DELTA",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": true
+      }
+     ],
+     "certificate": "BOUND",
+     "compileNs": 4775672,
+     "elapsedNs": 33433444,
+     "firstCall": 3,
+     "lastCall": 3,
+     "locked": [
+      1,
+      -1
+     ],
+     "m": 2,
+     "method": "IMPROVE",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "BOUND",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "competitive": [
+       1,
+       0
+      ]
+     },
+     "preflight": {
+      "b": 1,
+      "estimatedPorts": 6,
+      "layoutHash": "7cb40a4c51a815d8a962c3429a8a3cf0cb1979f1f4d2bbef8b06aa6666f66a32",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 1537696,
+     "step": 2,
+     "translateNs": 18990374,
+     "verifyNs": 260265
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 15693319,
+   "status": "OPTIMAL",
+   "translateNs": 539493776,
+   "verifyNs": 511489
+  },
+  "expected": {
+   "B": 3,
+   "Eall": 1,
+   "actualCalls": 2,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[2]",
+   "certificate": "BOUND",
+   "compileNs": 6722534,
+   "controlCalls": 1,
+   "directions": [
+    "MAX"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 54491216,
+   "gains": [
+    -1
+   ],
+   "modelBytes": 762,
+   "objective": [
+    -1
+   ],
+   "operatorAll": 1,
+   "peakGates": 16,
+   "private": [
+    1
+   ],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 373,
+       "call": 1,
+       "gates": 16,
+       "inputs": 4,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 3,
+       "warm": false
+      },
+      {
+       "bytes": 389,
+       "call": 2,
+       "gates": 16,
+       "inputs": 4,
+       "portInputs": 1,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 3,
+       "warm": true
+      }
+     ],
+     "certificate": "BOUND",
+     "compileNs": 6722534,
+     "elapsedNs": 30668141,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "BOUND",
+       "upper": [
+        -1
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": [
+       2,
+       1
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "c6b333ff5a6f27926327b2746e3ac530631d8f578f0dde6a161477ecacc6693a",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 288823,
+     "step": 1,
+     "translateNs": 12005825,
+     "verifyNs": 160541
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 288823,
+   "status": "OPTIMAL",
+   "translateNs": 12005825,
+   "verifyNs": 160541
+  },
+  "final": {
+   "B": 5,
+   "Eall": 4,
+   "actualCalls": 8,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[4]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 28255714,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 5,
+   "elapsedNs": 177201261,
+   "gains": [
+    4,
+    -4
+   ],
+   "modelBytes": 22893,
+   "objective": [
+    4,
+    4
+   ],
+   "operatorAll": 4,
+   "peakGates": 237,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 505,
+       "call": 1,
+       "gates": 22,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      },
+      {
+       "bytes": 517,
+       "call": 2,
+       "gates": 22,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "LEVEL",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 8060036,
+     "elapsedNs": 31669169,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      1,
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        4,
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        4,
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "3c3951ebd7e4361e56a0cd6175616e694b8ce8c091986ea18c7bba2d182725fc",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 5,
+     "solveNs": 641427,
+     "step": 1,
+     "translateNs": 11726407,
+     "verifyNs": 304876
+    },
+    {
+     "actualCalls": 3,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 2504,
+       "call": 3,
+       "gates": 132,
+       "inputs": 16,
+       "portInputs": 6,
+       "query": "DELTA",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 18,
+       "warm": true
+      },
+      {
+       "bytes": 2178,
+       "call": 4,
+       "gates": 104,
+       "inputs": 16,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 18,
+       "warm": true
+      },
+      {
+       "bytes": 2762,
+       "call": 5,
+       "gates": 130,
+       "inputs": 16,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 18,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 10347536,
+     "elapsedNs": 58134397,
+     "firstCall": 3,
+     "lastCall": 5,
+     "locked": [
+      3,
+      -3
+     ],
+     "m": 3,
+     "method": "IMPROVE",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 4,
+       "reason": "OPEN",
+       "upper": [
+        4,
+        -4
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        4,
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 6,
+      "layoutHash": "ae0f96284e5b4483911189062285579651727c8d9a4dedecd759ae9ca721a9ef",
+      "m": 3,
+      "matrixBytes": 128,
+      "step": 2,
+      "w": 4
+     },
+     "prev": 1,
+     "request": 5,
+     "solveNs": 1246711,
+     "step": 2,
+     "translateNs": 29870872,
+     "verifyNs": 464917
+    },
+    {
+     "actualCalls": 3,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 4957,
+       "call": 6,
+       "gates": 237,
+       "inputs": 23,
+       "portInputs": 10,
+       "query": "DELTA",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 26,
+       "warm": true
+      },
+      {
+       "bytes": 4577,
+       "call": 7,
+       "gates": 208,
+       "inputs": 23,
+       "portInputs": 10,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 26,
+       "warm": true
+      },
+      {
+       "bytes": 4893,
+       "call": 8,
+       "gates": 221,
+       "inputs": 23,
+       "portInputs": 10,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 26,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 9848142,
+     "elapsedNs": 66381739,
+     "firstCall": 6,
+     "lastCall": 8,
+     "locked": [
+      4,
+      -4
+     ],
+     "m": 4,
+     "method": "IMPROVE",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 5,
+       "reason": "EMPTY",
+       "upper": [
+        4,
+        -5
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        4,
+        -1
+       ]
+      },
+      "competitive": [
+       4,
+       3
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 10,
+      "layoutHash": "c1808d0b7af9a2993c944232ec23b4f04a26d5c847e66c4c60fda5ba1367fa0f",
+      "m": 4,
+      "matrixBytes": 200,
+      "step": 3,
+      "w": 5
+     },
+     "prev": 2,
+     "request": 5,
+     "solveNs": 1778478,
+     "step": 3,
+     "translateNs": 39427065,
+     "verifyNs": 292028
+    }
+   ],
+   "scopeSequence": [
+    5
+   ],
+   "solveNs": 3666616,
+   "status": "OPTIMAL",
+   "translateNs": 81024344,
+   "verifyNs": 1061821
+  },
+  "first": {
+   "B": 5,
+   "Eall": 2,
+   "actualCalls": 4,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[4]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 14957278,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN"
+   ],
+   "domain": "COMPLETE@first-sat",
+   "effectiveScope": 3,
+   "elapsedNs": 84875812,
+   "gains": [
+    2,
+    -2
+   ],
+   "modelBytes": 3846,
+   "objective": [
+    2,
+    2
+   ],
+   "operatorAll": 2,
+   "peakGates": 69,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 505,
+       "call": 1,
+       "gates": 22,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      },
+      {
+       "bytes": 517,
+       "call": 2,
+       "gates": 22,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "LEVEL",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 7564131,
+     "elapsedNs": 30687483,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      1,
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        2,
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        2,
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "d2fe8348734c0c625fc207cd72c26bcf5c009e4e9e63c628f593c04234a85b1f",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 625936,
+     "step": 1,
+     "translateNs": 11522680,
+     "verifyNs": 323751
+    },
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 1458,
+       "call": 3,
+       "gates": 69,
+       "inputs": 10,
+       "portInputs": 3,
+       "query": "DELTA",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 11,
+       "warm": true
+      },
+      {
+       "bytes": 1366,
+       "call": 4,
+       "gates": 63,
+       "inputs": 10,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 11,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 7393147,
+     "elapsedNs": 33267802,
+     "firstCall": 3,
+     "lastCall": 4,
+     "locked": [
+      2,
+      -2
+     ],
+     "m": 2,
+     "method": "IMPROVE",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        2,
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        2,
+        -1
+       ]
+      },
+      "competitive": [
+       2,
+       1
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "9964ebab0b591c5e9bd3354f4edff5c135a8dfcc9b764a0ec073951d011d275e",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 478916,
+     "step": 2,
+     "translateNs": 14398396,
+     "verifyNs": 193408
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 1104852,
+   "status": "OPTIMAL",
+   "translateNs": 25921076,
+   "verifyNs": 517159
+  },
+  "fixed": {
+   "B": 3,
+   "Eall": 1,
+   "actualCalls": 5,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 17500913,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN"
+   ],
+   "domain": "PREFIX@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 104781585,
+   "gains": [
+    0,
+    -1
+   ],
+   "modelBytes": 9843,
+   "objective": [
+    0,
+    1
+   ],
+   "operatorAll": 1,
+   "peakGates": 117,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 952,
+       "call": 1,
+       "gates": 40,
+       "inputs": 7,
+       "portInputs": 2,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      },
+      {
+       "bytes": 965,
+       "call": 2,
+       "gates": 40,
+       "inputs": 7,
+       "portInputs": 2,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 8176313,
+     "elapsedNs": 31926744,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      0,
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 2,
+      "layoutHash": "1a79553b873947c96a21c3497dd0eb975b77ebf35cd7ef73096668e22b808645",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 374649,
+     "step": 1,
+     "translateNs": 12005565,
+     "verifyNs": 204958
+    },
+    {
+     "actualCalls": 3,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 2575,
+       "call": 3,
+       "gates": 112,
+       "inputs": 15,
+       "portInputs": 6,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": false
+      },
+      {
+       "bytes": 2588,
+       "call": 4,
+       "gates": 112,
+       "inputs": 15,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": false
+      },
+      {
+       "bytes": 2763,
+       "call": 5,
+       "gates": 117,
+       "inputs": 15,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": false
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 9324600,
+     "elapsedNs": 51456771,
+     "firstCall": 3,
+     "lastCall": 5,
+     "locked": [
+      0,
+      -1
+     ],
+     "m": 2,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 6,
+      "layoutHash": "941135ee86f639c849604aa4b01e979eb1e7c58c1a3df36bd7487b6e78206863",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 1256733,
+     "step": 2,
+     "translateNs": 24344001,
+     "verifyNs": 507566
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 1631382,
+   "status": "OPTIMAL",
+   "translateNs": 36349566,
+   "verifyNs": 712524
+  },
+  "full-control": {
+   "B": 3,
+   "Eall": 2,
+   "actualCalls": 3,
+   "binaryAll": 1,
+   "binaryReach": 1,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 10698445,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 86886501,
+   "gains": [
+    1,
+    -2
+   ],
+   "modelBytes": 7393,
+   "objective": [
+    1,
+    2
+   ],
+   "operatorAll": 2,
+   "peakGates": 116,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 3,
+     "b": 2,
+     "calls": [
+      {
+       "bytes": 2387,
+       "call": 1,
+       "gates": 111,
+       "inputs": 15,
+       "portInputs": 6,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": false
+      },
+      {
+       "bytes": 2400,
+       "call": 2,
+       "gates": 111,
+       "inputs": 15,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": false
+      },
+      {
+       "bytes": 2606,
+       "call": 3,
+       "gates": 116,
+       "inputs": 15,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": false
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 10698445,
+     "elapsedNs": 66551042,
+     "firstCall": 1,
+     "lastCall": 3,
+     "locked": [
+      1,
+      -2
+     ],
+     "m": 2,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 4,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -4
+       ]
+      },
+      "competitive": [
+       2,
+       1
+      ]
+     },
+     "preflight": {
+      "b": 2,
+      "estimatedPorts": 6,
+      "layoutHash": "6c9c561d323223aaa00c93b954e112369962201797ad88047b74621dba697350",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 1,
+      "w": 3
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 912764,
+     "step": 1,
+     "translateNs": 29321629,
+     "verifyNs": 608562
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 912764,
+   "status": "OPTIMAL",
+   "translateNs": 29321629,
+   "verifyNs": 608562
+  },
+  "full-search": {
+   "B": 3,
+   "Eall": 2,
+   "actualCalls": 4,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 15634762,
+   "controlCalls": 0,
+   "directions": [
+    "MAX"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 84891755,
+   "gains": [
+    0
+   ],
+   "modelBytes": 3141,
+   "objective": [
+    0
+   ],
+   "operatorAll": 2,
+   "peakGates": 67,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 369,
+       "call": 1,
+       "gates": 16,
+       "inputs": 4,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 3,
+       "warm": false
+      },
+      {
+       "bytes": 385,
+       "call": 2,
+       "gates": 16,
+       "inputs": 4,
+       "portInputs": 1,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 3,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 8418304,
+     "elapsedNs": 31546311,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        0
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        1
+       ]
+      },
+      "competitive": [
+       2,
+       2
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "32f1e374da8c7b75f575668b41250d088aec8c2e9e4ee916e341bc3f9762482f",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 333488,
+     "step": 1,
+     "translateNs": 11266151,
+     "verifyNs": 165634
+    },
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 927,
+       "call": 3,
+       "gates": 56,
+       "inputs": 8,
+       "portInputs": 3,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 7,
+       "warm": false
+      },
+      {
+       "bytes": 1460,
+       "call": 4,
+       "gates": 67,
+       "inputs": 8,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 7,
+       "warm": false
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 7216458,
+     "elapsedNs": 35783496,
+     "firstCall": 3,
+     "lastCall": 4,
+     "locked": [
+      0
+     ],
+     "m": 2,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        1
+       ]
+      },
+      "competitive": [
+       2,
+       1
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "1e4bcf1c35b5263464629a7d78bc7360b40f305b670752901f7c37cf651c2512",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 700028,
+     "step": 2,
+     "translateNs": 15171766,
+     "verifyNs": 206337
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 1033516,
+   "status": "OPTIMAL",
+   "translateNs": 26437917,
+   "verifyNs": 371971
+  },
+  "hidden": {
+   "B": 3,
+   "Eall": 3,
+   "actualCalls": 3,
+   "binaryAll": 1,
+   "binaryReach": 0,
+   "budget": "[2]",
+   "certificate": "BOUND",
+   "compileNs": 11444355,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 98483527,
+   "gains": [
+    -3
+   ],
+   "modelBytes": 4564,
+   "objective": [
+    3
+   ],
+   "operatorAll": 2,
+   "peakGates": 88,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 676,
+       "call": 1,
+       "gates": 29,
+       "inputs": 6,
+       "portInputs": 2,
+       "query": "FEASIBLE",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 5054339,
+     "elapsedNs": 23649930,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 2,
+      "layoutHash": "5b5a44e956d701fe4d620ec91959c1a7fa4f647957abc4392e3286b4dfb6d7bb",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 119205,
+     "step": 1,
+     "translateNs": 11749585,
+     "verifyNs": 1098
+    },
+    {
+     "actualCalls": 2,
+     "b": 1,
+     "calls": [
+      {
+       "bytes": 1956,
+       "call": 2,
+       "gates": 88,
+       "inputs": 13,
+       "portInputs": 6,
+       "query": "EXTEND",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": true
+      },
+      {
+       "bytes": 1932,
+       "call": 3,
+       "gates": 86,
+       "inputs": 13,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": true
+      }
+     ],
+     "certificate": "BOUND",
+     "compileNs": 6390016,
+     "elapsedNs": 54991714,
+     "firstCall": 2,
+     "lastCall": 3,
+     "locked": [
+      -3
+     ],
+     "m": 2,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 4,
+       "reason": "BOUND",
+       "upper": [
+        -4
+       ]
+      },
+      "competitive": [
+       2,
+       2
+      ]
+     },
+     "preflight": {
+      "b": 1,
+      "estimatedPorts": 6,
+      "layoutHash": "2faeaa4664186de1bacfd9436d2c8705f5c84b49ffcb29d64d8d2d93b007f170",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 3729087,
+     "step": 2,
+     "translateNs": 30364193,
+     "verifyNs": 213522
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 3848292,
+   "status": "OPTIMAL",
+   "translateNs": 42113778,
+   "verifyNs": 214620
+  },
+  "hidden0": {
+   "B": 3,
+   "Eall": 3,
+   "actualCalls": 3,
+   "binaryAll": 1,
+   "binaryReach": 0,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 12472390,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "PREFIX@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 77581114,
+   "gains": [
+    -3
+   ],
+   "modelBytes": 4419,
+   "objective": [
+    3
+   ],
+   "operatorAll": 2,
+   "peakGates": 85,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 676,
+       "call": 1,
+       "gates": 29,
+       "inputs": 6,
+       "portInputs": 2,
+       "query": "FEASIBLE",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 5002871,
+     "elapsedNs": 17891722,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 2,
+      "layoutHash": "3f646ea168013e513bc5ae6e638cc2744d3e6a0978b030583dd8bed9cc608c45",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 79736,
+     "step": 1,
+     "translateNs": 5951894,
+     "verifyNs": 1028
+    },
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 1807,
+       "call": 2,
+       "gates": 84,
+       "inputs": 13,
+       "portInputs": 6,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": false
+      },
+      {
+       "bytes": 1936,
+       "call": 3,
+       "gates": 85,
+       "inputs": 13,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": false
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 7469519,
+     "elapsedNs": 38555805,
+     "firstCall": 2,
+     "lastCall": 3,
+     "locked": [
+      -3
+     ],
+     "m": 2,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": [
+       2,
+       2
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 6,
+      "layoutHash": "d072260bc63f9bdde1f9e588d869f0a9e5e0d8a70699349b3f013ada65773a1a",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 1931435,
+     "step": 2,
+     "translateNs": 18078704,
+     "verifyNs": 202613
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 2011171,
+   "status": "OPTIMAL",
+   "translateNs": 24030598,
+   "verifyNs": 203641
+  },
+  "json-count": {
+   "B": 3,
+   "Eall": 2,
+   "actualCalls": 4,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 17080675,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 109604078,
+   "gains": [
+    2,
+    -2
+   ],
+   "modelBytes": 3846,
+   "objective": [
+    2,
+    2
+   ],
+   "operatorAll": 2,
+   "peakGates": 69,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 505,
+       "call": 1,
+       "gates": 22,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      },
+      {
+       "bytes": 517,
+       "call": 2,
+       "gates": 22,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "LEVEL",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 8189573,
+     "elapsedNs": 40757033,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      1,
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        2,
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        2,
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "7ef8a17ef9f015461077fd0ca0a2f7a965bed2624341f3222fe2a0b22750cf31",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 1322068,
+     "step": 1,
+     "translateNs": 17940887,
+     "verifyNs": 316156
+    },
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 1458,
+       "call": 3,
+       "gates": 69,
+       "inputs": 10,
+       "portInputs": 3,
+       "query": "DELTA",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 11,
+       "warm": true
+      },
+      {
+       "bytes": 1366,
+       "call": 4,
+       "gates": 63,
+       "inputs": 10,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 11,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 8891102,
+     "elapsedNs": 45981643,
+     "firstCall": 3,
+     "lastCall": 4,
+     "locked": [
+      2,
+      -2
+     ],
+     "m": 2,
+     "method": "IMPROVE",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        2,
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        2,
+        -1
+       ]
+      },
+      "competitive": [
+       2,
+       1
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "6572f3de9650ad6cbe79a513f66666b8eb007c37d817cb8823e1e2038ae89eb9",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 580436,
+     "step": 2,
+     "translateNs": 22360573,
+     "verifyNs": 201066
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 1902504,
+   "status": "OPTIMAL",
+   "translateNs": 40301460,
+   "verifyNs": 517222
+  },
+  "late": {
+   "B": 3,
+   "Eall": 2,
+   "actualCalls": 4,
+   "binaryAll": 1,
+   "binaryReach": 1,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 13881379,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 96927662,
+   "gains": [
+    1,
+    -2
+   ],
+   "modelBytes": 7492,
+   "objective": [
+    1,
+    2
+   ],
+   "operatorAll": 2,
+   "peakGates": 124,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 952,
+       "call": 1,
+       "gates": 40,
+       "inputs": 7,
+       "portInputs": 2,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      },
+      {
+       "bytes": 965,
+       "call": 2,
+       "gates": 40,
+       "inputs": 7,
+       "portInputs": 2,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 7249019,
+     "elapsedNs": 33531120,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      0,
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 2,
+      "layoutHash": "b37f2980cf44e62c3e95d2dd28511f1cb055aefad652953512dbe33162d31371",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 562908,
+     "step": 1,
+     "translateNs": 14934107,
+     "verifyNs": 204032
+    },
+    {
+     "actualCalls": 2,
+     "b": 1,
+     "calls": [
+      {
+       "bytes": 2820,
+       "call": 3,
+       "gates": 124,
+       "inputs": 15,
+       "portInputs": 6,
+       "query": "DELTA",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": true
+      },
+      {
+       "bytes": 2755,
+       "call": 4,
+       "gates": 118,
+       "inputs": 15,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 13,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 6632360,
+     "elapsedNs": 44043324,
+     "firstCall": 3,
+     "lastCall": 4,
+     "locked": [
+      1,
+      -2
+     ],
+     "m": 2,
+     "method": "IMPROVE",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -3
+       ]
+      },
+      "competitive": [
+       2,
+       1
+      ]
+     },
+     "preflight": {
+      "b": 1,
+      "estimatedPorts": 6,
+      "layoutHash": "f7f96625e5e4949884e2dbf63888cda58b79d19dda7fea92beaecea5c4ef80d0",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 989797,
+     "step": 2,
+     "translateNs": 20702331,
+     "verifyNs": 311137
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 1552705,
+   "status": "OPTIMAL",
+   "translateNs": 35636438,
+   "verifyNs": 515169
+  },
+  "late-tie": {
+   "B": 3,
+   "Eall": 1,
+   "actualCalls": 2,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[2]",
+   "certificate": "BOUND",
+   "compileNs": 6997533,
+   "controlCalls": 0,
+   "directions": [
+    "MAX"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 52795473,
+   "gains": [
+    -1
+   ],
+   "modelBytes": 762,
+   "objective": [
+    -1
+   ],
+   "operatorAll": 1,
+   "peakGates": 16,
+   "private": [
+    1
+   ],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 373,
+       "call": 1,
+       "gates": 16,
+       "inputs": 4,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 3,
+       "warm": false
+      },
+      {
+       "bytes": 389,
+       "call": 2,
+       "gates": 16,
+       "inputs": 4,
+       "portInputs": 1,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 3,
+       "warm": true
+      }
+     ],
+     "certificate": "BOUND",
+     "compileNs": 6997533,
+     "elapsedNs": 33554316,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "BOUND",
+       "upper": [
+        -1
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": [
+       2,
+       1
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "4b891d3c7c3828cbb5298495c3a388e9a891aef6c7c22885099cf74092a6e8aa",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 491836,
+     "step": 1,
+     "translateNs": 15075601,
+     "verifyNs": 163926
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 491836,
+   "status": "OPTIMAL",
+   "translateNs": 15075601,
+   "verifyNs": 163926
+  },
+  "later": {
+   "B": 4,
+   "Eall": 3,
+   "actualCalls": 6,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[3]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 23087477,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@first-sat",
+   "effectiveScope": 4,
+   "elapsedNs": 126922847,
+   "gains": [
+    -3
+   ],
+   "modelBytes": 6961,
+   "objective": [
+    3
+   ],
+   "operatorAll": 3,
+   "peakGates": 121,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 356,
+       "call": 1,
+       "gates": 15,
+       "inputs": 4,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 3,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 4041498,
+     "elapsedNs": 15545597,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "506a2f714cddcb219e0325feadcf7e3583f32a794138183647c74ec44f6bd911",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 15062,
+     "step": 1,
+     "translateNs": 5271907,
+     "verifyNs": 873
+    },
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 984,
+       "call": 2,
+       "gates": 49,
+       "inputs": 8,
+       "portInputs": 3,
+       "query": "EXTEND",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 7,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 4217414,
+     "elapsedNs": 16679562,
+     "firstCall": 2,
+     "lastCall": 2,
+     "locked": [],
+     "m": 2,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "6640ea7cb7955a9b8d59acf80ce881e2536f8a5c17d587900bcf2ca030b1ddbc",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 38243,
+     "step": 2,
+     "translateNs": 7183655,
+     "verifyNs": 706
+    },
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 356,
+       "call": 3,
+       "gates": 15,
+       "inputs": 4,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 3,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 4696895,
+     "elapsedNs": 15778693,
+     "firstCall": 3,
+     "lastCall": 3,
+     "locked": [],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "43f2db49476106b1a4328e27eceaf1b82063db3637089c055f78a9afc8fd7dd9",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 4,
+     "solveNs": 18185,
+     "step": 1,
+     "translateNs": 5833401,
+     "verifyNs": 721
+    },
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 984,
+       "call": 4,
+       "gates": 49,
+       "inputs": 8,
+       "portInputs": 3,
+       "query": "EXTEND",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 7,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 3709657,
+     "elapsedNs": 15452075,
+     "firstCall": 4,
+     "lastCall": 4,
+     "locked": [],
+     "m": 2,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "OPEN",
+       "upper": [
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "890b04b5159e8132e1df43f7d9bd7096d1d6f541396979b5e9fa17c0813a3edf",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 4,
+     "solveNs": 49164,
+     "step": 2,
+     "translateNs": 6092197,
+     "verifyNs": 776
+    },
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 1878,
+       "call": 5,
+       "gates": 96,
+       "inputs": 13,
+       "portInputs": 6,
+       "query": "EXTEND",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 12,
+       "warm": true
+      },
+      {
+       "bytes": 2403,
+       "call": 6,
+       "gates": 121,
+       "inputs": 13,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 12,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 6422013,
+     "elapsedNs": 35485987,
+     "firstCall": 5,
+     "lastCall": 6,
+     "locked": [
+      -3
+     ],
+     "m": 3,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 4,
+       "reason": "EMPTY",
+       "upper": [
+        -4
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": [
+       3,
+       2
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 6,
+      "layoutHash": "8b466fb356f54607a1e60ec8d720d2c0a6ae6b27a0d688a98d03ca918d9f5d01",
+      "m": 3,
+      "matrixBytes": 128,
+      "step": 3,
+      "w": 4
+     },
+     "prev": 2,
+     "request": 4,
+     "solveNs": 747988,
+     "step": 3,
+     "translateNs": 18003093,
+     "verifyNs": 202658
+    }
+   ],
+   "scopeSequence": [
+    3,
+    4
+   ],
+   "solveNs": 868642,
+   "status": "OPTIMAL",
+   "translateNs": 42384253,
+   "verifyNs": 205734
+  },
+  "legacy": {
+   "B": 3,
+   "Eall": 2,
+   "actualCalls": 2,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 7983357,
+   "controlCalls": 0,
+   "directions": [
+    "MAX"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 60255991,
+   "gains": [
+    0
+   ],
+   "modelBytes": 2387,
+   "objective": [
+    0
+   ],
+   "operatorAll": 2,
+   "peakGates": null,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 927,
+       "call": 1,
+       "gates": null,
+       "inputs": 8,
+       "portInputs": 3,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": null,
+       "temporalGates": null,
+       "warm": false
+      },
+      {
+       "bytes": 1460,
+       "call": 2,
+       "gates": null,
+       "inputs": 8,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": null,
+       "temporalGates": null,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 7983357,
+     "elapsedNs": 37145406,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      0
+     ],
+     "method": "FRESH",
+     "optimistic": null,
+     "request": 3,
+     "solveNs": 676209,
+     "translateNs": 16382986,
+     "verifyNs": 210017
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 676209,
+   "status": "OPTIMAL",
+   "translateNs": 16382986,
+   "verifyNs": 210017
+  },
+  "m-only": {
+   "B": 3,
+   "Eall": 2,
+   "actualCalls": 4,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 14421904,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 98586809,
+   "gains": [
+    1,
+    -2
+   ],
+   "modelBytes": 3872,
+   "objective": [
+    1,
+    2
+   ],
+   "operatorAll": 2,
+   "peakGates": 70,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 505,
+       "call": 1,
+       "gates": 22,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      },
+      {
+       "bytes": 523,
+       "call": 2,
+       "gates": 22,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 7721914,
+     "elapsedNs": 37684609,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      0,
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        1,
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "401a8c8b99ca950c7e6be39e8f90e5eaf6c12cbc272d9f1a1ca7447ec9e56a43",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 463434,
+     "step": 1,
+     "translateNs": 15284604,
+     "verifyNs": 185043
+    },
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 1447,
+       "call": 3,
+       "gates": 70,
+       "inputs": 10,
+       "portInputs": 3,
+       "query": "DELTA",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 11,
+       "warm": true
+      },
+      {
+       "bytes": 1397,
+       "call": 4,
+       "gates": 65,
+       "inputs": 10,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 11,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 6699990,
+     "elapsedNs": 37803457,
+     "firstCall": 3,
+     "lastCall": 4,
+     "locked": [
+      1,
+      -2
+     ],
+     "m": 2,
+     "method": "IMPROVE",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        1,
+        -1
+       ]
+      },
+      "competitive": [
+       2,
+       1
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "dd23103d7fc9fb770988e1683dcd8cca0eaa7218f7c81e2bda68891e054a1fe6",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 659581,
+     "step": 2,
+     "translateNs": 17384487,
+     "verifyNs": 199395
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 1123015,
+   "status": "OPTIMAL",
+   "translateNs": 32669091,
+   "verifyNs": 384438
+  },
+  "mixed": {
+   "B": 3,
+   "Eall": 2,
+   "actualCalls": 4,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 15346433,
+   "controlCalls": 0,
+   "directions": [
+    "MAX"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 94330741,
+   "gains": [
+    0
+   ],
+   "modelBytes": 3816,
+   "objective": [
+    0
+   ],
+   "operatorAll": 2,
+   "peakGates": 74,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 369,
+       "call": 1,
+       "gates": 16,
+       "inputs": 4,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 3,
+       "warm": false
+      },
+      {
+       "bytes": 385,
+       "call": 2,
+       "gates": 16,
+       "inputs": 4,
+       "portInputs": 1,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 3,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 8450035,
+     "elapsedNs": 33567041,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        0
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        1
+       ]
+      },
+      "competitive": [
+       2,
+       2
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "4a8cf2f9bc8062a89a8a2ec4c18d6505ca2237ffee797093c1c4b01a5477e694",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 398147,
+     "step": 1,
+     "translateNs": 13990124,
+     "verifyNs": 164728
+    },
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 1602,
+       "call": 3,
+       "gates": 74,
+       "inputs": 8,
+       "portInputs": 3,
+       "query": "DELTA",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 7,
+       "warm": true
+      },
+      {
+       "bytes": 1460,
+       "call": 4,
+       "gates": 67,
+       "inputs": 8,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 7,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 6896398,
+     "elapsedNs": 37179451,
+     "firstCall": 3,
+     "lastCall": 4,
+     "locked": [
+      0
+     ],
+     "m": 2,
+     "method": "IMPROVE",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        1
+       ]
+      },
+      "competitive": [
+       2,
+       1
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "aaf7c9abca6e10412054c44ffd03c5fd54f77b58273709d64de05bae30440c6d",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 869174,
+     "step": 2,
+     "translateNs": 18113210,
+     "verifyNs": 214707
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 1267321,
+   "status": "OPTIMAL",
+   "translateNs": 32103334,
+   "verifyNs": 379435
+  },
+  "named": {
+   "B": 2,
+   "Eall": 1,
+   "actualCalls": 1,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[1]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 6126147,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 2,
+   "elapsedNs": 41287500,
+   "gains": [
+    -1
+   ],
+   "modelBytes": 709,
+   "objective": [
+    1
+   ],
+   "operatorAll": 1,
+   "peakGates": 28,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 709,
+       "call": 1,
+       "gates": 28,
+       "inputs": 6,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 6126147,
+     "elapsedNs": 20646095,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": [
+       1,
+       0
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "5df68fac7e70064edfd82aaaf3eeeb7b96403097e3550f4740f7f2dd94a9937c",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 2,
+     "solveNs": 292319,
+     "step": 1,
+     "translateNs": 7396873,
+     "verifyNs": 161159
+    }
+   ],
+   "scopeSequence": [
+    2
+   ],
+   "solveNs": 292319,
+   "status": "OPTIMAL",
+   "translateNs": 7396873,
+   "verifyNs": 161159
+  },
+  "never": {
+   "B": 3,
+   "Eall": null,
+   "actualCalls": 2,
+   "binaryAll": null,
+   "binaryReach": null,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 8498393,
+   "controlCalls": 0,
+   "directions": null,
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 56267754,
+   "gains": null,
+   "modelBytes": 1772,
+   "objective": null,
+   "operatorAll": null,
+   "peakGates": 62,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 492,
+       "call": 1,
+       "gates": 21,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 5088051,
+     "elapsedNs": 17515524,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "055a0702c56fe8f1112a66eda6659dd163ca620c07d5786f531962e6278b6535",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 22034,
+     "step": 1,
+     "translateNs": 6353821,
+     "verifyNs": 917
+    },
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 1280,
+       "call": 2,
+       "gates": 62,
+       "inputs": 10,
+       "portInputs": 3,
+       "query": "EXTEND",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 11,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 3410342,
+     "elapsedNs": 17461197,
+     "firstCall": 2,
+     "lastCall": 2,
+     "locked": [],
+     "m": 2,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "99aabc7b19696c8ceeb2525aa9e8858b7df50935ce95f51378987950a0ec60d3",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 66060,
+     "step": 2,
+     "translateNs": 8539894,
+     "verifyNs": 734
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 88094,
+   "status": "UNSAT",
+   "translateNs": 14893715,
+   "verifyNs": 1651
+  },
+  "no-reuse": {
+   "B": 3,
+   "Eall": 2,
+   "actualCalls": 2,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 8234331,
+   "controlCalls": 0,
+   "directions": [
+    "MAX"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 54985272,
+   "gains": [
+    0
+   ],
+   "modelBytes": 2387,
+   "objective": [
+    0
+   ],
+   "operatorAll": 2,
+   "peakGates": 67,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 927,
+       "call": 1,
+       "gates": 56,
+       "inputs": 8,
+       "portInputs": 3,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 7,
+       "warm": false
+      },
+      {
+       "bytes": 1460,
+       "call": 2,
+       "gates": 67,
+       "inputs": 8,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 7,
+       "warm": false
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 8234331,
+     "elapsedNs": 37661329,
+     "firstCall": 1,
+     "lastCall": 2,
+     "locked": [
+      0
+     ],
+     "m": 2,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        1
+       ]
+      },
+      "competitive": [
+       2,
+       1
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "bd7dbd053997060990e588a93988660cca818069c68b79a3a0c017d37877d6a1",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 1,
+      "w": 3
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 635623,
+     "step": 1,
+     "translateNs": 15742702,
+     "verifyNs": 229460
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 635623,
+   "status": "OPTIMAL",
+   "translateNs": 15742702,
+   "verifyNs": 229460
+  },
+  "raised": {
+   "B": 1,
+   "Eall": 2,
+   "actualCalls": 1,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[0]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 5570189,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 45883890,
+   "gains": [
+    -2
+   ],
+   "modelBytes": 1643,
+   "objective": [
+    2
+   ],
+   "operatorAll": 2,
+   "peakGates": 73,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 1643,
+       "call": 1,
+       "gates": 73,
+       "inputs": 12,
+       "portInputs": 3,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 7,
+       "warm": false
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 5570189,
+     "elapsedNs": 23131711,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [
+      -2
+     ],
+     "m": 2,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        -3
+       ]
+      },
+      "competitive": [
+       2,
+       1
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "a7f445361ba47e286c4b5b3ebd555c44fab49b17cf9fca3a3c0b836022fafbaf",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 1,
+      "w": 3
+     },
+     "prev": null,
+     "request": 1,
+     "solveNs": 430405,
+     "step": 1,
+     "translateNs": 9744377,
+     "verifyNs": 206269
+    }
+   ],
+   "scopeSequence": [
+    1
+   ],
+   "solveNs": 430405,
+   "status": "OPTIMAL",
+   "translateNs": 9744377,
+   "verifyNs": 206269
+  },
+  "sentinel": {
+   "B": 4097,
+   "Eall": 1,
+   "actualCalls": 1,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[4096]",
+   "certificate": "BOUND",
+   "compileNs": 4640745,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 4097,
+   "elapsedNs": 34510064,
+   "gains": [
+    -1
+   ],
+   "modelBytes": 528,
+   "objective": [
+    1
+   ],
+   "operatorAll": 1,
+   "peakGates": 23,
+   "private": [
+    1
+   ],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 528,
+       "call": 1,
+       "gates": 23,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      }
+     ],
+     "certificate": "BOUND",
+     "compileNs": 4640745,
+     "elapsedNs": 18174267,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "BOUND",
+       "upper": [
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": [
+       1,
+       0
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "998d355d2b36683365036804aa6f3739db62f7023315b07f1eb0393719f60a06",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 4097,
+     "solveNs": 266539,
+     "step": 1,
+     "translateNs": 6073070,
+     "verifyNs": 325802
+    }
+   ],
+   "scopeSequence": [
+    4097
+   ],
+   "solveNs": 266539,
+   "status": "OPTIMAL",
+   "translateNs": 6073070,
+   "verifyNs": 325802
+  },
+  "static": {
+   "B": 2,
+   "Eall": null,
+   "actualCalls": 0,
+   "binaryAll": null,
+   "binaryReach": null,
+   "budget": "[1]",
+   "certificate": "STATIC_UNSAT",
+   "compileNs": 0,
+   "controlCalls": 0,
+   "directions": null,
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 2,
+   "elapsedNs": 19580448,
+   "gains": null,
+   "modelBytes": 0,
+   "objective": null,
+   "operatorAll": null,
+   "peakGates": 0,
+   "private": [],
+   "rounds": [],
+   "scopeSequence": [
+    2
+   ],
+   "solveNs": 0,
+   "status": "UNSAT",
+   "translateNs": 0,
+   "verifyNs": 0
+  },
+  "ties": {
+   "B": 4,
+   "Eall": 1,
+   "actualCalls": 1,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[3]",
+   "certificate": "BOUND",
+   "compileNs": 5063100,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 4,
+   "elapsedNs": 34991154,
+   "gains": [
+    -1
+   ],
+   "modelBytes": 528,
+   "objective": [
+    1
+   ],
+   "operatorAll": 1,
+   "peakGates": 23,
+   "private": [
+    1
+   ],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 528,
+       "call": 1,
+       "gates": 23,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      }
+     ],
+     "certificate": "BOUND",
+     "compileNs": 5063100,
+     "elapsedNs": 17353145,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "BOUND",
+       "upper": [
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": [
+       1,
+       0
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "2796bcd7c03c089ec97d291eca792bc764ef101267285788df870e1549bc00fe",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 4,
+     "solveNs": 352634,
+     "step": 1,
+     "translateNs": 5615008,
+     "verifyNs": 141865
+    }
+   ],
+   "scopeSequence": [
+    4
+   ],
+   "solveNs": 352634,
+   "status": "OPTIMAL",
+   "translateNs": 5615008,
+   "verifyNs": 141865
+  },
+  "ties-grow": {
+   "B": 4,
+   "Eall": 1,
+   "actualCalls": 3,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[3]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 12253977,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 4,
+   "elapsedNs": 75535213,
+   "gains": [
+    -1
+   ],
+   "modelBytes": 4185,
+   "objective": [
+    1
+   ],
+   "operatorAll": 1,
+   "peakGates": 121,
+   "private": [
+    1
+   ],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 528,
+       "call": 1,
+       "gates": 23,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 4260900,
+     "elapsedNs": 17534579,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": [
+       1,
+       0
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "82d05805608f6bd530d8ea6d8734baf2ab56bb96accce38303b27dc6ae4d4c5d",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 4,
+     "solveNs": 427180,
+     "step": 1,
+     "translateNs": 5265331,
+     "verifyNs": 162422
+    },
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 1359,
+       "call": 2,
+       "gates": 65,
+       "inputs": 10,
+       "portInputs": 3,
+       "query": "DELTA",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 11,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 4019944,
+     "elapsedNs": 18644743,
+     "firstCall": 2,
+     "lastCall": 2,
+     "locked": [],
+     "m": 2,
+     "method": "INHERIT",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "OPEN",
+       "upper": [
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": [
+       1,
+       0
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "c4f1023c38093280abf34c3531ad89dc370aa22d240dc0c365e0fd0a41c18f37",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 4,
+     "solveNs": 37516,
+     "step": 2,
+     "translateNs": 8565077,
+     "verifyNs": 773
+    },
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 2298,
+       "call": 3,
+       "gates": 121,
+       "inputs": 16,
+       "portInputs": 6,
+       "query": "DELTA",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 18,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 3973133,
+     "elapsedNs": 18486077,
+     "firstCall": 3,
+     "lastCall": 3,
+     "locked": [],
+     "m": 3,
+     "method": "INHERIT",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 4,
+       "reason": "EMPTY",
+       "upper": [
+        -4
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": [
+       1,
+       0
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 6,
+      "layoutHash": "d195f9ddf62411f8477d230aa3ac3a7e8cc4d88d9cc297b3dd8d43b9c37e28e2",
+      "m": 3,
+      "matrixBytes": 128,
+      "step": 3,
+      "w": 4
+     },
+     "prev": 2,
+     "request": 4,
+     "solveNs": 21575,
+     "step": 3,
+     "translateNs": 8195034,
+     "verifyNs": 812
+    }
+   ],
+   "scopeSequence": [
+    4
+   ],
+   "solveNs": 486271,
+   "status": "OPTIMAL",
+   "translateNs": 22025442,
+   "verifyNs": 164007
+  },
+  "u-block": {
+   "B": 5,
+   "Eall": 5,
+   "actualCalls": 7,
+   "binaryAll": 3,
+   "binaryReach": 3,
+   "budget": "[4]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 35597502,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 5,
+   "elapsedNs": 289265659,
+   "gains": [
+    -5
+   ],
+   "modelBytes": 84437,
+   "objective": [
+    5
+   ],
+   "operatorAll": 4,
+   "peakGates": 514,
+   "private": [
+    1
+   ],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 1,
+     "calls": [
+      {
+       "bytes": 2849,
+       "call": 1,
+       "gates": 137,
+       "inputs": 16,
+       "portInputs": 6,
+       "query": "FEASIBLE",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 22,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 5490138,
+     "elapsedNs": 22145746,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [],
+     "m": 2,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "OPEN",
+       "upper": [
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 1,
+      "estimatedPorts": 6,
+      "layoutHash": "62c7c0ab7395e1d71332aed840174ac06722caa26ac1288eac703f2a7c1503e8",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 1,
+      "w": 3
+     },
+     "prev": null,
+     "request": 5,
+     "solveNs": 39208,
+     "step": 1,
+     "translateNs": 9463032,
+     "verifyNs": 1090
+    },
+    {
+     "actualCalls": 1,
+     "b": 2,
+     "calls": [
+      {
+       "bytes": 7894,
+       "call": 2,
+       "gates": 277,
+       "inputs": 27,
+       "portInputs": 12,
+       "query": "EXTEND",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 47,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 4201114,
+     "elapsedNs": 28354307,
+     "firstCall": 2,
+     "lastCall": 2,
+     "locked": [],
+     "m": 3,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 4,
+       "reason": "OPEN",
+       "upper": [
+        -4
+       ]
+      },
+      "Y": {
+       "edge": 3,
+       "reason": "OPEN",
+       "upper": [
+        -3
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 2,
+      "estimatedPorts": 12,
+      "layoutHash": "a91e3a4ce58645ff15203dea903baace6e95e75c683e8384c4936fcbfd116c07",
+      "m": 3,
+      "matrixBytes": 128,
+      "step": 2,
+      "w": 4
+     },
+     "prev": 1,
+     "request": 5,
+     "solveNs": 116743,
+     "step": 2,
+     "translateNs": 17597668,
+     "verifyNs": 985
+    },
+    {
+     "actualCalls": 4,
+     "b": 3,
+     "calls": [
+      {
+       "bytes": 13564,
+       "call": 3,
+       "gates": 452,
+       "inputs": 40,
+       "portInputs": 20,
+       "query": "EXTEND",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 76,
+       "warm": true
+      },
+      {
+       "bytes": 14984,
+       "call": 4,
+       "gates": 493,
+       "inputs": 40,
+       "portInputs": 20,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 76,
+       "warm": true
+      },
+      {
+       "bytes": 15050,
+       "call": 5,
+       "gates": 504,
+       "inputs": 40,
+       "portInputs": 20,
+       "query": "LEVEL",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 76,
+       "warm": true
+      },
+      {
+       "bytes": 15050,
+       "call": 6,
+       "gates": 513,
+       "inputs": 40,
+       "portInputs": 20,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 76,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 19882408,
+     "elapsedNs": 169261158,
+     "firstCall": 3,
+     "lastCall": 6,
+     "locked": [
+      -5
+     ],
+     "m": 4,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 5,
+       "reason": "EMPTY",
+       "upper": [
+        -5
+       ]
+      },
+      "Y": {
+       "edge": 4,
+       "reason": "OPEN",
+       "upper": [
+        -4
+       ]
+      },
+      "competitive": [
+       4,
+       4
+      ]
+     },
+     "preflight": {
+      "b": 3,
+      "estimatedPorts": 20,
+      "layoutHash": "58464688c60634dd98bc84edb46287161bc6f43a4a33dea9243f331a7bc00db9",
+      "m": 4,
+      "matrixBytes": 200,
+      "step": 3,
+      "w": 5
+     },
+     "prev": 2,
+     "request": 5,
+     "solveNs": 3031395,
+     "step": 3,
+     "translateNs": 121977209,
+     "verifyNs": 1023639
+    },
+    {
+     "actualCalls": 1,
+     "b": 4,
+     "calls": [
+      {
+       "bytes": 15046,
+       "call": 7,
+       "gates": 514,
+       "inputs": 40,
+       "portInputs": 20,
+       "query": "DELTA",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 76,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 6023842,
+     "elapsedNs": 47329083,
+     "firstCall": 7,
+     "lastCall": 7,
+     "locked": [],
+     "m": 4,
+     "method": "INHERIT",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 5,
+       "reason": "EMPTY",
+       "upper": [
+        -5
+       ]
+      },
+      "Y": {
+       "edge": 5,
+       "reason": "EMPTY",
+       "upper": [
+        -5
+       ]
+      },
+      "competitive": [
+       4,
+       4
+      ]
+     },
+     "preflight": {
+      "b": 4,
+      "estimatedPorts": 20,
+      "layoutHash": "c9ccfd9a1d0a83682f3c969a4af399883439be696ccee511946a52ea3688aee7",
+      "m": 4,
+      "matrixBytes": 200,
+      "step": 4,
+      "w": 5
+     },
+     "prev": 3,
+     "request": 5,
+     "solveNs": 238365,
+     "step": 4,
+     "translateNs": 33639183,
+     "verifyNs": 1053
+    }
+   ],
+   "scopeSequence": [
+    5
+   ],
+   "solveNs": 3425711,
+   "status": "OPTIMAL",
+   "translateNs": 182677092,
+   "verifyNs": 1026767
+  },
+  "u-chain": {
+   "B": 5,
+   "Eall": 5,
+   "actualCalls": 6,
+   "binaryAll": 2,
+   "binaryReach": 2,
+   "budget": "[4]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 33236641,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 5,
+   "elapsedNs": 941697689,
+   "gains": [
+    -5
+   ],
+   "modelBytes": 71991,
+   "objective": [
+    5
+   ],
+   "operatorAll": 4,
+   "peakGates": 534,
+   "private": [
+    2
+   ],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 1,
+     "calls": [
+      {
+       "bytes": 2849,
+       "call": 1,
+       "gates": 142,
+       "inputs": 16,
+       "portInputs": 6,
+       "query": "FEASIBLE",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 22,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 5826889,
+     "elapsedNs": 585198273,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [],
+     "m": 2,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "OPEN",
+       "upper": [
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 1,
+      "estimatedPorts": 6,
+      "layoutHash": "f6666e19091902ebf6116253e9b3a0205f7d6f209787af15ad06732a2c7970ae",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 1,
+      "w": 3
+     },
+     "prev": null,
+     "request": 5,
+     "solveNs": 673171,
+     "step": 1,
+     "translateNs": 476285731,
+     "verifyNs": 1014
+    },
+    {
+     "actualCalls": 1,
+     "b": 2,
+     "calls": [
+      {
+       "bytes": 8170,
+       "call": 2,
+       "gates": 288,
+       "inputs": 27,
+       "portInputs": 12,
+       "query": "EXTEND",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 47,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 5006250,
+     "elapsedNs": 79398617,
+     "firstCall": 2,
+     "lastCall": 2,
+     "locked": [],
+     "m": 3,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 4,
+       "reason": "OPEN",
+       "upper": [
+        -4
+       ]
+      },
+      "Y": {
+       "edge": 3,
+       "reason": "OPEN",
+       "upper": [
+        -3
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 2,
+      "estimatedPorts": 12,
+      "layoutHash": "3205b1ab48afc2a79072949b20f42686c46a642aebba1c9800bf6f2fbee6661f",
+      "m": 3,
+      "matrixBytes": 128,
+      "step": 2,
+      "w": 4
+     },
+     "prev": 1,
+     "request": 5,
+     "solveNs": 4598824,
+     "step": 2,
+     "translateNs": 63810499,
+     "verifyNs": 747
+    },
+    {
+     "actualCalls": 3,
+     "b": 3,
+     "calls": [
+      {
+       "bytes": 14146,
+       "call": 3,
+       "gates": 472,
+       "inputs": 40,
+       "portInputs": 20,
+       "query": "EXTEND",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 76,
+       "warm": true
+      },
+      {
+       "bytes": 15566,
+       "call": 4,
+       "gates": 513,
+       "inputs": 40,
+       "portInputs": 20,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 76,
+       "warm": true
+      },
+      {
+       "bytes": 15632,
+       "call": 5,
+       "gates": 533,
+       "inputs": 40,
+       "portInputs": 20,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 76,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 15722914,
+     "elapsedNs": 198826579,
+     "firstCall": 3,
+     "lastCall": 5,
+     "locked": [
+      -5
+     ],
+     "m": 4,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 5,
+       "reason": "EMPTY",
+       "upper": [
+        -5
+       ]
+      },
+      "Y": {
+       "edge": 4,
+       "reason": "OPEN",
+       "upper": [
+        -4
+       ]
+      },
+      "competitive": [
+       4,
+       4
+      ]
+     },
+     "preflight": {
+      "b": 3,
+      "estimatedPorts": 20,
+      "layoutHash": "cdf105b64f0d26117f6b7f3ac5dd6835cb94cecb3a23eb3927fec6aa29db06fe",
+      "m": 4,
+      "matrixBytes": 200,
+      "step": 3,
+      "w": 5
+     },
+     "prev": 2,
+     "request": 5,
+     "solveNs": 17026153,
+     "step": 3,
+     "translateNs": 141528923,
+     "verifyNs": 556313
+    },
+    {
+     "actualCalls": 1,
+     "b": 4,
+     "calls": [
+      {
+       "bytes": 15628,
+       "call": 6,
+       "gates": 534,
+       "inputs": 40,
+       "portInputs": 20,
+       "query": "DELTA",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 76,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 6680588,
+     "elapsedNs": 54377151,
+     "firstCall": 6,
+     "lastCall": 6,
+     "locked": [],
+     "m": 4,
+     "method": "INHERIT",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 5,
+       "reason": "EMPTY",
+       "upper": [
+        -5
+       ]
+      },
+      "Y": {
+       "edge": 5,
+       "reason": "EMPTY",
+       "upper": [
+        -5
+       ]
+      },
+      "competitive": [
+       4,
+       4
+      ]
+     },
+     "preflight": {
+      "b": 4,
+      "estimatedPorts": 20,
+      "layoutHash": "51b80b99d4d68422097c9f42c120a706fe7d32f1e459139411952c74a079964e",
+      "m": 4,
+      "matrixBytes": 200,
+      "step": 4,
+      "w": 5
+     },
+     "prev": 3,
+     "request": 5,
+     "solveNs": 445675,
+     "step": 4,
+     "translateNs": 35891858,
+     "verifyNs": 1659
+    }
+   ],
+   "scopeSequence": [
+    5
+   ],
+   "solveNs": 22743823,
+   "status": "OPTIMAL",
+   "translateNs": 717517011,
+   "verifyNs": 559733
+  },
+  "unsat-sat": {
+   "B": 3,
+   "Eall": 2,
+   "actualCalls": 3,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 11576477,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 68276772,
+   "gains": [
+    -2
+   ],
+   "modelBytes": 2368,
+   "objective": [
+    2
+   ],
+   "operatorAll": 2,
+   "peakGates": 51,
+   "private": [
+    1
+   ],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 356,
+       "call": 1,
+       "gates": 15,
+       "inputs": 4,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 3,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 4681774,
+     "elapsedNs": 16412200,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "d4ad4ce9a80b79967cd15e504de5c0f909cc9a377bfb4726059c6e900fee80eb",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 55101,
+     "step": 1,
+     "translateNs": 5972133,
+     "verifyNs": 795
+    },
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 980,
+       "call": 2,
+       "gates": 47,
+       "inputs": 8,
+       "portInputs": 3,
+       "query": "EXTEND",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 7,
+       "warm": true
+      },
+      {
+       "bytes": 1032,
+       "call": 3,
+       "gates": 51,
+       "inputs": 8,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 7,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 6894703,
+     "elapsedNs": 31913944,
+     "firstCall": 2,
+     "lastCall": 3,
+     "locked": [
+      -2
+     ],
+     "m": 2,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": [
+       2,
+       1
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "365047543559029ea190b423629db0a0ea841361ce8dd1b18263999bc595c2af",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 460913,
+     "step": 2,
+     "translateNs": 12687080,
+     "verifyNs": 172142
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 516014,
+   "status": "OPTIMAL",
+   "translateNs": 18659213,
+   "verifyNs": 172937
+  },
+  "vacant": {
+   "B": 3,
+   "Eall": 1,
+   "actualCalls": 1,
+   "binaryAll": 1,
+   "binaryReach": 1,
+   "budget": "[2]",
+   "certificate": "BOUND",
+   "compileNs": 4473394,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 33965215,
+   "gains": [
+    -1
+   ],
+   "modelBytes": 667,
+   "objective": [
+    1
+   ],
+   "operatorAll": 1,
+   "peakGates": 31,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 1,
+     "calls": [
+      {
+       "bytes": 667,
+       "call": 1,
+       "gates": 31,
+       "inputs": 6,
+       "portInputs": 2,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      }
+     ],
+     "certificate": "BOUND",
+     "compileNs": 4473394,
+     "elapsedNs": 17534123,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "BOUND",
+       "upper": [
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": [
+       1,
+       0
+      ]
+     },
+     "preflight": {
+      "b": 1,
+      "estimatedPorts": 2,
+      "layoutHash": "e4319fa623c57e28453dd75c141882e586c7f06c53281ec5c71089c59e951781",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 274885,
+     "step": 1,
+     "translateNs": 6699026,
+     "verifyNs": 168461
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 274885,
+   "status": "OPTIMAL",
+   "translateNs": 6699026,
+   "verifyNs": 168461
+  },
+  "wide": {
+   "B": 4,
+   "Eall": 3,
+   "actualCalls": 4,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[3]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 17118837,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 4,
+   "elapsedNs": 111522782,
+   "gains": [
+    -3
+   ],
+   "modelBytes": 14114,
+   "objective": [
+    3
+   ],
+   "operatorAll": 3,
+   "peakGates": 205,
+   "private": [
+    3
+   ],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 561,
+       "call": 1,
+       "gates": 22,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "UNSAT",
+       "symbolicProfiles": 4,
+       "temporalGates": 5,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 4394758,
+     "elapsedNs": 17084398,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "43de63a8506db059448f20abf64a0029dd347afa6741c1eab9f441faae5202d1",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 4,
+     "solveNs": 16209,
+     "step": 1,
+     "translateNs": 6559713,
+     "verifyNs": 875
+    },
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 2234,
+       "call": 2,
+       "gates": 84,
+       "inputs": 11,
+       "portInputs": 3,
+       "query": "EXTEND",
+       "status": "UNSAT",
+       "symbolicProfiles": 10,
+       "temporalGates": 12,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 3850802,
+     "elapsedNs": 18106649,
+     "firstCall": 2,
+     "lastCall": 2,
+     "locked": [],
+     "m": 2,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "OPEN",
+       "upper": [
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "292c453696fba3d0e9766ed36b86adfd1b1a497c1dfeeed78278a603a148db45",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 4,
+     "solveNs": 24210,
+     "step": 2,
+     "translateNs": 8742754,
+     "verifyNs": 874
+    },
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 5399,
+       "call": 3,
+       "gates": 180,
+       "inputs": 19,
+       "portInputs": 6,
+       "query": "EXTEND",
+       "status": "SAT",
+       "symbolicProfiles": 18,
+       "temporalGates": 21,
+       "warm": true
+      },
+      {
+       "bytes": 5920,
+       "call": 4,
+       "gates": 205,
+       "inputs": 19,
+       "portInputs": 6,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 18,
+       "temporalGates": 21,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 8873277,
+     "elapsedNs": 55768361,
+     "firstCall": 3,
+     "lastCall": 4,
+     "locked": [
+      -3
+     ],
+     "m": 3,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 4,
+       "reason": "EMPTY",
+       "upper": [
+        -4
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": [
+       3,
+       2
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 6,
+      "layoutHash": "28e8ab743733194a5d96b4a259f4239f22786e615273050bf912a8a105c0995b",
+      "m": 3,
+      "matrixBytes": 128,
+      "step": 3,
+      "w": 4
+     },
+     "prev": 2,
+     "request": 4,
+     "solveNs": 672744,
+     "step": 3,
+     "translateNs": 31001475,
+     "verifyNs": 307519
+    }
+   ],
+   "scopeSequence": [
+    4
+   ],
+   "solveNs": 713163,
+   "status": "OPTIMAL",
+   "translateNs": 46303942,
+   "verifyNs": 309268
+  },
+  "x-guard": {
+   "B": 3,
+   "Eall": 2,
+   "actualCalls": 3,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[2]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 12813658,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 3,
+   "elapsedNs": 80939787,
+   "gains": [
+    -2
+   ],
+   "modelBytes": 4078,
+   "objective": [
+    2
+   ],
+   "operatorAll": 2,
+   "peakGates": 75,
+   "private": [
+    1
+   ],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 636,
+       "call": 1,
+       "gates": 27,
+       "inputs": 6,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 5330707,
+     "elapsedNs": 18240748,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "OPEN",
+       "upper": [
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "192316bb904e9ea92de48c73b030a699d5f7e8f015f2c0f2e1897e1badb08819",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 3,
+     "solveNs": 16867,
+     "step": 1,
+     "translateNs": 5886179,
+     "verifyNs": 1073
+    },
+    {
+     "actualCalls": 2,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 1687,
+       "call": 2,
+       "gates": 72,
+       "inputs": 12,
+       "portInputs": 3,
+       "query": "EXTEND",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 11,
+       "warm": true
+      },
+      {
+       "bytes": 1755,
+       "call": 3,
+       "gates": 75,
+       "inputs": 12,
+       "portInputs": 3,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 11,
+       "warm": true
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 7482951,
+     "elapsedNs": 37980661,
+     "firstCall": 2,
+     "lastCall": 3,
+     "locked": [
+      -2
+     ],
+     "m": 2,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 3,
+       "reason": "EMPTY",
+       "upper": [
+        -3
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": [
+       2,
+       1
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 3,
+      "layoutHash": "b25671185124107f818124cf679623f4ef08bea621a99f0be43af9bba5a238e7",
+      "m": 2,
+      "matrixBytes": 72,
+      "step": 2,
+      "w": 3
+     },
+     "prev": 1,
+     "request": 3,
+     "solveNs": 533418,
+     "step": 2,
+     "translateNs": 15894027,
+     "verifyNs": 208368
+    }
+   ],
+   "scopeSequence": [
+    3
+   ],
+   "solveNs": 550285,
+   "status": "OPTIMAL",
+   "translateNs": 21780206,
+   "verifyNs": 209441
+  },
+  "zero": {
+   "B": 1,
+   "Eall": null,
+   "actualCalls": 1,
+   "binaryAll": null,
+   "binaryReach": null,
+   "budget": "[0]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 5080590,
+   "controlCalls": 0,
+   "directions": null,
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 1,
+   "elapsedNs": 35675670,
+   "gains": null,
+   "modelBytes": 118,
+   "objective": null,
+   "operatorAll": null,
+   "peakGates": 1,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 118,
+       "call": 1,
+       "gates": 1,
+       "inputs": 1,
+       "portInputs": 0,
+       "query": "FEASIBLE",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 0,
+       "warm": false
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 5080590,
+     "elapsedNs": 16008143,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [],
+     "m": 0,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 0,
+      "layoutHash": "a5b4f0503e3b7da44e1dcc5770e61ce6a1d4e42813c50b78922e4fdf419735b7",
+      "m": 0,
+      "matrixBytes": 8,
+      "step": 1,
+      "w": 1
+     },
+     "prev": null,
+     "request": 1,
+     "solveNs": 12644,
+     "step": 1,
+     "translateNs": 4603645,
+     "verifyNs": 796
+    }
+   ],
+   "scopeSequence": [
+    1
+   ],
+   "solveNs": 12644,
+   "status": "UNSAT",
+   "translateNs": 4603645,
+   "verifyNs": 796
+  },
+  "zero-any": {
+   "B": 1,
+   "Eall": 0,
+   "actualCalls": 1,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[0]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 4734763,
+   "controlCalls": 0,
+   "directions": [],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 1,
+   "elapsedNs": 35172045,
+   "gains": [],
+   "modelBytes": 100,
+   "objective": [],
+   "operatorAll": 0,
+   "peakGates": 1,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 100,
+       "call": 1,
+       "gates": 1,
+       "inputs": 1,
+       "portInputs": 0,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 0,
+       "warm": false
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 4734763,
+     "elapsedNs": 17482898,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [],
+     "m": 0,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": []
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": []
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 0,
+      "layoutHash": "40e14a577aeca78390e08f725b2e580fca29776b81b5bd3b86aa1b0014cc63cf",
+      "m": 0,
+      "matrixBytes": 8,
+      "step": 1,
+      "w": 1
+     },
+     "prev": null,
+     "request": 1,
+     "solveNs": 338259,
+     "step": 1,
+     "translateNs": 4936248,
+     "verifyNs": 98420
+    }
+   ],
+   "scopeSequence": [
+    1
+   ],
+   "solveNs": 338259,
+   "status": "SAT",
+   "translateNs": 4936248,
+   "verifyNs": 98420
+  },
+  "zero-paper": {
+   "B": 1,
+   "Eall": 0,
+   "actualCalls": 1,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[0]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 5712183,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 1,
+   "elapsedNs": 38311235,
+   "gains": [
+    0
+   ],
+   "modelBytes": 100,
+   "objective": [
+    0
+   ],
+   "operatorAll": 0,
+   "peakGates": 1,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 100,
+       "call": 1,
+       "gates": 1,
+       "inputs": 1,
+       "portInputs": 0,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 0,
+       "warm": false
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 5712183,
+     "elapsedNs": 18587075,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [
+      0
+     ],
+     "m": 0,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": [
+        -1
+       ]
+      },
+      "competitive": [
+       0,
+       -1
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 0,
+      "layoutHash": "47ff02cfdcda408e5def583bcde58fa5ba937ba6eae25a4477ca285a99196611",
+      "m": 0,
+      "matrixBytes": 8,
+      "step": 1,
+      "w": 1
+     },
+     "prev": null,
+     "request": 1,
+     "solveNs": 263762,
+     "step": 1,
+     "translateNs": 5871715,
+     "verifyNs": 108154
+    }
+   ],
+   "scopeSequence": [
+    1
+   ],
+   "solveNs": 263762,
+   "status": "OPTIMAL",
+   "translateNs": 5871715,
+   "verifyNs": 108154
+  }
+ },
+ "microCalls": 107,
+ "mutants": 40,
+ "replayed": 7,
+ "robots": {
+  "RA": {
+   "B": 2050,
+   "Eall": 8,
+   "actualCalls": 6,
+   "binaryAll": 2,
+   "binaryReach": 2,
+   "budget": "11",
+   "certificate": "BOUND",
+   "compileNs": 192552495,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 2050,
+   "elapsedNs": 1922561611,
+   "gains": [
+    5,
+    -8
+   ],
+   "maxima": {
+    "b": 2,
+    "estimatedPorts": 66,
+    "m": 6,
+    "matrixBytes": 648,
+    "w": 9
+   },
+   "modelBytes": 380086,
+   "objective": [
+    5,
+    8
+   ],
+   "offlineVerifyWallNs": 543232521,
+   "operatorAll": 6,
+   "peakGates": 2623,
+   "private": [
+    1
+   ],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 1,
+     "calls": [
+      {
+       "bytes": 39848,
+       "call": 1,
+       "gates": 1425,
+       "inputs": 98,
+       "portInputs": 50,
+       "query": "FEASIBLE",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 598,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 26975723,
+     "elapsedNs": 792923146,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [],
+     "m": 5,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 7,
+       "reason": "OPEN",
+       "upper": [
+        5,
+        -7
+       ]
+      },
+      "Y": {
+       "edge": 7,
+       "reason": "OPEN",
+       "upper": [
+        5,
+        -7
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 1,
+      "estimatedPorts": 50,
+      "layoutHash": "00936292f1d923fee3040947a6e9721272d7ef96d8708c5e98b4f463a92721c1",
+      "m": 5,
+      "matrixBytes": 512,
+      "step": 1,
+      "w": 8
+     },
+     "prev": null,
+     "request": 2050,
+     "solveNs": 74256890,
+     "step": 1,
+     "translateNs": 647721532,
+     "verifyNs": 1043
+    },
+    {
+     "actualCalls": 5,
+     "b": 2,
+     "calls": [
+      {
+       "bytes": 54468,
+       "call": 2,
+       "gates": 1932,
+       "inputs": 123,
+       "portInputs": 66,
+       "query": "EXTEND",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 796,
+       "warm": true
+      },
+      {
+       "bytes": 61580,
+       "call": 3,
+       "gates": 2103,
+       "inputs": 123,
+       "portInputs": 66,
+       "query": "LEVEL",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 796,
+       "warm": true
+      },
+      {
+       "bytes": 63176,
+       "call": 4,
+       "gates": 2148,
+       "inputs": 123,
+       "portInputs": 66,
+       "query": "LEVEL",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 796,
+       "warm": true
+      },
+      {
+       "bytes": 79667,
+       "call": 5,
+       "gates": 2572,
+       "inputs": 123,
+       "portInputs": 66,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 796,
+       "warm": true
+      },
+      {
+       "bytes": 81347,
+       "call": 6,
+       "gates": 2623,
+       "inputs": 123,
+       "portInputs": 66,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 796,
+       "warm": true
+      }
+     ],
+     "certificate": "BOUND",
+     "compileNs": 165576772,
+     "elapsedNs": 1085721876,
+     "firstCall": 2,
+     "lastCall": 6,
+     "locked": [
+      5,
+      -8
+     ],
+     "m": 6,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 8,
+       "reason": "BOUND",
+       "upper": [
+        5,
+        -8
+       ]
+      },
+      "Y": {
+       "edge": 9,
+       "reason": "BOUND",
+       "upper": [
+        5,
+        -9
+       ]
+      },
+      "competitive": [
+       7,
+       6
+      ]
+     },
+     "preflight": {
+      "b": 2,
+      "estimatedPorts": 66,
+      "layoutHash": "129af6e59a66c3be765091052e60398a664bfc1d26fd13a0876b0ec3290c24e7",
+      "m": 6,
+      "matrixBytes": 648,
+      "step": 2,
+      "w": 9
+     },
+     "prev": 1,
+     "request": 2050,
+     "solveNs": 77975679,
+     "step": 2,
+     "translateNs": 778922223,
+     "verifyNs": 6476469
+    }
+   ],
+   "scopeSequence": [
+    2050
+   ],
+   "solveNs": 152232569,
+   "solveWallNs": 2041025809,
+   "status": "OPTIMAL",
+   "translateNs": 1426643755,
+   "verifyNs": 6477512
+  },
+  "RR": {
+   "B": 1026,
+   "Eall": 8,
+   "actualCalls": 6,
+   "binaryAll": 2,
+   "binaryReach": 2,
+   "budget": "10",
+   "certificate": "BOUND",
+   "compileNs": 164003209,
+   "controlCalls": 0,
+   "directions": [
+    "MAX",
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 1026,
+   "elapsedNs": 1566941623,
+   "gains": [
+    4,
+    -8
+   ],
+   "maxima": {
+    "b": 3,
+    "estimatedPorts": 66,
+    "m": 6,
+    "matrixBytes": 648,
+    "w": 9
+   },
+   "modelBytes": 330144,
+   "objective": [
+    4,
+    8
+   ],
+   "offlineVerifyWallNs": 547321861,
+   "operatorAll": 6,
+   "peakGates": 2489,
+   "private": [
+    1,
+    1
+   ],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 1,
+     "calls": [
+      {
+       "bytes": 26133,
+       "call": 1,
+       "gates": 949,
+       "inputs": 71,
+       "portInputs": 36,
+       "query": "FEASIBLE",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 417,
+       "warm": false
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 19444039,
+     "elapsedNs": 649223373,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [],
+     "m": 4,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 6,
+       "reason": "OPEN",
+       "upper": [
+        4,
+        -6
+       ]
+      },
+      "Y": {
+       "edge": 6,
+       "reason": "OPEN",
+       "upper": [
+        4,
+        -6
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 1,
+      "estimatedPorts": 36,
+      "layoutHash": "79f3d2997478a258ab53c5c09f9d55f64657cb1f4725482c318fe5c16b540c0f",
+      "m": 4,
+      "matrixBytes": 392,
+      "step": 1,
+      "w": 7
+     },
+     "prev": null,
+     "request": 1026,
+     "solveNs": 30456790,
+     "step": 1,
+     "translateNs": 552804072,
+     "verifyNs": 1132
+    },
+    {
+     "actualCalls": 1,
+     "b": 2,
+     "calls": [
+      {
+       "bytes": 38421,
+       "call": 2,
+       "gates": 1362,
+       "inputs": 93,
+       "portInputs": 50,
+       "query": "EXTEND",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 592,
+       "warm": true
+      }
+     ],
+     "certificate": "CONTINUE",
+     "compileNs": 22617962,
+     "elapsedNs": 140378017,
+     "firstCall": 2,
+     "lastCall": 2,
+     "locked": [],
+     "m": 5,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 7,
+       "reason": "OPEN",
+       "upper": [
+        4,
+        -7
+       ]
+      },
+      "Y": {
+       "edge": 8,
+       "reason": "OPEN",
+       "upper": [
+        4,
+        -8
+       ]
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 2,
+      "estimatedPorts": 50,
+      "layoutHash": "ab41ac5d6e8dda9dc784c4eeed304ee8f528d7b83f39df8fc65c87516951f918",
+      "m": 5,
+      "matrixBytes": 512,
+      "step": 2,
+      "w": 8
+     },
+     "prev": 1,
+     "request": 1026,
+     "solveNs": 22096299,
+     "step": 2,
+     "translateNs": 88856917,
+     "verifyNs": 1090
+    },
+    {
+     "actualCalls": 4,
+     "b": 3,
+     "calls": [
+      {
+       "bytes": 52419,
+       "call": 3,
+       "gates": 1841,
+       "inputs": 117,
+       "portInputs": 66,
+       "query": "EXTEND",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 789,
+       "warm": true
+      },
+      {
+       "bytes": 59447,
+       "call": 4,
+       "gates": 2012,
+       "inputs": 117,
+       "portInputs": 66,
+       "query": "LEVEL",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 789,
+       "warm": true
+      },
+      {
+       "bytes": 76022,
+       "call": 5,
+       "gates": 2438,
+       "inputs": 117,
+       "portInputs": 66,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 789,
+       "warm": true
+      },
+      {
+       "bytes": 77702,
+       "call": 6,
+       "gates": 2489,
+       "inputs": 117,
+       "portInputs": 66,
+       "query": "LEVEL",
+       "status": "UNSAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 789,
+       "warm": true
+      }
+     ],
+     "certificate": "BOUND",
+     "compileNs": 121941208,
+     "elapsedNs": 741315445,
+     "firstCall": 3,
+     "lastCall": 6,
+     "locked": [
+      4,
+      -8
+     ],
+     "m": 6,
+     "method": "EXTEND",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 8,
+       "reason": "BOUND",
+       "upper": [
+        4,
+        -8
+       ]
+      },
+      "Y": {
+       "edge": 10,
+       "reason": "BOUND",
+       "upper": [
+        4,
+        -10
+       ]
+      },
+      "competitive": [
+       7,
+       6
+      ]
+     },
+     "preflight": {
+      "b": 3,
+      "estimatedPorts": 66,
+      "layoutHash": "7feaf2711fbbc3959cf62b9978586dbe17faccfcf6356429f7d61250fa5775ef",
+      "m": 6,
+      "matrixBytes": 648,
+      "step": 3,
+      "w": 9
+     },
+     "prev": 2,
+     "request": 1026,
+     "solveNs": 63802199,
+     "step": 3,
+     "translateNs": 510249283,
+     "verifyNs": 3267065
+    }
+   ],
+   "scopeSequence": [
+    1026
+   ],
+   "solveNs": 116355288,
+   "solveWallNs": 1673585296,
+   "status": "OPTIMAL",
+   "translateNs": 1151910272,
+   "verifyNs": 3269287
+  }
+ },
+ "scalar": {
+  "empty": {
+   "B": 4097,
+   "Eall": 0,
+   "actualCalls": 1,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "[4096]",
+   "certificate": "EXHAUSTED",
+   "compileNs": 5403896,
+   "controlCalls": 1,
+   "directions": [],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 4097,
+   "elapsedNs": 496460117,
+   "gains": [],
+   "modelBytes": 100,
+   "objective": [],
+   "operatorAll": 0,
+   "peakGates": 1,
+   "private": [],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 100,
+       "call": 1,
+       "gates": 1,
+       "inputs": 1,
+       "portInputs": 0,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 0,
+       "warm": false
+      }
+     ],
+     "certificate": "EXHAUSTED",
+     "compileNs": 5403896,
+     "elapsedNs": 466888695,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [],
+     "m": 0,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": []
+      },
+      "Y": {
+       "edge": 1,
+       "reason": "EMPTY",
+       "upper": []
+      },
+      "competitive": null
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 0,
+      "layoutHash": "21fc7521217684bcb72a1a3437c41f59ae9f6052ffbd92a52a9e71d15cb2c7d1",
+      "m": 0,
+      "matrixBytes": 8,
+      "step": 1,
+      "w": 1
+     },
+     "prev": null,
+     "request": 4097,
+     "solveNs": 8701926,
+     "step": 1,
+     "translateNs": 407464348,
+     "verifyNs": 114308
+    }
+   ],
+   "scopeSequence": [
+    4097
+   ],
+   "solveNs": 8701926,
+   "status": "SAT",
+   "translateNs": 407464348,
+   "verifyNs": 114308
+  },
+  "large": {
+   "B": 1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190336,
+   "Eall": 1,
+   "actualCalls": 1,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "4096",
+   "certificate": "BOUND",
+   "compileNs": 5377455,
+   "controlCalls": 0,
+   "directions": [
+    "MIN",
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190336,
+   "elapsedNs": 495080148,
+   "gains": [
+    0,
+    -1
+   ],
+   "modelBytes": 547,
+   "objective": [
+    0,
+    1
+   ],
+   "operatorAll": 1,
+   "peakGates": 24,
+   "private": [
+    1
+   ],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 547,
+       "call": 1,
+       "gates": 24,
+       "inputs": 5,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 5,
+       "warm": false
+      }
+     ],
+     "certificate": "BOUND",
+     "compileNs": 5377455,
+     "elapsedNs": 472612648,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [
+      0,
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "BOUND",
+       "upper": [
+        0,
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        0,
+        -2
+       ]
+      },
+      "competitive": [
+       1,
+       0
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "02783a0dea37efe84d03e330131e61b257aaca14c4592d2aaccb40f4ed4028ce",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190336,
+     "solveNs": 9081068,
+     "step": 1,
+     "translateNs": 418068985,
+     "verifyNs": 182498
+    }
+   ],
+   "scopeSequence": [
+    1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190336
+   ],
+   "solveNs": 9081068,
+   "status": "OPTIMAL",
+   "translateNs": 418068985,
+   "verifyNs": 182498
+  },
+  "path": {
+   "B": 117304950450073441093299338992332138457996243649210992760592177980666118165925495436678284352817677825758656549761022853424729541660972550965022826666248518125620733165482852770884817967017897067499683873717228533661411547573197142488509591988118713532416,
+   "Eall": 1,
+   "actualCalls": 1,
+   "binaryAll": 0,
+   "binaryReach": 0,
+   "budget": "844",
+   "certificate": "BOUND",
+   "compileNs": 6695330,
+   "controlCalls": 0,
+   "directions": [
+    "MIN"
+   ],
+   "domain": "COMPLETE@final-scope",
+   "effectiveScope": 117304950450073441093299338992332138457996243649210992760592177980666118165925495436678284352817677825758656549761022853424729541660972550965022826666248518125620733165482852770884817967017897067499683873717228533661411547573197142488509591988118713532416,
+   "elapsedNs": 632193805,
+   "gains": [
+    -1
+   ],
+   "modelBytes": 373,
+   "objective": [
+    1
+   ],
+   "operatorAll": 1,
+   "peakGates": 16,
+   "private": [
+    1
+   ],
+   "rounds": [
+    {
+     "actualCalls": 1,
+     "b": 0,
+     "calls": [
+      {
+       "bytes": 373,
+       "call": 1,
+       "gates": 16,
+       "inputs": 4,
+       "portInputs": 1,
+       "query": "FEASIBLE",
+       "status": "SAT",
+       "symbolicProfiles": 0,
+       "temporalGates": 3,
+       "warm": false
+      }
+     ],
+     "certificate": "BOUND",
+     "compileNs": 6695330,
+     "elapsedNs": 607843786,
+     "firstCall": 1,
+     "lastCall": 1,
+     "locked": [
+      -1
+     ],
+     "m": 1,
+     "method": "FRESH",
+     "optimistic": null,
+     "outside": {
+      "X": {
+       "edge": 2,
+       "reason": "BOUND",
+       "upper": [
+        -2
+       ]
+      },
+      "Y": {
+       "edge": 2,
+       "reason": "EMPTY",
+       "upper": [
+        -2
+       ]
+      },
+      "competitive": [
+       1,
+       0
+      ]
+     },
+     "preflight": {
+      "b": 0,
+      "estimatedPorts": 1,
+      "layoutHash": "f4d4ca0d51a603ba1a092115e347a2d2c2eacacd5b698c09fcff7d9f96f02d6e",
+      "m": 1,
+      "matrixBytes": 32,
+      "step": 1,
+      "w": 2
+     },
+     "prev": null,
+     "request": 117304950450073441093299338992332138457996243649210992760592177980666118165925495436678284352817677825758656549761022853424729541660972550965022826666248518125620733165482852770884817967017897067499683873717228533661411547573197142488509591988118713532416,
+     "solveNs": 10502333,
+     "step": 1,
+     "translateNs": 485024775,
+     "verifyNs": 171646
+    }
+   ],
+   "scopeSequence": [
+    117304950450073441093299338992332138457996243649210992760592177980666118165925495436678284352817677825758656549761022853424729541660972550965022826666248518125620733165482852770884817967017897067499683873717228533661411547573197142488509591988118713532416
+   ],
+   "solveNs": 10502333,
+   "status": "OPTIMAL",
+   "translateNs": 485024775,
+   "verifyNs": 171646
+  }
+ }
+}

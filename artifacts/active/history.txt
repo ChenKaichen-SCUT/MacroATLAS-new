@@ -1,0 +1,22 @@
+b15fe49412110fb1b4e0e558a2854369bda3cd72 2026-12-22T09:04:05+08:00 Define original-domain rectangles, independent truth and separating obligations before implementation
+47cfc4c5229c9f654d465588361022b7e1804efb 2026-12-22T09:08:59+08:00 Prove A01–A13 for both physical directions, representative reuse and conditional coverage
+28140ed1959614ed9e72a1022f690e129494d529 2026-12-22T09:14:33+08:00 Recognize active evidence, scopes, objectives and query truth independently before changing Macro
+ed841c3d489935e5e4d5130acb068591d459622a 2026-12-22T09:15:59+08:00 Derive global score and structure bounds and ground only the physical prefix
+34ef2914f123ea2f2d0c0f5b7ec0ae1d0a8993eb 2026-12-22T09:17:41+08:00 Search nested layouts with exact deltas, residual certificates and projected unary action tables
+087a08ee8888606b096da2897ea2374fabff9cb6 2026-12-22T09:24:24+08:00 Validate forced circuits, real Macro rounds, work counters, mutation reasons and two isolated entry commands
+2c241e21911435db65832329b801db8a096e4af5 2026-12-22T09:28:57+08:00 Record scalar serialization, path and empty-alphabet counterexamples before repair
+a96007330a387a8ecf60c4799ce9176cf33a4091 2026-12-22T09:28:58+08:00 Prove canonical scalar evidence and constant empty-alphabet enumeration
+4cbac4de8ebe9d5e68abddfbda10b5e4586d2c70 2026-12-22T09:29:40+08:00 Check exact large proof scalars and compare raw depth tokens as well as effective bounds
+0ae5e63d2e8a0489142cde1c644ff3406758d647 2026-12-22T09:29:56+08:00 Preserve oversized proofs and short layout paths and avoid impossible operator lengths
+f777e93507c816354e5c96c5edd174d5139cccda 2026-12-22T09:37:02+08:00 Define the terminal timeout event after an observed clock boundary mismatch
+70af68621877366353c3da81d3c1afe31ad89511 2026-12-22T09:37:02+08:00 Prove the single measured commitment rule for complete records
+22c8f055b3025297a1acf2fc9ff4cd931ee434cf 2026-12-22T09:37:04+08:00 Check both sides and equality at the active deadline
+e7d363a93bf12ae05f374a93de687ac9140523ad 2026-12-22T09:37:34+08:00 Use one measured terminal duration for both the active decision and its clock evidence
+828214248bbf1c44cd242c7a80f4463f511f96e9 2026-12-22T09:43:31+08:00 Reject malformed active invocations explicitly and challenge semantic substitutions behind refreshed digests
+daa4ffea63ec73313296ff73662bbbd8138d0afc 2026-12-22T09:51:20+08:00 Freeze active proof mapping, challenge generator, scoped reproduction and English manuscript
+200096a0f3c87da8798cb330a9dade76606e1e54 2026-12-22T09:53:37+08:00 Specify the separate JSON term order and gain order exposed by review B
+6f4f729dcd6c3b6a431da89873753a1c966e8a3b 2026-12-22T09:53:38+08:00 Prove unique inverse registration and the unchanged priority envelope for every JSON list
+da9df38ce733cb184de6770fa17d9b8b63aa39ad 2026-12-22T09:55:58+08:00 Reproduce registration mismatch with independent size and count contributions
+01b0aad5be041b527916379f3c881d861379e574 2026-12-22T09:56:22+08:00 Restore canonical occurrence order without reordering scores in the independent active verifier
+5f6866d796027e8e1a0bb6a059743bac6bd84ace 2026-12-22T09:58:38+08:00 Freeze second review with four distinct constrained challenges and the registration lemma in the manuscript
+5818dc03396d59be41716502132cbb6baad3d3f7 2026-12-22T10:02:07+08:00 Check the full method sequence separately from strict deltas and freeze fresh review inputs

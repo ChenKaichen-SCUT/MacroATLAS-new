@@ -1,0 +1,3 @@
+{'status': 'OPTIMAL', 'calls': 1, 'models': 1, 'replayed': 0, 'histograms': [{'01': 20, '11': 6}], 'proofLevel': 'source-enumerated', 'externalConfigChecked': True, 'timeoutChecked': True, 'verificationScope': 'external-invocation', 'correspondence': 'complete canonical schema', 'deltas': [], 'scopeSequence': [3]}
+rejected swapped registration global proof
+{'status': 'OPTIMAL', 'calls': 1, 'models': 1, 'replayed': 0, 'histograms': [{'01': 20, '11': 6}], 'proofLevel': 'source-enumerated', 'externalConfigChecked': True, 'timeoutChecked': True, 'verificationScope': 'external-invocation', 'correspondence': 'complete canonical schema', 'deltas': [], 'scopeSequence': [3]}

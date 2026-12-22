@@ -1,0 +1,45 @@
+reject residual rule 0
+reject residual rule 1
+reject residual rule 2
+reject release-active-v1 external invocation required
+reject release-r6.2 command fields
+ties B reject scope and inference positive 1
+late identity reject global proof positive 4
+late AND reject complete decision correspondence positive 4
+late M reject complete decision correspondence positive 4
+b-only K reject complete decision correspondence positive 3
+late pair reject graph and measures positive 4
+hidden actual-K reject graph and measures positive 3
+m-only actual-M reject graph and measures positive 4
+mixed drop reject global proof positive 4
+late direction reject ranks and occurrences positive 4
+later scope reject rectangle predecessor positive 6
+wide position reject consumer plan positive 4
+legacy old reject materialization route positive 2
+late missing-field reject missing invocation fields positive 4
+late Y reject exterior coverage positive 4
+late alias reject scope and inference positive 4
+hidden counts reject inheritance and locks positive 3
+json-count upper reject global proof positive 4
+vacant vacant reject global proof positive 1
+late difference reject exact lock, threshold or slice positive 4
+ties-grow prev reject rectangle predecessor positive 3
+m-only missing reject rectangle predecessor positive 4
+mixed shift reject ranks and occurrences positive 4
+late lock reject inheritance and locks positive 4
+late coverage reject exterior coverage positive 4
+expected text reject match status positive 2
+ties equal reject exterior coverage positive 1
+fixed extent reject claim extent positive 5
+first extent reject claim extent positive 4
+late shape reject consumer plan positive 4
+wide cache reject table constructions positive 4
+named G reject classes positive 1
+late model reject complete decision correspondence positive 4
+late protocol reject command fields positive 4
+late start reject start fields positive 4
+late frame reject accounting positive 4
+late nanosecond reject backend duration positive 4
+late bytes reject trace positive 4
+late grade reject source proof label positive 4
+late status reject failed result fields positive 4

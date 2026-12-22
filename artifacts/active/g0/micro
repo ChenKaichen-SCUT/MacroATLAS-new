@@ -1,0 +1,15 @@
+templates 13 settings 3 cells 168 nestedTransitions 333
+null = infeasible | [] = feasible without an objective
+late [1, 2] [1, 2] [1]
+m-only [1, 2] [1, 2] [1]
+b-only [1, 1] [1, 1] [1]
+ties [1] [1] []
+unsat-sat [2] [2] []
+never None None None
+raised [2] [2] []
+mixed [0] [0] [2]
+hidden [3] [3] []
+late-tie [-1] [-1] [1]
+zero None [0] []
+x-guard [2] [2] []
+json-count [2, 2] [2, 2] [2]

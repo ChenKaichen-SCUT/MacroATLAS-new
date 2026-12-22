@@ -1,0 +1,13 @@
+b-only [1, 0] 0 0 2
+hidden [0] 0 0 2
+json-count [2, 0] 0 0 2
+late-tie [1] 0 0 2
+late [1, 0] 1 0 2
+m-only [1, 0] 0 0 2
+mixed [2] 0 0 2
+never [0] 0 0 2
+raised [0] 2 0 2
+ties [0] 0 0 3
+unsat-sat [0] 0 0 2
+x-guard [0] 1 0 2
+zero [0] 0 0 0

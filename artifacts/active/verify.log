@@ -1,0 +1,58 @@
+26 ordered multi-objective registrations
+13 obligations 90 entry or function links
+rejected false negative b-only
+rejected false negative late
+rejected false negative m-only
+source 168 333 3
+Macro exhaustive circuits 168 333
+micro b-only source-enumerated 3
+micro hidden source-enumerated 3
+micro json-count source-enumerated 4
+micro late source-enumerated 4
+micro late-tie source-enumerated 2
+micro m-only source-enumerated 4
+micro mixed source-enumerated 4
+micro never source-enumerated 2
+micro raised source-enumerated 1
+micro ties source-enumerated 1
+micro unsat-sat source-enumerated 3
+micro x-guard source-enumerated 3
+micro zero source-enumerated 1
+micro zero-paper source-enumerated 1
+micro zero-any source-enumerated 1
+micro ties-grow source-enumerated 3
+micro expected source-enumerated 2
+micro fixed source-enumerated 5
+micro hidden0 source-enumerated 3
+micro full-control source-enumerated 3
+micro adaptive source-enumerated 5
+micro full-search source-enumerated 4
+micro no-reuse source-enumerated 2
+micro legacy source-enumerated 2
+micro first source-enumerated 4
+micro final source-enumerated 8
+micro later source-enumerated 6
+micro static source-enumerated 0
+micro K-step source-enumerated 3
+micro sentinel conditional-on-decisions 1
+micro vacant source-enumerated 1
+micro named source-enumerated 1
+micro wide source-enumerated 4
+micro u-block source-enumerated 7
+micro u-chain source-enumerated 6
+challenge conditional ['IMPROVE', 'IMPROVE']
+challenge alias []
+challenge empty-lock ['IMPROVE']
+challenge inherit ['INHERIT', 'INHERIT']
+scalar path OPTIMAL
+scalar large OPTIMAL
+scalar empty SAT
+forward OPTIMAL
+checkNs 11692148838
+verify-RA /home/ckc/.cache/macro-until-OUDHmP/env/bin/python3 -I -B scripts/verify_source_certificate.py --config /mnt/e/MacroATLAS/active-evidence/verify-1/review/options.json --timeout-ms 120000 --request datasets/original/robot/RAtrace/final21.trace --run /mnt/e/MacroATLAS/active-evidence/verify-1/out/robots/RA --out /mnt/e/MacroATLAS/active-evidence/verify-1/review/verified-RA
+RA [5, 8] 6 [(5, 1, 'FRESH'), (6, 2, 'EXTEND')]
+verify-RR /home/ckc/.cache/macro-until-OUDHmP/env/bin/python3 -I -B scripts/verify_source_certificate.py --config /mnt/e/MacroATLAS/active-evidence/verify-1/review/options.json --timeout-ms 120000 --request datasets/original/robot/RRtrace/order.trace --run /mnt/e/MacroATLAS/active-evidence/verify-1/out/robots/RR --out /mnt/e/MacroATLAS/active-evidence/verify-1/review/verified-RR
+RR [4, 8] 6 [(4, 1, 'FRESH'), (5, 2, 'EXTEND'), (6, 3, 'EXTEND')]
+independent /home/ckc/.cache/macro-until-OUDHmP/env/bin/python3 -I -B /mnt/e/MacroATLAS/active-evidence/kit/MacroATLAS-active-search/tools/check_robot.py /mnt/e/MacroATLAS/implementation --ra /mnt/e/MacroATLAS/active-evidence/verify-1/out/robots/RA/result.json --rr /mnt/e/MacroATLAS/active-evidence/verify-1/out/robots/RR/result.json
+35 micro 107 Counter({'FRESH': 39, 'EXTEND': 13, 'IMPROVE': 9, 'INHERIT': 4}) robot negatives 7
+Verified published records 5818dc03396d59be41716502132cbb6baad3d3f7

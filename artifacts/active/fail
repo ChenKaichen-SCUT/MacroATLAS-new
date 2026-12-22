@@ -1,0 +1,26 @@
+CAPACITY CAPACITY rejected incomplete CAPACITY
+CAPACITY UNSAT rejected source proof label
+CAPACITY OPTIMAL rejected source proof label
+CAPACITY UNSAT rejected scope fields
+CAPACITY OPTIMAL rejected scope fields
+TIMEOUT TIMEOUT rejected incomplete TIMEOUT
+TIMEOUT UNSAT rejected source proof label
+TIMEOUT OPTIMAL rejected source proof label
+TIMEOUT UNSAT rejected scope fields
+TIMEOUT OPTIMAL rejected scope fields
+UNKNOWN UNKNOWN rejected incomplete UNKNOWN
+UNKNOWN UNSAT rejected source proof label
+UNKNOWN OPTIMAL rejected source proof label
+UNKNOWN UNSAT rejected scope fields
+UNKNOWN OPTIMAL rejected scope fields
+ERROR BACKEND_ERROR rejected incomplete BACKEND_ERROR
+ERROR UNSAT rejected source proof label
+ERROR OPTIMAL rejected source proof label
+ERROR UNSAT rejected scope fields
+ERROR OPTIMAL rejected scope fields
+BAD INVALID_MODEL rejected incomplete INVALID_MODEL
+BAD UNSAT rejected source proof label
+BAD OPTIMAL rejected source proof label
+BAD UNSAT rejected scope fields
+BAD OPTIMAL rejected scope fields
+refused routes, negative/empty/large thresholds, 16 wraps only at source

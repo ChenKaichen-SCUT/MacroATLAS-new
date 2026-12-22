@@ -1,0 +1,323 @@
+{
+  "status": "PASS_SCOPED",
+  "protocol": "release-active-v1",
+  "baseline": "2020d48136598adfb323aa082ea6abe2eac589e2",
+  "candidate": "5818dc03396d59be41716502132cbb6baad3d3f7",
+  "mainOptions": {
+    "b": null,
+    "blockWidth": "narrow",
+    "engine": "macro",
+    "expected": false,
+    "findAny": false,
+    "firstQuotient": "on",
+    "materialization": "progressive",
+    "reuse": "both",
+    "sampleQuotient": "on",
+    "scopePolicy": "final-scope",
+    "search": "guided",
+    "semantics": "atlas-release",
+    "smtSession": "fresh",
+    "stopRule": "enhanced",
+    "stride": 1,
+    "timeCircuit": "classic"
+  },
+  "tasks": {
+    "P0-A": [
+      "G1",
+      "G2",
+      "G3",
+      "G6"
+    ],
+    "P0-B": [
+      "G2",
+      "G6"
+    ],
+    "P0-C": [
+      "G1",
+      "G3",
+      "G6"
+    ],
+    "P1-D": [
+      "G3",
+      "G5",
+      "G7"
+    ],
+    "P1-E": [
+      "G4"
+    ],
+    "P1-F": [
+      "G5",
+      "G6",
+      "G7"
+    ],
+    "P2-G": [
+      "G0",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "G7"
+    ]
+  },
+  "gates": {
+    "G0": {
+      "status": "PASS",
+      "evidence": [
+        "g0/baseline.txt",
+        "g0/allow",
+        "g0/env",
+        "g0/micro",
+        "g0/compare_source",
+        "g0/preflight",
+        "g0/kit",
+        "g0/check_robot",
+        "g0/check_hand_graphs"
+      ],
+      "rawInputs": 2,
+      "templates": 13,
+      "settings": 3
+    },
+    "G1": {
+      "status": "PASS",
+      "evidence": [
+        "history.txt",
+        "reverse.tsv",
+        "A.md",
+        "g0/checker-first",
+        "g0/negative-first"
+      ],
+      "obligations": 13,
+      "entryLinks": 90,
+      "ordered": [
+        "b15fe49",
+        "47cfc4c",
+        "28140ed",
+        "ed841c3",
+        "34ef291"
+      ],
+      "proof": "theory/active/proof.md",
+      "map": "spec/active/mapping.tsv"
+    },
+    "G2": {
+      "status": "PASS",
+      "evidence": [
+        "stats.json",
+        "scalar-fixed",
+        "deadline-fixed",
+        "runs.zip"
+      ],
+      "sentinel": {
+        "B": 4097,
+        "m": 1,
+        "b": 0,
+        "w": 2,
+        "maxObservedRange": 23
+      },
+      "peakMemoryMeasured": false
+    },
+    "G3": {
+      "status": "PASS",
+      "evidence": [
+        "cells",
+        "micro-offline",
+        "stats.json"
+      ],
+      "rectangles": 168,
+      "transitions": 333,
+      "realMacroRequests": 35,
+      "sourceEnumerated": 34,
+      "decisions": 107,
+      "methods": {
+        "EXTEND": 13,
+        "FRESH": 39,
+        "IMPROVE": 9,
+        "INHERIT": 4
+      }
+    },
+    "G4": {
+      "status": "PASS",
+      "evidence": [
+        "catalogs",
+        "g0/catalog_probe",
+        "points",
+        "sizes",
+        "stats.json"
+      ],
+      "settings": 20,
+      "warmAdditional": 0,
+      "duplicates": 0,
+      "privateLengths": {
+        "wide": [
+          3
+        ],
+        "u-chain": [
+          2
+        ]
+      }
+    },
+    "G5": {
+      "status": "PASS",
+      "evidence": [
+        "attacks-ok",
+        "fail",
+        "deadline-fixed",
+        "registration-fixed",
+        "json-order-fixed",
+        "runs.zip"
+      ],
+      "mutants": 40,
+      "incomplete": 5,
+      "forgeries": 20,
+      "orderedRegistrationChecks": 26
+    },
+    "G6": {
+      "status": "PASS",
+      "evidence": [
+        "robot-independent.json",
+        "robot-recheck.log",
+        "C.log",
+        "stats.json",
+        "runs.zip"
+      ],
+      "runs": {
+        "RA": {
+          "B": 2050,
+          "budget": "11",
+          "effectiveScope": 2050,
+          "maxima": {
+            "b": 2,
+            "estimatedPorts": 66,
+            "m": 6,
+            "matrixBytes": 648,
+            "w": 9
+          },
+          "status": "OPTIMAL",
+          "domain": "COMPLETE@final-scope",
+          "objective": [
+            5,
+            8
+          ],
+          "actualCalls": 6,
+          "modelBytes": 380086,
+          "elapsedNs": 1922561611,
+          "final": {
+            "X": {
+              "edge": 8,
+              "reason": "BOUND",
+              "upper": [
+                5,
+                -8
+              ]
+            },
+            "Y": {
+              "edge": 9,
+              "reason": "BOUND",
+              "upper": [
+                5,
+                -9
+              ]
+            },
+            "competitive": [
+              7,
+              6
+            ]
+          },
+          "level": "conditional-on-decisions",
+          "unresolved": []
+        },
+        "RR": {
+          "B": 1026,
+          "budget": "10",
+          "effectiveScope": 1026,
+          "maxima": {
+            "b": 3,
+            "estimatedPorts": 66,
+            "m": 6,
+            "matrixBytes": 648,
+            "w": 9
+          },
+          "status": "OPTIMAL",
+          "domain": "COMPLETE@final-scope",
+          "objective": [
+            4,
+            8
+          ],
+          "actualCalls": 6,
+          "modelBytes": 330144,
+          "elapsedNs": 1566941623,
+          "final": {
+            "X": {
+              "edge": 8,
+              "reason": "BOUND",
+              "upper": [
+                4,
+                -8
+              ]
+            },
+            "Y": {
+              "edge": 10,
+              "reason": "BOUND",
+              "upper": [
+                4,
+                -10
+              ]
+            },
+            "competitive": [
+              7,
+              6
+            ]
+          },
+          "level": "conditional-on-decisions",
+          "unresolved": []
+        }
+      }
+    },
+    "G7": {
+      "status": "PASS",
+      "evidence": [
+        "A.md",
+        "A.log",
+        "B.md",
+        "B.log",
+        "C.md",
+        "C.log",
+        "verify.log",
+        "main.pdf",
+        "paper-source.zip",
+        "checks.list",
+        "issue-ledger.tsv",
+        "commands.md"
+      ],
+      "candidate": "5818dc03396d59be41716502132cbb6baad3d3f7",
+      "files": 158,
+      "orderedReviews": [
+        "A",
+        "B",
+        "C"
+      ],
+      "freshChallenges": 4,
+      "challengeDecisions": 25,
+      "negativeReplays": 7,
+      "cleanForward": [
+        1,
+        2
+      ],
+      "openIssues": 0
+    }
+  },
+  "excluded": {
+    "otherRawLearning": 0,
+    "unconstrainedLearning": 0,
+    "formalPerformance": 0,
+    "largeHistoricalMatrices": 0
+  },
+  "assumptions": [
+    "bounded release fragment",
+    "sufficient resources",
+    "shared grounding, relations and gates",
+    "Alloy translation and exact backend decisions for non-enumerated domains",
+    "trusted local files, transport and clocks"
+  ],
+  "scope": "one optimal witness in target, fixed prefix and first-sat scoped to their declared domains",
+  "reproduction": "bash tests/active/run.sh verify KIT NEW_DIRECTORY"
+}

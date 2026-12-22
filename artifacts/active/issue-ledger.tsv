@@ -1,0 +1,19 @@
+编号	最小输入	预期	实际	首个偏离点	影响	修复或核查提交	反证或重验路径	状态
+01	RA final21 和 RR order	保留原始 B 并在小布局中精确求解	原布局的端口预估均超过一百万	旧 Run.fixed_scope 在结构分析前按 effective 预检	旧入口不能分派两题	ed841c3 34ef291	g0/preflight 与 C.log 和 robots	已修复
+02	late 和 m-only	先前高层不能封顶	首轮局部上界小于全局上界	疑点为局部位数进入区域界	会丢弃更优图	ed841c3 34ef291	A.md A03 和 micro/json-count 及 attacks-ok	已证伪
+03	hidden 和 vacant	不可达二元不计入 K 且空量词不蕴含异子	见证 K=0 全图二元=1 且空域不提升	疑点为无效结构提升	潜在假阴性	ed841c3	micro/hidden0 和 micro/vacant	已证伪
+04	u-block	见证一定包含私有长块	同成本允许第三个同子 Until	测试把一定存在共享 U 推成一定选 FF	不影响原解，区分题不足	087a08e	micro-first 保留原题检查共享，另加 u-chain 两个 Until 强制长度二，wide 长度三	已修复
+05	基线目录子进程	基线只导入旧模块	开发探针曾在旧树导入 rectangles	目录脚本顶层导入	阻止对照	087a08e	延迟新模块导入，catalogs 与 catalogs-a 一致	已修复
+06	CAPACITY 改成完整标签	拒绝伪造	先由 proofLevel 拒绝	测试错误预判最早拒绝点	未进入第二重检查	087a08e	fail1 和 fail，保留第一种并补改标签后的结构测试	已修复
+07	两条 Robot 的原始预算	核对原 token 与深度换算和真实 B	首次客户端用整数比对原始字符串	robots.validate 预算检查	两次解已完成，外部检查未完成	4cbac4d	robots.log 与 robot-recheck.log，C/offline 读取相同证据	已修复
+08	一 AP F 根深度 844	小物理布局可记录	文件名超过 255 字节	Run.rectangles 的十进制目录	落盘失败	2c241e2 a960073 4cbac4d 0ae5e63	path-original scalar-original scalars/path	已修复
+09	原深 4096 四重空绑定	精确表示 2^16384	超过十进制转换 4300 位	全域证明序列化	无法出具证明	2c241e2 a960073 4cbac4d 0ae5e63	number-original scalar-fixed scalars/large	已修复
+10	仅 prop 和 [4096] 加 expected	检查唯一可能大小	仍构造所有不可能长度	domain.tiny 长度层	额外线性预分配	2c241e2 a960073 4cbac4d 0ae5e63	empty-original scalars/empty	已修复
+11	1 ms 静态冲突	提交时必须严格小于时限	1000001 ns 原实现给 UNSAT 被证书拒绝	solve 终止采样和记录采样分离	可能跨越时限	f777e93 70af686 22c8f05 e7d363a	deadline-old 与 deadline-fixed，三种纳秒边界	已修复
+12	旧协议伪装	进入验证器	误取旧格式 step 键	attacks.attack 路径	旧协议变异未到检查器	8282142	attacks2 与 attacks-ok 旧 round 路径	已修复
+13	伪协议缺 limits	明确拒绝	旧检查到 KeyError	certificate.invocation	拒绝诊断未定位	8282142	attacks 与 attacks-ok 旧协议和缺字段两分支	已修复
+14	late 修改差集并重算两种哈希	语义和模型都须相符	三份伪模型均在完整对应处被拒绝	疑点为只核摘要	潜在假阳性	8282142	attacks-ok 与 attacks-registration 的 AND M K	已证伪
+15	旧协议 mixed	汇总不杜撰门数	R6.2 没有 gates 字段	summary.capture	初版统计读取失败	daa4ffe	stats.json 中该项为 null，35 题完整重算	已修复
+16	单 F 根及 min-size 与 max-count(F)	按登记序保存，按优先级比较	目标正确但合法证书被拒	独立 active.derive 的 JSON 项次序	多目标证书误拒	200096a 6f4f729 da9df38 01b0aad	B-initial/B.log registration-old registration-fixed json-order-fixed 和终审 B 的四目标别名	已修复
+17	同子 Until 从二元零前缀扩展	记录 EXTEND 和两次 INHERIT	方法序列正确但 deltas 只记后两项	第二版 challenges.main 把 EXTEND 当作严格 DELTA	测试错误拒绝摘要	5818dc0	B-second/B.log second-deltas second-checked，分别断言两种序列	已修复
+18	RR 停在 (6,3)	遇到已证停止点即终止	(5,2) 仍无见证而且 X 开放，同时扩张	疑点为跨过已证停止点	比假设的 b 多一但 w 不变	34ef291	robots/RR 与 C.log，(6,2) 的停止推导前提尚未建立	已证伪

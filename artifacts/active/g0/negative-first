@@ -1,0 +1,5 @@
+reject residual rule 0
+reject residual rule 1
+reject residual rule 2
+reject release-active-v1 external invocation required
+reject release-r6.2 command fields

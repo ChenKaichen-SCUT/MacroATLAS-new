@@ -1,0 +1,46 @@
+'target/classes/ReleaseSolver$Timing.class': OK
+target/classes/ReleaseSolver.class: OK
+datasets/original/robot/RAtrace/final21.trace: OK
+datasets/original/robot/RRtrace/order.trace: OK
+method/release/search.py 0251bb3f2a6e3543e0489d8611bb5a9ad9d6c9e6ad16f8e3f6da9393cfcc3431
+method/release/active_bounds.py faefe04756299ff78381d6448860ecaef44ddc6ae9edd9474702b97fe140979d
+method/release/rectangles.py 0d57ed6958153321da3a377469ded3ce47e675119958b8bbd0953d47aca668f9
+method/release/blocks.py 4ae753e60c0cb4becc611ab9fc1b3c8b97b3c4eacf3050ed59bff735ca3c64af
+scripts/audit5/active.py 852c51e198e132c8ecb96b90104a92d407839325a8e6d86197b7a39b91fc0cfb
+scripts/audit5/certificate.py c11d3555067f22a52ae6b26aa43d6684345f3b90276d7136d14ddd261a38db5b
+jackson-databind-2.15.2.jar 0eb2fdad6e40ab8832a78c9b22f58196dd970594e8d3d5a26ead87847c4f3a96
+jackson-annotations-2.15.2.jar 04e21f94dcfee4b078fa5a5f53047b785aaba69d19de392f616e7a7fe5d3882f
+jackson-core-2.15.2.jar 303c99e82b1faa91a0bae5d8fbeb56f7e2adf9b526a900dd723bf140d62bd4b4
+AlloyMax-1.0.3.jar 724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22
+kotlin-test-junit5-1.7.0.jar 0aff265f5e11c5db221e92649fe6807f5f9538d677db66a0e12cec56416f6de0
+kotlin-test-1.7.0.jar afb0df65d9ea44eab7913445edc8a8178157b71a7deb0f03552007ffb3963f6f
+junit-jupiter-api-5.8.2.jar 1808ee87e0f718cd6e25f3b75afc17956ac8a3edc48c7e9bab9f19f9a79e3801
+opentest4j-1.2.0.jar 58812de60898d976fb81ef3b62da05c6604c18fd4a249f5044282479fc286af2
+junit-platform-commons-1.8.2.jar d2e015fca7130e79af2f4608dc54415e4b10b592d77333decb4b1a274c185050
+apiguardian-api-1.1.2.jar b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38
+junit-jupiter-engine-5.8.2.jar 753b7726cdd158bb34cedb94c161e2291896f47832a1e9eda53d970020a8184e
+junit-platform-engine-1.8.2.jar 0b7d000f8c3e8e5f7d6b819649936e7b9938314e87c8f983805218ea57567e59
+kotlin-stdlib-jdk8-1.7.0.jar cf058e11db1dfc9944680c8c61b95ac689aaaa8a3eb30bced028100f038f030b
+kotlin-stdlib-1.7.0.jar aa88e9625577957f3249a46cb6e166ee09b369e600f7a11d148d16b0a6d87f05
+annotations-13.0.jar ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478
+kotlin-stdlib-jdk7-1.7.0.jar 07e91be9b2ca20672d2bdb7e181b766e73453a2da13492b5ddaee8fa47aea239
+clikt-jvm-3.5.0.jar 6a1320d9b150a84546c0cef10a85d5bb296828c58f96ceb4c390c7c62216e995
+kotlin-stdlib-common-1.6.20.jar 8da40a2520d30dcb1012176fe93d24e82d08a3e346c37e0343b0fb6f64f6be01
+classes 306
+{"engine": "macro", "semantics": "atlas-release", "scopePolicy": "final-scope", "search": "guided", "status": "OPTIMAL", "objective": [1, 2], "certificate": "EXHAUSTED", "diagnostic": null}
+{"status": "OPTIMAL", "calls": 4, "models": 4, "replayed": 0, "histograms": [{"11": 10, "01": 22}], "proofLevel": "source-enumerated", "externalConfigChecked": true, "timeoutChecked": true, "verificationScope": "external-invocation", "correspondence": "complete canonical schema", "deltas": ["IMPROVE"], "scopeSequence": [3]}
+{"engine": "macro", "semantics": "atlas-release", "scopePolicy": "final-scope", "search": "guided", "status": "INVALID_INPUT", "objective": null, "certificate": null, "diagnostic": "negation"}
+{"status": "INVALID_INPUT", "calls": 0, "proofLevel": "source-rejection", "externalConfigChecked": true, "timeoutChecked": true, "verificationScope": "external-invocation"}
+verify-RA /home/ckc/.cache/macro-until-OUDHmP/env/bin/python3 -I -B scripts/verify_source_certificate.py --config /mnt/e/MacroATLAS/active-evidence/out/C/offline/options.json --timeout-ms 120000 --request datasets/original/robot/RAtrace/final21.trace --run /mnt/e/MacroATLAS/active-evidence/out/robots/RA --out /mnt/e/MacroATLAS/active-evidence/out/C/offline/verified-RA
+RA [5, 8] 6 [(5, 1, 'FRESH'), (6, 2, 'EXTEND')]
+verify-RR /home/ckc/.cache/macro-until-OUDHmP/env/bin/python3 -I -B scripts/verify_source_certificate.py --config /mnt/e/MacroATLAS/active-evidence/out/C/offline/options.json --timeout-ms 120000 --request datasets/original/robot/RRtrace/order.trace --run /mnt/e/MacroATLAS/active-evidence/out/robots/RR --out /mnt/e/MacroATLAS/active-evidence/out/C/offline/verified-RR
+RR [4, 8] 6 [(4, 1, 'FRESH'), (5, 2, 'EXTEND'), (6, 3, 'EXTEND')]
+independent /home/ckc/.cache/macro-until-OUDHmP/env/bin/python3 -I -B /mnt/e/MacroATLAS/active-evidence/kit/MacroATLAS-active-search/tools/check_robot.py /mnt/e/MacroATLAS/active-evidence/clean-5818dc0 --ra /mnt/e/MacroATLAS/active-evidence/out/robots/RA/result.json --rr /mnt/e/MacroATLAS/active-evidence/out/robots/RR/result.json
+replayed RA 1 FEASIBLE None UNSAT
+replayed RA 5 LEVEL -6 UNSAT
+replayed RA 6 LEVEL -7 UNSAT
+replayed RR 1 FEASIBLE None UNSAT
+replayed RR 2 EXTEND None UNSAT
+replayed RR 5 LEVEL -6 UNSAT
+replayed RR 6 LEVEL -7 UNSAT
+rechecked 5818dc03396d59be41716502132cbb6baad3d3f7 after C

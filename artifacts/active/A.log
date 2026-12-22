@@ -1,0 +1,12 @@
+13 obligations 90 entry or function links
+rejected false negative b-only
+rejected false negative late
+rejected false negative m-only
+source 168 333 3
+5818dc03396d59be41716502132cbb6baad3d3f7 checked source and archive
+158 /mnt/e/MacroATLAS/active-evidence/out/checks.list
+26 ordered multi-objective registrations
+old challenge alias 1 source-enumerated
+old challenge empty-lock 7 source-enumerated
+old challenge conditional 3 source-enumerated
+old challenge inherit 3 source-enumerated
