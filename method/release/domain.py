@@ -205,7 +205,10 @@ def tiny(p,a,mode,default,maximum,deadline=float("inf")):
     def check_deadline():
         if time.monotonic()>=deadline: raise TimeoutError("enumeration deadline")
     options=[]
-    for length in range(n,a["effective"]+1):
+    # With no labels poll at the first empty layer, then all longer
+    # products are empty as well. Do not append O(B) empty choice lists.
+    top=a["effective"] if p["ops"] else min(a["effective"],n+1)
+    for length in range(n,top+1):
         check_deadline()
         if length>n:
             i=length-1

@@ -136,3 +136,14 @@ def outside(f,m,b,gains,enhanced):
     return dict(competitive=caps,
                 X=residual(m>=f["C"] or not f["operators"],m+1+f["d"]),
                 Y=residual(b>=f["target"] or crossed>m,crossed+d))
+
+
+def evidence(proof):
+    """Serialize derived integers without imposing the decimal text limit."""
+    if isinstance(proof,dict):
+        return {k:evidence(v) for k,v in proof.items()}
+    if isinstance(proof,(tuple,list)):
+        return list(map(evidence,proof))
+    if type(proof) is int and proof.bit_length()>13600:
+        return hex(proof)
+    return proof

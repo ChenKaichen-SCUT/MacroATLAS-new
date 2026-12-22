@@ -408,14 +408,15 @@ class Run:
         self.a=a=allocate(p,s)
         bd=bound(p,a,self.mode,self.default)
         self.target=f=active_bounds.derive(p,a,bd,o)
-        self.sd=self.out/f"scope-{s}"
+        label=str(s) if len(str(s))<=128 else f"large-{len(self.records)+1}"
+        self.sd=self.out/f"scope-{label}"
         self.sd.mkdir()
         self.backend=self.worker
         self.cached=None
         self.plan=analyze(p,a,o)
         dump(self.sd/"observation-plan.json",self.plan)
         dump(self.sd/"bounds.json",dict(allocation=a,bounds=bd))
-        dump(self.sd/"target.json",f)
+        dump(self.sd/"target.json",active_bounds.evidence(f))
         report=dict(request=s,effectiveScope=a["effective"],firstCall=self.calls+1,
                     width=self.plan["width"],rounds=[])
         self.records.append(report)
@@ -434,7 +435,8 @@ class Run:
             self.attempt=dict(scope=s,preflight=self.physical.report(),previous=step-1 or None)
             self.time_check()
             self.physical.check(self.limits)
-            self.current=self.sd/f"step-{step}-{m}-{b}"
+            suffix=str(b) if len(str(b))<=128 else "large"
+            self.current=self.sd/f"step-{step}-{m}-{suffix}"
             self.current.mkdir()
             # Scope-invariant directory, fresh circuit and comparison offsets.
             self.levels=self.terms=None
@@ -445,7 +447,7 @@ class Run:
             done="OPEN" not in reasons
             mark=("BOUND" if "BOUND" in reasons else "EXHAUSTED") if done else "CONTINUE"
             previous=dict(request=s,step=step,m=m,b=b,prev=step-1 or None,
-                          preflight=self.physical.report(),outside=proof,
+                          preflight=self.physical.report(),outside=active_bounds.evidence(proof),
                           candidate=winner,method=how,locked=locked,optimistic=None,
                           actualCalls=self.calls-before,firstCall=before+1,lastCall=self.calls,
                           certificate=mark,elapsedNs=time.monotonic_ns()-start,
