@@ -40,3 +40,9 @@ The default route keeps the R6.2 evidence format. Explicit full and progressive 
 |A11|A10 strictly expanding bounds while undecided regions remain|changing s invalidates exclusion, timeout cannot stand for UNSAT|
 |A12|A01–11 P13–14 external bytes, options, ordered evidence, exact backend|moved model, stale shift, forged completion or missing same-b step|
 |A13|A01–12 sufficient resources and a finite target|first-sat optimum can differ from final-scope, expected can require a different tie|
+
+## Large scalar representation addendum
+
+Three counterexamples refine A03, A11 and A12. A one-AP F-root input with raw depth 844 needs only one operator but the decimal scope path alone exceeds the filesystem component limit. Depth 4096 with four universally bound variables can yield a certified environment count (2^4096)^4 beyond Python's default decimal output length. With only prop and [4096], the sole graph size is n. The expectation operation still built a list per impossible length. Require exact external numbers and addressable evidence even for these inputs. No modification of the scope, natural threshold or time limit is permitted.
+
+For new evidence only, replace a scope component longer than 128 decimal digits with scope-large-i for its one-based scope ordinal i. For a step with a b longer than 128 digits replace only its path suffix by large. Keep the original numbers in the transcript. Encode derived proof integers above 13600 bits in target.json and the exterior record as lowercase Python-style hexadecimal strings prefixed with 0x. Original inputs, layouts and comparisons are unaffected. If there is no operator, stop the expectation construction after checking the first empty length layer.
