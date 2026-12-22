@@ -59,6 +59,7 @@ def main():
     p = argparse.ArgumentParser(allow_abbrev=False,description="Solve a bounded rooted LTL DAG problem. Omit b for complete adaptive search.")
     p.add_argument("--request", type=Path, required=True, help="schema 1 JSON or a direct .trace under release semantics")
     p.add_argument("--semantics", choices=["l4","atlas-release","atlas-paper-cost"], default="l4")
+    p.add_argument("--materialization",choices=["full","progressive"])
     p.add_argument("--scope-policy", choices=["first-sat","final-scope"],default="final-scope")
     p.add_argument("--first-quotient", choices=["on","off"])
     p.add_argument("--block-width", choices=["narrow","enhanced","1","2","3","4"])
@@ -95,12 +96,15 @@ def main():
         p.error("output cannot be under frozen datasets or results")
     if out.exists() and (not out.is_dir() or any(out.iterdir())):
         p.error("refusing to overwrite existing output")
+    if a.materialization and (a.semantics=="l4" or a.engine!="macro"):
+        p.error("materialization requires Macro and explicit ATLAS semantics")
+    if a.materialization and out.exists(): p.error("active output must be new")
     if a.semantics!="l4":
         sys.path[:0]=[str(ROOT/x) for x in ("method","baselines/atlas_b","baselines/oracle")]
         from release.search import config,solve
         opts=config(a.engine,search,a.semantics,a.scope_policy,a.b,a.first_quotient,sample,a.reuse,
                     a.stop_rule,a.smt_session,a.findAny,a.expected,a.stride,
-                    a.block_width or "narrow",a.time_circuit or "classic")
+                    a.block_width or "narrow",a.time_circuit or "classic",a.materialization)
         record=solve(a.request,out,opts,a.timeout_ms)
         print(json.dumps({k:record.get(k) for k in ("engine","semantics","scopePolicy","search","status","objective","certificate","diagnostic")}))
         return 0 if record["status"] in COMPLETE|{"SAT"} else 1

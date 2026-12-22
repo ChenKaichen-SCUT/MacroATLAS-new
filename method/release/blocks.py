@@ -155,6 +155,40 @@ def catalog(p,plan):
     first,second,mapping={},{},[]
     full=set()
     universal=reachable_types([(4,2)]) if plan["types"] else ()
+    # The lifetime of these tables is exactly this traversal. The only
+    # reusable object is the completed directory under plan.keyHash.
+    pure={}
+    sampled=opts["sampleQuotient"]=="on"
+    literal=not universal and any(n>8 for n,_ in shape)
+    counters=dict(tables=0,transitions=0,projections=0,misses=0,hits=0,
+                  duplicates=0,literals=0,sampleOnly=None)
+    indices=tuple(universal.index(t) for t in plan["types"])
+    context=("action-v1","primitive-rotate-1",tuple(unary),"strong-lasso",universal or tuple(shape))
+    def lookup(word):
+        key=context,word
+        if key in pure:
+            counters["hits"]+=1
+            return pure[key]
+        counters["misses"]+=1
+        if literal:
+            counters["literals"]+=1
+            result=None,("literal",word)
+        elif universal:
+            table=profile_action(word,universal)
+            counters["tables"]+=1
+            counters["transitions"]+=len(word)*len(universal)
+            row=None
+            if sampled:
+                row=tuple(table[i] for i in indices)
+                counters["projections"]+=1
+            result=table,row
+        else:
+            result=None,action(word,shape)
+            counters["tables"]+=1
+            counters["transitions"]+=len(word)*sum(n*(1<<n) for n,j in shape)
+        pure[key]=result
+        return result
+
     for length in range(plan["width"]+1):
         for word in product(unary,repeat=length):
             freq=tuple(word.count(x) for x in plan["frequencies"])
@@ -162,13 +196,13 @@ def catalog(p,plan):
             pos=tuple(tuple(j for j,v in enumerate(word) if v==x) for x in plan["positional"])
             obs=(len(word),bool(word),head,freq,pos)
             descriptor=normal(word)
-            if universal: full.add((obs,profile_action(word,universal)))
             gkey=(obs,descriptor if opts["firstQuotient"]=="on" else word)
             global_word=first.setdefault(gkey,word)
             table=global_word
-            if opts["sampleQuotient"]=="on":
-                table=(profile_action(global_word,plan["types"]) if plan["types"]
-                       else action(global_word,shape))
+            if universal or sampled:
+                all_states,local=lookup(global_word)
+                if universal: full.add((obs,all_states))
+                if sampled: table=local
             final=second.setdefault((obs,table),global_word)
             mapping.append(dict(word=word,globalWord=global_word,representative=final,
                                 observations=obs,normal=descriptor,
@@ -177,9 +211,14 @@ def catalog(p,plan):
     # singleton ring F and G coincide, even if an exterior identity needs G.
     kept=set(second.values())
     exterior=[(x,) for x in unary if (x,) not in kept]
-    return dict(raw=len(mapping),globalCount=len(first),sampleCount=len(second),
+    counters["duplicates"]=counters["misses"]-len(pure)
+    if universal and sampled: counters["sampleOnly"]=len(full)-len(second)
+    result=dict(raw=len(mapping),globalCount=len(first),sampleCount=len(second),
                 allEightCount=len(full) if universal else None,exterior=exterior,
                 records=mapping,words=list(second.values()))
+    if "materialization" in opts:
+        result["work"]=counters
+    return result
 
 
 def tile(c,p,a,v,plan,book,physical=None):

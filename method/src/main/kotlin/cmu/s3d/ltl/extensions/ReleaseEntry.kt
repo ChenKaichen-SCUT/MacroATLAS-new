@@ -6,7 +6,12 @@ import kotlin.system.exitProcess
 /** Intercept a versioned invocation before any historical parser, bound or fallback. */
 object ReleaseEntry {
     fun dispatch(args: Array<String>) {
-        if (args.none { it.substringBefore('=') == "--semantics" }) return
+        if (args.none { it.substringBefore('=') == "--semantics" }) {
+            require(args.none { it.substringBefore('=') == "--materialization" }) {
+                "materialization requires explicit ATLAS semantics"
+            }
+            return
+        }
         // Resolve against the built checkout. Relative request/output arguments
         // deliberately stay relative to the original caller.
         val location = File(ReleaseEntry::class.java.protectionDomain.codeSource.location.toURI())

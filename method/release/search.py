@@ -6,7 +6,7 @@ import os
 import time
 import traceback
 
-from . import frontend
+from . import frontend,rectangles,active_bounds
 from .backends import Alloy, SMT, MissingDecision
 from .blocks import analyze,catalog,regions
 from .domain import scopes,allocate,bound,render,verify,tiny,normalize
@@ -18,9 +18,9 @@ from collections import Counter
 PROTOCOL="release-r6.2"
 
 
-def layout(p,a,engine):
+def layout(p,a,engine,physical=None):
     """Closed-form counts. No rows, slots or model are allocated here."""
-    n,B=p["n"],a["effective"]
+    n,B=p["n"],a["effective"] if physical is None else physical.w
     m=B-n
     series=(n+B-1)*m//2
     roles=int(bool(p["ops"]))+int(bool(set(p["ops"])&set(BINARY)))
@@ -37,8 +37,13 @@ def capacity(p,a,engine):
     return z
 
 
-def metrics(p,a,engine,b,plan,book,m,byte_count):
-    z=layout(p,a,engine)
+def metrics(p,a,engine,b,plan,book,m,byte_count,physical=None):
+    z=layout(p,a,engine,physical)
+    if physical:
+        z.update(w=physical.w,step=physical.step,layoutHash=physical.layoutHash,
+                 estimatedPorts=physical.estimatedPorts,gates=len(m.c.defs)-2,
+                 semanticB=a["effective"],temporalGates=m.c.temporal_count,
+                 symbolicProfiles=m.c.profile_count)
     z.update(prefix=b,bytes=byte_count,inputs=len(m.c.inputs),width=None)
     if engine=="macro":
         by_length=Counter(len(w) for w in book["words"] if w)
@@ -76,7 +81,7 @@ def digest(v):
 
 def config(engine="macro",search="adaptive",semantics="atlas-release",scopePolicy="final-scope",
            b=None,firstQuotient=None,sampleQuotient=None,reuse=None,stopRule=None,smtSession=None,
-           findAny=False,expected=False,stride=1,blockWidth="narrow",timeCircuit="classic"):
+           findAny=False,expected=False,stride=1,blockWidth="narrow",timeCircuit="classic",materialization=None):
     macro=engine=="macro"
     on="on" if macro else "off"
     return dict(engine=engine,semantics=semantics,scopePolicy=scopePolicy,search=search,b=b,
@@ -84,12 +89,15 @@ def config(engine="macro",search="adaptive",semantics="atlas-release",scopePolic
                 reuse=("both" if search=="guided" else "off") if reuse is None else reuse,
                 stopRule=("enhanced" if search=="guided" else "classic") if stopRule is None else stopRule,
                 smtSession="fresh" if smtSession is None else smtSession,findAny=findAny,expected=expected,stride=stride,
-                blockWidth=blockWidth,timeCircuit=timeCircuit)
+                blockWidth=blockWidth,timeCircuit=timeCircuit,
+                **({} if materialization is None else dict(materialization=materialization)))
 
 
 def validate(o):
     valid=frontend.require
-    valid(type(o) is dict and o.keys()==config().keys(),"configuration fields")
+    valid(type(o) is dict and o.keys() in (config().keys(),config(materialization="full").keys()),"configuration fields")
+    if "materialization" in o:
+        valid(o["engine"]=="macro" and o["materialization"] in ("full","progressive"),"Macro materialization")
     valid(type(o["expected"]) is bool and type(o["findAny"]) is bool,"operation")
     valid(o["blockWidth"] in ("narrow","enhanced","1","2","3","4") and
           o["timeCircuit"] in ("classic","profile") and
@@ -156,18 +164,24 @@ class Run:
         self.records=[]
         self.counters={z:0 for z in ("compileNs","translateNs","solveNs","verifyNs")}
         self.pending=None
+        self.active="materialization" in opts
+        self.protocol=rectangles.VERSION if self.active else PROTOCOL
+        self.limits=rectangles.limits() if self.active else None
+        self.physical=self.attempt=None
 
     def time_check(self):
         if time.monotonic()>=self.deadline:
             raise MissingDecision("TIMEOUT","end-to-end deadline")
 
     def event(self,kind,**data):
-        append(self.out/"events.jsonl",dict(protocol=PROTOCOL,event=kind,call=self.calls+int(kind=="START"),atNs=time.monotonic_ns(),
+        append(self.out/"events.jsonl",dict(protocol=self.protocol,event=kind,call=self.calls+int(kind=="START"),atNs=time.monotonic_ns(),
                                           request=self.a["request"],engine=self.engine,**data))
 
     def decide(self,kind,locks=(),threshold=None,after=None,incumbent=None):
         self.time_check()
         q=dict(kind=kind,b=self.b,locks=list(locks),threshold=threshold,after=after,incumbent=incumbent)
+        if self.active:
+            q.update(m=self.physical.m,step=self.physical.step)
         t=time.monotonic_ns()
         p,a,o=self.p,self.a,self.o
         m=None
@@ -189,25 +203,31 @@ class Run:
                 dump(self.sd/"representative-proof.json",book)
         if self.engine!="tiny":
             self.time_check()
-            m=construct(p,a,o,self.plan,book,self.time_check,int(os.getenv("MACROATLAS_GATE_LIMIT","2000000")))
+            limit=self.limits["GATE_LIMIT"] if self.active else int(os.getenv("MACROATLAS_GATE_LIMIT","2000000"))
+            m=construct(p,a,o,self.plan,book,self.time_check,limit,
+                        physical=self.physical.w if self.active else None)
             m.request(q)
             m.c.poll()
             self.time_check()
             if self.levels is None:
                 self.levels=m.levels
                 self.terms=list(m.terms.values())
-                dump(self.sd/"goals.json",dict(levels=self.levels,terms=self.terms))
+                if self.active:
+                    for key in ("origin","priority","kind","direction"):
+                        if [r[key] for r in self.terms]!=[r[key] for r in self.target["terms"]]:
+                            raise ValueError("source objective mismatch")
+                dump((folder if self.active else self.sd)/"goals.json",dict(levels=self.levels,terms=self.terms))
             elif self.levels!=m.levels or self.terms!=list(m.terms.values()):
                 raise ValueError("changed goals")
             ext="smt2" if self.engine=="smt" else "als"
             file=folder/f"decision-{self.calls+1}.{ext}"
             text=m.c.smt() if ext=="smt2" else m.c.alloy()
             file.write_bytes(text.encode())
-        report=metrics(p,a,self.engine,self.b,self.plan,book,m,len(text.encode())) if m else None
+        report=metrics(p,a,self.engine,self.b,self.plan,book,m,len(text.encode()),self.physical) if m else None
         duration=time.monotonic_ns()-t
         self.counters["compileNs"]+=duration
         self.time_check()
-        start=dict(protocol=PROTOCOL,layout=report,call=self.calls+1,query=q,model=file.relative_to(self.out).as_posix() if file else None,
+        start=dict(protocol=self.protocol,layout=report,call=self.calls+1,query=q,model=file.relative_to(self.out).as_posix() if file else None,
                    modelHash=sha256(text.encode()).hexdigest() if file else None,catalogHit=reused,
                    compileNs=duration,circuit=digest(m.c.descriptor()) if m else None)
         self.event("START",**{k:v for k,v in start.items() if k not in ("call","protocol")})
@@ -251,9 +271,15 @@ class Run:
             if any(values[k]!=v for k,v in projection.items()):
                 raise ValueError("projection disagreement")
             scores=values["gains"]
+            if self.active:
+                used=values["operatorAll"]
+                if used>self.physical.m or (after is not None and used<=after[0] and values["binaryReach"]<=after[1]):
+                    raise ValueError("rectangle membership")
+                if incumbent is not None and scores<=incumbent:
+                    raise ValueError("strict improvement")
             if (values["binaryReach"]>self.b or scores[:len(locks)]!=list(locks) or
                 threshold is not None and scores[len(locks)]<threshold or
-                after is not None and (values["binaryReach"]<=after or scores<=incumbent)):
+                not self.active and after is not None and (values["binaryReach"]<=after or scores<=incumbent)):
                 raise ValueError("decision mismatch")
             if self.engine=="macro":
                 info=regions(witness,values,[k for k,b in m.c.inputs.items() if b in selected],self.plan,book)
@@ -274,10 +300,20 @@ class Run:
             return self.decide("ENUMERATE"),"ENUMERATE",[]
         if prior and prior["candidate"] and self.o["reuse"] in ("both","delta"):
             prior_gains=prior["candidate"]["values"]["gains"]
-            winner=self.decide("DELTA",after=prior["b"],incumbent=prior_gains)
+            after=[prior["m"],prior["b"]] if self.active else prior["b"]
+            winner=self.decide("DELTA",after=after,incumbent=prior_gains)
             if not winner:
+                if self.active:
+                    point=verify(self.p,self.a,prior["candidate"]["witness"],self.mode,self.default,checkpoint=self.time_check)
+                    if (point!=prior["candidate"]["values"] or point["operatorAll"]>self.physical.m
+                            or point["binaryReach"]>self.b):
+                        raise ValueError("invalid inheritance")
+                    self.time_check()
                 return prior["candidate"],"INHERIT",[]
             how="IMPROVE"
+        elif self.active and prior and self.o["reuse"] in ("both","delta"):
+            winner=self.decide("EXTEND",after=[prior["m"],prior["b"]])
+            how="EXTEND"
         else:
             winner=self.decide("FEASIBLE")
             how="FRESH"
@@ -286,6 +322,10 @@ class Run:
         for j,row in enumerate(self.levels):
             lower=winner["values"]["gains"][j]
             upper=row["hi"]
+            if self.active:
+                f=self.target
+                hi=active_bounds.optimistic(f,active_bounds.floor(f))[j]
+                if hi is not None: upper=min(upper,hi)
             if not row["lo"]<=lower<=upper:
                 raise ValueError("unsound score interval")
             while lower<upper:
@@ -301,6 +341,8 @@ class Run:
         return winner,how,locked
 
     def fixed_scope(self,s):
+        if self.active:
+            return self.rectangles(s)
         self.a=a=allocate(self.p,s)
         o,p=self.o,self.p
         capacity(p,a,self.engine)
@@ -360,6 +402,63 @@ class Run:
         finally:
             if self.engine=="smt": self.backend.close()
 
+    def rectangles(self,s):
+        o,p=self.o,self.p
+        self.round_start=self.calls
+        self.a=a=allocate(p,s)
+        bd=bound(p,a,self.mode,self.default)
+        self.target=f=active_bounds.derive(p,a,bd,o)
+        self.sd=self.out/f"scope-{s}"
+        self.sd.mkdir()
+        self.backend=self.worker
+        self.cached=None
+        self.plan=analyze(p,a,o)
+        dump(self.sd/"observation-plan.json",self.plan)
+        dump(self.sd/"bounds.json",dict(allocation=a,bounds=bd))
+        dump(self.sd/"target.json",f)
+        report=dict(request=s,effectiveScope=a["effective"],firstCall=self.calls+1,
+                    width=self.plan["width"],rounds=[])
+        self.records.append(report)
+        if f["impossible"]:
+            report.update(status="UNSAT",certificate="STATIC_UNSAT",lastCall=self.calls)
+            return None
+        m,b=rectangles.start(f,o)
+        previous=None
+        while True:
+            start=time.monotonic_ns()
+            before=self.round_start=self.calls
+            spent=self.counters.copy()
+            step=len(report["rounds"])+1
+            self.b=b
+            self.physical=rectangles.Layout.create(p,a,self.plan,step,m,b)
+            self.attempt=dict(scope=s,preflight=self.physical.report(),previous=step-1 or None)
+            self.time_check()
+            self.physical.check(self.limits)
+            self.current=self.sd/f"step-{step}-{m}-{b}"
+            self.current.mkdir()
+            # Scope-invariant directory, fresh circuit and comparison offsets.
+            self.levels=self.terms=None
+            winner,how,locked=self.lex(previous)
+            gains=winner["values"]["gains"] if winner else None
+            proof=active_bounds.outside(f,m,b,gains,o["stopRule"]=="enhanced")
+            reasons=[proof[side]["reason"] for side in ("X","Y")]
+            done="OPEN" not in reasons
+            mark=("BOUND" if "BOUND" in reasons else "EXHAUSTED") if done else "CONTINUE"
+            previous=dict(request=s,step=step,m=m,b=b,prev=step-1 or None,
+                          preflight=self.physical.report(),outside=proof,
+                          candidate=winner,method=how,locked=locked,optimistic=None,
+                          actualCalls=self.calls-before,firstCall=before+1,lastCall=self.calls,
+                          certificate=mark,elapsedNs=time.monotonic_ns()-start,
+                          **{k:v-spent[k] for k,v in self.counters.items()})
+            report["rounds"].append(previous)
+            dump(self.current/"result.json",previous)
+            self.time_check()
+            if done:
+                report.update(lastCall=self.calls,certificate=mark,status="SAT" if winner else "UNSAT")
+                return winner
+            m,b=rectangles.advance(f,o,m,b,proof)
+
+
     def execute(self,p,data):
         self.p=p
         winner=None
@@ -373,6 +472,8 @@ class Run:
                     proofLevel="pending-independent-check",scopeSequence=[r["request"] for r in self.records],
                     effectiveScope=chosen["effectiveScope"],b=chosen["rounds"][-1]["b"] if chosen["rounds"] else None,
                     domain=("PREFIX" if self.o["search"]=="fixed" else "COMPLETE")+"@"+self.o["scopePolicy"])
+        if self.active:
+            result.update(m=chosen["rounds"][-1]["m"] if chosen["rounds"] else None,uncovered=[])
         if winner:
             result.update(**winner,formula=render(winner["witness"]),**winner["values"])
             result["status"]="OPTIMAL" if result["objective"] else "SAT"
@@ -389,13 +490,13 @@ class Run:
                 a=allocate(p,s)
                 cap=self.o["b"] if self.o["search"]=="fixed" else a["effective"]
                 ret=dict(request=s,b=cap)
-                append(self.out/"enumeration.jsonl",dict(ret,event="START",protocol=PROTOCOL))
+                append(self.out/"enumeration.jsonl",dict(ret,event="START",protocol=self.protocol))
                 self.controls+=1
                 count,pool=tiny(p,a,self.mode,self.default,cap,self.deadline)
                 best=max((z["gains"] for _,z in pool),default=None)
                 found=next((g for g,z in pool if z["gains"]==best and render(g) in targets),None)
                 ret.update(visited=count,gains=best,match=found)
-                append(self.out/"enumeration.jsonl",dict(ret,event="RETURN",protocol=PROTOCOL))
+                append(self.out/"enumeration.jsonl",dict(ret,event="RETURN",protocol=self.protocol))
                 attempt["results"].append(ret)
                 if found:
                     attempt["status"]="HIT"
@@ -407,7 +508,7 @@ class Run:
 def solve(request,out,options,timeout_ms=120000,worker=None):
     request,out=Path(request),Path(out)
     start=time.monotonic_ns()
-    out.mkdir(parents=True,exist_ok=True)
+    out.mkdir(parents=True,exist_ok=not (isinstance(options,dict) and "materialization" in options))
     if any(out.iterdir()): raise FileExistsError(out)
     # Valid configurations contain only scalar values. Keep a private copy.
     try:
@@ -431,11 +532,12 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
     run=Run(out,options,deadline,worker)
     engine=options["engine"]
     model="macro-profile-v2" if options["timeCircuit"]=="profile" else "classic-v2"
-    record=dict(protocol=PROTOCOL,modelVersion=model,caseId=request.stem,options=options,semantics=options["semantics"],
+    record=dict(protocol=run.protocol,modelVersion=model,caseId=request.stem,options=options,semantics=options["semantics"],
                 scopePolicy=options["scopePolicy"],engine=engine,search=options["search"],
                 backend={"smt":"Z3","tiny":"ordered-enumeration"}.get(engine,"AlloyMax-1.0.3/SAT4J"),
                 representation={"smt":"adjacency","tiny":"ordered","atlas-b":"explicit","macro":"blocks"}[engine],
                 fallback=False,timeoutMs=timeout_ms)
+    if run.active: record["limits"]=run.limits
     dump(out/"command.json",record)
     try:
         try:
@@ -464,6 +566,7 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
         if own:
             dispose=False
             worker.close()
+        if run.active: run.time_check()
         record.update(outcome)
     except BaseException as err:
         if isinstance(err,(KeyboardInterrupt,SystemExit)): interrupted=err
@@ -481,6 +584,8 @@ def solve(request,out,options,timeout_ms=120000,worker=None):
                 diagnostic+=f" (cleanup failed: {cleanup})"
         record.update(status=status,diagnostic=diagnostic,witness=None,objective=None,
                       certificate=None,proofLevel="none")
+        if run.active and status not in ("INVALID_INPUT","UNSUPPORTED"):
+            record["attempt"]=run.attempt
         if run.pending:
             run.event("FAILURE",status=status,diagnostic=diagnostic)
         if status not in ("INVALID_INPUT","UNSUPPORTED"):
