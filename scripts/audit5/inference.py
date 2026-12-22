@@ -16,6 +16,28 @@ def op(t):
 
 
 def reduce_term(t):
+    k=op(t)
+    if k=="not":
+        arg=t[1]
+        a=op(arg)
+        if a=="not":return arg[1]
+        for x,y in [("no","some"),("in","notin"),("=","!=")]:
+            if a in (x,y):
+                t=(y if a==x else x,)+arg[1:]
+                break
+    if op(t) in {"=","!="}:
+        for left,right in (t[1:],t[:0:-1]):
+            if right=="none":return ("some" if t[0]=="!=" else "no",left)
+    if k in {"&","+","and"}:
+        stack=[t]
+        while stack:
+            node=stack.pop()
+            if op(node)=="reward":return t
+            if isinstance(node,tuple):stack.extend(node)
+        parts=sorted(flatten(t,k),key=repr)
+        value=parts[0]
+        for item in parts[1:]:value=(k,value,item)
+        return value
     if op(t)==".":
         _,a,b=t
         if isinstance(a,str) and b in ("l","r"):
@@ -33,7 +55,10 @@ def substitute(t,env):
     return t
 
 
-def roots(p):
+def roots(p,proof=None):
+    from itertools import count
+    virtual=count(-1,-1)
+    ancestors=[]
     def expr(t,env,owner,rhs=False):
         k,i=t[:2]
         if k=="id":
@@ -49,16 +74,32 @@ def roots(p):
             if fn in p["defs"]:
                 _,params,_,body=p["defs"][fn]
                 ids=[i for g in params for i in g[0]]
-                return expr(body,dict(zip(ids,args,strict=True)),"")
+                ancestors.append(i)
+                result=expr(body,dict(zip(ids,args,strict=True)),"")
+                ancestors.pop()
+                return result
             if fn in ("childrenOf","desc"): return ("strict",args[0])
             if fn in ("childrenAndSelfOf","subNodes"): return ("self",args[0])
             return ("builtin",fn,*args)
         if k.startswith("q") or k=="set":
-            groups=tuple((tuple(ids),dis,expr(d,env,owner)) for ids,dis,_,d in t[2])
-            return (k,groups,expr(t[3],env,owner))
+            sub=dict(env)
+            decls=[]
+            for ids,dis,_,d in t[2]:
+                domain=expr(d,sub,owner)
+                bound=tuple(next(virtual) if ancestors else j for j in ids)
+                sub.update({a:"?"+str(b) for a,b in zip(ids,bound)})
+                decls.append((bound,dis,domain))
+            return (k,tuple(decls),expr(t[3],sub,owner))
         if k in ("minsome","softno","maxsome"): return ("reward",i)
-        return reduce_term((k,*(expr(t[j],env,owner,k=="." and j==3) for j in range(2,len(t)))))
-    return [(i,owner,expr(x,{},owner)) for i,rank,owner,x in p["facts"] if rank is None]
+        original=(k,*(expr(t[j],env,owner,k=="." and j==3) for j in range(2,len(t))))
+        reduced=reduce_term(original)
+        if proof is not None and original!=reduced:
+            proof.append([token,actor,ancestors[:],i,p["spans"][i],"R01/"+k,original,reduced])
+        return reduced
+    seq=[]
+    for token,r,actor,x in p["facts"]:
+        if r is None:seq.append((token,actor,expr(x,{},actor)))
+    return seq
 
 
 def flatten(x,k):
@@ -341,7 +382,11 @@ class Context:
 
 def replay(p,a,proof,same):
     rows=proof["facts"]
-    src=roots(p)
+    rewrites=[]
+    src=roots(p,rewrites)
+    for j,entry in enumerate(rewrites):
+        same(proof["rewrites"][j],wire(entry),"R01 local rewrite "+str(j))
+    check(len(proof["rewrites"])==len(rewrites),"extra R01 rewrite")
     spans=[[i,p["spans"][i],owner] for i,owner,t in src]
     cursor=0
     def consume(rule,guard,prior,claim,ids=None,classes=None):
@@ -399,5 +444,5 @@ def replay(p,a,proof,same):
     j,bd=branch(Context(p,a,src),[],0)
     check(cursor==len(rows),"unused proof")
     check(all(type(s) is str for s in proof["unknown"]),"unknown reasons")
-    same(proof,wire(dict(facts=rows,root=j,unknown=proof["unknown"],**bd)),"bound root")
-    return dict(facts=rows,root=j,unknown=proof["unknown"],**bd)
+    same(proof,wire(dict(rewrites=rewrites,facts=rows,root=j,unknown=proof["unknown"],**bd)),"bound root")
+    return dict(rewrites=rewrites,facts=rows,root=j,unknown=proof["unknown"],**bd)

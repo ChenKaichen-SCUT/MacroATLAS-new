@@ -17,7 +17,24 @@ def tag(x):
     return x[0] if type(x) is tuple and x and type(x[0]) is str else ""
 
 
+def pure(x):
+    return type(x) is not tuple or (tag(x)!="reward" and all(map(pure,x)))
+
+
 def make(seq):
+    """Orient only typed local equivalences. Never write back to the source AST."""
+    k=tag(seq)
+    if k=="not":
+        x=seq[1]
+        if tag(x)=="not": return x[1]
+        dual={"some":"no","no":"some","=":"!=","!=":"=","in":"notin","notin":"in"}
+        if tag(x) in dual: seq=(dual[x[0]],*x[1:])
+    if tag(seq) in ("=","!=") and "none" in seq[1:]:
+        return ("no" if seq[0]=="=" else "some",seq[2] if seq[1]=="none" else seq[1])
+    if k in ("and","&","+") and (k!="and" or pure(seq)):
+        first,*rest=sorted(factors(seq,k),key=repr)
+        for x in rest: first=(k,first,x)
+        return first
     if tag(seq)==".":
         _,base,step=seq
         if type(base) is str and step in ("l","r"): return base+"."+step
@@ -34,7 +51,14 @@ def ground(t,names):
     return t
 
 
-def normalize(p):
+def normalize(p,log=None):
+    fresh=0
+    calls=[]
+    def local(seq,i):
+        result=make(seq)
+        if result!=seq and log is not None:
+            log.append([fact,who,list(calls),i,p["spans"][i],"R01/"+seq[0],seq,result])
+        return result
     def walk(x,env,owner,field=False):
         k,i,z=x[:3]
         if k=="id":
@@ -49,15 +73,32 @@ def normalize(p):
             args=[walk(v,env,owner) for v in x[3]]
             if z in p["defs"]:
                 _,params,_,body=p["defs"][z]
-                return walk(body,dict(zip([j for ids,*_ in params for j in ids],args,strict=True)),"")
+                calls.append(i)
+                value=walk(body,dict(zip([j for ids,*_ in params for j in ids],args,strict=True)),"")
+                calls.pop()
+                return value
             if z in ("subNodes","childrenAndSelfOf"): return ("self",*args)
             if z in ("desc","childrenOf"): return ("strict",*args)
             return ("builtin",z,*args)
         if k=="set" or k.startswith("q"):
-            groups=tuple((tuple(ns),d,walk(t,env,owner)) for ns,d,_,t in z)
-            return k,groups,walk(x[3],env,owner)
-        return make((k,*(walk(y,env,owner,k=="." and pos==1) for pos,y in enumerate(x[2:]))))
-    return [(i,owner,walk(x,{},owner)) for i,rank,owner,x in p["facts"] if rank is None]
+            nonlocal fresh
+            env=env.copy()
+            groups=[]
+            for ns,d,_,t in z:
+                dom=walk(t,env,owner)
+                ids=[]
+                for j in ns:
+                    if calls:
+                        fresh-=1
+                        env[j]="?"+str(fresh)
+                    ids.append(fresh if calls else j)
+                groups.append((tuple(ids),d,dom))
+            return k,tuple(groups),walk(x[3],env,owner)
+        return local((k,*(walk(y,env,owner,k=="." and pos==1) for pos,y in enumerate(x[2:]))),i)
+    src=[]
+    for fact,rank,who,x in p["facts"]:
+        if rank is None: src.append((fact,who,walk(x,{},who)))
+    return src
 
 
 def refine(lo,hi,residues):
@@ -459,10 +500,11 @@ class Analysis:
         return ans
 
     def run(self):
-        src=normalize(self.p)
+        rewrites=[]
+        src=normalize(self.p,rewrites)
         w=World(self.p,self.a,src)
         self.emit(w,"R01",src,self.p["bindings"],self.a["aliases"],[],
                   [[i,self.p["spans"][i],owner] for i,owner,_ in src])
         result=self.branch(w)
         if src: self.notes.add("remaining unproved facts and guards deferred to exact grounding")
-        return dict(facts=self.nodes,root=w.parent,unknown=sorted(self.notes),**result)
+        return dict(rewrites=rewrites,facts=self.nodes,root=w.parent,unknown=sorted(self.notes),**result)

@@ -165,7 +165,11 @@ def integration(out):
     assert runs["nested"][2]["status"]==runs["immediate"][2]["status"]=="OPTIMAL"
     r=runs["late"][2]
     assert r["gains"]==[1,-2] and r["steps"][0]["gains"]==[0,-1] and not r["steps"][1]["inherited"]
-    assert runs["emptynew"][2]["steps"][0]["gains"] is None and runs["emptynew"][2]["gains"]==[-2]
+    first=runs["emptynew"][2]["steps"][0]
+    assert first["M_lb"]==first["E_lb"]==first["m"]==2 and first["byKind"]["LEVEL"][0]==0
+    assert first["gains"]==runs["emptynew"][2]["gains"]==[-2]
+    # Genuine empty-prefix coverage now lives in closure's D01 and D02.
+    # For the weaker d02bd78 order see artifacts/bounds/synthetic.zip.
     assert runs["unknown"][2]["steps"][1]["inherited"]
     r=runs["locks"][2]
     assert r["baseBuilds"]==r["solverInstances"]==r["baseLoads"]==1 and r["appendBatches"]>=1
