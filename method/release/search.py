@@ -92,12 +92,23 @@ class Run:
         self.command=dict(protocol="prefix-cnf-3",semantics="atlas-release",scopePolicy="final-scope",
                      engine="macro",fallback=False,timeoutMs=timeout_ms,limits=rectangles.limits())
         save(path/"command.json",self.command)
-        self.r=self.command|dict(steps=[],firstVerifiedNs=None,inferenceNs=0,cleanupNs=0,
+        self.r=self.command|dict(steps=[],timeline=[],readNs=0,firstVerifiedNs=None,inferenceNs=0,cleanupNs=0,
                             **dict.fromkeys(CLOCKS+COUNTS,0))
         self.monitor=Monitor()
         self.stage="read"
         self.sequence=self.negatives=0
         self.stats=None
+
+    def phase(self,name,start,key=None,end=None,query=None,seq=None):
+        stop=self.elapsed() if end is None else end
+        step=0 if name in ("read","inference","cleanup") else self.layout["step"]
+        self.r["timeline"].append(dict(phase=name,step=step,logicalQuery=query,messageSeq=seq,
+                                       beginNs=start,endNs=stop))
+        cost=stop-start
+        if key:
+            if step: self.add(key,cost)
+            else: self.r[key]=cost
+        return cost
 
     def elapsed(self):
         return monotonic_ns()-self.begin
@@ -143,19 +154,25 @@ class Run:
         hashed=digest(body)
         call=self.r["actualCalls"]+1 if ask else 0
         self.time_check()
-        budget=max(1,(self.deadline-monotonic_ns())//10**6)
+        sample=self.elapsed()
+        remaining=self.deadline-self.begin-sample
+        if remaining<=0: raise MissingDecision("TIMEOUT","dispatch deadline")
+        budget=max(1,remaining//10**6)
         header=[op,self.rid,self.sid,self.layout["step"],self.layout["slots"],self.sequence,call,
                 self.base,self.chain,self.high+1 if growing else 0,top,count,hashed,budget]
         stamp=self.elapsed()
-        append(self.events,dict(event="START",atNs=stamp,startedNs=start,header=header,budgetMs=budget,payload=file))
+        append(self.events,dict(event="START",atNs=stamp,startedNs=start,header=header,budgetMs=budget,budgetAtNs=sample,payload=file))
         def sent():
             if ask: self.counted("actualCalls")
         try:
+            self.time_check()
             response=self.worker.execute(header,body,self.deadline,sent)
         except Exception as err:
             append(self.events,dict(event="FAILURE",atNs=self.elapsed(),error=str(err)))
             raise
         now=self.elapsed()
+        self.phase(op,start,end=now,seq=self.sequence,
+                   query=self.stats["logicalQueries"] if op in ("APPEND","ASK") else None)
         append(self.events,response|dict(event="RETURN",atNs=now))
         status=response["status"]
         if ask: self.counted("returnedCalls")
@@ -196,11 +213,11 @@ class Run:
         self.stats=dict.fromkeys(COUNTS+CLOCKS,0)
         self.by={k:[0]*5 for k in KINDS}
         self.stage="construct"
-        before=monotonic_ns()
+        before=self.elapsed()
         try:
             self.program=construct(self.p,self.a,self.layout["w"],self.time_check)
             self.add("baseBuilds")
-        finally: self.add("buildNs",monotonic_ns()-before)
+        finally: self.phase("build",before,"buildNs")
         c=self.program.c
         c.poll()
         self.ids=list(c.inputs.values())
@@ -211,7 +228,7 @@ class Run:
         goals=dict(levels=self.levels,terms=list(self.program.terms.values()))
         save(self.folder/"goals.json",goals)
         self.stage="base CNF"
-        before=monotonic_ns()
+        before=self.elapsed()
         try:
             raw,count=self.segment()
             self.chain=self.base=digest(raw)
@@ -221,7 +238,7 @@ class Run:
             save(self.folder/"manifest.json",info|dict(sessionId=self.sid))
             self.add("baseVars",len(c.defs)-1)
             self.add("baseClauses",count)
-        finally: self.add("cnfNs",monotonic_ns()-before)
+        finally: self.phase("base",before,"cnfNs")
         self.conflict=self.exchange("BEGIN",raw,count)["status"]=="LOAD_CONFLICT"
         require(not self.conflict or not self.prev or self.prev["gains"] is None,
                 "base contradiction despite feasible previous prefix")
@@ -249,19 +266,20 @@ class Run:
         self.by[kind][0]+=1
         self.time_check()
         self.stage="predicate"
+        start=self.elapsed()
+        query=self.stats["logicalQueries"]
         q=dict(kind=kind,m=self.layout["slots"],step=self.layout["step"],locks=list(locks),
                threshold=threshold,after=self.prev["m"] if kind in ("EXTEND","DELTA") else None,
                incumbent=self.prev["gains"] if kind=="DELTA" else None)
         area=active_bounds.region(self.f,0,"global") if q["after"] is None else (
              active_bounds.region(self.f,q["after"]+1,"difference"))
         reference=next((j for j,v in enumerate(self.history,1) if v["query"]==q),None)
-        start=monotonic_ns()
         inc=None
         try:
             assumptions=[] if self.conflict else self.program.query_literals(q)
             c=self.program.c
             if self.high<len(c.defs)-1: inc=self.segment()
-        finally: self.add("cnfNs",monotonic_ns()-start)
+        finally: self.phase("plan",start,"cnfNs",query=query)
         if inc: self.exchange("APPEND",*inc)
         candidate=call=None
         if self.conflict or -1 in assumptions:
@@ -278,15 +296,14 @@ class Run:
             result=self.exchange("ASK",payload)
             call=self.r["actualCalls"]
         self.stage="verify"
-        start=monotonic_ns()
+        start=self.elapsed()
         try:
             if call:
                 if result["status"]=="SAT":
                     candidate=self.check_sat(self.program,q,result["assignment"],assumptions)
                 self.counted("verifiedCalls")
         finally:
-            cost=monotonic_ns()-start
-            self.add("verifyNs",cost)
+            cost=self.phase("verify",start,"verifyNs",query=query)
         checked=self.elapsed()
         if candidate and self.r["firstVerifiedNs"] is None: self.r["firstVerifiedNs"]=checked
         row=dict(query=q,action=action,call=call,reference=reference,status="SAT" if candidate else "UNSAT",
@@ -331,6 +348,7 @@ class Run:
 
     def execute(self,request):
         self.time_check()
+        opening=self.elapsed()
         raw,trace,self.p=frontend.load(request)
         (self.path/"request.json").write_bytes(raw)
         (self.path/"input.trace").write_bytes(trace)
@@ -339,14 +357,15 @@ class Run:
         self.a=domain.allocate(p)
         self.r.update(normalized=domain.normalize(p["traces"]),effectiveScope=self.a["effective"])
         self.rid=digest(data([p["sourceHash"],p["requestHash"],self.command]))
+        self.phase("read",opening,"readNs")
         self.stage="inference"
-        start=monotonic_ns()
+        start=self.elapsed()
         try:
             bd=domain.bound(p,self.a,self.time_check)
             save(self.path/"bounds.json",dict(allocation=self.a,bounds=active_bounds.evidence(bd)))
             self.f=active_bounds.derive(p,self.a,bd)
             save(self.path/"target.json",active_bounds.evidence(self.f))
-        finally: self.r["inferenceNs"]=monotonic_ns()-start
+        finally: self.phase("inference",start,"inferenceNs")
         self.time_check()
         if self.f["impossible"]: return None,"CONFLICT"
         m=rectangles.start(self.f)
@@ -365,11 +384,10 @@ class Run:
             inherited=seed is None and best is not None
             cost=0
             if inherited:
-                start=monotonic_ns()
+                self.stage="inherit"
+                start=self.elapsed()
                 try: self.inherit(best)
-                finally:
-                    cost=monotonic_ns()-start
-                    self.add("verifyNs",cost)
+                finally: cost=self.phase("inherit",start,"verifyNs")
             elif seed:
                 best=self.lex(seed)
             self.exchange("END")
@@ -419,13 +437,13 @@ def solve(request,output,timeout_ms=120000):
     except Exception as error:
         problem=error
     finally:
-        start=monotonic_ns()
+        start=run.elapsed()
         if problem is None: run.stage="cleanup"
         try: run.worker.close(run.deadline,abort=problem is not None)
         except Exception as error: problem=error
         try: state.update(run.monitor.finish(path))
         except Exception as error: problem=error
-        state["cleanupNs"]=monotonic_ns()-start
+        run.phase("cleanup",start,"cleanupNs")
     elapsed=run.elapsed()
     if elapsed>=timeout_ms*10**6:
         problem=MissingDecision("TIMEOUT","total deadline including cleanup")

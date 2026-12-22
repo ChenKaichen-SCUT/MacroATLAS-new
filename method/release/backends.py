@@ -64,6 +64,8 @@ class Worker:
     def execute(self,header,body,deadline,sent):
         raw=(" ".join(map(str,header))+" "+str(len(body))).encode("ascii")
         def send():
+            if time.monotonic_ns()>=deadline:
+                raise MissingDecision("TIMEOUT","expired before wire write")
             self.worker.stdin.write(raw+b"\n")
             self.worker.stdin.write(body)
             self.worker.stdin.flush()

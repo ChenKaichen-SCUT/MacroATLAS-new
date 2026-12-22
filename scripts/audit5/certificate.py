@@ -61,13 +61,13 @@ def account(run,r,timeout):
     same(read(run/"end.json"),dict(elapsedNs=r["elapsedNs"],closed=True,
          resultHash=sha((run/"result.json").read_bytes()),eventsHash=sha((run/"events.jsonl").read_bytes())),"seal")
     if r["status"] not in ("OPTIMAL","UNSAT"):
-        check(all(r[k] is None for k in ("objective","directions","gains","witness","certificate","proofLevel","domain"))
+        check(all(r[k] is None for k in ("objective","directions","gains","witness","certificate","proofLevel","domain","proofNs"))
               and r["uncovered"] and r["diagnostic"],"incomplete claim")
         raise Invalid("incomplete "+r["status"])
     check(natural(r["elapsedNs"]) and r["elapsedNs"]<timeout*10**6,"deadline")
-    for k in (*CLOCKS,"cleanupNs","inferenceNs",*COUNTS):
+    for k in (*CLOCKS,"cleanupNs","inferenceNs","readNs",*COUNTS):
         check(natural(r[k]),k)
-    check(sum(r[k] for k in (*CLOCKS,"cleanupNs","inferenceNs"))<=r["elapsedNs"],"phase overlap")
+    check(sum(r[k] for k in (*CLOCKS,"cleanupNs","inferenceNs","readNs"))<=r["elapsedNs"],"phase overlap")
     return lines(run/"events.jsonl") if (run/"events.jsonl").stat().st_size else []
 
 
@@ -103,7 +103,23 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
             d=sum(len(set(xs))==2 for _,xs in g["nodes"])
             check(d>=f["D"] and d+actual["operatorAll"]>=f["E"],"static cost")
     cursor=seq=negative=0
-    last=r["inferenceNs"]
+    last=0
+    timeline=r["timeline"]
+    check(type(timeline) is list,"timeline")
+    phases=iter(timeline)
+    def take(name,step=0,query=None,seq=None,window=None):
+        nonlocal last
+        item=next(phases,None)
+        check(type(item) is dict,"missing phase "+name)
+        begin,end=item["beginNs"],item["endNs"]
+        same(item,dict(phase=name,step=step,logicalQuery=query,messageSeq=seq,
+                       beginNs=begin,endNs=end),"phase identity "+name)
+        check(natural(begin) and natural(end) and last<=begin<=end<=r["elapsedNs"],"phase window "+name)
+        if window is not None:same([begin,end],window,"wire window "+name)
+        last=end
+        return end-begin
+    reading=take("read")
+    inferring=take("inference")
     first=prev=best=None
     steps=[]
     files={"request.json","input.trace","command.json","bounds.json","target.json","result.json",
@@ -151,9 +167,8 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
         same(read(sd/"manifest.json"),info|dict(sessionId=sid),"identity")
         saved=read(sd/"result.json")
         stats={k:0 for k in totals}
-        for k in ("buildNs","cnfNs"):
-            stats[k]=saved["stats"][k]
-            check(natural(stats[k]),"build clock")
+        stats["buildNs"]=take("build",index)
+        stats["cnfNs"]=take("base",index)
         by={k:[0,0,0,0,0] for k in KINDS}
         stats.update(baseBuilds=1,baseLoads=1,solverInstances=1,baseVars=len(c.defs)-1,baseClauses=count)
         high=0
@@ -169,8 +184,12 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
             seq+=1
             budget=a0["budgetMs"]
             stamp=a0["atNs"]
-            check(natural(budget) and 1<=budget<=timeout_ms and natural(stamp)
-                  and last<=a0["startedNs"]<=stamp<=b["atNs"]<=r["elapsedNs"],"sequence clock")
+            sample=a0["budgetAtNs"]
+            check(natural(budget) and natural(stamp) and natural(sample) and natural(a0["startedNs"]) and
+                  last<=a0["startedNs"]<=sample<=stamp<=b["atNs"]<=r["elapsedNs"],"sequence clock")
+            same(budget,max(1,(timeout_ms*10**6-sample)//10**6),"budget sampling")
+            take(op,index,stats["logicalQueries"] if op in ("APPEND","ASK") else None,
+                 seq,[a0["startedNs"],b["atNs"]])
             path=None
             if growing:
                 path=f"{folder}/{seq}.cnf"
@@ -179,7 +198,7 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
             elif op=="ASK": path=payload.decode()
             header=[op,rid,sid,index,m,seq,call,bh,chain,high+1 if growing else 0,top,number,sha(payload),budget]
             key=sha((" ".join(map(str,header))+" "+str(len(payload))).encode())
-            same(a0,dict(event="START",atNs=stamp,startedNs=a0["startedNs"],budgetMs=budget,header=header,payload=path),"request frame")
+            same(a0,dict(event="START",atNs=stamp,startedNs=a0["startedNs"],budgetMs=budget,budgetAtNs=sample,header=header,payload=path),"request frame")
             work=b["workNs"]
             check(natural(work) and natural(b["atNs"]) and stamp+work<=b["atNs"],"worker cost")
             last=b["atNs"]
@@ -216,6 +235,7 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
             row=next(pending,None)
             check(row is not None,"missing logical query")
             stats["logicalQueries"]+=1
+            stats["cnfNs"]+=take("plan",index,stats["logicalQueries"])
             by[kind][0]+=1
             reference=next((j for j,q in enumerate(history,1) if q["query"]==pred),None)
             literals=[] if conflict else active.predicate(pr,pred)
@@ -246,9 +266,8 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
                 if snapshots is not None: snapshots(call,pr,literals,sat)
             cand=row["candidate"]
             check(sat==(cand is not None),"SAT payload")
-            cost=row["verifyNs"]
-            check(natural(cost) and natural(row["checkedNs"]) and
-                  last+cost<=row["checkedNs"]<=r["elapsedNs"],"verification order")
+            cost=take("verify",index,stats["logicalQueries"])
+            check(natural(row["checkedNs"]) and last<=row["checkedNs"]<=r["elapsedNs"],"verification order")
             last=row["checkedNs"]
             stats["verifyNs"]+=cost
             area=active.region(f,pred["after"]+1,"difference") if pred["after"] is not None else active.region(f,0,"global")
@@ -290,9 +309,7 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
         if exhaustive:
             attainable=[x[1] for x in pool if len(x[3]["nodes"])<=p["n"]+m]
             same(vector,max(attainable,default=None),"prefix optimum")
-        duration=saved["inheritNs"]
-        check(natural(duration) and (inherited or duration==0),"inheritance time")
-        last+=duration
+        duration=take("inherit",index) if inherited else 0
         stats["verifyNs"]+=duration
         exchange("END",b"")
         prior=f["k"]
@@ -319,10 +336,12 @@ def verify(request,run,*,timeout_ms,exhaustive=False,snapshots=None):
         if exterior["reason"]!="OPEN": break
     check(seq*2==len(ev),"surplus frames")
     if exhaustive: same(max((x[1] for x in pool),default=None),best["values"]["gains"] if best else None,"global optimum")
+    cleanup=take("cleanup")
+    check(next(phases,False) is False and len(timeline)==3+sum(2+step["stats"]["logicalQueries"]*2+int(step["inherited"]) for step in steps)+seq,"surplus phases")
     status="OPTIMAL" if best else "UNSAT"
     fields={k:best["values"][k] if best else None for k in ("gains","directions","objective")}
     expect.update(fields,**totals,**monitor,status=status,diagnostic=None,steps=steps,firstVerifiedNs=first,
-        proofNs=r["elapsedNs"],elapsedNs=r["elapsedNs"],cleanupNs=r["cleanupNs"],inferenceNs=r["inferenceNs"],failedStage=None,
+        proofNs=r["elapsedNs"],elapsedNs=r["elapsedNs"],cleanupNs=cleanup,inferenceNs=inferring,readNs=reading,timeline=timeline,failedStage=None,
         effectiveScope=a["effective"],domain="COMPLETE@final-scope",uncovered=[],
         proofLevel="conditional-on-decisions" if negative else "no-negative-decision",
         witness=best["witness"] if best else None,certificate=dict(proofIds=f["proofIds"],
