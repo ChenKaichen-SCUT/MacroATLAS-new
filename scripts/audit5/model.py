@@ -1,20 +1,18 @@
-"""Complete R6 model recognition, separate from the producer and replay.
+"""Complete prefix model recognition, separate from the producer and replay.
 
 The audited grounding schema (construct) is in the trust base. Its inputs
-come from the second source parser and verified allocation and catalog.
+come from the second source parser and verified allocation.
 No solver, serializer, search driver or decision decoder is used as an oracle.
 """
 from . import active
 from collections import Counter
-from functools import lru_cache
-from itertools import product
 import json
 import sys
 from pathlib import Path
 from .source import sha,scope,check,declaration_types,UNARY,BINARY,unique
 
 ROOT=Path(__file__).resolve().parents[2]
-sys.path[:0]=[str(ROOT/k) for k in ["method","baselines/oracle","baselines/atlas_b"]]
+sys.path.insert(0,str(ROOT/"method"))
 from release.encoding import construct
 
 
@@ -44,7 +42,7 @@ def normalize(p):
     return out
 
 
-def allocation(p,s,o,sd):
+def allocation(p,s,sd):
     """Rebuild signature bounds and the exact ordered, well-founded derivation."""
     n=p["n"]
     B,caps=scope(p,s)
@@ -77,7 +75,7 @@ def allocation(p,s,o,sd):
     facts=[]
     def step(kind,value,token,deps=()):
         j=len(facts)
-        facts.append(dict(id=j,kind=kind,value=value,scope=s,semantics=o["semantics"],
+        facts.append(dict(id=j,kind=kind,value=value,scope=s,semantics="atlas-release",
                           layer=int(bool(deps)),token=token,parents=list(deps),
                           domain="V" if kind=="ExistsGlobal" else "A",
                           consumer="binary bounds" if kind=="RootType" else "typing"))
@@ -115,297 +113,58 @@ def allocation(p,s,o,sd):
     ceil=B-n if set(caps)&BINARY else 0
     low=max(d,len(required)-1)
     high=min(ceil,B-n-ua)
-    bd=dict(L=max(1,len(required)),U=u,D=d,Uall=ua,ceiling=ceil,low=low,high=high,facts=facts,
-            needEdge=not o["findAny"] and o["semantics"]=="atlas-release",
+    bd=dict(L=max(1,len(required)),U=u,D=d,Uall=ua,low=low,facts=facts,
+            needEdge=True,
             conflict=impossible or low>high or len(roots)>1 or len(targets)>1)
     same(read(sd/"bounds.json"),dict(allocation=a,bounds=bd),"scope and inference")
     return a,bd
 
 
-def action(w,shapes):
-    if any(n>8 for n,j in shapes): return ("literal",w)
-    result=[]
-    for n,j in shapes:
-        for child in product([0,1],repeat=n):
-            bits=child
-            for letter in reversed(w):
-                if letter=="Neg":
-                    bits=[1-x for x in bits]
-                elif letter=="X":
-                    bits=[bits[t+1 if t+1<n else j] for t in range(n)]
-                else:
-                    bits=[int((any if letter=="F" else all)(bits[min(t,j):])) for t in range(n)]
-            result.append("".join(map(str,bits)))
-    return tuple(result)
-
-
-def reduced(s):
-    # Rewrite closed adjacent identities, independent of catalog construction.
-    # Cancel paired complements first. Normalisation order is replayed by
-    # taking the leftmost reducible pair.
-    for i,k in enumerate(s[:-1]):
-        if k==s[i+1] and k!="X":
-            return reduced(s[:i]+s[i+(2 if k=="Neg" else 1):])
-    return s
-
-
-def reference_types(shapes):
-    """Independent finite generators. At most two prefix and two ring bits
-    realise all b, future and recurrent-value sets, regardless of length."""
-    types=set()
-    for n,j in shapes:
-        pre,loop=min(2,j),min(2,n-j)
-        for x in product((0,1), repeat=pre+loop):
-            tail=sum(1<<v for v in set(x[pre:]))
-            for h,b in enumerate(x):
-                future=sum(1<<v for v in set(x[min(h,pre):]))
-                types.add((b,future,tail))
-    return tuple(sorted(types))
-
-
-def reference_action(w,types):
-    """Dualise to literal normal form. The innermost alternating pair
-    decides eventual permanence/recurrence and has constant output."""
-    neg=False
-    prefix=[]
-    for op in w:
-        if op=="Neg":
-            neg=not neg
-        else:
-            check(op in ("F","G"),"unsupported profile")
-            symbol=("G" if op=="F" else "F") if neg else op
-            if not prefix or prefix[-1]!=symbol: prefix.append(symbol)
-    def evaluate(b,s,c):
-        if not prefix: return int(b!=neg)
-        mask=s if len(prefix)==1 else c
-        desired=1 if neg else 2
-        return int(bool(mask & desired) if prefix[-1]=="F" else mask==desired)
-    return tuple(evaluate(*t) for t in types)
-
-
-def directory(p,a,o,sd,used):
-    """Infer observations from the parent chain of every free label occurrence."""
-    shapes=sorted({(len(v),j) for _,j,v in normalize(p)})
-    alpha=sorted(UNARY&set(p["ops"]))
-    types=reference_types(shapes) if "X" not in alpha else ()
-    events=[]
-    def root(t):
-        return t[0]=="id" and t[2]=="root" and str(t[1]) not in p["bindings"]
-    def visit(t,trail=()):
-        op,i,y=t[:3]
-        if op=="id" and str(i) not in p["bindings"] and y in UNARY:
-            def mark(domain,kind):
-                events.append(dict(token=i,label=y,domain=domain,observation=kind))
-            parent=trail[-1] if trail else None
-            if (parent and parent[0] in ("=","!=","in","notin")
-                    and root(parent[2]) and parent[3] is t):
-                mark("root","head")
-                if parent[0] in ("=","!="): mark("V","frequency")
-                return
-            domain="V"
-            if parent and parent[0]=="&":
-                other=parent[2] if parent[3] is t else parent[3]
-                if other[0]=="call" and other[2] in ("subNodes","childrenAndSelfOf") and root(other[3][0]):
-                    domain="A"
-                    parent=trail[-2] if len(trail)>1 else None
-            if parent and parent[0] in ("#","one","lone","some","no","minsome","maxsome","softno"):
-                mark(domain,"frequency")
-            else: mark("V","incidence")
-            return
-        if op=="call": children=t[3]
-        elif op=="set" or op.startswith("q"): children=[g[3] for g in y]+[t[3]]
-        else: children=[v for v in t[2:] if isinstance(v,list)]
-        for v in children: visit(v,trail+(t,))
-    for _,gs,_,t in p["defs"].values():
-        for g in gs: visit(g[3])
-        visit(t)
-    for *_,t in p["facts"]: visit(t)
-    for i,g in enumerate(p["objectives"]):
-        if g.get("op") in UNARY:
-            events.append(dict(json=i,label=g["op"],domain="V",observation="frequency"))
-    def labels(kind):
-        return sorted({e["label"] for e in events if e["observation"]==kind})
-    points,heads,freq=map(labels,("incidence","head","frequency"))
-    exact=[e["token"] for e in events if e["observation"]=="incidence"]
-    policy=o["blockWidth"]
-    width=1 if policy=="narrow" else (1 if points and len(set(alpha)-set(points))<2 else 4) if policy=="enhanced" else int(policy)
-    width=min(width,max(a["effective"]-p["n"],1))
-    core=dict(version="R6-private-v2",source=p["sourceHash"],request=p["requestHash"],
-              positional=points,headTests=heads,types=types,shapes=shapes,config=o,allocation=a,
-              consumers=events,normalizer="primitive-rotate-1",width=width,frequencies=freq)
-    plan=dict(**core,keyHash=sha(json.dumps(core,sort_keys=True).encode()),
-              protected=["Z","identity","crossing","port-in-degree!=1","binary","literal"],
-              filters={"HEIGHT":"interval must fit below head","CONTEXT":"disabled: no root obligation for Z"},
-              observers=["length","tested head predicates","positional labels","nonempty","topology","identity","all scores and locks"],
-              state="specified head predicates and positional incidence",explicitTokens=exact,
-              reason="positional unary observations" if exact else "exact interface, private chains")
-    same(read(sd/"observation-plan.json"),plan,"consumer plan")
-    if not used: return plan,None
-    book=read(sd/"representative-proof.json")
-    universal=reference_types([(4,2)])
-    global_keys=set()
-    words=[s for k in range(plan["width"]+1) for s in product(alpha,repeat=k)]
-    same(words,[r["word"] for r in book["records"]],"word inventory")
-    g,h={},{}
-    for word,item in zip(words,book["records"]):
-        obs=(len(word),bool(word),tuple(word[:1]==(x,) for x in sorted(heads)),
-             tuple(word.count(x) for x in sorted(freq)),
-             tuple(tuple(j for j,v in enumerate(word) if v==x) for x in sorted(points)))
-        if types: global_keys.add((obs,reference_action(word,universal)))
-        norm=reduced(word)
-        rep=g.setdefault((obs,norm if o["firstQuotient"]=="on" else word),word)
-        sem=rep
-        if o["sampleQuotient"]=="on":
-            sem=reference_action(rep,types) if types else action(rep,shapes)
-        final=h.setdefault((obs,sem),rep)
-        same(item,dict(observations=obs,normal=norm,word=word,globalWord=rep,representative=final,
-                       tableHash=sha(json.dumps(sem).encode())),"representative proof")
-    kept=list(h.values())
-    saved=[(op,) for op in alpha if (op,) not in kept]
-    original=book
-    if "materialization" in o:
-        same(book["work"],active.work(plan,book),"table constructions")
-        original={k:v for k,v in book.items() if k!="work"}
-    same(original,dict(words=kept,raw=len(words),globalCount=len(g),sampleCount=len(h),
-                   records=book["records"],exterior=saved,
-                   allEightCount=len(global_keys) if types else None),"classes")
-    return plan,book
-
-
-def render(definitions,facts,language):
+def render(definitions,facts):
     # Reconstruct the only allowed text from the gate list. No caller-chosen
     # names, imported files, comments, extra equations, scopes or commands.
     used=Counter(map(abs,facts))
     for v in range(len(definitions)-1,1,-1):
         if used[v]:
             used.update(map(abs,definitions[v][1]))
-    smt=language=="smt"
-    atoms={1:"true" if smt else "(some Cell)"}
+    atoms={1:"(some Cell)"}
     def resolve(x):
-        if x>0: return atoms[x]
-        if smt and x==-1: return "false"
-        return ("(not " if smt else "(! ")+atoms[-x]+")"
+        return atoms[x] if x>0 else "(! "+atoms[-x]+")"
     records,fields=[],[]
     for i,(op,args) in enumerate(definitions[2:],2):
         check(op in ("iff","var","and") and all(0<abs(t)<i for t in args),"gate")
         if not used[i] and op!="var": continue
         key=f"b{i}"
-        if smt:
-            if op=="var": records.append(f"(declare-fun {key} () Bool)")
-            else:
-                code="and" if op=="and" else "="
-                records.append(f"(define-fun {key} () Bool ({code} {' '.join(map(resolve,args))}))")
-            atoms[i]=key
-        else:
-            if op!="var":
-                code=" && " if op=="and" else " <=> "
-                rhs="("+code.join(resolve(t) for t in args)+")"
-                if used[i]<2 and len(rhs)<400:
-                    atoms[i]=rhs
-                    continue
-                records.append(f"((some {key}) <=> {rhs})")
-            atoms[i]=f"(some {key})"
-            fields.append(key)
-    if smt:
-        records+=["(assert "+resolve(x)+")" for x in facts if x!=1]
-        return "\n".join(["(set-logic QF_UF)"]+records+["(check-sat)",""])
+        if op!="var":
+            code=" && " if op=="and" else " <=> "
+            rhs="("+code.join(resolve(t) for t in args)+")"
+            if used[i]<2 and len(rhs)<400:
+                atoms[i]=rhs
+                continue
+            records.append(f"((some {key}) <=> {rhs})")
+        atoms[i]=f"(some {key})"
+        fields.append(key)
     records+=[resolve(x) for x in facts if x!=1]
     body="\n".join("  "+x for x in records)
     head=", ".join(fields)+": set Cell" if fields else ""
     return "one sig Cell { "+head+" }\nfact {\n"+body+"\n}\nrun {} for 1 Cell, 2 Int\n"
 
 
-def check_layout(p,a,o,plan,book,q,c,actual,r):
-    n,B=p["n"],a["effective"]
-    count=q.get("m",B-n)
-    B=n+count
-    keys=list(c.inputs)
-    ports={"macro":("port/",),"atlas-b":("l/","r/"),"smt":("arc/",)}
-    expected=dict(scope=a["request"],effective=B,slots=count,inputs=len(keys),
-                  portInputs=sum(k.startswith(ports[o["engine"]]) for k in keys),
-                  matrixBytes=8*B**2,prefix=q["b"],width=None,bytes=len(actual))
-    if plan:
-        cuts=Counter(len(w) for w in book["words"] if w)
-        private=reserve=internal=0
-        for k in keys:
-            if not k.startswith("block/"): continue
-            _,slot,text=k.split("/")
-            w=text.split(",")
-            if w[0] in BINARY: continue
-            check(n+len(w)-1<=int(slot)<B,"placement")
-            internal+=len(w)-1
-            if w in book["exterior"]: reserve+=1
-            else:
-                check(w in book["words"],"nonrepresentative")
-                private+=1
-        expected.update(width=plan["width"],raw=book["raw"],first=book["globalCount"],
-                        remaining=book["sampleCount"],allEight=book["allEightCount"],
-                        representativeInputs=private,exteriorInputs=reserve,unaryInputs=private+reserve,
-                        perLength={str(i):cuts[i] for i in range(1,1+plan["width"])},
-                        internalIncidences=internal,
-                        blockGuards=sum(t.split("/")[-1] in {"packed","private","exterior"} for t,_ in c.facts),
-                        temporalAssertions=len(normalize(p)))
-    if "materialization" in o:
-        extra=active.physical(p,a,q,plan)
-        check(expected["portInputs"]==extra["estimatedPorts"],"ports")
-        gates=len(c.defs)-2
-        check(gates<=active.limits()["GATE_LIMIT"],"gate capacity")
-        expected.update(**extra,gates=gates,temporalGates=c.temporal_count,
-                        symbolicProfiles=c.profile_count,semanticB=a["effective"])
-    same(r["layout"],expected,"decision layout")
-
-
-def segmentation(g,mask,c,bit,plan,book):
-    # Repartition the actual graph from the outside. No production eligibility
-    # predicate, word selection or region reconstruction is imported.
-    nodes=g["nodes"]
-    incoming=Counter(u for _,args in nodes for u in args)
-    incoming[g["root"]]+=1
-    cross={j for i,(_,ys) in enumerate(nodes) for j in ys if not mask[i] and mask[j]}
-    occupied=set(g["names"].values())
-    private={i for i,(op,_) in enumerate(nodes) if op in UNARY and mask[i] and
-             incoming[i]==1 and i not in occupied|cross}
-    covered=set()
-    unary=[]
-    blocks=[]
-    for i in reversed(range(len(nodes))):
-        op,args=nodes[i]
-        if i in covered or not args: continue
-        slots=[i]
-        if i in private:
-            while len(slots)<plan["width"]:
-                child=nodes[slots[-1]][1][0]
-                if child not in private: break
-                check(child==slots[-1]-1,"block numbering")
-                slots.append(child)
-        covered.update(slots)
-        word=[nodes[h][0] for h in slots]
-        key=f"block/{i}/"+",".join(word)
-        check(key in c.inputs and bit(c.inputs[key]),"actual tile")
-        if op in BINARY: continue
-        others=[]
-        if i in private:
-            check(word in book["words"],"noncanonical private label")
-            others=[r["word"] for r in book["records"] if r["representative"]==word and r["word"]!=word]
-        unary.append(dict(slots=slots,word=word,length=len(slots),private=i in private,alternatives=others))
-        if len(slots)>1: blocks.append(dict(slots=slots,word=word))
-    hidden={i for b in blocks for i in b["slots"]}
-    return dict(blocks=blocks[::-1],unary=unary[::-1],crossings=sorted(cross),private=len(hidden),
-                explicit=sorted(set(range(len(mask)))-hidden),reason=plan["reason"])
-
-
-def validate_model(p,a,o,plan,book,q,actual,r,sd):
-    if "materialization" in o:
-        width=active.physical(p,a,q,plan)["w"]
-        m=construct(p,a,o,plan,book,physical=width,gate_limit=active.limits()["GATE_LIMIT"])
-        active.predicate(m,q)
-    else:
-        m=construct(p,a,o,plan,book)
-        m.request(q)
-    same(read(sd/"goals.json"),dict(levels=m.levels,terms=list(m.terms.values())),"ranks and occurrences")
+def validate_model(p,a,q,actual,r,sd):
+    layout=active.physical(p,a,q)
+    m=construct(p,a,layout["w"])
+    active.predicate(m,q)
     c=m.c
-    check_layout(p,a,o,plan,book,q,c,actual,r)
-    expected=render(c.defs,[y for _,y in c.facts],o["engine"])
+    keys=list(c.inputs)
+    gates=len(c.defs)-2
+    ports=sum(key.startswith("port/") for key in keys)
+    check(ports==layout["estimatedPorts"] and gates<=active.limits()["GATE_LIMIT"],"capacity")
+    labels=sum(key.startswith("label/") for key in keys)
+    check(labels==len(p["ops"])*q["m"],"all choices")
+    same(layout|dict(gates=gates,inputs=len(keys),portInputs=ports,labels=labels,
+                     temporalGates=c.temporal_count,bytes=len(actual)),r["layout"],"physical layout")
+    same(read(sd/"goals.json"),dict(levels=m.levels,terms=list(m.terms.values())),"goals")
+    expected=render(c.defs,[y for _,y in c.facts])
     check(actual==expected.encode(),"complete decision correspondence")
     same(sha(canonical(dict(inputs=c.inputs,definitions=c.defs,assertions=c.facts))),r["circuit"],"equation manifest")
     same(sha(actual),r["modelHash"],"file digest")
@@ -421,10 +180,7 @@ def validate_model(p,a,o,plan,book,q,actual,r,sd):
         if (j in inputs if op=="var" else all(map(bit,ins)) if op=="and" else bit(ins[0])==bit(ins[1])):
             values.add(j)
     check(all(bit(x) for _,x in c.facts),"assignment violates model")
-    if o["engine"]!="smt":
-        declared={int(s[1:]) for s in expected.split("{",1)[1].split("}")[0].split(":")[0].replace(","," ").split()}
-    else:
-        declared=set(c.inputs.values())
+    declared={int(s[1:]) for s in expected.split("{",1)[1].split("}")[0].split(":")[0].replace(","," ").split()}
     same(ids,sorted(values&declared),"solver assignment")
     direct=[[z["priority"],z["direction"],sum(map(bit,z["bits"]))] for z in m.terms.values()]
     same(direct,r["candidate"]["values"]["components"],"all contributions")
@@ -438,7 +194,4 @@ def validate_model(p,a,o,plan,book,q,actual,r,sd):
         check(members(role)=={(i,ys[index]) for i,(_,ys) in enumerate(g["nodes"]) if len(ys)>index},"actual ports")
     for name,v in g["names"].items():
         check(members(name)==(set() if v is None else {(v,)}),"actual names")
-    if plan:
-        mask=r["candidate"]["values"]["mask"]
-        same(r["candidate"]["regions"],segmentation(g,mask,c,bit,plan,book),"region correspondence")
     return m
