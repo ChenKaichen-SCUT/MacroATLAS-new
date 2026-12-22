@@ -1,5 +1,7 @@
 # Contract for one bounded learner
 
+[Closure semantics and evidence states](closure.md) are normative.
+
 This document fixes the source problem independently of any representation. The only public operation consumes a request path, a new output path and a positive millisecond budget (default 120000). It seeks an attained optimum at the final scope. Old calls including explicit semantic selectors require checkout 07f98be2ce07f9ed824b96cc094b0a60418c76d9. No other objective, scope, solver or search option can be supplied.
 
 ## Transport and typing
@@ -65,7 +67,7 @@ U* = max(W_U,N_U,H_U)                B* = max(W_B,N_B,H_B,D*)
 M* = max(1,c,W_M,N_M,U*+B*)          E* = max(1,M*+D*,N_E)
 ~~~
 
-Global separation also permits D* at least B*. N_E concerns only the whole edge union. For M>=h take max(E*,max(M*,h)+D*). For each rank sum positive upper bounds per activation, subtract proven negative magnitudes (otherwise zero), subtract this edge floor once at rank zero. Unknown positive means infinity. Use h=0 globally, previous m+1 in the difference, current m+1 outside. Compare in decreasing rank order until the first strict comparison or unknown. Equality throughout permits stopping. See [paper examples](study/README.md).
+Global separation also permits D* at least B*. N_E concerns only the whole edge union. For M>=h take max(E*,max(M*,h)+D*). For each rank sum positive upper bounds per activation, subtract proven negative magnitudes (otherwise zero), subtract this edge floor once at rank zero. Unknown positive means infinity. Use h=max(k+1, local requirement), with local requirement 0 globally, previous m+1 in the difference and current m+1 outside. The last closed empty prefix k starts at M*−1. Compare in decreasing rank order until the first strict comparison or unknown. Equality throughout permits stopping. See [paper examples](study/README.md).
 
 Only R_m = S intersect M<=m is materialized, width n+m, fixed original allocation. Global contradiction closes the problem. Otherwise certify the skipped interval [0,M*-1] and start at M*. Decision on the first prefix asks feasibility. After EMPTY ask only M>old. After OPTIMAL ask M>old and strict lex improvement. A negative proves emptiness in the first two cases, verified inheritance in the third. On any positive optimize the **whole** current prefix. At each level start from achieved gain, clamp the upper bound by the whole-prefix ceiling and actual positive bit capacity. Reject violations. Lock on equality with evidence. Otherwise ask the upper midpoint, advance to actual gain on success or decrease to threshold minus one. Never add a confirmation call. Only reuse certified answers of identical meaning in this prefix (including monotone negative thresholds under identical locks or an actual satisfying witness). End on full coverage, proved empty exterior or no possible strict improvement over an attained optimum. Otherwise advance by one.
 
