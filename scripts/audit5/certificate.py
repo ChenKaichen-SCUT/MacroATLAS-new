@@ -505,7 +505,7 @@ def verify(request,run,exhaustive=False,payload=None,config=None,replay=None,tim
     if new:
         keys.update(("m","uncovered"))
         same((r["m"],r["uncovered"]),(last["m"] if last else None,[]),"final rectangle")
-        check(r["elapsedNs"]<=r["timeoutMs"]*1_000_000,"total deadline")
+        check(r["elapsedNs"]<r["timeoutMs"]*1_000_000,"total deadline")
     if final:
         keys.update(final,final["values"],{"formula"})
         if engine=="macro": allowed.add("explicit-regions.json")
