@@ -83,6 +83,7 @@ python3 -B "$t/attacks.py" "$OUT/micro" > "$OUT/attacks-ok"
 python3 -B "$t/robots.py" "$KIT" "$OUT/robots" 2>&1 | tee "$OUT/robots.log"
 python3 -B "$t/index.py" "$OUT/reverse.tsv"
 python3 -B "$t/challenges.py" daa4ffea63ec73313296ff73662bbbd8138d0afc "$OUT/first-challenges" --initial
+python3 -B "$t/challenges.py" 5f6866d796027e8e1a0bb6a059743bac6bd84ace "$OUT/second-challenges" --second
 python3 -B "$t/challenges.py" "$rev" "$OUT/B" 2>&1 | tee "$OUT/B.log"
 export REVIEW="$OUT/C"
 (cd "$E/clean"; bash tests/active/clean.sh) 2>&1 | tee "$OUT/C.log"
