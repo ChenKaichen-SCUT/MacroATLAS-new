@@ -1,0 +1,30 @@
+# O. Closure obligations and precommitted discriminators
+
+For each admitted input quantify over every realization of the stated hypotheses. Feasibility includes samples unless explicitly testing structure alone. The proof must establish both directions of compilation, decision equivalence and final coverage. A feasible countermodel defeats a necessary bound. Empty test domains alone cannot validate it.
+
+|ID|Premise and required implication|Earlier lemma|Discriminator if premise is removed|
+|---|---|---|---|
+|T01|Typed request, simultaneous capture-free bijections, fixed capacities imply a bijection preserving activity, truth and every gain|P1,P7|Rename only a column or capture root in a universal. Aliases of one owner cannot fill two slots|
+|T02|Pure typed local rewrites preserve values in every environment and leave the exact scoring multiset untouched|P2|no x:F with false body permits F. not one also permits two. Three occurrences differ from one union|
+|T03|Each R01–10 step extends every realization or proves that branch impossible, including truncated closure|P2–5|Missing existence, absent separation, circular guards and incompatible branch witnesses below|
+|T04|Reached connectivity, functional arity, certified region imply e≥max(e₀,max(M₀,k+1,h)+D₀)|P4–6|Repeated child costs one. An outside parent still costs. A partial terminal filter misses a shared AP|
+|T05|Same allocation, closed decisions and exact predicates preserve R_k empty and the prefix invariant|P9–11|A negative improvement or locked decision can leave feasible graphs|
+|T06|Attainment and simultaneous signed upper bounds imply correct locking, inheritance and strict stopping|P6,P10–11|An unknown high reward can exceed a low cost improvement. Do not use local bit caps outside|
+|T07|Every signed child assignment gives strong Until at every position by an acyclic linear construction|P7|Self-support, prefix reset and right-now cases below|
+|T08|Every topological source numbering and binding corresponds exactly to a base projection|P7–8|Deleting one tied root or unreachable F changes the graph set|
+|T09|Exact segment bytes, fixed inputs and ordered total definitions imply unique extension and isolated predicates|P8–9|Flip a reverse implication, append a unit, replay stale assumptions|
+|T10|A complete ordered projection plus one evaluation, permanent and temporary truth suffice for existential satisfaction and full source recovery|P8–10|An omitted negative input or wrong score can survive a positives-only check|
+|T11|Ordered replay under an external invocation proves consistency of fact dependencies, time intervals and failure closure|P12|T=1000, END=900 and cleanup=150 cannot fit even if other phases total only 700|
+|T12|With exact decisions and sufficient resources the one loop terminates with iff emptiness or attained lex maximum|P1–12|A deadline hit, unknown or capacity failure has no coverage implication|
+
+## Predictions from the definitions, before execution
+
+* N01–04 force distinct G and F by disjoint labels. G(F(x0)) attains two. N05–07 force a binary with two targets, cost two. N08–10 admit And(x1,x1) of cost one. Filtering x0 or taking strict descendants can erase x1. For G(Imply(F(p),F(p))) share F, cost three. Forcing separation requires four, attained by changing the left argument to p on a positive constant-one row. Moving separation inside an empty universal restores sharing. The shared tautology cannot classify any negative.
+* D01 and D02 first differ at times two and three. Shorter X chains cannot tell the rows apart, the matching length does so at the same cost, with no remaining level gap. D03 requires both APs. With two operators the only possible topology is X above And, which sees only zeros at time one. Two X above the conjunction attain four edges. D04 adds one F for higher reward. D05 cannot improve until three nodes, so a failed difference improvement at two leaves a feasible difference. D06 pays two once and receives two, gain zero. D07 forces a single outside operator, rewards one and pays one even with spare slots. D08 gives the same infinite word opposite labels. V01 F and G both cost one with only F preferred. V02 removing F changes only coverage.
+* A01 and A02 disagree on identical infinite words. A03 has at most two reachable F at total three versus three at four, attainable by chains. A04's alternatives give 3−1 and 6−3, A05 gives 1−1 and 2−3. A06 fixes unequal ports, G and U. The positive has recurring right truth, the negative none, yielding three. A07 separates by one G. These are domain calculations, no claims about an external translator.
+* (h,j,L,R → U) tests are (1,0,1,0 → 0), (1,0,0,1 → 1), (3,1,111,010 → 111), (3,1,110,010 → 110), (4,1,1011,0001 → 0011), (4,2,1111,0100 → 1100), (3,2,110,001 → 111). Each follows by scanning until the first R, failure of L or a repeated position.
+* Historical U3 hypothesis only. Given closed emptiness through three and first cost six, the gain interval is [−6,−4], midpoint −5. The old −3 is impossible independently of the first witness. No new execution of that task is authorized.
+
+## Challenge grammar frozen before the candidate
+
+Use the first 128 bits of SHA-256 of ASCII "closure/" followed by the full frozen candidate commit id (lowercase hexadecimal). Consume as an integer, successive bytes least significant first for choices modulo list length. No redraw. Four traces, n=1 or 2, direct capacity one or two, a constant true positive and where appropriate constant false negative, each loop repeated one to three times. Vary spelling of local names with the seed. In order generate (i) an Or or Imply root with two literal ports and optional sharing, (ii) X or G with a nested quantified predicate over reachable nodes, (iii) two distinct unary labels with two positive priorities above cost, (iv) AP root and an unreachable binary parent with equal children, optionally with an inherited singleton. Require signed optimum and full graph/query checks by independent enumeration, actual byte extension and external certificate. A failure consumes that candidate and becomes a regression for a newly frozen commit.
