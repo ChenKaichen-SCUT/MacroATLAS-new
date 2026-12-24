@@ -21,3 +21,7 @@ Read arrows as proof dependencies. S → base compiler lemma, B01 and B12. B01 p
 ## Acceptance boundary
 
 Trust exact arithmetic, documented syntax, the stated execution model and the identified solver for large negative answers. Require separate source-side instantiation of every applied judgement, projected micro-domain comparison including negative evidence, rejection mutations and raw terminal checks. Reject a mismatched command, source, timing, version, guard, assumption, closure proof, CNF segment or coverage chain even after unkeyed hashes have been renewed. A matching hash binds bytes without proving their truth. A finite regression is evidence about those instances only. Record each planned and actual link from a theorem to producer, independent consumer, separating inputs and limits. A newly needed premise reopens the affected steps in this order.
+
+## G2 supplemental audit
+
+A secondary Java implementation rejected the third input of a two-edge return followed by the initial edge. Demonstrate why the primary relation is still independently closed or withdraw its grade. Record source-level reasons, alternate grade and counterexample. Classify JVM stack by native attachment as well as flag value. Check both the concrete saturating counter and the four-bit adder at their boundaries, including complement, early constants and update order.
