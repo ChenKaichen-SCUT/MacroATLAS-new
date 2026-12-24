@@ -13,7 +13,23 @@ def run(t,d,uid,probe):
     assert digest(src)==t['sha256']
     shutil.copyfile(src,infile)
     infile.chmod(0o444)
-    d.mkdir(mode=0o711);d.chmod(0o711)
+    d.mkdir(mode=0o700)
+    os.chown(d,0,uid)
+    d.chmod(0o710) # traverse for this run's group alone
+    Path('/tmp').rename('/root/tmp-'+str(uid))
+    Path('/tmp').mkdir();Path('/tmp').chmod(0o1777)
+    # Even knowing the exact path cannot reveal previous tools' answers.
+    denied=['/batch/calls.json','/root/dispatch.py']
+    for prev in d.parent.iterdir():
+        if prev!=d and prev.is_dir():
+            denied += [str(prev/x) for x in ['stdout','stderr','receipt.json','out']]
+    denied += [str(d/'stdout'),str(d/'stderr')]
+    pid=os.fork()
+    if pid==0:
+        os.setgroups([]);os.setgid(uid);os.setuid(uid)
+        ok=all(not os.access(x,os.R_OK) for x in denied) and os.access(infile,os.R_OK)
+        os._exit(0 if ok else 1)
+    assert os.waitpid(pid,0)[1]==0
     out=d/'out';out.mkdir(mode=0o700);os.chown(out,uid,uid)
     wd={'M':'/M','S':'/SO','A':'/AO','A0':'/A','S0':'/S'}[tag]
     args={'M':['python3','-B','scripts/solve_extensions.py','--request',str(infile),'--timeout-ms','180000','--output',str(out/'native')],
@@ -46,7 +62,7 @@ def run(t,d,uid,probe):
     after=sp.check_output(['dmesg'])
     (d/'kernel').write_bytes(after[len(klog):] if after.startswith(klog) else after)
     files={str(f.relative_to(d)):digest(f) for f in sorted(d.rglob('*')) if f.is_file()}
-    rec=dict(**t,uid=uid,cwd=wd,argv=args,env=env,started=started,elapsed_ns=elapsed,deadline=killed or elapsed>=180000000000,exit_code=p.returncode,files=files)
+    rec=dict(**t,uid=uid,cwd=wd,argv=args,env=env,denied_paths=len(denied),started=started,elapsed_ns=elapsed,deadline=killed or elapsed>=180000000000,exit_code=p.returncode,files=files)
     (d/'receipt.json').write_text(json.dumps(rec,sort_keys=True)+'\n')
     infile.unlink()
     print('DONE',t['id'],tag,round(elapsed/1e9,3),p.returncode,rec['deadline'],flush=True)
@@ -55,6 +71,7 @@ def run(t,d,uid,probe):
         txt=(d/'stderr').read_text(errors='replace')+(d/'stdout').read_text(errors='replace')
         if any(s in txt for s in ['ModuleNotFoundError','error while loading shared libraries','Could not find or load main class','No such file or directory','UnsatisfiedLinkError','Permission denied']):raise RuntimeError(txt[:500])
 
+os.umask(0o077)
 assert ctypes.CDLL(None).prctl(36,1,0,0,0)==0
 plan=json.loads(Path('/batch/calls.json').read_text())
 assert os.cpu_count()==4 and 7900000<int(Path('/proc/meminfo').read_text().split()[1])<8400000
