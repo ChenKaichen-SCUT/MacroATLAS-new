@@ -23,7 +23,7 @@ cp M/lib/AlloyMax-1.0.3.jar "$b/M/lib/"
 cp AO/bin/Atlas.jar "$b/AO/bin/"
 cp AO/lib/open-wbo "$b/AO/lib/"
 cp SO/*.py "$b/SO/"
-if grep -q '"probe": true' "$1/calls.json"; then
+if grep -Eq '"probe":[[:space:]]*true' "$1/calls.json"; then
  mkdir -p "$b"/{A/bin,A/lib,S};cp A/bin/Atlas.jar "$b/A/bin/";cp A/lib/open-wbo "$b/A/lib/";cp S/*.py "$b/S/"
 fi
 if [[ "$1" == blind ]]; then

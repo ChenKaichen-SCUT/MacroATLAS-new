@@ -6,6 +6,7 @@ case "$1" in
   check) batch=probes; expected="ALL_DONE 28" ;;
   official) batch=batch; expected="ALL_DONE 45" ;;
   evaluation) batch=blind; expected="BLIND_DONE" ;;
+  diagnostic) batch=diagnostic; expected="ALL_DONE 2" ;;
   *) exit 2 ;;
 esac
 tag=$1
