@@ -94,6 +94,8 @@ def decode(p,m,names,word):
 
 def predicate(x,q):
     graph,z,g,m,ok=x
+    b=q.get("layer")
+    if b and (g[0]<b["t"] or b["cap"] is not None and z["Eall"]>b["cap"]):return False
     i=len(q["locks"])
     return (ok and m<=q["m"] and (q["after"] is None or m>q["after"])
             and (q["incumbent"] is None or g>q["incumbent"])
@@ -269,7 +271,7 @@ def replay(p,stats,graphs,run):
         conflict=initial["status"]=="LOAD_CONFLICT"
         if conflict:
             assert 0<initial["index"]<=len(formula) and not stats[m]["feasible"]
-        baseq=dict(kind="FEASIBLE",step=index,m=m,after=None,incumbent=None,locks=[],threshold=None)
+        baseq=dict(layer=None,kind="FEASIBLE",step=index,m=m,after=None,incumbent=None,locks=[],threshold=None)
         whole=compare(p,graphs,m,ids,formula,baseq)
         queries=[]
         best=None
@@ -279,8 +281,11 @@ def replay(p,stats,graphs,run):
             q=row["query"]
             if at<len(log) and log[at]["header"][0]=="APPEND":exchange("APPEND")
             assert high==row["cursor"] and chain==row["chain"]
-            if not i:
+            if best is None:
                 expected=baseq if not past else baseq|dict(kind="DELTA" if old else "EXTEND",after=m-1,incumbent=old)
+                if q["layer"]:
+                    assert q["layer"]["base"]==expected["kind"]
+                    expected.update(kind="CAPPED" if q["layer"]["cap"] is not None else "REWARD",layer=q["layer"])
                 same(expected,q)
             else:
                 assert best is not None
@@ -310,7 +315,8 @@ def replay(p,stats,graphs,run):
                 for _,z,g,size,ok in graphs:
                     if ok and size>=area["h"]:
                         assert z["Eall"]>=area["edge"]
-                        assert all(b is None or x<=b for x,b in zip(g,area["upper"],strict=True))
+                        if "conditional" in area:assert g<=area["upper"]
+                        else:assert all(b is None or x<=b for x,b in zip(g,area["upper"],strict=True))
         record.append(dict(m=m,segments=segments,base=whole,questions=queries))
         past=step
     assert at==len(log) and call==r["actualCalls"]
@@ -322,7 +328,7 @@ def inspect(req,run=None):
     p=external(req)
     stats,graphs=universe(p)
     if run is not None:
-        assert (run/"input.trace").read_bytes()==req.read_bytes()
+        if req.suffix==".trace":assert (run/"input.trace").read_bytes()==req.read_bytes()
         questions=replay(p,stats,graphs,run)
     else:questions=[]
     return dict(prefixes=stats,actual=questions)

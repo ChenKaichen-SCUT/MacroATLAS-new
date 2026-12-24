@@ -1,6 +1,14 @@
 """Independent recognition rules for finite prefix certificates. No producer imports."""
 from .source import check, conjuncts, GOALS, UNARY, BINARY
-VERSION="prefix-cnf-3"
+from . import retention as ret
+VERSION="prefix-cnf-4-retention"
+
+
+def build_id():
+    from pathlib import Path
+    from .source import sha
+    home=Path(__file__).resolve().parents[2]/"method"/"release"
+    return sha("".join(p.name+":"+sha(p.read_bytes())+"\n" for p in sorted(home.glob("*.py"))).encode())
 
 
 def limits():
@@ -80,7 +88,7 @@ def derive(p,a,bd):
         upper.append(None if None in vals else sum(vals))
     return dict(scope=a["request"],C=C,M=bd.get("M"),D=bd.get("D"),E=bd.get("E"),
                 operators=bool(p["ops"]),impossible=bd["conflict"],terms=terms,ranks=ranks,upper=upper,
-                proofIds=[bd["root"]])
+                proofIds=[bd["root"]],retention=ret.derive(p,a,terms))
 
 
 def region(f,h,area):
@@ -95,6 +103,11 @@ def region(f,h,area):
 def exterior(f,m,g):
     result=region(f,m+1,"outside")
     vec=result["upper"]
+    if f["retention"]["enabled"]:
+        t=ret.scope_bound(f,f["C"])
+        lo,_=ret.cost(f,t,result["mu"])
+        result.update(conditional=dict(t=t,minimum=lo))
+        vec[:]=[t,-lo]
     reason="OPEN"
     if not f["operators"] or m==f["C"]:
         reason="EMPTY"
@@ -135,11 +148,14 @@ def accepts(row,q):
         old=q["after"]
         if m<=old: return False
     if q["incumbent"] is not None and g<=tuple(q["incumbent"]): return False
+    if q.get("layer"):
+        b=q["layer"]
+        if g[0]<b["t"] or b["cap"] is not None and -g[1]>b["cap"]:return False
     i=len(q["locks"])
     return g[:i]==tuple(q["locks"]) and (q["threshold"] is None or g[i]>=q["threshold"])
 
 
-def predicate(pr,q):
+def predicate(pr,q,f):
     """Build expected literals without mutating the permanent fact list."""
     c=pr.c
     def ge(i,x):
@@ -150,13 +166,14 @@ def predicate(pr,q):
         out.append(ge(len(out),q["threshold"]))
     if q["after"] is not None:
         out.append(c.at_least([pr.v["DAGNode"][j,] for j in range(pr.p["n"],pr.scope)],q["after"]+1))
-    if q["kind"]=="DELTA":
+    if q["incumbent"] is not None:
         wins,previous=-1,1
         for rank,x in enumerate(q["incumbent"]):
             above=ge(rank,1+x)
             wins=c.any([wins,c.all([previous,above])])
             previous=c.all([previous,ge(rank,x),-above])
         out.append(wins)
+    if q["layer"] is not None:out.extend(ret.propagate(pr,f["retention"],q["layer"]))
     return out
 
 
