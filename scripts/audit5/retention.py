@@ -198,6 +198,26 @@ def propagate(pr,s,b):
         for (i,j),edge in links.items():
             alternatives=[c.all([pr.v[u].get((i,),-1),pr.v[v].get((j,),-1)]) for u,v in s["pairs"]]
             out.append(c.any([-edge,c.all([pr.reach.get((i,),-1),c.any(alternatives)])]))
+    # A required operator has an outgoing edge. Under equality it must be
+    # reached, so a unique possible predecessor of a nonroot must occur.
+    required=set(s["aliases"].values())
+    necessary=set(s["pairs"] if b["full"] else s["required"])
+    if b["equal"] and s["root"]:
+        for v in required-{s["root"]}:
+            entering=[x for x in s["pairs"] if x[1]==v]
+            if len(entering)==1:necessary.add(entering[0])
+    if b["equal"] or b["full"]:
+        for edge,literal in zip(s["pairs"],bits):
+            if edge in necessary and not b["full"]:out.append(literal)
+        direct={(u,v) for u,v in necessary if u in required and v in required}
+        if len(required)<=128:
+            for middle in sorted(required):
+                direct|={(x,y) for x,z in direct if z==middle for w,y in direct if w==middle}
+            for u in sorted(required):
+                before=sum(x==u for x,y in direct)
+                after=sum(y==u for x,y in direct)
+                for (j,),flag in pr.v[u].items():
+                    if not before<=j-pr.p["n"]<b["maxLive"]-after:out.append(-flag)
     return out
 
 
