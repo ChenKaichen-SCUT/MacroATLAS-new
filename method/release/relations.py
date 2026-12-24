@@ -256,7 +256,30 @@ class Program:
             v if row["direction"]=="MAX" else -v for v,row in zip(gains,self.levels)],
             directions=[x["direction"] for x in self.levels])
 
-    def query_literals(self,q):
+    def restrict_reward(self,s,layer):
+        """B08. Expose one bit per actual pair, with no persistent threshold."""
+        from .retention import address_checks
+        c=self.c
+        bits=[]
+        for u,v in s["pairs"]:
+            src,dst=self.v[u],self.v[v]
+            bits.append(c.any(c.all((src.get((i,),-1),dst.get((j,),-1),edge,self.reach.get((i,),-1)))
+                              for (i,j),edge in self.edge.items()))
+        assumptions=list(bits) if layer["full"] else [c.at_least(bits,layer["t"])]
+        cap=layer["cap"]
+        if cap is not None:
+            assumptions.append(-c.at_least(self.edge.values(),cap+1))
+            active=(self.v["DAGNode"][k,] for k in range(self.p["n"],self.scope))
+            assumptions.append(-c.at_least(active,layer["maxLive"]+1))
+        if layer["equal"]:
+            for (i,j),edge in self.edge.items():
+                old=c.any(c.all((self.v[u].get((i,),-1),self.v[v].get((j,),-1))) for u,v in s["pairs"])
+                assumptions.append(c.any((-edge,c.all((old,self.reach.get((i,),-1))))))
+        if layer["equal"] or layer["full"]:
+            assumptions.extend(address_checks(s,layer,self,bits))
+        return assumptions
+
+    def query_literals(self,q,retention=None):
         assumptions=[]
         cache=vars(self).setdefault('thresholds',{})
         c = self.c
@@ -265,22 +288,24 @@ class Program:
             if (i,number) not in cache:
                 cache[i,number]=c.at_least(row["bits"],row["shift"]+number)
             return cache[i,number]
-        if set(q)!={"kind","m","step","after","incumbent","locks","threshold"} or q["m"]!=self.scope-self.p["n"]:
+        if set(q)!={"kind","m","step","after","incumbent","locks","threshold","layer"} or q["m"]!=self.scope-self.p["n"]:
             raise ValueError("physical query")
         for i,val in enumerate(q["locks"]):
             assumptions.append(c.all((at(i,val),-at(i,val+1))))
         if q["kind"]=="LEVEL":
             assumptions.append(at(len(q["locks"]),q["threshold"]))
-        if q["kind"] in ("DELTA","EXTEND"):
+        if q["after"] is not None:
             live=(self.v["DAGNode"][j,] for j in range(self.p["n"],self.scope))
             assumptions.append(c.at_least(live,q["after"]+1))
-        if q["kind"]=="DELTA":
+        if q["incumbent"] is not None:
             equal,better = 1,-1
             for i,val in enumerate(q["incumbent"]):
                 strict = at(i,val+1)
                 better = c.any((better,c.all((equal,strict))))
                 equal = c.all((equal,at(i,val),-strict))
             assumptions.append(better)
+        if q["layer"] is not None:
+            assumptions.extend(self.restrict_reward(retention,q["layer"]))
         c.poll()
         return assumptions
 

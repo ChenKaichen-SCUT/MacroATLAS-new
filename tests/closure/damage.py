@@ -13,6 +13,8 @@ def damage(req,run,timeout=60000):
             if key in x and x[key] is not None:
                 z=x[key]
                 x[key]=not z if type(z)==bool else z+1 if type(z)==int else z+["corruption"] if type(z)==list else "corruption"
+                if key=="atNs":x[key]=10**20
+                if key=="protocol":x[key]="prefix-cnf-3"
                 return True
             return any(change(v,key) for v in x.values())
         return isinstance(x,list) and any(change(y,key) for y in x)
@@ -31,7 +33,7 @@ def damage(req,run,timeout=60000):
     for group,keys in {
         "target.json":"pairs aliases reachable options truncated active hereditary required possible frontier",
         "queries.jsonl":"t mu locks cap assumptions after upper",
-        "result.json":"proofIds excluded elapsedNs transfer",
+        "result.json":"proofIds excluded elapsedNs transfer parent",
         "command.json":"protocol build","intent.jsonl":"atNs","cnf":"bytes","request.json":"B"}.items():
         for key in keys.split():
             with tempfile.TemporaryDirectory() as tmp:

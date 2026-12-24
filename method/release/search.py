@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from time import monotonic_ns
 
-from . import frontend, domain, rectangles, active_bounds
+from . import frontend, domain, rectangles, active_bounds, retention
 from .backends import Worker, MissingDecision, ROOT
 from .encoding import construct, recover
 from .gates import verify_segment
@@ -32,7 +32,12 @@ def require(ok,why):
     if not ok: raise MissingDecision("CHECK_FAILED",why)
 
 
-KINDS=("FEASIBLE","EXTEND","DELTA","LEVEL")
+def build_id():
+    files=sorted(Path(__file__).resolve().parent.glob("*.py"))
+    return digest(b"".join((p.name+":"+digest(p.read_bytes())+"\n").encode() for p in files))
+
+
+KINDS=("FEASIBLE","EXTEND","DELTA","LEVEL","CAPPED","REWARD")
 CLOCKS=("buildNs","cnfNs","loadNs","appendNs","solveNs","transportNs","verifyNs")
 COUNTS=("logicalQueries","staticDischarges","reusedProofs","actualCalls","returnedCalls",
         "completedCalls","verifiedCalls","baseBuilds","baseLoads","solverInstances","baseVars",
@@ -88,8 +93,10 @@ class Run:
         self.path=path
         self.events=path/"events.jsonl"
         self.events.touch(exist_ok=False)
+        self.intent=path/"intent.jsonl"
+        self.intent.touch(exist_ok=False)
         self.worker=Worker(path/"worker.log")
-        self.command=dict(protocol="prefix-cnf-3",semantics="atlas-release",scopePolicy="final-scope",
+        self.command=dict(protocol="prefix-cnf-4-retention",build=build_id(),semantics="atlas-release",scopePolicy="final-scope",
                      engine="macro",fallback=False,timeoutMs=timeout_ms,limits=rectangles.limits())
         save(path/"command.json",self.command)
         self.r=self.command|dict(steps=[],timeline=[],readNs=0,firstVerifiedNs=None,inferenceNs=0,cleanupNs=0,
@@ -163,6 +170,7 @@ class Run:
         stamp=self.elapsed()
         append(self.events,dict(event="START",atNs=stamp,startedNs=start,header=header,budgetMs=budget,budgetAtNs=sample,payload=file))
         def sent():
+            append(self.intent,dict(event="FLUSH",op=op,seq=self.sequence,session=self.sid,atNs=self.elapsed()))
             if ask: self.counted("actualCalls")
         try:
             self.time_check()
@@ -258,9 +266,25 @@ class Run:
         rank=len(q["locks"])
         require(gain[:rank]==q["locks"] and (q["threshold"] is None or gain[rank]>=q["threshold"])
                 and (q["incumbent"] is None or gain>q["incumbent"]),"score predicate")
+        b=q["layer"]
+        if b:
+            require(gain[0]>=b["t"] and (b["cap"] is None or values["Eall"]<=b["cap"])
+                    and values["Eall"]==-gain[1] and m<=b["maxLive"],"retention slice")
+            ids=graph["names"]|{f"x{j}":j for j in range(self.p["n"])}
+            reachable={graph["root"]}
+            pending=list(reachable)
+            while pending:
+                u=pending.pop()
+                for v in graph["nodes"][u][1]:
+                    if v not in reachable:
+                        pending.append(v)
+                        reachable.add(v)
+            actual=sum(ids[u] in reachable and ids[v] in graph["nodes"][ids[u]][1]
+                       for u,v in self.f["retention"]["pairs"])
+            require(actual==gain[0],"pair sum vs concrete membership")
         return dict(witness=graph,values=values,fromCall=self.r["actualCalls"])
 
-    def decide(self,kind,locks=(),threshold=None):
+    def decide(self,kind,locks=(),threshold=None,layer=None):
         self.kind=kind
         self.add("logicalQueries")
         self.by[kind][0]+=1
@@ -268,18 +292,23 @@ class Run:
         self.stage="predicate"
         start=self.elapsed()
         query=self.stats["logicalQueries"]
-        q=dict(kind=kind,m=self.layout["slots"],step=self.layout["step"],locks=list(locks),
-               threshold=threshold,after=self.prev["m"] if kind in ("EXTEND","DELTA") else None,
-               incumbent=self.prev["gains"] if kind=="DELTA" else None)
+        base=layer["base"] if layer else kind
+        q=dict(kind=kind,layer=layer,m=self.layout["slots"],step=self.layout["step"],locks=list(locks),
+               threshold=threshold,after=self.prev["m"] if base in ("EXTEND","DELTA") else None,
+               incumbent=self.prev["gains"] if base=="DELTA" else None)
         area=active_bounds.region(self.f,0,"global") if q["after"] is None else (
              active_bounds.region(self.f,q["after"]+1,"difference"))
         reference=next((j for j,v in enumerate(self.history,1) if v["query"]==q),None)
         inc=None
         try:
-            assumptions=[] if self.conflict else self.program.query_literals(q)
+            assumptions=[] if self.conflict else self.program.query_literals(q,self.f["retention"])
             c=self.program.c
             if self.high<len(c.defs)-1: inc=self.segment()
         finally: self.phase("plan",start,"cnfNs",query=query)
+        planned="LOAD_CONFLICT" if self.conflict else "FALSE" if -1 in assumptions else "REUSE" if reference else "ASK"
+        append(self.intent,dict(event="PLAN",request=self.rid,session=self.sid,seq=self.sequence+1,
+               query=q,hash=digest(data(q)),k=self.f["k"],action=planned,atNs=self.elapsed(),
+               gates=len(c.defs)-1-self.high,proofIds=self.f["proofIds"]))
         if inc: self.exchange("APPEND",*inc)
         candidate=call=None
         if self.conflict or -1 in assumptions:
@@ -314,6 +343,37 @@ class Run:
         self.time_check()
         return candidate
 
+    def first(self,base):
+        """B07, B09. A capped miss normally requires the unbounded predicate."""
+        self.transfer=None
+        self.attained=False
+        f=self.f
+        s=f["retention"]
+        m=self.layout["slots"]
+        if s["enabled"]:
+            mu=max(f["M"],f["k"]+1,self.prev["m"]+1 if self.prev else 0)
+            target=retention.ceiling(f,m)
+            while target>=s["lower"]:
+                capped=retention.layer(f,base,m,mu,target,True)
+                hit=self.decide("CAPPED",layer=capped)
+                if not hit:
+                    if (s["hereditary"] and base!="DELTA" and m>=s["internal"] and
+                        capped["full"] and capped["cap"]>=s["P"]):
+                        last=self.history[-1]
+                        require(last["status"]=="UNSAT","saturation premise")
+                        self.transfer=dict(step=self.layout["step"],m=m,session=self.sid,parent=f["proofIds"][-1],
+                              P=target,bound=target-1,projectedCost=target,source=len(self.history),
+                              query=last["query"],checkedNs=last["checkedNs"],chain=last["chain"])
+                        f.update(transferred=target-1,proofIds=f["proofIds"]+[digest(data(self.transfer))])
+                    else:
+                        hit=self.decide("REWARD",layer=retention.layer(f,base,m,mu,target,False))
+                if hit:
+                    require(hit["values"]["gains"][0]==target,"reward attainment")
+                    self.attained=True
+                    return hit
+                target-=1
+        return self.decide(base)
+
     def lex(self,seed):
         # A positive difference is only an attainer. All LEVEL queries use the entire prefix.
         locks=[]
@@ -321,6 +381,9 @@ class Run:
         for i,row in enumerate(self.levels):
             hi=row["hi"]
             if ceiling[i] is not None: hi=min(hi,ceiling[i])
+            if self.attained:
+                if i==0:hi=seed["values"]["gains"][0]
+                else:hi=-retention.price(self.f,locks[0],max(self.f["M"],self.f["k"]+1))[0]
             lo=seed["values"]["gains"][i]
             require(lo<=hi,"unsound ceiling")
             initial=hi
@@ -380,7 +443,7 @@ class Run:
             self.folder.mkdir()
             before=self.r["actualCalls"]
             self.begin_prefix()
-            seed=self.decide("FEASIBLE" if not self.prev else "DELTA" if best else "EXTEND")
+            seed=self.first("FEASIBLE" if not self.prev else "DELTA" if best else "EXTEND")
             inherited=seed is None and best is not None
             cost=0
             if inherited:
@@ -394,7 +457,7 @@ class Run:
             prior=self.f["k"]
             exclusion=None
             if best is None:
-                first,=self.history
+                first=self.history[-1]
                 require(first["status"]=="UNSAT" and
                         (first["query"]["kind"]=="FEASIBLE" and step==1 or
                          first["query"]["kind"]=="EXTEND" and first["query"]["after"]==prior==m-1),
@@ -407,7 +470,7 @@ class Run:
             self.program=self.history=self.levels=None
             vector=best["values"]["gains"] if best else None
             residual=active_bounds.outside(self.f,m,vector)
-            self.prev=dict(step=step,m=m,kBefore=prior,kAfter=self.f["k"],emptyProof=exclusion,after=self.prev["m"] if self.prev else None,gains=vector,
+            self.prev=dict(transfer=self.transfer,step=step,m=m,kBefore=prior,kAfter=self.f["k"],emptyProof=exclusion,after=self.prev["m"] if self.prev else None,gains=vector,
                            fromCall=best["fromCall"] if best else None,calls=self.r["actualCalls"]-before,
                            inherited=inherited,inheritNs=cost,outside=active_bounds.evidence(residual),stats=self.stats,
                            byKind=self.by,locks=self.locks,M_lb=self.f["M"],D_lb=self.f["D"],E_lb=self.f["E"],
@@ -467,5 +530,5 @@ def solve(request,output,timeout_ms=120000):
             state.update({key:best["values"][key] for key in ("objective","directions","gains")})
     save(path/"result.json",state)
     save(path/"end.json",dict(elapsedNs=elapsed,closed=True,resultHash=digest((path/"result.json").read_bytes()),
-                              eventsHash=digest(run.events.read_bytes())))
+                              eventsHash=digest(run.events.read_bytes()),intentHash=digest(run.intent.read_bytes())))
     return state

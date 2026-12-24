@@ -282,7 +282,7 @@ def replay(p,stats,graphs,run):
             if at<len(log) and log[at]["header"][0]=="APPEND":exchange("APPEND")
             assert high==row["cursor"] and chain==row["chain"]
             if best is None:
-                expected=baseq if not past else baseq|dict(kind="DELTA" if old else "EXTEND",after=m-1,incumbent=old)
+                expected=baseq.copy() if not past else baseq|dict(kind="DELTA" if old else "EXTEND",after=m-1,incumbent=old)
                 if q["layer"]:
                     assert q["layer"]["base"]==expected["kind"]
                     expected.update(kind="CAPPED" if q["layer"]["cap"] is not None else "REWARD",layer=q["layer"])

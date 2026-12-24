@@ -1,5 +1,6 @@
 """A01--A04, A10. All inputs to this analysis precede physical grounding."""
 from .frontend import OBJECTIVE
+from . import retention
 from .relations import operands
 
 
@@ -78,7 +79,7 @@ def derive(p,a,bd):
         else: hi=0
         add(["json",i],start+i,op,-1 if op.startswith("min") else 1,hi,keys=keys)
     ranks=sorted(ceilings,reverse=True)
-    return dict(C=C,scope=a["request"],M=bd.get("M"),D=bd.get("D"),E=bd.get("E"),
+    return dict(retention=retention.analysis(p,a,terms),C=C,scope=a["request"],M=bd.get("M"),D=bd.get("D"),E=bd.get("E"),
                 operators=bool(p["ops"]),impossible=bd["conflict"],terms=terms,ranks=ranks,
                 upper=[ceilings[k] for k in ranks],proofIds=[bd["root"]])
 
@@ -109,12 +110,18 @@ def excludes(vector,gains):
 def outside(f,m,gains):
     edge=floor(f,m+1)
     upper=optimistic(f,edge)
+    certificate=region(f,m+1,"outside")
+    if f["retention"]["enabled"]:
+        t=retention.ceiling(f,f["C"])
+        lo,_=retention.price(f,t,certificate["mu"])
+        upper=[t,-lo]
+        certificate.update(conditional=dict(t=t,minimum=lo),upper=upper)
     reason="OPEN"
     if m==f["C"] or not f["operators"]:
         reason="EMPTY"
     elif gains is not None and excludes(upper,gains):
         reason="BOUND"
-    return region(f,m+1,"outside")|dict(reason=reason)
+    return certificate|dict(reason=reason)
 
 
 def evidence(proof):
