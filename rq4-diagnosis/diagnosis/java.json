@@ -1,0 +1,47 @@
+{
+  "frontendCount": 17,
+  "complete16": [
+    [
+      "[-Xms512m, -Xmx4g, -Xss16m, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 16384  origin: VM_CREATION (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 469839",
+      "parse 469839",
+      "parsed 1"
+    ],
+    [
+      "NOTE: Picked up JDK_JAVA_OPTIONS: -Xss16m",
+      "[-Xss16m, -Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 16384  origin: VM_CREATION (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 35255",
+      "parse 35255",
+      "parsed 1"
+    ],
+    [
+      "NOTE: Picked up JDK_JAVA_OPTIONS: -Xss16m",
+      "[-Xss16m, -Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 16384  origin: VM_CREATION (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 35255",
+      "parse 35255",
+      "parsed 1"
+    ]
+  ],
+  "binary": "59cd6533eedaa343297147f04503db0828d83c98640e5619bee1dba6122a3817",
+  "classLine": {
+    "line": 712,
+    "offset": 2111,
+    "operand": "left",
+    "invoke": 2118
+  },
+  "attachment": [
+    "1024",
+    "1024",
+    "16384",
+    "16384"
+  ]
+}

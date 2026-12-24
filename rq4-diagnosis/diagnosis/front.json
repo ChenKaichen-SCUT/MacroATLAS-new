@@ -1,0 +1,843 @@
+[
+  {
+    "h": 228,
+    "n": 6,
+    "r": 32,
+    "dense": 0,
+    "change": "orig",
+    "input": "be5e68b744c7f420308e16daf0aeadc0ffcb0b3c8745e6beeffb44f740ba643e",
+    "script": "2de16a215043eacd23fc943f44bfc729da6c2a80984e9b801ec8fcf26af1a29d",
+    "positive": 115,
+    "negative": 1254,
+    "rc": 1,
+    "SOE": true,
+    "stages": [
+      "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 469839",
+      "parse 469839"
+    ],
+    "first": [
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+      "at Front.main(Front.java:42)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+    ],
+    "last": [
+      "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+      "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+      "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+    ],
+    "top": [
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+        853
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        2
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        1
+      ],
+      [
+        "at Front.main(Front.java:42)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        1
+      ]
+    ],
+    "frames": 864
+  },
+  {
+    "h": 228,
+    "n": 6,
+    "r": 32,
+    "dense": 0,
+    "change": "n",
+    "input": "be5e68b744c7f420308e16daf0aeadc0ffcb0b3c8745e6beeffb44f740ba643e",
+    "script": "2de16a215043eacd23fc943f44bfc729da6c2a80984e9b801ec8fcf26af1a29d",
+    "positive": 115,
+    "negative": 1254,
+    "rc": 1,
+    "SOE": true,
+    "stages": [
+      "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 469839",
+      "parse 470291"
+    ],
+    "first": [
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+      "at Front.main(Front.java:42)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+    ],
+    "last": [
+      "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+      "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+      "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+    ],
+    "top": [
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+        853
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        2
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        1
+      ],
+      [
+        "at Front.main(Front.java:42)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        1
+      ]
+    ],
+    "frames": 864
+  },
+  {
+    "h": 228,
+    "n": 6,
+    "r": 32,
+    "dense": 0,
+    "change": "f",
+    "input": "be5e68b744c7f420308e16daf0aeadc0ffcb0b3c8745e6beeffb44f740ba643e",
+    "script": "2de16a215043eacd23fc943f44bfc729da6c2a80984e9b801ec8fcf26af1a29d",
+    "positive": 115,
+    "negative": 1254,
+    "rc": 0,
+    "SOE": false,
+    "stages": [
+      "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 469839",
+      "parse 549999",
+      "parsed 1"
+    ],
+    "first": [],
+    "last": [],
+    "top": [],
+    "frames": 0
+  },
+  {
+    "h": 228,
+    "n": 6,
+    "r": 32,
+    "dense": 0,
+    "change": "nf",
+    "input": "be5e68b744c7f420308e16daf0aeadc0ffcb0b3c8745e6beeffb44f740ba643e",
+    "script": "2de16a215043eacd23fc943f44bfc729da6c2a80984e9b801ec8fcf26af1a29d",
+    "positive": 115,
+    "negative": 1254,
+    "rc": 0,
+    "SOE": false,
+    "stages": [
+      "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 469839",
+      "parse 550451",
+      "parsed 1"
+    ],
+    "first": [],
+    "last": [],
+    "top": [],
+    "frames": 0
+  },
+  {
+    "h": 64,
+    "n": 6,
+    "r": 32,
+    "dense": 0,
+    "change": "orig",
+    "input": "1635b6eb05275249290284dc27dbb953f7abff7348d2edb6110c9c65083658f6",
+    "script": "3cc92d75add380e4e9d58d97b9bff1a63b329b1fb0f699edd671f37d301494e4",
+    "positive": 33,
+    "negative": 352,
+    "rc": 0,
+    "SOE": false,
+    "stages": [
+      "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 127344",
+      "parse 127344",
+      "parsed 1"
+    ],
+    "first": [],
+    "last": [],
+    "top": [],
+    "frames": 0
+  },
+  {
+    "h": 128,
+    "n": 6,
+    "r": 32,
+    "dense": 0,
+    "change": "orig",
+    "input": "fd8d12494964a2c4f54b1818bfe3f0f1e2b910172cd19fd80d22d1dbfd9adaee",
+    "script": "f6384b7189bea3333604f5a7076c7ea9cef828349aefd4e225dcd645bb33a30c",
+    "positive": 65,
+    "negative": 704,
+    "rc": 0,
+    "SOE": false,
+    "stages": [
+      "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 256739",
+      "parse 256739",
+      "parsed 1"
+    ],
+    "first": [],
+    "last": [],
+    "top": [],
+    "frames": 0
+  },
+  {
+    "h": 160,
+    "n": 6,
+    "r": 32,
+    "dense": 0,
+    "change": "orig",
+    "input": "9538dca8281bca3e35bbcda74faa429f623297c3734f8aba2292078437fdb1e4",
+    "script": "c0df1c18bf4cd7bef375a6cda8895a79ac809dffd57c2fc2884c1e89af44fc54",
+    "positive": 81,
+    "negative": 880,
+    "rc": 1,
+    "SOE": true,
+    "stages": [
+      "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 324931",
+      "parse 324931"
+    ],
+    "first": [
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+      "at Front.main(Front.java:42)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+    ],
+    "last": [
+      "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+      "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+      "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+    ],
+    "top": [
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+        853
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        2
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        1
+      ],
+      [
+        "at Front.main(Front.java:42)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        1
+      ]
+    ],
+    "frames": 864
+  },
+  {
+    "h": 192,
+    "n": 6,
+    "r": 32,
+    "dense": 0,
+    "change": "orig",
+    "input": "6cd310b883803683882133c22e7fb9a267f3c5fd2c25d4ed228d932b1ec699ab",
+    "script": "531b7adfebcaf201724a0bda410cae600f3a14caef2efcd23e800ca4823c87db",
+    "positive": 97,
+    "negative": 1056,
+    "rc": 1,
+    "SOE": true,
+    "stages": [
+      "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 393123",
+      "parse 393123"
+    ],
+    "first": [
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+      "at Front.main(Front.java:42)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+    ],
+    "last": [
+      "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+      "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+      "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+    ],
+    "top": [
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+        853
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        2
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        1
+      ],
+      [
+        "at Front.main(Front.java:42)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        1
+      ]
+    ],
+    "frames": 864
+  },
+  {
+    "h": 208,
+    "n": 6,
+    "r": 32,
+    "dense": 0,
+    "change": "orig",
+    "input": "fa09d9ba77cc9e54f7396c9801ac490d67a68a9ff119886f17322383c4bf3052",
+    "script": "d8027c594522b2cb5e27acb178896a1a2c6b980ed4f556c27b728738264664c1",
+    "positive": 105,
+    "negative": 1144,
+    "rc": 1,
+    "SOE": true,
+    "stages": [
+      "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 427219",
+      "parse 427219"
+    ],
+    "first": [
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+      "at Front.main(Front.java:42)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+    ],
+    "last": [
+      "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+      "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+      "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+    ],
+    "top": [
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+        853
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        2
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        1
+      ],
+      [
+        "at Front.main(Front.java:42)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        1
+      ]
+    ],
+    "frames": 864
+  },
+  {
+    "h": 220,
+    "n": 6,
+    "r": 32,
+    "dense": 0,
+    "change": "orig",
+    "input": "44b5270e7a4ffe8cfc8fe6c64f58787ea359287f056d9ea13cdb7b6bfc14e3bc",
+    "script": "3ef6a22cc5b758109db2eca2084b675feb9f287caef6efe3ccbc0f5913bbba40",
+    "positive": 111,
+    "negative": 1210,
+    "rc": 1,
+    "SOE": true,
+    "stages": [
+      "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 452791",
+      "parse 452791"
+    ],
+    "first": [
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+      "at Front.main(Front.java:42)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+    ],
+    "last": [
+      "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+      "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+      "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+    ],
+    "top": [
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+        853
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        2
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        1
+      ],
+      [
+        "at Front.main(Front.java:42)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        1
+      ]
+    ],
+    "frames": 864
+  },
+  {
+    "h": 228,
+    "n": 5,
+    "r": 32,
+    "dense": 0,
+    "change": "orig",
+    "input": "3fdf9eba40570d1c0f69f1a8ddf1e6a45dfa62a1d553d68cda129a90710cb018",
+    "script": "b879fc61da07636bf581c33d9beb2121aaeed7d53e1394ba7aeb10b51721f259",
+    "positive": 93,
+    "negative": 1050,
+    "rc": 1,
+    "SOE": true,
+    "stages": [
+      "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 393099",
+      "parse 393099"
+    ],
+    "first": [
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+      "at Front.main(Front.java:42)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+    ],
+    "last": [
+      "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+      "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+      "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+    ],
+    "top": [
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+        853
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        2
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        1
+      ],
+      [
+        "at Front.main(Front.java:42)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        1
+      ]
+    ],
+    "frames": 864
+  },
+  {
+    "h": 228,
+    "n": 6,
+    "r": 32,
+    "dense": 1,
+    "change": "orig",
+    "input": "c60e35f28c790fa4a728dad4f17cdcc9022518233293bd0693272fc466199c2b",
+    "script": "30ea882a855929cd27e613cbc6c458c1eece83d359a7243b2dbc9219d23bffdf",
+    "positive": 526,
+    "negative": 844,
+    "rc": 0,
+    "SOE": false,
+    "stages": [
+      "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 469839",
+      "parse 469839",
+      "parsed 1"
+    ],
+    "first": [],
+    "last": [],
+    "top": [],
+    "frames": 0
+  },
+  {
+    "h": 228,
+    "n": 6,
+    "r": 2,
+    "dense": 0,
+    "change": "orig",
+    "input": "52a37b747c7c8458ff1f5b0eb2b59afdbbfe65e1d04081fdffbad5821f81755c",
+    "script": "6fe933764b1b4f984e99bf07f8a8d1ce069c2e83ff0ebf6f34870e49c82a6b4c",
+    "positive": 114,
+    "negative": 1254,
+    "rc": 1,
+    "SOE": true,
+    "stages": [
+      "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 35255",
+      "parse 35255"
+    ],
+    "first": [
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+      "at Front.main(Front.java:42)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+    ],
+    "last": [
+      "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+      "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+      "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+    ],
+    "top": [
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+        853
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        2
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        1
+      ],
+      [
+        "at Front.main(Front.java:42)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        1
+      ]
+    ],
+    "frames": 864
+  },
+  {
+    "h": 228,
+    "n": 6,
+    "r": 8,
+    "dense": 0,
+    "change": "orig",
+    "input": "f61bec6f1df9dbe4736f42fcdd7be10dd010f9b0334d6c90ec5f941fdecea4b7",
+    "script": "45e335eafef47e89876cc76e34144b49ff04a6677a8ae5565780a051b58695b4",
+    "positive": 115,
+    "negative": 1254,
+    "rc": 1,
+    "SOE": true,
+    "stages": [
+      "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+      "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+      "parsed task",
+      "learner",
+      "formatted 122165",
+      "parse 122165"
+    ],
+    "first": [
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+      "at Front.main(Front.java:42)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+      "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+    ],
+    "last": [
+      "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+      "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+      "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+      "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+      "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+    ],
+    "top": [
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+        853
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        2
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        1
+      ],
+      [
+        "at Front.main(Front.java:42)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        1
+      ],
+      [
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        1
+      ]
+    ],
+    "frames": 864
+  }
+]

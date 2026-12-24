@@ -1,0 +1,20 @@
+{
+  "bound_laws.py": "cd3b3319b2d9140f8017ab7ef7879762e1d283ef96267fc9c2fe00c8dd440b71",
+  "inspect_v1.py": "86b914942ee177edca0c5bd31471734a508f25e70705de4b08f62d8bbec42be2",
+  "laws_expected.json": "e07c9aebc082d9136aec19dd93047c9dbf7f6ead16c8d941942e0046b75d2f39",
+  "MacroATLAS-RQ4-diagnosis.md": "dab440b5c053299a552b7f6f09e322fb473d2cd2f0822a8c008f8abefba54604",
+  "SHA256SUMS": "e1d7779a6d6786ebb39f61b729555d98263ba68b8a9b749c1ebff7fb7b468753",
+  "verify_schedule.py": "40d607d0f013fad5cd9abfd51936228db42251453621962538b338f519aa1ce3",
+  "check_rq4.py": "eaadcab7ddedfe7758fc0b1217f4447a893376e813f201cc34c06cec6ea4090f",
+  "cohort.json": "8329a4047b9af2b4586082b655018e31cf8e67674506ecea9da5c1fba732834a",
+  "MacroATLAS-RQ4-audit.md": "3526ce8d70e4d7577cfa1b217955bfdb522e78816414858cbc1d31147540a8e5",
+  "recalc.json": "898c440099035e302d14e316fb4a7fd1f65066f21ebf9792b386a55126957ff9",
+  "private": "1a56acdaac1653c57a93069ba37f9a68edef4f8fed1068f5adeaa08adfafdd41",
+  "source": "9cbc1c7559093103c01258d271944a9e38209107cf6105f38c781a3addaa7992",
+  "diagnostic_sha": "8d6eab1c1c5e7ccfdcd3ad365cff85f638187bc7e31dee75a9a2766c2fb7ab6d",
+  "publicFiles": 264,
+  "laws.json": "e07c9aebc082d9136aec19dd93047c9dbf7f6ead16c8d941942e0046b75d2f39",
+  "schedule.json": "0438b38679b20c701b88a18fdea880101bdae78c6629bdc0d8b0eb1057d3498d",
+  "old-products.json": "77ed5c6b2481211918668f7208075ac5cfa95d70240f3e05d577b83354d2fe9f",
+  "receipt-check.json": "12da22ac77d672aa009b937e0c6e919c5c061a495e4068a030a4bc8780e6d8e9"
+}

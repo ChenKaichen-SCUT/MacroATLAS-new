@@ -1,0 +1,1369 @@
+{
+  "completion": [
+    {
+      "pid": 1,
+      "seed": 17,
+      "pack": "33cf22b08742d688",
+      "H": 236,
+      "M": {
+        "score": [
+          7
+        ],
+        "model_verdict": "PASS",
+        "wall_s": 3.584307821
+      }
+    },
+    {
+      "pid": 1,
+      "seed": 41,
+      "pack": "6636f6d0e50237ed",
+      "H": 228,
+      "M": {
+        "score": [
+          7
+        ],
+        "model_verdict": "PASS",
+        "wall_s": 3.272939182
+      }
+    },
+    {
+      "pid": 1,
+      "seed": 83,
+      "pack": "b6e0bf8c8f924ba2",
+      "H": 228,
+      "M": {
+        "score": [
+          7
+        ],
+        "model_verdict": "PASS",
+        "wall_s": 3.740613937
+      }
+    },
+    {
+      "pid": 5,
+      "seed": 17,
+      "pack": "bf03249e0eba295a",
+      "H": 228,
+      "M": {
+        "score": [
+          15
+        ],
+        "model_verdict": "PASS",
+        "wall_s": 22.915114681
+      },
+      "S": {
+        "score": null,
+        "model_verdict": "PASS",
+        "wall_s": 136.568462471
+      }
+    },
+    {
+      "pid": 5,
+      "seed": 41,
+      "pack": "731b30c50e019ba8",
+      "H": 236,
+      "M": {
+        "score": [
+          15
+        ],
+        "model_verdict": "PASS",
+        "wall_s": 23.361844307
+      },
+      "S": {
+        "score": null,
+        "model_verdict": "PASS",
+        "wall_s": 173.615623373
+      }
+    },
+    {
+      "pid": 5,
+      "seed": 83,
+      "pack": "6520cec3149dedd6",
+      "H": 244,
+      "M": {
+        "score": [
+          15
+        ],
+        "model_verdict": "PASS",
+        "wall_s": 39.581534091
+      }
+    },
+    {
+      "pid": 11,
+      "seed": 17,
+      "pack": "c3cc8145a76b4b2a",
+      "H": 228,
+      "M": {
+        "score": [
+          11
+        ],
+        "model_verdict": "FAIL",
+        "wall_s": 11.110833503
+      },
+      "S": {
+        "score": null,
+        "model_verdict": "FAIL",
+        "wall_s": 139.859663232
+      }
+    },
+    {
+      "pid": 11,
+      "seed": 41,
+      "pack": "a375da5907b150e0",
+      "H": 252,
+      "M": {
+        "score": [
+          11
+        ],
+        "model_verdict": "FAIL",
+        "wall_s": 9.961746699
+      },
+      "S": {
+        "score": null,
+        "model_verdict": "FAIL",
+        "wall_s": 120.056402006
+      }
+    },
+    {
+      "pid": 11,
+      "seed": 83,
+      "pack": "c36178b4fd437b09",
+      "H": 252,
+      "M": {
+        "score": [
+          11
+        ],
+        "model_verdict": "FAIL",
+        "wall_s": 12.588706424
+      }
+    }
+  ],
+  "repair": [
+    {
+      "pid": 1,
+      "seed": 17,
+      "pack": "dfc1aae3bcb443d8",
+      "H": 226,
+      "saturated_errors": [
+        16,
+        0,
+        16,
+        16
+      ],
+      "feasible_best_asts": [
+        [
+          "|",
+          [
+            "!",
+            [
+              "F",
+              "x5"
+            ]
+          ],
+          [
+            "U",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "&",
+                  "x4",
+                  [
+                    "!",
+                    "x5"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "U",
+                    [
+                      "&",
+                      "x0",
+                      "x4"
+                    ],
+                    [
+                      "!",
+                      "x5"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "|",
+              "x5",
+              "x3"
+            ]
+          ]
+        ]
+      ],
+      "reference": [
+        18,
+        19
+      ],
+      "optimal_training_score": [
+        19,
+        19
+      ],
+      "same_pair_set": false,
+      "full_orientation_classes": 4,
+      "full_feasible": 1,
+      "full_min_errors": 0,
+      "drop_classes": 26,
+      "drop_feasible": 8,
+      "drop_min_errors": 0
+    },
+    {
+      "pid": 1,
+      "seed": 41,
+      "pack": "25271d7a28b93136",
+      "H": 236,
+      "saturated_errors": [
+        16,
+        0,
+        16,
+        16
+      ],
+      "feasible_best_asts": [
+        [
+          "|",
+          [
+            "!",
+            [
+              "F",
+              "x5"
+            ]
+          ],
+          [
+            "U",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "&",
+                  "x4",
+                  [
+                    "!",
+                    "x5"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "U",
+                    [
+                      "&",
+                      "x0",
+                      "x4"
+                    ],
+                    [
+                      "!",
+                      "x5"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "|",
+              "x5",
+              "x3"
+            ]
+          ]
+        ]
+      ],
+      "reference": [
+        18,
+        19
+      ],
+      "optimal_training_score": [
+        19,
+        19
+      ],
+      "same_pair_set": false,
+      "full_orientation_classes": 4,
+      "full_feasible": 1,
+      "full_min_errors": 0,
+      "drop_classes": 26,
+      "drop_feasible": 8,
+      "drop_min_errors": 0
+    },
+    {
+      "pid": 1,
+      "seed": 83,
+      "pack": "0185355cc7dd744f",
+      "H": 236,
+      "saturated_errors": [
+        16,
+        0,
+        16,
+        16
+      ],
+      "feasible_best_asts": [
+        [
+          "|",
+          [
+            "!",
+            [
+              "F",
+              "x5"
+            ]
+          ],
+          [
+            "U",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "&",
+                  "x4",
+                  [
+                    "!",
+                    "x5"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "U",
+                    [
+                      "&",
+                      "x0",
+                      "x4"
+                    ],
+                    [
+                      "!",
+                      "x5"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "|",
+              "x5",
+              "x3"
+            ]
+          ]
+        ]
+      ],
+      "reference": [
+        18,
+        19
+      ],
+      "optimal_training_score": [
+        19,
+        19
+      ],
+      "same_pair_set": false,
+      "full_orientation_classes": 4,
+      "full_feasible": 1,
+      "full_min_errors": 0,
+      "drop_classes": 26,
+      "drop_feasible": 8,
+      "drop_min_errors": 0
+    },
+    {
+      "pid": 5,
+      "seed": 17,
+      "pack": "7aadeb573dfc05e6",
+      "H": 228,
+      "saturated_errors": [
+        16,
+        16,
+        0,
+        0
+      ],
+      "feasible_best_asts": [
+        [
+          "|",
+          [
+            "!",
+            [
+              "F",
+              "x3"
+            ]
+          ],
+          [
+            "U",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "&",
+                  "x0",
+                  [
+                    "!",
+                    "x3"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "U",
+                    [
+                      "!",
+                      "x3"
+                    ],
+                    [
+                      "&",
+                      "x4",
+                      [
+                        "!",
+                        "x3"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "|",
+              "x3",
+              "x5"
+            ]
+          ]
+        ],
+        [
+          "|",
+          [
+            "!",
+            [
+              "F",
+              "x3"
+            ]
+          ],
+          [
+            "U",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "&",
+                  "x0",
+                  [
+                    "!",
+                    "x3"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "U",
+                    [
+                      "&",
+                      "x4",
+                      [
+                        "!",
+                        "x3"
+                      ]
+                    ],
+                    [
+                      "!",
+                      "x3"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "|",
+              "x3",
+              "x5"
+            ]
+          ]
+        ]
+      ],
+      "reference": [
+        19,
+        19
+      ],
+      "optimal_training_score": [
+        19,
+        19
+      ],
+      "same_pair_set": true,
+      "full_orientation_classes": 4,
+      "full_feasible": 2,
+      "full_min_errors": 0,
+      "drop_classes": 26,
+      "drop_feasible": 8,
+      "drop_min_errors": 0
+    },
+    {
+      "pid": 5,
+      "seed": 41,
+      "pack": "3e8731b305119592",
+      "H": 204,
+      "saturated_errors": [
+        16,
+        16,
+        0,
+        0
+      ],
+      "feasible_best_asts": [
+        [
+          "|",
+          [
+            "!",
+            [
+              "F",
+              "x3"
+            ]
+          ],
+          [
+            "U",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "&",
+                  "x0",
+                  [
+                    "!",
+                    "x3"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "U",
+                    [
+                      "!",
+                      "x3"
+                    ],
+                    [
+                      "&",
+                      "x4",
+                      [
+                        "!",
+                        "x3"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "|",
+              "x3",
+              "x5"
+            ]
+          ]
+        ],
+        [
+          "|",
+          [
+            "!",
+            [
+              "F",
+              "x3"
+            ]
+          ],
+          [
+            "U",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "&",
+                  "x0",
+                  [
+                    "!",
+                    "x3"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "U",
+                    [
+                      "&",
+                      "x4",
+                      [
+                        "!",
+                        "x3"
+                      ]
+                    ],
+                    [
+                      "!",
+                      "x3"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "|",
+              "x3",
+              "x5"
+            ]
+          ]
+        ]
+      ],
+      "reference": [
+        19,
+        19
+      ],
+      "optimal_training_score": [
+        19,
+        19
+      ],
+      "same_pair_set": true,
+      "full_orientation_classes": 4,
+      "full_feasible": 2,
+      "full_min_errors": 0,
+      "drop_classes": 26,
+      "drop_feasible": 8,
+      "drop_min_errors": 0
+    },
+    {
+      "pid": 5,
+      "seed": 83,
+      "pack": "7831f04df2212adf",
+      "H": 220,
+      "saturated_errors": [
+        16,
+        16,
+        0,
+        0
+      ],
+      "feasible_best_asts": [
+        [
+          "|",
+          [
+            "!",
+            [
+              "F",
+              "x3"
+            ]
+          ],
+          [
+            "U",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "&",
+                  "x0",
+                  [
+                    "!",
+                    "x3"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "U",
+                    [
+                      "!",
+                      "x3"
+                    ],
+                    [
+                      "&",
+                      "x4",
+                      [
+                        "!",
+                        "x3"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "|",
+              "x3",
+              "x5"
+            ]
+          ]
+        ],
+        [
+          "|",
+          [
+            "!",
+            [
+              "F",
+              "x3"
+            ]
+          ],
+          [
+            "U",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "&",
+                  "x0",
+                  [
+                    "!",
+                    "x3"
+                  ]
+                ],
+                [
+                  "X",
+                  [
+                    "U",
+                    [
+                      "&",
+                      "x4",
+                      [
+                        "!",
+                        "x3"
+                      ]
+                    ],
+                    [
+                      "!",
+                      "x3"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "|",
+              "x3",
+              "x5"
+            ]
+          ]
+        ]
+      ],
+      "reference": [
+        19,
+        19
+      ],
+      "optimal_training_score": [
+        19,
+        19
+      ],
+      "same_pair_set": true,
+      "full_orientation_classes": 4,
+      "full_feasible": 2,
+      "full_min_errors": 0,
+      "drop_classes": 26,
+      "drop_feasible": 8,
+      "drop_min_errors": 0
+    },
+    {
+      "pid": 11,
+      "seed": 17,
+      "pack": "b42ec6fc11c2dc63",
+      "H": 244,
+      "saturated_errors": [
+        6,
+        6,
+        6,
+        6,
+        16,
+        16,
+        16,
+        16
+      ],
+      "feasible_best_asts": [
+        [
+          "G",
+          [
+            "|",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "F",
+                  "x7"
+                ],
+                [
+                  "F",
+                  "x7"
+                ]
+              ]
+            ],
+            [
+              "U",
+              "x1",
+              [
+                "|",
+                [
+                  "!",
+                  "x5"
+                ],
+                [
+                  "U",
+                  [
+                    "!",
+                    "x7"
+                  ],
+                  [
+                    "&",
+                    [
+                      "&",
+                      "x3",
+                      [
+                        "!",
+                        "x7"
+                      ]
+                    ],
+                    [
+                      "X",
+                      [
+                        "U",
+                        [
+                          "!",
+                          "x7"
+                        ],
+                        "x0"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "G",
+          [
+            "|",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "F",
+                  "x7"
+                ],
+                [
+                  "F",
+                  "x7"
+                ]
+              ]
+            ],
+            [
+              "U",
+              "x1",
+              [
+                "|",
+                [
+                  "!",
+                  "x5"
+                ],
+                [
+                  "U",
+                  [
+                    "!",
+                    "x7"
+                  ],
+                  [
+                    "&",
+                    [
+                      "&",
+                      "x3",
+                      [
+                        "!",
+                        "x7"
+                      ]
+                    ],
+                    [
+                      "X",
+                      [
+                        "U",
+                        "x0",
+                        [
+                          "!",
+                          "x7"
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "counterexample_reference": true,
+      "counterexample_candidates": [
+        false,
+        false
+      ],
+      "reference": [
+        21,
+        22
+      ],
+      "optimal_training_score": [
+        21,
+        21
+      ],
+      "same_pair_set": false,
+      "full_orientation_classes": 8,
+      "full_feasible": 0,
+      "full_min_errors": 6,
+      "drop_classes": 40,
+      "drop_feasible": 2,
+      "drop_min_errors": 0
+    },
+    {
+      "pid": 11,
+      "seed": 41,
+      "pack": "b13a3ca8faf0dd43",
+      "H": 236,
+      "saturated_errors": [
+        7,
+        7,
+        7,
+        7,
+        16,
+        16,
+        16,
+        16
+      ],
+      "feasible_best_asts": [
+        [
+          "G",
+          [
+            "|",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "F",
+                  "x7"
+                ],
+                [
+                  "F",
+                  "x7"
+                ]
+              ]
+            ],
+            [
+              "U",
+              "x1",
+              [
+                "|",
+                [
+                  "!",
+                  "x5"
+                ],
+                [
+                  "U",
+                  [
+                    "!",
+                    "x7"
+                  ],
+                  [
+                    "&",
+                    [
+                      "&",
+                      "x3",
+                      [
+                        "!",
+                        "x7"
+                      ]
+                    ],
+                    [
+                      "X",
+                      [
+                        "U",
+                        [
+                          "!",
+                          "x7"
+                        ],
+                        "x0"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "G",
+          [
+            "|",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "F",
+                  "x7"
+                ],
+                [
+                  "F",
+                  "x7"
+                ]
+              ]
+            ],
+            [
+              "U",
+              "x1",
+              [
+                "|",
+                [
+                  "!",
+                  "x5"
+                ],
+                [
+                  "U",
+                  [
+                    "!",
+                    "x7"
+                  ],
+                  [
+                    "&",
+                    [
+                      "&",
+                      "x3",
+                      [
+                        "!",
+                        "x7"
+                      ]
+                    ],
+                    [
+                      "X",
+                      [
+                        "U",
+                        "x0",
+                        [
+                          "!",
+                          "x7"
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "counterexample_reference": true,
+      "counterexample_candidates": [
+        false,
+        false
+      ],
+      "reference": [
+        21,
+        22
+      ],
+      "optimal_training_score": [
+        21,
+        21
+      ],
+      "same_pair_set": false,
+      "full_orientation_classes": 8,
+      "full_feasible": 0,
+      "full_min_errors": 7,
+      "drop_classes": 40,
+      "drop_feasible": 2,
+      "drop_min_errors": 0
+    },
+    {
+      "pid": 11,
+      "seed": 83,
+      "pack": "12be5ef4a51f5ce4",
+      "H": 244,
+      "saturated_errors": [
+        7,
+        7,
+        7,
+        7,
+        16,
+        16,
+        16,
+        16
+      ],
+      "feasible_best_asts": [
+        [
+          "G",
+          [
+            "|",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "F",
+                  "x7"
+                ],
+                [
+                  "F",
+                  "x7"
+                ]
+              ]
+            ],
+            [
+              "U",
+              "x1",
+              [
+                "|",
+                [
+                  "!",
+                  "x5"
+                ],
+                [
+                  "U",
+                  [
+                    "!",
+                    "x7"
+                  ],
+                  [
+                    "&",
+                    [
+                      "&",
+                      "x3",
+                      [
+                        "!",
+                        "x7"
+                      ]
+                    ],
+                    [
+                      "X",
+                      [
+                        "U",
+                        [
+                          "!",
+                          "x7"
+                        ],
+                        "x0"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "G",
+          [
+            "|",
+            [
+              "!",
+              [
+                "&",
+                [
+                  "F",
+                  "x7"
+                ],
+                [
+                  "F",
+                  "x7"
+                ]
+              ]
+            ],
+            [
+              "U",
+              "x1",
+              [
+                "|",
+                [
+                  "!",
+                  "x5"
+                ],
+                [
+                  "U",
+                  [
+                    "!",
+                    "x7"
+                  ],
+                  [
+                    "&",
+                    [
+                      "&",
+                      "x3",
+                      [
+                        "!",
+                        "x7"
+                      ]
+                    ],
+                    [
+                      "X",
+                      [
+                        "U",
+                        "x0",
+                        [
+                          "!",
+                          "x7"
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "counterexample_reference": true,
+      "counterexample_candidates": [
+        false,
+        false
+      ],
+      "reference": [
+        21,
+        22
+      ],
+      "optimal_training_score": [
+        21,
+        21
+      ],
+      "same_pair_set": false,
+      "full_orientation_classes": 8,
+      "full_feasible": 0,
+      "full_min_errors": 7,
+      "drop_classes": 40,
+      "drop_feasible": 2,
+      "drop_min_errors": 0
+    }
+  ],
+  "counts": {
+    "VALID": 13,
+    "ERROR": 18,
+    "TIMEOUT": 14
+  },
+  "first_return_walks": 182,
+  "repair_11_counterexample": {
+    "edges": [
+      0,
+      1,
+      8,
+      11,
+      15,
+      18,
+      23,
+      21
+    ],
+    "states": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      9,
+      8,
+      0
+    ],
+    "loop": 0,
+    "events": [
+      "iai1_ce1",
+      "ousr1_ai2_ce2",
+      "iusr1_ai2_re5",
+      "ousr1_ai4_ce2",
+      "iusr1_ai4_re8",
+      "ousr2_ai3_ce20",
+      "iusr2_ai3_re10",
+      "ousr2_ai3_ce18",
+      "iusr2_ai3_VoidReply",
+      "ousr3_ai2_ce35",
+      "iusr3_ai2_re28",
+      "ousr1_ai4_ce13",
+      "iusr1_ai4_re2",
+      "ousr1_ai4_ce14",
+      "iusr1_ai4_re2",
+      "oai1_VoidReply"
+    ]
+  },
+  "joint_11_counterexample": {
+    "edges": [
+      0,
+      1,
+      4,
+      11,
+      15,
+      17,
+      21,
+      0,
+      1,
+      8,
+      10,
+      0,
+      1,
+      4,
+      11,
+      15,
+      18,
+      23,
+      21,
+      0,
+      1,
+      8,
+      11,
+      15,
+      18,
+      23,
+      21
+    ],
+    "loop": 0,
+    "events": [
+      "iai1_ce1",
+      "ousr1_ai2_ce2",
+      "iusr1_ai2_re5",
+      "ousr1_ai4_ce2",
+      "iusr1_ai4_re4",
+      "ousr2_ai3_ce20",
+      "iusr2_ai3_re10",
+      "ousr2_ai3_ce18",
+      "iusr2_ai3_VoidReply",
+      "ousr3_ai2_ce35",
+      "iusr3_ai2_re19",
+      "ousr1_ai4_ce14",
+      "iusr1_ai4_re2",
+      "oai1_VoidReply",
+      "iai1_ce1",
+      "ousr1_ai2_ce2",
+      "iusr1_ai2_re5",
+      "ousr1_ai4_ce2",
+      "iusr1_ai4_re8",
+      "ousr2_ai3_ce20",
+      "iusr2_ai3_re6",
+      "oai1_VoidReply",
+      "iai1_ce1",
+      "ousr1_ai2_ce2",
+      "iusr1_ai2_re5",
+      "ousr1_ai4_ce2",
+      "iusr1_ai4_re4",
+      "ousr2_ai3_ce20",
+      "iusr2_ai3_re10",
+      "ousr2_ai3_ce18",
+      "iusr2_ai3_VoidReply",
+      "ousr3_ai2_ce35",
+      "iusr3_ai2_re28",
+      "ousr1_ai4_ce13",
+      "iusr1_ai4_re2",
+      "ousr1_ai4_ce14",
+      "iusr1_ai4_re2",
+      "oai1_VoidReply",
+      "iai1_ce1",
+      "ousr1_ai2_ce2",
+      "iusr1_ai2_re5",
+      "ousr1_ai4_ce2",
+      "iusr1_ai4_re8",
+      "ousr2_ai3_ce20",
+      "iusr2_ai3_re10",
+      "ousr2_ai3_ce18",
+      "iusr2_ai3_VoidReply",
+      "ousr3_ai2_ce35",
+      "iusr3_ai2_re28",
+      "ousr1_ai4_ce13",
+      "iusr1_ai4_re2",
+      "ousr1_ai4_ce14",
+      "iusr1_ai4_re2",
+      "oai1_VoidReply"
+    ]
+  },
+  "manifest_members_checked": 76
+}

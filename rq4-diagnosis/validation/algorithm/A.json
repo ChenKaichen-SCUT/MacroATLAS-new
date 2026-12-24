@@ -1,0 +1,239 @@
+{
+  "rev": "1169722c107ba96fe3da4db4e71b485c7cc479e7",
+  "rules": [
+    {
+      "theorem": "B01",
+      "premise": "one positive rank above sole default, hard top conjunct or JSON, canonical mandatory endpoints",
+      "production within method/release unless noted": "active_bounds.derive retention.analysis Projection.expand/identify/name/targets",
+      "independent review in scripts/audit5 or external driver": "active.derive retention.recognize source.interpret",
+      "separating cases and trust": "alias helper commute renamed shadow empty guard optional duplicate json, typed grammar"
+    },
+    {
+      "theorem": "B02",
+      "premise": "positive hard conjuncts only, missing facts are unknown, current physical cap",
+      "production within method/release unless noted": "Projection.port/consequence/arity/tables retention.ceiling",
+      "independent review in scripts/audit5 or external driver": "retention.recognize/scope_bound inference.replay",
+      "separating cases and trust": "unary occupied disconnected missing, hard facts"
+    },
+    {
+      "theorem": "B03",
+      "premise": "independent parent choices with two outside symbols, self forbidden, product guarded by 200000",
+      "production within method/release unless noted": "Projection.tables",
+      "independent review in scripts/audit5 or external driver": "retention.recognize and tests/closure/retention_oracle.audit",
+      "separating cases and trust": "repeat different sameChild occupied, projection"
+    },
+    {
+      "theorem": "B04",
+      "premise": "complete frontier or drop extra estimate, distinct sources only, no double charge",
+      "production within method/release unless noted": "Projection.tables retention.price",
+      "independent review in scripts/audit5 or external driver": "retention.cost and retention_oracle.audit",
+      "separating cases and trust": "cost forced different, exact sums"
+    },
+    {
+      "theorem": "B05",
+      "premise": "one temporary cap only, actual active interval",
+      "production within method/release unless noted": "retention.layer relations.Program.restrict_reward",
+      "independent review in scripts/audit5 or external driver": "retention.layer/propagate active.accepts",
+      "separating cases and trust": "newChild withdraw, cardinalities"
+    },
+    {
+      "theorem": "B06",
+      "premise": "all rewards at a signed level, pure order only for attainment",
+      "production within method/release unless noted": "active_bounds.floor/optimistic/outside/excludes search.Run.lex",
+      "independent review in scripts/audit5 or external driver": "active.ceiling/exterior certificate.verify",
+      "separating cases and trust": "mixed duplicate role otherRank termzero, exact arithmetic"
+    },
+    {
+      "theorem": "B07",
+      "premise": "all protected parents saturated, internal root, supported hard atoms only, no optional, covered full layer outside DELTA",
+      "production within method/release unless noted": "Projection.tables search.Run.first",
+      "independent review in scripts/audit5 or external driver": "retention.recognize/transfer certificate.verify",
+      "separating cases and trust": "saturated observed incomplete needG flipped, negative parent"
+    },
+    {
+      "theorem": "B08",
+      "premise": "typed resolved pairs, assumptions only, all or equal cap, redundant rank limits for up to 128 identities",
+      "production within method/release unless noted": "relations.Program.restrict_reward/query_literals retention.address_checks search.Run.check_sat",
+      "independent review in scripts/audit5 or external driver": "retention.propagate active.predicate source.verify_graph",
+      "separating cases and trust": "nested orderA reverse newChild, projected semantics"
+    },
+    {
+      "theorem": "B09",
+      "premise": "original base, descending integral rewards then original base if no attainer, full prefix locks",
+      "production within method/release unless noted": "search.Run.first/decide/lex/execute/inherit",
+      "independent review in scripts/audit5 or external driver": "certificate.verify active.accepts independent.replay",
+      "separating cases and trust": "delta inheritedTie incomplete newChild guard, exact decisions"
+    },
+    {
+      "theorem": "B10",
+      "premise": "ordered definitions and assumptions after seal, checked graph, timely transcript and close",
+      "production within method/release unless noted": "gates.Circuit.at_least relations.Program.seal search.Run.exchange/check_sat search.solve",
+      "independent review in scripts/audit5 or external driver": "model.encoded/validate_model certificate.account/verify independent.close_query",
+      "separating cases and trust": "wrap newChild damage retention_controls, common baseline constructor and SAT4J"
+    },
+    {
+      "theorem": "B11",
+      "premise": "continuous emptiness only via full FEASIBLE or EXTEND, exterior bound on larger sizes",
+      "production within method/release unless noted": "search.Run.execute/inherit active_bounds.outside",
+      "independent review in scripts/audit5 or external driver": "active.exterior certificate.verify independent.universe",
+      "separating cases and trust": "flipped late observed inheritedTie, resources and solver"
+    },
+    {
+      "theorem": "B12",
+      "premise": "qualified primary machines, original input and independent product",
+      "production within method/release unless noted": "separate driver freeze.imports sampling.pool/words dispatch.run blind.adjudicate",
+      "independent review in scripts/audit5 or external driver": "independent native revalidate.check_certificate and driver recheck_programs.relation inventory.audit_words replay.replay replay_models.check",
+      "separating cases and trust": "dual histories controls dry preflight, OS and Spot"
+    }
+  ],
+  "source": {
+    "method/release/retention.py": {
+      "sha256": "afeeb514428e417d7e7fa629feda846ff2b7ddb69560d898dabd286f711f676c",
+      "functions": {
+        "analysis": 206,
+        "ceiling": 216,
+        "price": 221,
+        "layer": 229,
+        "address_checks": 237,
+        "__init__": 15,
+        "expand": 24,
+        "name": 46,
+        "targets": 50,
+        "port": 76,
+        "consequence": 80,
+        "identify": 101,
+        "arity": 125,
+        "tables": 129
+      }
+    },
+    "method/release/relations.py": {
+      "sha256": "4b8e9dcbccb2000fe45c800aa818a302953f136c359b4864dfc1da6b11fd7df3",
+      "functions": {
+        "rel": 10,
+        "combine": 14,
+        "union": 21,
+        "product_join": 25,
+        "closure": 30,
+        "inverse": 41,
+        "operands": 45,
+        "atoms": 53,
+        "__setattr__": 68,
+        "seal": 73,
+        "__init__": 80,
+        "credit": 130,
+        "register": 144,
+        "bindings": 156,
+        "eval": 169,
+        "restrict": 242,
+        "quantify": 245,
+        "measures": 252,
+        "restrict_reward": 259,
+        "query_literals": 282,
+        "at": 286
+      }
+    },
+    "method/release/active_bounds.py": {
+      "sha256": "caec1d4b95124f8460cb6cd70a8f9ef6d8d061c6a4735cbd314beb4103b64d1b",
+      "functions": {
+        "derive": 7,
+        "floor": 87,
+        "optimistic": 91,
+        "region": 98,
+        "excludes": 103,
+        "outside": 110,
+        "evidence": 127,
+        "free": 13,
+        "pair_set": 17,
+        "upper": 32,
+        "add": 44,
+        "collect": 53
+      }
+    },
+    "method/release/search.py": {
+      "sha256": "d10c9d91522653851cb09e0a1b8bdf18ddfa3698db17a3062ec69c14cbd279d4",
+      "functions": {
+        "data": 14,
+        "digest": 18,
+        "save": 22,
+        "append": 26,
+        "require": 31,
+        "build_id": 35,
+        "solve": 486,
+        "__init__": 90,
+        "entry": 65,
+        "profile": 69,
+        "finish": 73,
+        "phase": 109,
+        "elapsed": 120,
+        "time_check": 123,
+        "add": 126,
+        "counted": 130,
+        "segment": 134,
+        "exchange": 142,
+        "begin_prefix": 217,
+        "check_sat": 254,
+        "decide": 287,
+        "first": 346,
+        "lex": 377,
+        "inherit": 405,
+        "execute": 412,
+        "sent": 172
+      }
+    },
+    "scripts/audit5/retention.py": {
+      "sha256": "5e0f6b61f046f2281c85eb95215ffb2a0836530b5d63e00bcd5dd6cb91238422",
+      "functions": {
+        "recognize": 6,
+        "derive": 155,
+        "cost": 161,
+        "scope_bound": 168,
+        "layer": 173,
+        "propagate": 182,
+        "transfer": 224,
+        "read": 16,
+        "obj": 51,
+        "role": 72,
+        "hard": 76,
+        "edges": 60,
+        "obey": 117
+      }
+    },
+    "scripts/audit5/active.py": {
+      "sha256": "d744a389ab82b261c108226b94ec5f59faa0f35bdb3dc915bbbeb11e9862deab",
+      "functions": {
+        "build_id": 7,
+        "limits": 14,
+        "derive": 18,
+        "region": 94,
+        "exterior": 103,
+        "next_step": 124,
+        "physical": 131,
+        "accepts": 143,
+        "predicate": 158,
+        "ceiling": 35,
+        "wire": 185,
+        "var": 24,
+        "pairs": 27,
+        "record": 50,
+        "ge": 161
+      }
+    },
+    "scripts/audit5/certificate.py": {
+      "sha256": "32a25cfa187430ee80aebb51accdd93c7134f5cda371892f18bf320d8db5c0e0",
+      "functions": {
+        "external_path": 10,
+        "lines": 17,
+        "direct_bytes": 26,
+        "invocation": 43,
+        "natural": 49,
+        "account": 60,
+        "verify": 74,
+        "take": 111,
+        "witness": 137,
+        "exchange": 178,
+        "decide": 235
+      }
+    }
+  },
+  "held_generator_unchanged": true
+}

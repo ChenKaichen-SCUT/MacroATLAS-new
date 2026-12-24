@@ -1,0 +1,5 @@
+# G2-A additional control commitment
+
+The first four large calls exhausted the original matrix. Both A builds still overflow with JAVA_TOOL_OPTIONS, despite parent and child ThreadStackSize values of 16384. The OpenJDK 21 native os+thread attachment log in a cold launcher reports 1024K with JAVA_TOOL_OPTIONS and 16384K with JDK_JAVA_OPTIONS or explicit arguments. This separates actual startup stack from the later VM setting. It is an application of the original B12 effective-setting requirement.
+
+One additional pair of large synthetic invocations is authorized under the diagnosis rule for resolving this mechanism. No other size or larger stack will be tried. Use JDK_JAVA_OPTIONS=-Xss16m for A0 and A only. Hold image recipe, input, diagnostic flags, JVM binaries, heaps and deadline fixed. Capture OS attachment reports in the diagnostic subtree and require both children to actually have 16384K. Require both to pass resolution and show translation or later activity. Require the cold control pair to complete identically. Failure to support the effective change keeps the native setting. The native launcher check is instrumentation, excluded from formal runs.

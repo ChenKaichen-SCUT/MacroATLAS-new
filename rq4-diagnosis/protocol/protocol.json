@@ -1,0 +1,154 @@
+{
+  "version": "rq4-diagnosis-1",
+  "purpose": "One prospective post-acceptance run",
+  "dataset": {
+    "name": "RERS 2019 Industrial LTL Training, March 13",
+    "url": "https://www.rers-challenge.org/2019/problems/industrial/rers_19_industrial_ltl_training_Mar_13th.zip",
+    "expected_sha256": "9cbc1c7559093103c01258d271944a9e38209107cf6105f38c781a3addaa7992",
+    "primary_grade": "T",
+    "partial_grade_report_separately": "P",
+    "exclude_grade": "X"
+  },
+  "pinned": {
+    "A": {
+      "repo": "cmu-soda/ATLAS",
+      "rev": "e0cd7f88b309126421103d858617a0042138e39c",
+      "run": true
+    },
+    "M": {
+      "repo": "ChenKaichen-SCUT/MacroATLAS-new",
+      "rev": "1169722c107ba96fe3da4db4e71b485c7cc479e7",
+      "run": true
+    },
+    "F": {
+      "repo": "ivan-gavran/samples2LTL",
+      "rev": "49b72a8eb14371e4d21b3c70bd9aff860b49c251",
+      "run": false
+    },
+    "S": {
+      "repo": "rajarshi008/LTLSketcher",
+      "rev": "17723afb1ae4d32c98a43376187e83350411fbbb",
+      "run": true
+    }
+  },
+  "consensus": {
+    "positive": 16,
+    "negative": 16,
+    "main_seed": 17,
+    "additional_seeds": [
+      41,
+      83
+    ],
+    "do_not_repeat_duplicate_sets": true,
+    "hidden_per_class_target": 100,
+    "max_events_for_sampling": 256,
+    "max_attempts_per_property_source": 10000,
+    "q": 15,
+    "ops": [
+      "G",
+      "F",
+      "!",
+      "U",
+      "&",
+      "|",
+      "->",
+      "X"
+    ],
+    "shared_scope_header": "[15]",
+    "extra_signals": 2,
+    "coverage_primary": "repair_pair",
+    "time_s": 180,
+    "offline_product_deadline_s": 60
+  },
+  "host": {
+    "os": "Linux amd64",
+    "cpu_cores": 4,
+    "target_GHz": 3.8,
+    "whole_machine_RAM_GB": 8,
+    "concurrency": 1,
+    "additional_process_memory_limits": false,
+    "resource_sweep": false,
+    "heap": "as released"
+  },
+  "atlas": {
+    "solver_family_as_reported": "OpenWBO",
+    "selector_evidence": "ATLAS README Benchmark command",
+    "cli": [
+      "-s",
+      "OpenWBOWeighted",
+      "-T",
+      "180"
+    ],
+    "no_other_solver": true,
+    "no_findAny": true,
+    "no_expected": true,
+    "first_sat_scope": true,
+    "stack": "launcher defaults (G2)"
+  },
+  "tools": {
+    "completion_three": [
+      "M",
+      "A",
+      "S"
+    ],
+    "completion_pair_extra": [
+      "M",
+      "A"
+    ],
+    "repair_pair": [
+      "M",
+      "A"
+    ]
+  },
+  "preflight_cases": {
+    "P1": [
+      2,
+      4
+    ],
+    "P2": [
+      2,
+      3
+    ],
+    "type": "logical hand-checks only"
+  },
+  "repair": {
+    "mode": "known typed identities, one trusted root connection",
+    "objective": [
+      "maxsome[2] preserved distinct reachable endpoint pairs",
+      "implicit minsome global l+r"
+    ],
+    "fault_classes": [
+      "AP_REWIRE",
+      "SWAP_NONCOMMUTATIVE",
+      "CHILD_REWIRE"
+    ]
+  },
+  "learning_results": [
+    "VALID",
+    "TIMEOUT",
+    "OOM",
+    "ERROR",
+    "CAPACITY",
+    "UNSAT",
+    "UNSUPPORTED",
+    "INVALID",
+    "OVER_BUDGET",
+    "STRUCTURE_FAILED",
+    "VERIFY_FAILED",
+    "NO_OUTPUT",
+    "SOE",
+    "TRANSLATION_CAPACITY"
+  ],
+  "equiv_results": [
+    "PASS",
+    "FAIL",
+    "UNKNOWN",
+    "NA"
+  ],
+  "cohort": {
+    "plan": "7e5a787652b8e5a631411a87dbd1dcab18eb0b9b84c75a0a7c66d4dd65128f49",
+    "samples": "b4f7b41ec3f94214b1bde8a8427128a2a39d472ad9a6982dee8e4040602981d5",
+    "results": "9a289b13e647c5c7159837b385749de497373b87",
+    "mode": "original-first, all newly certified eligible packs appended"
+  }
+}

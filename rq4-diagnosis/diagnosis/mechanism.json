@@ -1,0 +1,446 @@
+[
+  {
+    "source": "1,1::0\n---\n0,0::0\n---\nF,G,&,|\n---\n[4]\n---\n---\none sig H extends And {}\none sig B extends Or {}\none sig C extends F {}\none sig J extends G {}\nfact { root=H\n H in root.*(l+r) B in root.*(l+r) C in root.*(l+r) J in root.*(l+r)\n maxsome[2] subDAG[root] & (H->B + H->C + B->C + B->J + C->x0 + J->x1) }\n",
+    "cnf": "84d247bbf835c63b15082e80f5b61346f7156b4546ec9dbcea47971ca92272ca",
+    "rows": [
+      {
+        "variant": "open",
+        "status": "SAT",
+        "workNs": 24355011,
+        "assumptions": [],
+        "stats": {
+          "inspects": 3747,
+          "propagations": 1332,
+          "shortcuts": 0,
+          "ignoredclauses": 0,
+          "learnedclauses": 4,
+          "importedUnits": 0,
+          "learnedbinaryclauses": 0,
+          "reduceddb": 0,
+          "updateLBD": 0,
+          "learnedliterals": 1,
+          "conflicts": 5,
+          "learnedternaryclauses": 2,
+          "changedreason": 0,
+          "decisions": 30,
+          "starts": 1,
+          "rootSimplifications": 0,
+          "reducedliterals": 0
+        }
+      },
+      {
+        "variant": "capped",
+        "status": "SAT",
+        "workNs": 23315540,
+        "assumptions": [
+          -540,
+          -547,
+          -552,
+          -559,
+          -566,
+          -571,
+          693,
+          1,
+          -706,
+          -708,
+          -710,
+          -712,
+          -715,
+          -717,
+          -719,
+          -722,
+          -725,
+          -727,
+          -729,
+          -732,
+          -735,
+          -738
+        ],
+        "stats": {
+          "inspects": 4358,
+          "propagations": 1502,
+          "shortcuts": 0,
+          "ignoredclauses": 0,
+          "learnedclauses": 3,
+          "importedUnits": 0,
+          "learnedbinaryclauses": 0,
+          "reduceddb": 0,
+          "updateLBD": 0,
+          "learnedliterals": 1,
+          "conflicts": 4,
+          "learnedternaryclauses": 0,
+          "changedreason": 0,
+          "decisions": 16,
+          "starts": 1,
+          "rootSimplifications": 0,
+          "reducedliterals": 1
+        }
+      },
+      {
+        "variant": "level-full",
+        "status": "SAT",
+        "workNs": 32073425,
+        "assumptions": [
+          -847
+        ],
+        "stats": {
+          "inspects": 7437,
+          "propagations": 2502,
+          "shortcuts": 0,
+          "ignoredclauses": 0,
+          "learnedclauses": 14,
+          "importedUnits": 0,
+          "learnedbinaryclauses": 0,
+          "reduceddb": 0,
+          "updateLBD": 1,
+          "learnedliterals": 3,
+          "conflicts": 17,
+          "learnedternaryclauses": 7,
+          "changedreason": 0,
+          "decisions": 48,
+          "starts": 1,
+          "rootSimplifications": 0,
+          "reducedliterals": 2
+        }
+      },
+      {
+        "variant": "per-pair",
+        "status": "SAT",
+        "workNs": 28287113,
+        "assumptions": [
+          -540,
+          -547,
+          -552,
+          -559,
+          -566,
+          -571
+        ],
+        "stats": {
+          "inspects": 3112,
+          "propagations": 1134,
+          "shortcuts": 0,
+          "ignoredclauses": 0,
+          "learnedclauses": 2,
+          "importedUnits": 0,
+          "learnedbinaryclauses": 0,
+          "reduceddb": 0,
+          "updateLBD": 0,
+          "learnedliterals": 2,
+          "conflicts": 4,
+          "learnedternaryclauses": 0,
+          "changedreason": 0,
+          "decisions": 26,
+          "starts": 1,
+          "rootSimplifications": 0,
+          "reducedliterals": 0
+        }
+      },
+      {
+        "variant": "level-cheaper",
+        "status": "UNSAT",
+        "workNs": 31476974,
+        "assumptions": [
+          872,
+          695
+        ],
+        "stats": {
+          "inspects": 8653,
+          "propagations": 2882,
+          "shortcuts": 0,
+          "ignoredclauses": 0,
+          "learnedclauses": 14,
+          "importedUnits": 0,
+          "learnedbinaryclauses": 0,
+          "reduceddb": 0,
+          "updateLBD": 5,
+          "learnedliterals": 2,
+          "conflicts": 17,
+          "learnedternaryclauses": 2,
+          "changedreason": 0,
+          "decisions": 40,
+          "starts": 1,
+          "rootSimplifications": 0,
+          "reducedliterals": 19
+        }
+      },
+      {
+        "variant": "level-cheaper-redundant",
+        "status": "UNSAT",
+        "workNs": 26104572,
+        "assumptions": [
+          872,
+          695,
+          -540,
+          -547,
+          -552,
+          -559,
+          -566,
+          -571
+        ],
+        "stats": {
+          "inspects": 4974,
+          "propagations": 1709,
+          "shortcuts": 0,
+          "ignoredclauses": 0,
+          "learnedclauses": 6,
+          "importedUnits": 0,
+          "learnedbinaryclauses": 0,
+          "reduceddb": 0,
+          "updateLBD": 0,
+          "learnedliterals": 2,
+          "conflicts": 9,
+          "learnedternaryclauses": 1,
+          "changedreason": 0,
+          "decisions": 29,
+          "starts": 1,
+          "rootSimplifications": 0,
+          "reducedliterals": 17
+        }
+      }
+    ],
+    "condition": {
+      "base": "FEASIBLE",
+      "t": 6,
+      "mu": 4,
+      "minimum": 6,
+      "cap": 6,
+      "maxLive": 4,
+      "full": true,
+      "equal": true,
+      "membership": 6,
+      "parents": [
+        27
+      ],
+      "upper": 6
+    },
+    "vars": 872,
+    "clauses": 2749,
+    "base": 533,
+    "goalWidths": [
+      14,
+      14
+    ]
+  },
+  {
+    "source": "1,0::0\n---\n0,0::0\n---\nF,G,&,|\n---\n[4]\n---\n---\none sig H extends And {}\none sig B extends And {}\none sig C extends F {}\none sig J extends G {}\nfact { root=H\n H in root.*(l+r) B in root.*(l+r) C in root.*(l+r) J in root.*(l+r)\n maxsome[2] subDAG[root] & (H->B + H->C + B->C + B->J + C->x0 + J->x1) }\n",
+    "cnf": "13284b3adb67484e9e1f7d26c602521af56cf1488656ca3b5cd54b3e37ac50c7",
+    "rows": [
+      {
+        "variant": "open",
+        "status": "SAT",
+        "workNs": 25618397,
+        "assumptions": [],
+        "stats": {
+          "inspects": 3809,
+          "propagations": 1350,
+          "shortcuts": 0,
+          "ignoredclauses": 0,
+          "learnedclauses": 5,
+          "importedUnits": 0,
+          "learnedbinaryclauses": 0,
+          "reduceddb": 0,
+          "updateLBD": 1,
+          "learnedliterals": 1,
+          "conflicts": 6,
+          "learnedternaryclauses": 2,
+          "changedreason": 0,
+          "decisions": 29,
+          "starts": 1,
+          "rootSimplifications": 0,
+          "reducedliterals": 0
+        }
+      },
+      {
+        "variant": "capped",
+        "status": "UNSAT",
+        "workNs": 23948391,
+        "assumptions": [
+          -539,
+          -546,
+          -551,
+          -558,
+          -565,
+          -570,
+          692,
+          1,
+          -705,
+          -707,
+          -709,
+          -711,
+          -714,
+          -716,
+          -718,
+          -721,
+          -724,
+          -726,
+          -728,
+          -731,
+          -734,
+          -737
+        ],
+        "stats": {
+          "inspects": 6040,
+          "propagations": 2014,
+          "shortcuts": 0,
+          "ignoredclauses": 0,
+          "learnedclauses": 7,
+          "importedUnits": 0,
+          "learnedbinaryclauses": 0,
+          "reduceddb": 0,
+          "updateLBD": 0,
+          "learnedliterals": 1,
+          "conflicts": 9,
+          "learnedternaryclauses": 0,
+          "changedreason": 0,
+          "decisions": 16,
+          "starts": 1,
+          "rootSimplifications": 0,
+          "reducedliterals": 1
+        }
+      },
+      {
+        "variant": "level-full",
+        "status": "UNSAT",
+        "workNs": 34521536,
+        "assumptions": [
+          -846
+        ],
+        "stats": {
+          "inspects": 15002,
+          "propagations": 4940,
+          "shortcuts": 0,
+          "ignoredclauses": 0,
+          "learnedclauses": 29,
+          "importedUnits": 0,
+          "learnedbinaryclauses": 1,
+          "reduceddb": 0,
+          "updateLBD": 7,
+          "learnedliterals": 3,
+          "conflicts": 33,
+          "learnedternaryclauses": 6,
+          "changedreason": 0,
+          "decisions": 67,
+          "starts": 1,
+          "rootSimplifications": 0,
+          "reducedliterals": 47
+        }
+      },
+      {
+        "variant": "per-pair",
+        "status": "UNSAT",
+        "workNs": 30641246,
+        "assumptions": [
+          -539,
+          -546,
+          -551,
+          -558,
+          -565,
+          -570
+        ],
+        "stats": {
+          "inspects": 6519,
+          "propagations": 2228,
+          "shortcuts": 0,
+          "ignoredclauses": 0,
+          "learnedclauses": 12,
+          "importedUnits": 0,
+          "learnedbinaryclauses": 0,
+          "reduceddb": 0,
+          "updateLBD": 1,
+          "learnedliterals": 2,
+          "conflicts": 15,
+          "learnedternaryclauses": 1,
+          "changedreason": 0,
+          "decisions": 30,
+          "starts": 1,
+          "rootSimplifications": 0,
+          "reducedliterals": 7
+        }
+      },
+      {
+        "variant": "level-cheaper",
+        "status": "UNSAT",
+        "workNs": 27166654,
+        "assumptions": [
+          871,
+          694
+        ],
+        "stats": {
+          "inspects": 8625,
+          "propagations": 2874,
+          "shortcuts": 0,
+          "ignoredclauses": 0,
+          "learnedclauses": 14,
+          "importedUnits": 0,
+          "learnedbinaryclauses": 0,
+          "reduceddb": 0,
+          "updateLBD": 5,
+          "learnedliterals": 2,
+          "conflicts": 17,
+          "learnedternaryclauses": 2,
+          "changedreason": 0,
+          "decisions": 40,
+          "starts": 1,
+          "rootSimplifications": 0,
+          "reducedliterals": 19
+        }
+      },
+      {
+        "variant": "level-cheaper-redundant",
+        "status": "UNSAT",
+        "workNs": 25231803,
+        "assumptions": [
+          871,
+          694,
+          -539,
+          -546,
+          -551,
+          -558,
+          -565,
+          -570
+        ],
+        "stats": {
+          "inspects": 5105,
+          "propagations": 1840,
+          "shortcuts": 0,
+          "ignoredclauses": 0,
+          "learnedclauses": 4,
+          "importedUnits": 0,
+          "learnedbinaryclauses": 0,
+          "reduceddb": 0,
+          "updateLBD": 0,
+          "learnedliterals": 2,
+          "conflicts": 7,
+          "learnedternaryclauses": 0,
+          "changedreason": 0,
+          "decisions": 28,
+          "starts": 1,
+          "rootSimplifications": 0,
+          "reducedliterals": 2
+        }
+      }
+    ],
+    "condition": {
+      "base": "FEASIBLE",
+      "t": 6,
+      "mu": 4,
+      "minimum": 6,
+      "cap": 6,
+      "maxLive": 4,
+      "full": true,
+      "equal": true,
+      "membership": 6,
+      "parents": [
+        27
+      ],
+      "upper": 6
+    },
+    "vars": 871,
+    "clauses": 2739,
+    "base": 532,
+    "goalWidths": [
+      14,
+      14
+    ]
+  }
+]

@@ -1,0 +1,157 @@
+{
+  "busybox-static": {
+    "Version": "1:1.37.0-7ubuntu1",
+    "Filename": "pool/main/b/busybox/busybox-static_1.37.0-7ubuntu1_amd64.deb",
+    "SHA256": "fd605342f62268753076aa7d9321ff098b36ba53e47434145a9aedc28fd141a4"
+  },
+  "cpio": {
+    "Version": "2.15+dfsg-2.1ubuntu0.1",
+    "Filename": "pool/main/c/cpio/cpio_2.15+dfsg-2.1ubuntu0.1_amd64.deb",
+    "SHA256": "0bff056aaae6a5180511ddeb80f4829e84b58fc12944f1d5cfb1302884ef449f"
+  },
+  "ipxe-qemu": {
+    "Version": "1.21.1+git-20250829.969ce2c55+dfsg-3ubuntu2",
+    "Filename": "pool/main/i/ipxe/ipxe-qemu_1.21.1+git-20250829.969ce2c55+dfsg-3ubuntu2_all.deb",
+    "SHA256": "51c33251213ebd3c9613273b7e04890cac7e9fc4ec133d32a86a5f4170719410"
+  },
+  "libaio1t64": {
+    "Version": "0.3.113-8build1",
+    "Filename": "pool/main/liba/libaio/libaio1t64_0.3.113-8build1_amd64.deb",
+    "SHA256": "b8e32a2b871e65a85b3dd882b096a0a3020006bea74233479b0b08543b6808df"
+  },
+  "libbrlapi0.8": {
+    "Version": "6.7-1ubuntu6",
+    "Filename": "pool/main/b/brltty/libbrlapi0.8_6.7-1ubuntu6_amd64.deb",
+    "SHA256": "b3218fd4461a1b5f59cc28b5213e521cf251f0d55fd068c02c15d2777ff4c305"
+  },
+  "libcacard0": {
+    "Version": "1:2.8.1-2",
+    "Filename": "pool/main/libc/libcacard/libcacard0_2.8.1-2_amd64.deb",
+    "SHA256": "0a05436cc271ef202315548cdbc34cc77b9cab48a9e865e3006a8eb226f5f35f"
+  },
+  "libdaxctl1": {
+    "Version": "81-1ubuntu1",
+    "Filename": "pool/main/n/ndctl/libdaxctl1_81-1ubuntu1_amd64.deb",
+    "SHA256": "10b4620f07da833cf9ec0b0f762e53b7fdbe7432b27387cabd1d34d468066315"
+  },
+  "libfdt1": {
+    "Version": "1.7.2-2ubuntu1",
+    "Filename": "pool/main/d/device-tree-compiler/libfdt1_1.7.2-2ubuntu1_amd64.deb",
+    "SHA256": "7bbd25e194947a08997deef90fadea37dd255a9bc0bdcf7fea6d4c17131904d4"
+  },
+  "libibverbs1": {
+    "Version": "61.0-2ubuntu3",
+    "Filename": "pool/main/r/rdma-core/libibverbs1_61.0-2ubuntu3_amd64.deb",
+    "SHA256": "1d9e2e86e6500dabb6143c04adea8d122c7caa72aae3832de88d7ada4fa97201"
+  },
+  "libmpathcmd0": {
+    "Version": "0.14.3-2ubuntu1",
+    "Filename": "pool/main/m/multipath-tools/libmpathcmd0_0.14.3-2ubuntu1_amd64.deb",
+    "SHA256": "9496fa468ad9fecc9cd14f8bfa5a2ba3923e2302e8c48f7713d552bf8494877e"
+  },
+  "libmpathpersist0": {
+    "Version": "0.14.3-2ubuntu1",
+    "Filename": "pool/main/m/multipath-tools/libmpathpersist0_0.14.3-2ubuntu1_amd64.deb",
+    "SHA256": "d2028797a57a2b7355e9890931a7baefc649422c8f7767bdb2c21ac6c8a5a3c2"
+  },
+  "libmultipath0": {
+    "Version": "0.14.3-2ubuntu1",
+    "Filename": "pool/main/m/multipath-tools/libmultipath0_0.14.3-2ubuntu1_amd64.deb",
+    "SHA256": "ee956e9782407ef8fa7c42c424f89b77c754816ae1898409bdae9628de772909"
+  },
+  "libndctl6": {
+    "Version": "81-1ubuntu1",
+    "Filename": "pool/main/n/ndctl/libndctl6_81-1ubuntu1_amd64.deb",
+    "SHA256": "3dd50f8ecb34e8252257b070e41a48513619352adf2cfafc11ecf6d7d51bb7ba"
+  },
+  "libnl-3-200": {
+    "Version": "3.12.0-2",
+    "Filename": "pool/main/libn/libnl3/libnl-3-200_3.12.0-2_amd64.deb",
+    "SHA256": "52fda1b991baa2d0fbe82f5dfb15584dcb1f25a7e3d311e2e319cc33858b4f2c"
+  },
+  "libnl-route-3-200": {
+    "Version": "3.12.0-2",
+    "Filename": "pool/main/libn/libnl3/libnl-route-3-200_3.12.0-2_amd64.deb",
+    "SHA256": "58c5fa3c2f5226ffb1846db6cf7318196dbf5294a4354edd00fdae2db30a45dc"
+  },
+  "libpmem1": {
+    "Version": "1.13.1-1.1ubuntu4",
+    "Filename": "pool/main/p/pmdk/libpmem1_1.13.1-1.1ubuntu4_amd64.deb",
+    "SHA256": "12baaed97903ad6af5ee00ac77c01e7e061839f47aa79232725dd7016c6a8d76"
+  },
+  "librdmacm1t64": {
+    "Version": "61.0-2ubuntu3",
+    "Filename": "pool/main/r/rdma-core/librdmacm1t64_61.0-2ubuntu3_amd64.deb",
+    "SHA256": "3472f83075c2aecfde7b09e02f3f40e96b3356a4cbd1e21b5b33e6c54bff8c0e"
+  },
+  "libslirp0": {
+    "Version": "4.9.1-1ubuntu1.1",
+    "Filename": "pool/main/libs/libslirp/libslirp0_4.9.1-1ubuntu1.1_amd64.deb",
+    "SHA256": "bfc8e5afed3287ecd28675fd683913e6b3c9d73bd16a63bc8f45cc3b7e6f83fb"
+  },
+  "libunwind8": {
+    "Version": "1.8.3-0ubuntu1",
+    "Filename": "pool/main/libu/libunwind/libunwind8_1.8.3-0ubuntu1_amd64.deb",
+    "SHA256": "7a9978fadf0940f45500ced0fba219cb5954f322a31068b7b32ad04f3ddc5c3f"
+  },
+  "liburcu8t64": {
+    "Version": "0.15.6-1",
+    "Filename": "pool/main/libu/liburcu/liburcu8t64_0.15.6-1_amd64.deb",
+    "SHA256": "de2e04225d0f1324ab5ee880e61427a5fa23de0a3563610386f5fc3eca653a02"
+  },
+  "liburing2": {
+    "Version": "2.14-1",
+    "Filename": "pool/main/libu/liburing/liburing2_2.14-1_amd64.deb",
+    "SHA256": "c0f1ed55d2eaa6e5d1224513b787c71348c6ab983e9c4178a417a7ffac3a8a00"
+  },
+  "libusbredirparser1t64": {
+    "Version": "0.15.0-1build1",
+    "Filename": "pool/main/u/usbredir/libusbredirparser1t64_0.15.0-1build1_amd64.deb",
+    "SHA256": "3049b91a94ec938db9da3166ed56fecc9de00587becf53c3af4828f89c9f3b0c"
+  },
+  "linux-image-7.0.0-56-generic": {
+    "Version": "7.0.0-56.56",
+    "Filename": "pool/main/l/linux-signed/linux-image-7.0.0-56-generic_7.0.0-56.56_amd64.deb",
+    "SHA256": "8151b2f53785fdd46b228b1765ab64bc4ba43e6f5b700e83357f5844a3bbfdba"
+  },
+  "linux-modules-7.0.0-56-generic": {
+    "Version": "7.0.0-56.56",
+    "Filename": "pool/main/l/linux/linux-modules-7.0.0-56-generic_7.0.0-56.56_amd64.deb",
+    "SHA256": "2434e3476eb8f77d37905fd3faddf87026507e4a66aa3e04d12ddccf2e3d34ae"
+  },
+  "qemu-system-common": {
+    "Version": "1:10.2.1+ds-1ubuntu3.4",
+    "Filename": "pool/main/q/qemu/qemu-system-common_10.2.1+ds-1ubuntu3.4_amd64.deb",
+    "SHA256": "dfb2c708199a6dad79b218b0f67f1d94512c6591b3a0ecbf7dac225a28badb47"
+  },
+  "qemu-system-data": {
+    "Version": "1:10.2.1+ds-1ubuntu3.4",
+    "Filename": "pool/main/q/qemu/qemu-system-data_10.2.1+ds-1ubuntu3.4_all.deb",
+    "SHA256": "f2b8f7bbb54feeee9d5d86e822576837f680f2c9d17c355fabe61df4b2b07d8a"
+  },
+  "qemu-system-x86": {
+    "Version": "1:10.2.1+ds-1ubuntu3.4",
+    "Filename": "pool/main/q/qemu/qemu-system-x86_10.2.1+ds-1ubuntu3.4_amd64.deb",
+    "SHA256": "fc3486586fcb1d4a1f008e56ab333634ba563c7d38795644e519345ab01d2241"
+  },
+  "seabios": {
+    "Version": "1.17.0-1ubuntu1",
+    "Filename": "pool/main/s/seabios/seabios_1.17.0-1ubuntu1_all.deb",
+    "SHA256": "edb9faf3a6ab0ae2eb9eb8283a7d514c1942ab920aa6836bf4639ee8be32eec1"
+  },
+  "strace": {
+    "Version": "6.19+ds-0ubuntu5",
+    "Filename": "pool/main/s/strace/strace_6.19+ds-0ubuntu5_amd64.deb",
+    "SHA256": "aa530bb652e46beaf92d5c916403182a5ac6b2ba79a94f18e5b9da45d1799ee5"
+  },
+  "ubuntu-helper-virt-hwe": {
+    "Version": "1:10.2.1+ds-1ubuntu4.4",
+    "Filename": "pool/main/q/qemu-hwe/ubuntu-helper-virt-hwe_10.2.1+ds-1ubuntu4.4_all.deb",
+    "SHA256": "1b06c1764312e498531099643ad2df2eccef90785b8255d89ae85d86449acc8c"
+  },
+  "ubuntu-virt": {
+    "Version": "1:10.2.1+ds-1ubuntu3.4",
+    "Filename": "pool/main/q/qemu/ubuntu-virt_10.2.1+ds-1ubuntu3.4_amd64.deb",
+    "SHA256": "4155dc0911b4fcac8def723222ab8729972018874eab9c43709f82b5dbc45511"
+  }
+}

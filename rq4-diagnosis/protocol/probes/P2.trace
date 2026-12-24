@@ -1,0 +1,20 @@
+1;1::0
+---
+0;0::0
+---
+G,F,!,U,&,|,->,X
+---
+[3]
+---
+---
+one sig G0 extends G {}
+one sig And0 extends And {}
+one sig F0 extends F {}
+fact {
+    root = G0
+    G0.l = And0
+    And0.l = F0
+    And0.r in (F0 + x0)
+    F0.l = x0
+    maxsome[2] subDAG[root] & (G0->And0 + And0->F0)
+}

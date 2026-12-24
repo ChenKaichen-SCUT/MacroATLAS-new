@@ -1,0 +1,14 @@
+{
+  "C": {
+    "states": 62,
+    "rejects": 1401,
+    "checks": 1550,
+    "edges": 32
+  },
+  "Java": {
+    "states": 885,
+    "rejects": 20425,
+    "checks": 22125,
+    "edges": 32
+  }
+}

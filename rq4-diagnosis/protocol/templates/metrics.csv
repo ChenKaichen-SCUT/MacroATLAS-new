@@ -1,0 +1,1 @@
+﻿pack_id,tool,actual_backend,actual_scope,formula_path,graph_path,cost_vector,optimization_evidence,holdout_positive,holdout_negative,balanced_accuracy,editable_kept,editable_total,port_changes,new_nodes,reachable_edge_count,global_edge_count,fix_rate,regression_rate,counterexample_direction,check_log,run_log,exit_code

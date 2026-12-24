@@ -1,0 +1,7 @@
+{
+  "graphs_with_objectives": 163680,
+  "improves_over_max_m_t": 14624,
+  "local_tables": 744,
+  "threshold_checks": 314336,
+  "upper_strict": 390
+}
