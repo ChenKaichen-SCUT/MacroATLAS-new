@@ -1,0 +1,1012 @@
+﻿task_id,engine,dispatch,family,track,input,raw,check,receipt,reason,raw_status,finish,exit,diagnostic,stage,timeoutKind,actual,attempts,wallNs,peakRSSBytes,claim,objective,graphStatus,badSamples,cert,observer,verificationError,intermediate
+T0340,M,1,increasingNumVariables,plain,increasingNumVariables/0036.trace,raw/0001,checks/0001/audit.json,raw/0001/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,70,NA,30000416157,217530368,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0340,A,2,increasingNumVariables,plain,increasingNumVariables/0036.trace,raw/0002,checks/0002/audit.json,raw/0002/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000121962,1085448192,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0344,A,3,increasingNumVariables,plain,increasingNumVariables/0040.trace,raw/0003,checks/0003/audit.json,raw/0003/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000114253,693039104,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0344,M,4,increasingNumVariables,plain,increasingNumVariables/0040.trace,raw/0004,checks/0004/audit.json,raw/0004/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,135,NA,30000139425,163500032,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0209,A,5,baseTest,plain,baseTest/0019.trace,raw/0005,checks/0005/audit.json,raw/0005/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000212725,1238671360,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0209,M,6,baseTest,plain,baseTest/0019.trace,raw/0006,checks/0006/audit.json,raw/0006/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,base CNF/manifest,no verified witness logged,18,NA,30000103544,1364897792,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0474,A,10,moreDetailedTest,plain,moreDetailedTest/0115.trace,raw/0010,checks/0010/audit.json,raw/0010/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000162536,1696403456,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0081,A,23,5to10Traces,plain,5to10Traces/0082.trace,raw/0023,checks/0023/audit.json,raw/0023/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000129567,2070855680,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0081,M,24,5to10Traces,plain,5to10Traces/0082.trace,raw/0024,checks/0024/audit.json,raw/0024/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,18,NA,30000180832,443420672,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":21857641523,""fromCall"":4,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0064,A,26,5to10Traces,plain,5to10Traces/0064.trace,raw/0026,checks/0026/audit.json,raw/0026/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000322999,2037227520,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0060,A,40,5to10Traces,plain,5to10Traces/0060.trace,raw/0040,checks/0040/audit.json,raw/0040/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000128988,2005770240,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0254,A,43,disjunctedExistence,plain,disjunctedExistence/0060.trace,raw/0043,checks/0043/audit.json,raw/0043/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000116502,1537515520,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0254,M,44,disjunctedExistence,plain,disjunctedExistence/0060.trace,raw/0044,checks/0044/audit.json,raw/0044/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,134,NA,30000122447,524181504,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0216,A,48,baseTest,plain,baseTest/0026.trace,raw/0048,checks/0048/audit.json,raw/0048/receipt.json,CAPACITY,NA,CAPACITY,1,"Exception in thread ""main"" Type error:
+Translation capacity exceeded.
+In this scope, universe contains 1732 atoms
+and relations of arity 3 cannot be represented.
+Visit http://alloy.mit.edu/ for advice on refactoring.
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.rethrow(TranslateAlloyToKodkod.java:411)
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:533)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+",Alloy translation capacity,NA,NA,NA,6067451936,547041280,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0359,M,49,increasingNumVariables,plain,increasingNumVariables/0055.trace,raw/0049,checks/0049/audit.json,raw/0049/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,264,NA,30000178785,225366016,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0359,A,50,increasingNumVariables,plain,increasingNumVariables/0055.trace,raw/0050,checks/0050/audit.json,raw/0050/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000120576,1468854272,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0195,A,53,baseTest,plain,baseTest/0005.trace,raw/0053,checks/0053/audit.json,raw/0053/receipt.json,CAPACITY,NA,CAPACITY,1,"Exception in thread ""main"" Type error:
+Translation capacity exceeded.
+In this scope, universe contains 1639 atoms
+and relations of arity 3 cannot be represented.
+Visit http://alloy.mit.edu/ for advice on refactoring.
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.rethrow(TranslateAlloyToKodkod.java:411)
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:533)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+",Alloy translation capacity,NA,NA,NA,5439412634,551284736,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0195,M,54,baseTest,plain,baseTest/0005.trace,raw/0054,checks/0054/audit.json,raw/0054/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,10,NA,30000134272,905236480,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":16938806118,""fromCall"":3,""gains"":[-7],""objective"":[7],""valid"":true}"
+T0451,A,58,moreDetailedTest,plain,moreDetailedTest/0092.trace,raw/0058,checks/0058/audit.json,raw/0058/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000116770,1809788928,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0613,A,71,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_50_10_10.trace,raw/0071,checks/0071/audit.json,raw/0071/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at kodkod.engine.satlab.MaxSATSolver.addClause(MaxSATSolver.java:89)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:321)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodkod.engine.bool.MultiGate.accept(MultiGate.java:91)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:311)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodko",Alloy translation/solver,NA,NA,NA,17664852522,3442413568,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0113,M,77,5to10Traces,plain,5to10Traces/0118.trace,raw/0077,checks/0077/audit.json,raw/0077/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000119301,243806208,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0113,A,78,5to10Traces,plain,5to10Traces/0118.trace,raw/0078,checks/0078/audit.json,raw/0078/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000116999,1209487360,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0226,A,82,baseTest,plain,baseTest/0036.trace,raw/0082,checks/0082/audit.json,raw/0082/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000118206,3466072064,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0321,A,83,increasingNumVariables,plain,increasingNumVariables/0017.trace,raw/0083,checks/0083/audit.json,raw/0083/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000118078,745074688,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0321,M,84,increasingNumVariables,plain,increasingNumVariables/0017.trace,raw/0084,checks/0084/audit.json,raw/0084/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,20,NA,30000201457,179871744,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":8131921354,""fromCall"":5,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0165,A,88,5to10Traces,plain,5to10Traces/0172.trace,raw/0088,checks/0088/audit.json,raw/0088/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000131964,1705263104,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0443,M,93,moreDetailedTest,plain,moreDetailedTest/0084.trace,raw/0093,checks/0093/audit.json,raw/0093/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000120287,213831680,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0443,A,94,moreDetailedTest,plain,moreDetailedTest/0084.trace,raw/0094,checks/0094/audit.json,raw/0094/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000106552,1057013760,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0389,A,97,moreDetailedTest,plain,moreDetailedTest/0030.trace,raw/0097,checks/0097/audit.json,raw/0097/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000128817,473718784,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0346,M,99,increasingNumVariables,plain,increasingNumVariables/0042.trace,raw/0099,checks/0099/audit.json,raw/0099/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,135,NA,30000101260,193413120,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0346,A,100,increasingNumVariables,plain,increasingNumVariables/0042.trace,raw/0100,checks/0100/audit.json,raw/0100/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000173664,733593600,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0531,A,103,RR,constrained,robot/RRtrace/order5.trace,raw/0103,checks/0103/audit.json,raw/0103/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.ensure(Vec.java:176)
+	at org.sat4j.core.Vec.push(Vec.java:183)
+	at org.sat4j.minisat.constraints.cnf.Lits.watch(Lits.java:244)
+	at org.sat4j.minisat.constraints.cnf.BinaryClause.register(BinaryClause.java:226)
+	at org.sat4j.minisat.constraints.cnf.OriginalBinaryClause.brandNewClause(OriginalBinaryClause.java:73)
+	at org.sat4j.pb.constraints.UnitBinaryWLClauseConstructor.constructClause(UnitBinaryWLClauseConstructor.java:54)
+	at org.s",Alloy translation/solver,NA,NA,NA,17225007262,3520675840,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0227,A,105,baseTest,plain,baseTest/0037.trace,raw/0105,checks/0105/audit.json,raw/0105/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000113200,928587776,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0055,A,111,5to10Traces,plain,5to10Traces/0055.trace,raw/0111,checks/0111/audit.json,raw/0111/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000168712,3026305024,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0312,A,113,increasingNumVariables,plain,increasingNumVariables/0008.trace,raw/0113,checks/0113/audit.json,raw/0113/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000164581,690352128,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0579,A,116,Weak-A,constrained,weakening/weaken_antecedent/weaken_antecedent_70_10_10.trace,raw/0116,checks/0116/audit.json,raw/0116/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000235628,3464835072,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0472,A,117,moreDetailedTest,plain,moreDetailedTest/0113.trace,raw/0117,checks/0117/audit.json,raw/0117/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000116842,1379209216,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0618,A,119,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_70_10_10.trace,raw/0119,checks/0119/audit.json,raw/0119/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000098697,3468103680,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0120,A,125,5to10Traces,plain,5to10Traces/0126.trace,raw/0125,checks/0125/audit.json,raw/0125/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000112070,1556369408,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0120,M,126,5to10Traces,plain,5to10Traces/0126.trace,raw/0126,checks/0126/audit.json,raw/0126/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000215119,358715392,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0257,M,127,disjunctedExistence,plain,disjunctedExistence/0064.trace,raw/0127,checks/0127/audit.json,raw/0127/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,134,NA,30000120752,612933632,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0257,A,128,disjunctedExistence,plain,disjunctedExistence/0064.trace,raw/0128,checks/0128/audit.json,raw/0128/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.minisat.constraints.cnf.WLClause.<init>(WLClause.java:67)
+	at org.sat4j.minisat.constraints.cnf.OriginalWLClause.<init>(OriginalWLClause.java:39)
+	at org.sat4j.minisat.constraints.cnf.OriginalWLClause.brandNewClause(OriginalWLClause.java:80)
+	at org.sat4j.pb.constraints.UnitBinaryWLClauseConstructor.constructClause(UnitBinaryWLClauseConstructor.java:56)
+	at org.sat4j.pb.constraints.AbstractPBClauseCardConstrDataStructure.constructClause(Abstr",Alloy translation/solver,NA,NA,NA,18495036022,3485134848,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0418,M,131,moreDetailedTest,plain,moreDetailedTest/0059.trace,raw/0131,checks/0131/audit.json,raw/0131/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,18,NA,30000099422,293982208,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":26667176413,""fromCall"":5,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0418,A,132,moreDetailedTest,plain,moreDetailedTest/0059.trace,raw/0132,checks/0132/audit.json,raw/0132/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000119040,1488445440,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0323,M,135,increasingNumVariables,plain,increasingNumVariables/0019.trace,raw/0135,checks/0135/audit.json,raw/0135/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,20,NA,30000102741,193785856,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":8032120940,""fromCall"":5,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0323,A,136,increasingNumVariables,plain,increasingNumVariables/0019.trace,raw/0136,checks/0136/audit.json,raw/0136/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000160869,747360256,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0513,A,143,P-safe,constrained,peterson/extra_traces/safety3.trace,raw/0143,checks/0143/audit.json,raw/0143/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.ensure(Vec.java:176)
+	at org.sat4j.core.Vec.push(Vec.java:183)
+	at org.sat4j.minisat.constraints.cnf.Lits.watch(Lits.java:244)
+	at org.sat4j.minisat.constraints.cnf.OriginalWLClause.register(OriginalWLClause.java:55)
+	at org.sat4j.minisat.constraints.cnf.OriginalWLClause.brandNewClause(OriginalWLClause.java:81)
+	at org.sat4j.pb.constraints.UnitBinaryWLClauseConstructor.constructClause(UnitBinaryWLClauseConstructor.java:56)
+	at org.sa",Alloy translation/solver,NA,NA,NA,29558284453,3476348928,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0258,A,145,disjunctedExistence,plain,disjunctedExistence/0066.trace,raw/0145,checks/0145/audit.json,raw/0145/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000106497,2131304448,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0258,M,146,disjunctedExistence,plain,disjunctedExistence/0066.trace,raw/0146,checks/0146/audit.json,raw/0146/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,134,NA,30000180787,832647168,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0475,A,149,moreDetailedTest,plain,moreDetailedTest/0116.trace,raw/0149,checks/0149/audit.json,raw/0149/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000169428,1671569408,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0622,A,159,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_90_10_10.trace,raw/0159,checks/0159/audit.json,raw/0159/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000172901,3496058880,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0056,A,162,5to10Traces,plain,5to10Traces/0056.trace,raw/0162,checks/0162/audit.json,raw/0162/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000101817,1990688768,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0511,A,166,P-safe,constrained,peterson/extra_traces/safety1.trace,raw/0166,checks/0166/audit.json,raw/0166/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.minisat.constraints.cnf.OriginalBinaryClause.brandNewClause(OriginalBinaryClause.java:72)
+	at org.sat4j.pb.constraints.UnitBinaryWLClauseConstructor.constructClause(UnitBinaryWLClauseConstructor.java:54)
+	at org.sat4j.pb.constraints.AbstractPBClauseCardConstrDataStructure.constructClause(AbstractPBClauseCardConstrDataStructure.java:181)
+	at org.sat4j.pb.constraints.AbstractPBClauseCardConstrDataStructure.createClause(AbstractPBClauseCardConst",Alloy translation/solver,NA,NA,NA,28855791446,3487338496,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0228,A,168,baseTest,plain,baseTest/0038.trace,raw/0168,checks/0168/audit.json,raw/0168/receipt.json,CAPACITY,NA,CAPACITY,1,"Exception in thread ""main"" Type error:
+Translation capacity exceeded.
+In this scope, universe contains 1526 atoms
+and relations of arity 3 cannot be represented.
+Visit http://alloy.mit.edu/ for advice on refactoring.
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.rethrow(TranslateAlloyToKodkod.java:411)
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:533)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+",Alloy translation capacity,NA,NA,NA,4731914577,552112128,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0421,A,169,moreDetailedTest,plain,moreDetailedTest/0062.trace,raw/0169,checks/0169/audit.json,raw/0169/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000212475,1330597888,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0421,M,170,moreDetailedTest,plain,moreDetailedTest/0062.trace,raw/0170,checks/0170/audit.json,raw/0170/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,18,NA,30000107879,440127488,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":28884757323,""fromCall"":4,""gains"":[-9],""objective"":[9],""valid"":true}"
+T0612,A,172,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_45_10_10.trace,raw/0172,checks/0172/audit.json,raw/0172/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:307)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodkod.engine.bool.MultiGate.accept(MultiGate.java:91)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:311)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodkod.engine.bool.MultiGate.accept(MultiGate.java:91)
+	at kodkod.engine.fo",Alloy translation/solver,NA,NA,NA,14007216061,3481296896,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0179,A,173,5to10Traces,plain,5to10Traces/0186.trace,raw/0173,checks/0173/audit.json,raw/0173/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000122879,1294102528,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0214,A,175,baseTest,plain,baseTest/0024.trace,raw/0175,checks/0175/audit.json,raw/0175/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000107483,2029666304,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0038,A,178,5to10Traces,plain,5to10Traces/0038.trace,raw/0178,checks/0178/audit.json,raw/0178/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000172634,1839493120,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0611,A,179,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_40_10_10.trace,raw/0179,checks/0179/audit.json,raw/0179/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.minisat.constraints.cnf.OriginalWLClause.brandNewClause(OriginalWLClause.java:80)
+	at org.sat4j.pb.constraints.UnitBinaryWLClauseConstructor.constructClause(UnitBinaryWLClauseConstructor.java:56)
+	at org.sat4j.pb.constraints.AbstractPBClauseCardConstrDataStructure.constructClause(AbstractPBClauseCardConstrDataStructure.java:181)
+	at org.sat4j.pb.constraints.AbstractPBClauseCardConstrDataStructure.createClause(AbstractPBClauseCardConstrDataStr",Alloy translation/solver,NA,NA,NA,12443614119,3480698880,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0450,A,182,moreDetailedTest,plain,moreDetailedTest/0091.trace,raw/0182,checks/0182/audit.json,raw/0182/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000175506,2033967104,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0367,A,185,moreDetailedTest,plain,moreDetailedTest/0008.trace,raw/0185,checks/0185/audit.json,raw/0185/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000129628,2031878144,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0367,M,186,moreDetailedTest,plain,moreDetailedTest/0008.trace,raw/0186,checks/0186/audit.json,raw/0186/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,10,NA,30000178055,625913856,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":10715786767,""fromCall"":3,""gains"":[-7],""objective"":[7],""valid"":true}"
+T0506,A,191,P-live,constrained,peterson/extra_traces/liveness1.trace,raw/0191,checks/0191/audit.json,raw/0191/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.ensure(Vec.java:176)
+	at org.sat4j.core.Vec.push(Vec.java:183)
+	at org.sat4j.minisat.constraints.cnf.Lits.watch(Lits.java:244)
+	at org.sat4j.minisat.constraints.cnf.OriginalWLClause.register(OriginalWLClause.java:54)
+	at org.sat4j.minisat.constraints.cnf.OriginalWLClause.brandNewClause(OriginalWLClause.java:81)
+	at org.sat4j.pb.constraints.UnitBinaryWLClauseConstructor.constructClause(UnitBinaryWLClauseConstructor.java:56)
+	at org.sa",Alloy translation/solver,NA,NA,NA,29340520019,3495858176,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0163,A,197,5to10Traces,plain,5to10Traces/0170.trace,raw/0197,checks/0197/audit.json,raw/0197/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000112548,1807192064,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0057,A,201,5to10Traces,plain,5to10Traces/0057.trace,raw/0201,checks/0201/audit.json,raw/0201/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000163412,3222233088,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0250,M,203,disjunctedExistence,plain,disjunctedExistence/0054.trace,raw/0203,checks/0203/audit.json,raw/0203/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,134,NA,30000112669,406360064,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0250,A,204,disjunctedExistence,plain,disjunctedExistence/0054.trace,raw/0204,checks/0204/audit.json,raw/0204/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000174750,1135771648,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0073,M,209,5to10Traces,plain,5to10Traces/0074.trace,raw/0209,checks/0209/audit.json,raw/0209/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,18,NA,30000168150,279109632,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":7737495484,""fromCall"":4,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0073,A,210,5to10Traces,plain,5to10Traces/0074.trace,raw/0210,checks/0210/audit.json,raw/0210/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000171598,1668268032,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0434,M,211,moreDetailedTest,plain,moreDetailedTest/0075.trace,raw/0211,checks/0211/audit.json,raw/0211/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000120162,336535552,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0434,A,212,moreDetailedTest,plain,moreDetailedTest/0075.trace,raw/0212,checks/0212/audit.json,raw/0212/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000113171,1655541760,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0417,A,213,moreDetailedTest,plain,moreDetailedTest/0058.trace,raw/0213,checks/0213/audit.json,raw/0213/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000123669,479670272,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0360,A,216,moreDetailedTest,plain,moreDetailedTest/0001.trace,raw/0216,checks/0216/audit.json,raw/0216/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000118891,1474699264,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0339,A,219,increasingNumVariables,plain,increasingNumVariables/0035.trace,raw/0219,checks/0219/audit.json,raw/0219/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000122984,894697472,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0339,M,220,increasingNumVariables,plain,increasingNumVariables/0035.trace,raw/0220,checks/0220/audit.json,raw/0220/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,70,NA,30000111280,201195520,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0621,A,224,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_85_10_10.trace,raw/0224,checks/0224/audit.json,raw/0224/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000134683,3462176768,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0182,A,226,5to10Traces,plain,5to10Traces/0189.trace,raw/0226,checks/0226/audit.json,raw/0226/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000173729,3038617600,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0202,A,228,baseTest,plain,baseTest/0012.trace,raw/0228,checks/0228/audit.json,raw/0228/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000120318,1196277760,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0337,M,231,increasingNumVariables,plain,increasingNumVariables/0033.trace,raw/0231,checks/0231/audit.json,raw/0231/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,70,NA,30000114686,171958272,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0337,A,232,increasingNumVariables,plain,increasingNumVariables/0033.trace,raw/0232,checks/0232/audit.json,raw/0232/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000129223,740610048,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0329,A,235,increasingNumVariables,plain,increasingNumVariables/0025.trace,raw/0235,checks/0235/audit.json,raw/0235/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000181331,704974848,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0329,M,236,increasingNumVariables,plain,increasingNumVariables/0025.trace,raw/0236,checks/0236/audit.json,raw/0236/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,37,NA,30000120932,169885696,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0528,A,240,RR,constrained,robot/RRtrace/order10.trace,raw/0240,checks/0240/audit.json,raw/0240/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.VecInt.ensure(VecInt.java:309)
+	at org.sat4j.core.VecInt.growTo(VecInt.java:301)
+	at org.sat4j.minisat.core.Heap.setBounds(Heap.java:111)
+	at org.sat4j.minisat.orders.VarOrderHeap.init(VarOrderHeap.java:211)
+	at org.sat4j.pb.orders.VarOrderHeapObjective.init(VarOrderHeapObjective.java:68)
+	at org.sat4j.minisat.core.Solver.isSatisfiable(Solver.java:1900)
+	at org.sat4j.tools.SolverDecorator.isSatisfiable(SolverDecorator.java:114)
+	at org.s",Alloy translation/solver,NA,NA,NA,9526959365,3442753536,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0028,A,241,5to10Traces,plain,5to10Traces/0028.trace,raw/0241,checks/0241/audit.json,raw/0241/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000127840,1079623680,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0181,A,247,5to10Traces,plain,5to10Traces/0188.trace,raw/0247,checks/0247/audit.json,raw/0247/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000121708,1498144768,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0233,A,249,disjunctedExistence,plain,disjunctedExistence/0000.trace,raw/0249,checks/0249/audit.json,raw/0249/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000123388,746426368,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0196,A,251,baseTest,plain,baseTest/0006.trace,raw/0251,checks/0251/audit.json,raw/0251/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000107654,1138208768,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0280,A,253,equal,plain,equal/0019.trace,raw/0253,checks/0253/audit.json,raw/0253/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000124461,2091847680,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0355,M,263,increasingNumVariables,plain,increasingNumVariables/0051.trace,raw/0263,checks/0263/audit.json,raw/0263/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,264,NA,30000124812,204099584,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0355,A,264,increasingNumVariables,plain,increasingNumVariables/0051.trace,raw/0264,checks/0264/audit.json,raw/0264/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000117383,1018974208,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0345,A,275,increasingNumVariables,plain,increasingNumVariables/0041.trace,raw/0275,checks/0275/audit.json,raw/0275/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000120870,729042944,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0345,M,276,increasingNumVariables,plain,increasingNumVariables/0041.trace,raw/0276,checks/0276/audit.json,raw/0276/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,135,NA,30000120611,172228608,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0301,A,278,equal,plain,equal/0040.trace,raw/0278,checks/0278/audit.json,raw/0278/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000123637,3475415040,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0084,A,281,5to10Traces,plain,5to10Traces/0085.trace,raw/0281,checks/0281/audit.json,raw/0281/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000132618,2596638720,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0395,A,290,moreDetailedTest,plain,moreDetailedTest/0036.trace,raw/0290,checks/0290/audit.json,raw/0290/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000116269,1391316992,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0369,A,291,moreDetailedTest,plain,moreDetailedTest/0010.trace,raw/0291,checks/0291/audit.json,raw/0291/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000129214,2951032832,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0369,M,292,moreDetailedTest,plain,moreDetailedTest/0010.trace,raw/0292,checks/0292/audit.json,raw/0292/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,10,NA,30000120912,890884096,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":9712317551,""fromCall"":4,""gains"":[-7],""objective"":[7],""valid"":true}"
+T0330,M,293,increasingNumVariables,plain,increasingNumVariables/0026.trace,raw/0293,checks/0293/audit.json,raw/0293/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,37,NA,30000091987,182018048,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0330,A,294,increasingNumVariables,plain,increasingNumVariables/0026.trace,raw/0294,checks/0294/audit.json,raw/0294/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000128192,714903552,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0194,M,297,baseTest,plain,baseTest/0004.trace,raw/0297,checks/0297/audit.json,raw/0297/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,10,NA,30000174498,876371968,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":13360547458,""fromCall"":3,""gains"":[-6],""objective"":[6],""valid"":true}"
+T0194,A,298,baseTest,plain,baseTest/0004.trace,raw/0298,checks/0298/audit.json,raw/0298/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000125918,2641321984,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0237,A,299,disjunctedExistence,plain,disjunctedExistence/0010.trace,raw/0299,checks/0299/audit.json,raw/0299/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000106894,3184959488,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0427,A,309,moreDetailedTest,plain,moreDetailedTest/0068.trace,raw/0309,checks/0309/audit.json,raw/0309/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000114898,981499904,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0427,M,310,moreDetailedTest,plain,moreDetailedTest/0068.trace,raw/0310,checks/0310/audit.json,raw/0310/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,18,NA,30000204995,219447296,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0452,A,314,moreDetailedTest,plain,moreDetailedTest/0093.trace,raw/0314,checks/0314/audit.json,raw/0314/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000116230,2074923008,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0111,A,320,5to10Traces,plain,5to10Traces/0116.trace,raw/0320,checks/0320/audit.json,raw/0320/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000126560,986497024,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0335,A,321,increasingNumVariables,plain,increasingNumVariables/0031.trace,raw/0321,checks/0321/audit.json,raw/0321/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000118958,985341952,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0335,M,322,increasingNumVariables,plain,increasingNumVariables/0031.trace,raw/0322,checks/0322/audit.json,raw/0322/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,37,NA,30000120991,229564416,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0223,A,323,baseTest,plain,baseTest/0033.trace,raw/0323,checks/0323/audit.json,raw/0323/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000105585,1229189120,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0476,A,325,moreDetailedTest,plain,moreDetailedTest/0117.trace,raw/0325,checks/0325/audit.json,raw/0325/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000125990,1449721856,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0480,A,328,moreDetailedTest,plain,moreDetailedTest/0121.trace,raw/0328,checks/0328/audit.json,raw/0328/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000120587,2533703680,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0353,M,329,increasingNumVariables,plain,increasingNumVariables/0049.trace,raw/0329,checks/0329/audit.json,raw/0329/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,264,NA,30000103014,175480832,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0353,A,330,increasingNumVariables,plain,increasingNumVariables/0049.trace,raw/0330,checks/0330/audit.json,raw/0330/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000122105,741384192,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0319,A,333,increasingNumVariables,plain,increasingNumVariables/0015.trace,raw/0333,checks/0333/audit.json,raw/0333/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000111093,1099247616,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0580,A,335,Weak-A,constrained,weakening/weaken_antecedent/weaken_antecedent_75_10_10.trace,raw/0335,checks/0335/audit.json,raw/0335/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000112515,3505098752,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0193,A,340,baseTest,plain,baseTest/0003.trace,raw/0340,checks/0340/audit.json,raw/0340/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000116513,1745047552,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0069,M,343,5to10Traces,plain,5to10Traces/0070.trace,raw/0343,checks/0343/audit.json,raw/0343/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,18,NA,30000166328,206721024,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":8954537323,""fromCall"":5,""gains"":[-9],""objective"":[9],""valid"":true}"
+T0069,A,344,5to10Traces,plain,5to10Traces/0070.trace,raw/0344,checks/0344/audit.json,raw/0344/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000115025,976592896,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0300,A,353,equal,plain,equal/0039.trace,raw/0353,checks/0353/audit.json,raw/0353/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000121640,2031263744,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0085,M,357,5to10Traces,plain,5to10Traces/0086.trace,raw/0357,checks/0357/audit.json,raw/0357/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,18,NA,30000172705,421621760,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0085,A,358,5to10Traces,plain,5to10Traces/0086.trace,raw/0358,checks/0358/audit.json,raw/0358/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000203016,1120075776,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0394,A,359,moreDetailedTest,plain,moreDetailedTest/0035.trace,raw/0359,checks/0359/audit.json,raw/0359/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000555731,1329745920,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0247,M,363,disjunctedExistence,plain,disjunctedExistence/0048.trace,raw/0363,checks/0363/audit.json,raw/0363/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,134,NA,30000338837,220135424,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0247,A,364,disjunctedExistence,plain,disjunctedExistence/0048.trace,raw/0364,checks/0364/audit.json,raw/0364/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000200721,1246556160,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0110,M,365,5to10Traces,plain,5to10Traces/0114.trace,raw/0365,checks/0365/audit.json,raw/0365/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000116750,209936384,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0110,A,366,5to10Traces,plain,5to10Traces/0114.trace,raw/0366,checks/0366/audit.json,raw/0366/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000142059,749940736,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0523,A,371,RA,constrained,robot/RAtrace/final45.trace,raw/0371,checks/0371/audit.json,raw/0371/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.minisat.constraints.cnf.OriginalBinaryClause.brandNewClause(OriginalBinaryClause.java:72)
+	at org.sat4j.pb.constraints.UnitBinaryWLClauseConstructor.constructClause(UnitBinaryWLClauseConstructor.java:54)
+	at org.sat4j.pb.constraints.AbstractPBClauseCardConstrDataStructure.constructClause(AbstractPBClauseCardConstrDataStructure.java:181)
+	at org.sat4j.pb.constraints.AbstractPBClauseCardConstrDataStructure.createClause(AbstractPBClauseCardConst",Alloy translation/solver,NA,NA,NA,23490811375,3489296384,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0297,A,373,equal,plain,equal/0036.trace,raw/0373,checks/0373/audit.json,raw/0373/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000134467,1397121024,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0261,A,377,disjunctedExistence,plain,disjunctedExistence/0070.trace,raw/0377,checks/0377/audit.json,raw/0377/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000120398,3542249472,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0261,M,378,disjunctedExistence,plain,disjunctedExistence/0070.trace,raw/0378,checks/0378/audit.json,raw/0378/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,134,NA,30000177157,640700416,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0358,A,379,increasingNumVariables,plain,increasingNumVariables/0054.trace,raw/0379,checks/0379/audit.json,raw/0379/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000117110,1337733120,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0358,M,380,increasingNumVariables,plain,increasingNumVariables/0054.trace,raw/0380,checks/0380/audit.json,raw/0380/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,264,NA,30000175123,220442624,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0508,A,383,P-live,constrained,peterson/extra_traces/liveness3.trace,raw/0383,checks/0383/audit.json,raw/0383/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000105326,3435495424,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0437,A,389,moreDetailedTest,plain,moreDetailedTest/0078.trace,raw/0389,checks/0389/audit.json,raw/0389/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000119227,1942581248,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0437,M,390,moreDetailedTest,plain,moreDetailedTest/0078.trace,raw/0390,checks/0390/audit.json,raw/0390/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000136131,427040768,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0262,A,394,equal,plain,equal/0001.trace,raw/0394,checks/0394/audit.json,raw/0394/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000110353,1353756672,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0079,A,401,5to10Traces,plain,5to10Traces/0080.trace,raw/0401,checks/0401/audit.json,raw/0401/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000110209,1852088320,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0079,M,402,5to10Traces,plain,5to10Traces/0080.trace,raw/0402,checks/0402/audit.json,raw/0402/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,18,NA,30000119172,319246336,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0610,A,409,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_35_10_10.trace,raw/0409,checks/0409/audit.json,raw/0409/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.minisat.constraints.cnf.Lits.getFromPool(Lits.java:125)
+	at org.sat4j.minisat.core.Solver.dimacs2internal(Solver.java:180)
+	at org.sat4j.minisat.core.Solver.addClause(Solver.java:400)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.maxsat.WeightedMaxSatDecorator.a",Alloy translation/solver,NA,NA,NA,11456566623,3475468288,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0249,M,411,disjunctedExistence,plain,disjunctedExistence/0051.trace,raw/0411,checks/0411/audit.json,raw/0411/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,134,NA,30000118196,271749120,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0249,A,412,disjunctedExistence,plain,disjunctedExistence/0051.trace,raw/0412,checks/0412/audit.json,raw/0412/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000111010,2020880384,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0122,A,415,5to10Traces,plain,5to10Traces/0128.trace,raw/0415,checks/0415/audit.json,raw/0415/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000116664,1648332800,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0122,M,416,5to10Traces,plain,5to10Traces/0128.trace,raw/0416,checks/0416/audit.json,raw/0416/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000125353,440557568,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0205,A,419,baseTest,plain,baseTest/0015.trace,raw/0419,checks/0419/audit.json,raw/0419/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000147104,1978429440,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0236,A,421,disjunctedExistence,plain,disjunctedExistence/0009.trace,raw/0421,checks/0421/audit.json,raw/0421/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000118023,1243582464,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0236,M,422,disjunctedExistence,plain,disjunctedExistence/0009.trace,raw/0422,checks/0422/audit.json,raw/0422/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,36,NA,30000121232,303493120,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0117,M,427,5to10Traces,plain,5to10Traces/0122.trace,raw/0427,checks/0427/audit.json,raw/0427/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000158000,317620224,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0117,A,428,5to10Traces,plain,5to10Traces/0122.trace,raw/0428,checks/0428/audit.json,raw/0428/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000112348,1681735680,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0276,A,430,equal,plain,equal/0015.trace,raw/0430,checks/0430/audit.json,raw/0430/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000108737,1528709120,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0357,M,433,increasingNumVariables,plain,increasingNumVariables/0053.trace,raw/0433,checks/0433/audit.json,raw/0433/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,264,NA,30000171271,201240576,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0357,A,434,increasingNumVariables,plain,increasingNumVariables/0053.trace,raw/0434,checks/0434/audit.json,raw/0434/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000111005,1264328704,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0067,A,440,5to10Traces,plain,5to10Traces/0068.trace,raw/0440,checks/0440/audit.json,raw/0440/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000106971,629391360,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0201,A,444,baseTest,plain,baseTest/0011.trace,raw/0444,checks/0444/audit.json,raw/0444/receipt.json,CAPACITY,NA,CAPACITY,1,"Exception in thread ""main"" Type error:
+Translation capacity exceeded.
+In this scope, universe contains 2026 atoms
+and relations of arity 3 cannot be represented.
+Visit http://alloy.mit.edu/ for advice on refactoring.
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.rethrow(TranslateAlloyToKodkod.java:411)
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:533)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+",Alloy translation capacity,NA,NA,NA,5978527726,576675840,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0617,A,452,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_65_10_10.trace,raw/0452,checks/0452/audit.json,raw/0452/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000106513,3479625728,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0058,A,453,5to10Traces,plain,5to10Traces/0058.trace,raw/0453,checks/0453/audit.json,raw/0453/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000193341,1940443136,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0075,A,457,5to10Traces,plain,5to10Traces/0076.trace,raw/0457,checks/0457/audit.json,raw/0457/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000135130,1498099712,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0075,M,458,5to10Traces,plain,5to10Traces/0076.trace,raw/0458,checks/0458/audit.json,raw/0458/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,18,NA,30000107699,329412608,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":17642416213,""fromCall"":5,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0315,A,459,increasingNumVariables,plain,increasingNumVariables/0011.trace,raw/0459,checks/0459/audit.json,raw/0459/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000110023,756424704,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0356,M,471,increasingNumVariables,plain,increasingNumVariables/0052.trace,raw/0471,checks/0471/audit.json,raw/0471/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,264,NA,30000153293,214507520,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0356,A,472,increasingNumVariables,plain,increasingNumVariables/0052.trace,raw/0472,checks/0472/audit.json,raw/0472/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000127524,1117655040,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0373,A,474,moreDetailedTest,plain,moreDetailedTest/0014.trace,raw/0474,checks/0474/audit.json,raw/0474/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000113840,992919552,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0436,A,475,moreDetailedTest,plain,moreDetailedTest/0077.trace,raw/0475,checks/0475/audit.json,raw/0475/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000103796,1686749184,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0436,M,476,moreDetailedTest,plain,moreDetailedTest/0077.trace,raw/0476,checks/0476/audit.json,raw/0476/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000124463,450809856,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0118,A,477,5to10Traces,plain,5to10Traces/0124.trace,raw/0477,checks/0477/audit.json,raw/0477/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000140227,1411485696,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0118,M,478,5to10Traces,plain,5to10Traces/0124.trace,raw/0478,checks/0478/audit.json,raw/0478/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000136638,302448640,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0420,A,481,moreDetailedTest,plain,moreDetailedTest/0061.trace,raw/0481,checks/0481/audit.json,raw/0481/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000120480,1775509504,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0420,M,482,moreDetailedTest,plain,moreDetailedTest/0061.trace,raw/0482,checks/0482/audit.json,raw/0482/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,18,NA,30000142986,363487232,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0177,A,488,5to10Traces,plain,5to10Traces/0184.trace,raw/0488,checks/0488/audit.json,raw/0488/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000132149,1375399936,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0322,A,489,increasingNumVariables,plain,increasingNumVariables/0018.trace,raw/0489,checks/0489/audit.json,raw/0489/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000120624,833003520,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0322,M,490,increasingNumVariables,plain,increasingNumVariables/0018.trace,raw/0490,checks/0490/audit.json,raw/0490/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,20,NA,30000111583,173694976,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":7575546004,""fromCall"":5,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0326,M,491,increasingNumVariables,plain,increasingNumVariables/0022.trace,raw/0491,checks/0491/audit.json,raw/0491/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,20,NA,30000105918,222846976,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":11101561400,""fromCall"":5,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0326,A,492,increasingNumVariables,plain,increasingNumVariables/0022.trace,raw/0492,checks/0492/audit.json,raw/0492/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000122774,1170976768,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0341,A,497,increasingNumVariables,plain,increasingNumVariables/0037.trace,raw/0497,checks/0497/audit.json,raw/0497/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000123999,1060061184,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0341,M,498,increasingNumVariables,plain,increasingNumVariables/0037.trace,raw/0498,checks/0498/audit.json,raw/0498/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,70,NA,30000111984,216580096,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0426,A,501,moreDetailedTest,plain,moreDetailedTest/0067.trace,raw/0501,checks/0501/audit.json,raw/0501/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000155388,2047922176,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0426,M,502,moreDetailedTest,plain,moreDetailedTest/0067.trace,raw/0502,checks/0502/audit.json,raw/0502/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,18,NA,30000122852,929116160,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0061,A,506,5to10Traces,plain,5to10Traces/0061.trace,raw/0506,checks/0506/audit.json,raw/0506/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000130440,2293411840,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0432,M,507,moreDetailedTest,plain,moreDetailedTest/0073.trace,raw/0507,checks/0507/audit.json,raw/0507/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000129715,290873344,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0432,A,508,moreDetailedTest,plain,moreDetailedTest/0073.trace,raw/0508,checks/0508/audit.json,raw/0508/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000121202,1457127424,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0054,A,509,5to10Traces,plain,5to10Traces/0054.trace,raw/0509,checks/0509/audit.json,raw/0509/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000119418,1620979712,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0047,A,512,5to10Traces,plain,5to10Traces/0047.trace,raw/0512,checks/0512/audit.json,raw/0512/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000117777,1102254080,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0363,A,513,moreDetailedTest,plain,moreDetailedTest/0004.trace,raw/0513,checks/0513/audit.json,raw/0513/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000179512,1598840832,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0439,M,515,moreDetailedTest,plain,moreDetailedTest/0080.trace,raw/0515,checks/0515/audit.json,raw/0515/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000126273,594087936,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0439,A,516,moreDetailedTest,plain,moreDetailedTest/0080.trace,raw/0516,checks/0516/audit.json,raw/0516/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000119979,2802245632,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0515,A,520,P-safe,constrained,peterson/extra_traces/safety5.trace,raw/0520,checks/0520/audit.json,raw/0520/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000161804,3488944128,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0572,A,534,Weak-A,constrained,weakening/weaken_antecedent/weaken_antecedent_40_10_10.trace,raw/0534,checks/0534/audit.json,raw/0534/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.<init>(Vec.java:100)
+	at org.sat4j.core.Vec.<init>(Vec.java:74)
+	at org.sat4j.minisat.constraints.cnf.Lits.getFromPool(Lits.java:125)
+	at org.sat4j.minisat.core.Solver.dimacs2internal(Solver.java:180)
+	at org.sat4j.minisat.core.Solver.addClause(Solver.java:400)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecor",Alloy translation/solver,NA,NA,NA,12865867820,3479371776,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0619,A,536,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_75_10_10.trace,raw/0536,checks/0536/audit.json,raw/0536/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000112826,3476209664,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0063,A,542,5to10Traces,plain,5to10Traces/0063.trace,raw/0542,checks/0542/audit.json,raw/0542/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000126662,2436386816,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0040,A,543,5to10Traces,plain,5to10Traces/0040.trace,raw/0543,checks/0543/audit.json,raw/0543/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000128560,1734905856,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0354,M,549,increasingNumVariables,plain,increasingNumVariables/0050.trace,raw/0549,checks/0549/audit.json,raw/0549/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,264,NA,30000118134,192045056,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0354,A,550,increasingNumVariables,plain,increasingNumVariables/0050.trace,raw/0550,checks/0550/audit.json,raw/0550/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000110687,856297472,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0265,A,552,equal,plain,equal/0004.trace,raw/0552,checks/0552/audit.json,raw/0552/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000136254,2157916160,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0051,A,554,5to10Traces,plain,5to10Traces/0051.trace,raw/0554,checks/0554/audit.json,raw/0554/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000120077,2000400384,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0481,A,561,moreDetailedTest,plain,moreDetailedTest/0122.trace,raw/0561,checks/0561/audit.json,raw/0561/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000221121,2822881280,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0279,A,567,equal,plain,equal/0018.trace,raw/0567,checks/0567/audit.json,raw/0567/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000189593,1995919360,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0485,A,570,moreDetailedTest,plain,moreDetailedTest/0126.trace,raw/0570,checks/0570/audit.json,raw/0570/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000097401,1104949248,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0320,A,571,increasingNumVariables,plain,increasingNumVariables/0016.trace,raw/0571,checks/0571/audit.json,raw/0571/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000205109,705331200,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0299,A,574,equal,plain,equal/0038.trace,raw/0574,checks/0574/audit.json,raw/0574/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000177072,1358569472,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0423,M,581,moreDetailedTest,plain,moreDetailedTest/0064.trace,raw/0581,checks/0581/audit.json,raw/0581/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,18,NA,30000117263,538669056,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0423,A,582,moreDetailedTest,plain,moreDetailedTest/0064.trace,raw/0582,checks/0582/audit.json,raw/0582/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000221608,1321078784,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0422,A,583,moreDetailedTest,plain,moreDetailedTest/0063.trace,raw/0583,checks/0583/audit.json,raw/0583/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000127836,1350406144,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0422,M,584,moreDetailedTest,plain,moreDetailedTest/0063.trace,raw/0584,checks/0584/audit.json,raw/0584/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,18,NA,30000116788,458784768,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0524,A,588,RA,constrained,robot/RAtrace/final46.trace,raw/0588,checks/0588/audit.json,raw/0588/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.minisat.constraints.cnf.Lits.getFromPool(Lits.java:125)
+	at org.sat4j.minisat.core.Solver.dimacs2internal(Solver.java:180)
+	at org.sat4j.minisat.core.Solver.addClause(Solver.java:400)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.maxsat.WeightedMaxSatDecorator.a",Alloy translation/solver,NA,NA,NA,14242766854,3465097216,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0211,A,593,baseTest,plain,baseTest/0021.trace,raw/0593,checks/0593/audit.json,raw/0593/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000105169,614158336,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0042,A,596,5to10Traces,plain,5to10Traces/0042.trace,raw/0596,checks/0596/audit.json,raw/0596/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000118039,2005557248,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0398,A,598,moreDetailedTest,plain,moreDetailedTest/0039.trace,raw/0598,checks/0598/audit.json,raw/0598/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000105809,1987956736,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0186,A,601,5to10Traces,plain,5to10Traces/0193.trace,raw/0601,checks/0601/audit.json,raw/0601/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000166446,3471908864,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0525,A,605,RA,constrained,robot/RAtrace/final47.trace,raw/0605,checks/0605/audit.json,raw/0605/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.<init>(Vec.java:100)
+	at org.sat4j.core.Vec.<init>(Vec.java:74)
+	at org.sat4j.minisat.constraints.cnf.Lits.getFromPool(Lits.java:123)
+	at org.sat4j.minisat.core.Solver.dimacs2internal(Solver.java:180)
+	at org.sat4j.minisat.core.Solver.addClause(Solver.java:400)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecor",Alloy translation/solver,NA,NA,NA,14421780000,3442774016,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0125,A,607,5to10Traces,plain,5to10Traces/0131.trace,raw/0607,checks/0607/audit.json,raw/0607/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.minisat.orders.AbstractPhaserecordingSelectionStrategy.init(AbstractPhaserecordingSelectionStrategy.java:48)
+	at org.sat4j.minisat.orders.VarOrderHeap.init(VarOrderHeap.java:208)
+	at org.sat4j.pb.orders.VarOrderHeapObjective.init(VarOrderHeapObjective.java:68)
+	at org.sat4j.minisat.core.Solver.isSatisfiable(Solver.java:1900)
+	at org.sat4j.tools.SolverDecorator.isSatisfiable(SolverDecorator.java:114)
+	at org.sat4j.pb.PseudoOptDecorator.admitAB",Alloy translation/solver,NA,NA,NA,16351963225,3526479872,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0581,A,615,Weak-A,constrained,weakening/weaken_antecedent/weaken_antecedent_80_10_10.trace,raw/0615,checks/0615/audit.json,raw/0615/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000119808,3493646336,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0333,M,617,increasingNumVariables,plain,increasingNumVariables/0029.trace,raw/0617,checks/0617/audit.json,raw/0617/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,37,NA,30000164573,215199744,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0333,A,618,increasingNumVariables,plain,increasingNumVariables/0029.trace,raw/0618,checks/0618/audit.json,raw/0618/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000170081,828485632,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0334,A,625,increasingNumVariables,plain,increasingNumVariables/0030.trace,raw/0625,checks/0625/audit.json,raw/0625/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000170361,961339392,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0334,M,626,increasingNumVariables,plain,increasingNumVariables/0030.trace,raw/0626,checks/0626/audit.json,raw/0626/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,37,NA,30000101551,230449152,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0535,A,628,RR,constrained,robot/RRtrace/order9.trace,raw/0628,checks/0628/audit.json,raw/0628/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at kodkod.engine.bool.BinaryGate.iterator(BinaryGate.java:121)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:310)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodkod.engine.bool.MultiGate.accept(MultiGate.java:91)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:311)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodkod.engi",Alloy translation/solver,NA,NA,NA,16568372620,3482243072,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0365,A,630,moreDetailedTest,plain,moreDetailedTest/0006.trace,raw/0630,checks/0630/audit.json,raw/0630/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000170628,1726308352,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0187,A,632,5to10Traces,plain,5to10Traces/0194.trace,raw/0632,checks/0632/audit.json,raw/0632/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000157736,1800871936,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0255,M,637,disjunctedExistence,plain,disjunctedExistence/0061.trace,raw/0637,checks/0637/audit.json,raw/0637/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,134,NA,30000110227,494014464,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0255,A,638,disjunctedExistence,plain,disjunctedExistence/0061.trace,raw/0638,checks/0638/audit.json,raw/0638/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000120744,3463995392,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0351,M,641,increasingNumVariables,plain,increasingNumVariables/0047.trace,raw/0641,checks/0641/audit.json,raw/0641/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,135,NA,30000127378,235704320,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0351,A,642,increasingNumVariables,plain,increasingNumVariables/0047.trace,raw/0642,checks/0642/audit.json,raw/0642/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000105834,1020682240,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0234,A,649,disjunctedExistence,plain,disjunctedExistence/0003.trace,raw/0649,checks/0649/audit.json,raw/0649/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000204107,1346916352,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0234,M,650,disjunctedExistence,plain,disjunctedExistence/0003.trace,raw/0650,checks/0650/audit.json,raw/0650/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,36,NA,30000108935,202272768,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0246,A,656,disjunctedExistence,plain,disjunctedExistence/0045.trace,raw/0656,checks/0656/audit.json,raw/0656/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000210448,1705885696,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0166,A,659,5to10Traces,plain,5to10Traces/0173.trace,raw/0659,checks/0659/audit.json,raw/0659/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.ensure(Vec.java:176)
+	at org.sat4j.core.Vec.push(Vec.java:183)
+	at org.sat4j.minisat.constraints.cnf.Lits.watch(Lits.java:244)
+	at org.sat4j.minisat.constraints.cnf.OriginalWLClause.register(OriginalWLClause.java:55)
+	at org.sat4j.minisat.constraints.cnf.OriginalWLClause.brandNewClause(OriginalWLClause.java:81)
+	at org.sat4j.pb.constraints.UnitBinaryWLClauseConstructor.constructClause(UnitBinaryWLClauseConstructor.java:56)
+	at org.sa",Alloy translation/solver,NA,NA,NA,29157968947,3466682368,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0399,A,662,moreDetailedTest,plain,moreDetailedTest/0040.trace,raw/0662,checks/0662/audit.json,raw/0662/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000164693,983506944,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0396,A,663,moreDetailedTest,plain,moreDetailedTest/0037.trace,raw/0663,checks/0663/audit.json,raw/0663/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000171833,1584955392,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0190,A,666,5to10Traces,plain,5to10Traces/0197.trace,raw/0666,checks/0666/audit.json,raw/0666/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.minisat.constraints.cnf.OriginalBinaryClause.brandNewClause(OriginalBinaryClause.java:72)
+	at org.sat4j.pb.constraints.UnitBinaryWLClauseConstructor.constructClause(UnitBinaryWLClauseConstructor.java:54)
+	at org.sat4j.pb.constraints.AbstractPBClauseCardConstrDataStructure.constructClause(AbstractPBClauseCardConstrDataStructure.java:181)
+	at org.sat4j.pb.constraints.AbstractPBClauseCardConstrDataStructure.createClause(AbstractPBClauseCardConst",Alloy translation/solver,NA,NA,NA,17765437932,3475206144,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0026,A,672,5to10Traces,plain,5to10Traces/0026.trace,raw/0672,checks/0672/audit.json,raw/0672/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000106473,779223040,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0571,A,682,Weak-A,constrained,weakening/weaken_antecedent/weaken_antecedent_35_10_10.trace,raw/0682,checks/0682/audit.json,raw/0682/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.<init>(Vec.java:100)
+	at org.sat4j.core.Vec.<init>(Vec.java:74)
+	at org.sat4j.minisat.constraints.cnf.Lits.getFromPool(Lits.java:125)
+	at org.sat4j.minisat.core.Solver.dimacs2internal(Solver.java:180)
+	at org.sat4j.minisat.core.Solver.addClause(Solver.java:400)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecor",Alloy translation/solver,NA,NA,NA,11426109642,3453620224,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0419,M,687,moreDetailedTest,plain,moreDetailedTest/0060.trace,raw/0687,checks/0687/audit.json,raw/0687/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,18,NA,30000103605,332464128,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":11675828813,""fromCall"":4,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0419,A,688,moreDetailedTest,plain,moreDetailedTest/0060.trace,raw/0688,checks/0688/audit.json,raw/0688/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000110395,2199281664,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0392,A,692,moreDetailedTest,plain,moreDetailedTest/0033.trace,raw/0692,checks/0692/audit.json,raw/0692/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000178943,1813258240,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0393,A,693,moreDetailedTest,plain,moreDetailedTest/0034.trace,raw/0693,checks/0693/audit.json,raw/0693/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000141963,2105155584,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0350,A,697,increasingNumVariables,plain,increasingNumVariables/0046.trace,raw/0697,checks/0697/audit.json,raw/0697/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000116011,1039163392,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0350,M,698,increasingNumVariables,plain,increasingNumVariables/0046.trace,raw/0698,checks/0698/audit.json,raw/0698/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,135,NA,30000106602,234127360,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0424,M,701,moreDetailedTest,plain,moreDetailedTest/0065.trace,raw/0701,checks/0701/audit.json,raw/0701/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,18,NA,30000183712,727314432,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0424,A,702,moreDetailedTest,plain,moreDetailedTest/0065.trace,raw/0702,checks/0702/audit.json,raw/0702/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000122545,1633771520,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0614,A,714,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_55_10_10.trace,raw/0714,checks/0714/audit.json,raw/0714/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at kodkod.engine.satlab.MaxSATSolver.addClause(MaxSATSolver.java:89)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:321)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodkod.engine.bool.MultiGate.accept(MultiGate.java:91)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:311)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodko",Alloy translation/solver,NA,NA,NA,22004148656,3491688448,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0583,A,718,Weak-A,constrained,weakening/weaken_antecedent/weaken_antecedent_90_10_10.trace,raw/0718,checks/0718/audit.json,raw/0718/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000123710,3479977984,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0281,A,721,equal,plain,equal/0020.trace,raw/0721,checks/0721/audit.json,raw/0721/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000172438,965726208,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0252,A,723,disjunctedExistence,plain,disjunctedExistence/0057.trace,raw/0723,checks/0723/audit.json,raw/0723/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000112332,1261617152,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0252,M,724,disjunctedExistence,plain,disjunctedExistence/0057.trace,raw/0724,checks/0724/audit.json,raw/0724/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,134,NA,30000249525,431853568,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0328,A,727,increasingNumVariables,plain,increasingNumVariables/0024.trace,raw/0727,checks/0727/audit.json,raw/0727/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000218457,495927296,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0328,M,728,increasingNumVariables,plain,increasingNumVariables/0024.trace,raw/0728,checks/0728/audit.json,raw/0728/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,37,NA,30000108793,164790272,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0440,M,729,moreDetailedTest,plain,moreDetailedTest/0081.trace,raw/0729,checks/0729/audit.json,raw/0729/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000111506,755175424,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0440,A,730,moreDetailedTest,plain,moreDetailedTest/0081.trace,raw/0730,checks/0730/audit.json,raw/0730/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000099287,3007713280,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0124,A,737,5to10Traces,plain,5to10Traces/0130.trace,raw/0737,checks/0737/audit.json,raw/0737/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000114187,1966608384,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0124,M,738,5to10Traces,plain,5to10Traces/0130.trace,raw/0738,checks/0738/audit.json,raw/0738/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000162332,466546688,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0573,A,741,Weak-A,constrained,weakening/weaken_antecedent/weaken_antecedent_45_10_10.trace,raw/0741,checks/0741/audit.json,raw/0741/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:307)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodkod.engine.bool.MultiGate.accept(MultiGate.java:91)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:311)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodkod.engine.bool.MultiGate.accept(MultiGate.java:91)
+	at kodkod.engine.fo",Alloy translation/solver,NA,NA,NA,14107957511,3478360064,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0229,A,751,baseTest,plain,baseTest/0039.trace,raw/0751,checks/0751/audit.json,raw/0751/receipt.json,CAPACITY,NA,CAPACITY,1,"Exception in thread ""main"" Type error:
+Translation capacity exceeded.
+In this scope, universe contains 2026 atoms
+and relations of arity 3 cannot be represented.
+Visit http://alloy.mit.edu/ for advice on refactoring.
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.rethrow(TranslateAlloyToKodkod.java:411)
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:533)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+",Alloy translation capacity,NA,NA,NA,7997902354,613953536,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0352,M,761,increasingNumVariables,plain,increasingNumVariables/0048.trace,raw/0761,checks/0761/audit.json,raw/0761/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,264,NA,30000150658,169656320,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0352,A,762,increasingNumVariables,plain,increasingNumVariables/0048.trace,raw/0762,checks/0762/audit.json,raw/0762/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000213689,752062464,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0077,M,763,5to10Traces,plain,5to10Traces/0078.trace,raw/0763,checks/0763/audit.json,raw/0763/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,18,NA,30000105564,332468224,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":11921400491,""fromCall"":5,""gains"":[-7],""objective"":[7],""valid"":true}"
+T0077,A,764,5to10Traces,plain,5to10Traces/0078.trace,raw/0764,checks/0764/audit.json,raw/0764/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000171684,1803313152,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0416,M,765,moreDetailedTest,plain,moreDetailedTest/0057.trace,raw/0765,checks/0765/audit.json,raw/0765/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,18,NA,30000129312,281300992,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":10410413418,""fromCall"":4,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0416,A,766,moreDetailedTest,plain,moreDetailedTest/0057.trace,raw/0766,checks/0766/audit.json,raw/0766/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000108843,1688281088,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0509,A,768,P-live,constrained,peterson/extra_traces/liveness4.trace,raw/0768,checks/0768/audit.json,raw/0768/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.minisat.constraints.cnf.OriginalBinaryClause.brandNewClause(OriginalBinaryClause.java:72)
+	at org.sat4j.pb.constraints.UnitBinaryWLClauseConstructor.constructClause(UnitBinaryWLClauseConstructor.java:54)
+	at org.sat4j.pb.constraints.AbstractPBClauseCardConstrDataStructure.constructClause(AbstractPBClauseCardConstrDataStructure.java:181)
+	at org.sat4j.pb.constraints.AbstractPBClauseCardConstrDataStructure.createClause(AbstractPBClauseCardConst",Alloy translation/solver,NA,NA,NA,29040252584,3501305856,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0454,A,775,moreDetailedTest,plain,moreDetailedTest/0095.trace,raw/0775,checks/0775/audit.json,raw/0775/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000118927,2855063552,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0336,A,777,increasingNumVariables,plain,increasingNumVariables/0032.trace,raw/0777,checks/0777/audit.json,raw/0777/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000165990,713924608,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0336,M,778,increasingNumVariables,plain,increasingNumVariables/0032.trace,raw/0778,checks/0778/audit.json,raw/0778/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,70,NA,30000164019,169680896,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0483,A,784,moreDetailedTest,plain,moreDetailedTest/0124.trace,raw/0784,checks/0784/audit.json,raw/0784/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000116580,787894272,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0314,A,786,increasingNumVariables,plain,increasingNumVariables/0010.trace,raw/0786,checks/0786/audit.json,raw/0786/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000104408,745287680,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0478,A,787,moreDetailedTest,plain,moreDetailedTest/0119.trace,raw/0787,checks/0787/audit.json,raw/0787/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000163930,1918267392,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0030,A,789,5to10Traces,plain,5to10Traces/0030.trace,raw/0789,checks/0789/audit.json,raw/0789/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000172797,1171759104,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0208,A,795,baseTest,plain,baseTest/0018.trace,raw/0795,checks/0795/audit.json,raw/0795/receipt.json,CAPACITY,NA,CAPACITY,1,"Exception in thread ""main"" Type error:
+Translation capacity exceeded.
+In this scope, universe contains 2029 atoms
+and relations of arity 3 cannot be represented.
+Visit http://alloy.mit.edu/ for advice on refactoring.
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.rethrow(TranslateAlloyToKodkod.java:411)
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:533)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+",Alloy translation capacity,NA,NA,NA,7951049328,608399360,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0208,M,796,baseTest,plain,baseTest/0018.trace,raw/0796,checks/0796/audit.json,raw/0796/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,18,NA,30000189716,1021157376,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":14964873549,""fromCall"":3,""gains"":[-5],""objective"":[5],""valid"":true}"
+T0582,A,802,Weak-A,constrained,weakening/weaken_antecedent/weaken_antecedent_85_10_10.trace,raw/0802,checks/0802/audit.json,raw/0802/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000172123,3482615808,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0430,A,805,moreDetailedTest,plain,moreDetailedTest/0071.trace,raw/0805,checks/0805/audit.json,raw/0805/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000100443,1337356288,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0430,M,806,moreDetailedTest,plain,moreDetailedTest/0071.trace,raw/0806,checks/0806/audit.json,raw/0806/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000164365,244920320,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0575,A,808,Weak-A,constrained,weakening/weaken_antecedent/weaken_antecedent_55_10_10.trace,raw/0808,checks/0808/audit.json,raw/0808/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at kodkod.engine.satlab.MaxSATSolver.addClause(MaxSATSolver.java:89)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:321)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodkod.engine.bool.MultiGate.accept(MultiGate.java:91)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:311)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodko",Alloy translation/solver,NA,NA,NA,20976260642,3460771840,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0185,A,810,5to10Traces,plain,5to10Traces/0192.trace,raw/0810,checks/0810/audit.json,raw/0810/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000134972,2006884352,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0240,M,815,disjunctedExistence,plain,disjunctedExistence/0018.trace,raw/0815,checks/0815/audit.json,raw/0815/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,36,NA,30000179349,474611712,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0240,A,816,disjunctedExistence,plain,disjunctedExistence/0018.trace,raw/0816,checks/0816/audit.json,raw/0816/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000115362,1503301632,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0318,A,817,increasingNumVariables,plain,increasingNumVariables/0014.trace,raw/0817,checks/0817/audit.json,raw/0817/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000114116,1089343488,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0510,A,821,P-live,constrained,peterson/extra_traces/liveness5.trace,raw/0821,checks/0821/audit.json,raw/0821/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.<init>(Vec.java:100)
+	at org.sat4j.core.Vec.<init>(Vec.java:74)
+	at org.sat4j.minisat.constraints.cnf.Lits.getFromPool(Lits.java:125)
+	at org.sat4j.minisat.core.Solver.dimacs2internal(Solver.java:180)
+	at org.sat4j.minisat.core.Solver.addClause(Solver.java:400)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecor",Alloy translation/solver,NA,NA,NA,29831005243,3498528768,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0343,M,829,increasingNumVariables,plain,increasingNumVariables/0039.trace,raw/0829,checks/0829/audit.json,raw/0829/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,70,NA,30000105108,222736384,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0343,A,830,increasingNumVariables,plain,increasingNumVariables/0039.trace,raw/0830,checks/0830/audit.json,raw/0830/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000125237,1325879296,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0623,A,831,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_95_10_10.trace,raw/0831,checks/0831/audit.json,raw/0831/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000165434,3527581696,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0479,A,834,moreDetailedTest,plain,moreDetailedTest/0120.trace,raw/0834,checks/0834/audit.json,raw/0834/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000157778,2169606144,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0507,A,836,P-live,constrained,peterson/extra_traces/liveness2.trace,raw/0836,checks/0836/audit.json,raw/0836/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.ensure(Vec.java:176)
+	at org.sat4j.core.Vec.push(Vec.java:183)
+	at org.sat4j.minisat.constraints.cnf.Lits.watch(Lits.java:244)
+	at org.sat4j.minisat.constraints.cnf.OriginalWLClause.register(OriginalWLClause.java:54)
+	at org.sat4j.minisat.constraints.cnf.OriginalWLClause.brandNewClause(OriginalWLClause.java:81)
+	at org.sat4j.pb.constraints.UnitBinaryWLClauseConstructor.constructClause(UnitBinaryWLClauseConstructor.java:56)
+	at org.sa",Alloy translation/solver,NA,NA,NA,29605089101,3481178112,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0230,A,843,baseTest,plain,baseTest/0040.trace,raw/0843,checks/0843/audit.json,raw/0843/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000132354,1302315008,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0050,A,846,5to10Traces,plain,5to10Traces/0050.trace,raw/0846,checks/0846/audit.json,raw/0846/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000105716,1138757632,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0235,A,861,disjunctedExistence,plain,disjunctedExistence/0006.trace,raw/0861,checks/0861/audit.json,raw/0861/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000127450,1662816256,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0235,M,862,disjunctedExistence,plain,disjunctedExistence/0006.trace,raw/0862,checks/0862/audit.json,raw/0862/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,36,NA,30000114583,257302528,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0401,A,866,moreDetailedTest,plain,moreDetailedTest/0042.trace,raw/0866,checks/0866/audit.json,raw/0866/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000107946,1164124160,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0620,A,873,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_80_10_10.trace,raw/0873,checks/0873/audit.json,raw/0873/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000165333,3458482176,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0338,M,883,increasingNumVariables,plain,increasingNumVariables/0034.trace,raw/0883,checks/0883/audit.json,raw/0883/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,70,NA,30000105346,186531840,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0338,A,884,increasingNumVariables,plain,increasingNumVariables/0034.trace,raw/0884,checks/0884/audit.json,raw/0884/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000180433,891785216,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0342,A,887,increasingNumVariables,plain,increasingNumVariables/0038.trace,raw/0887,checks/0887/audit.json,raw/0887/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000114517,1224048640,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0342,M,888,increasingNumVariables,plain,increasingNumVariables/0038.trace,raw/0888,checks/0888/audit.json,raw/0888/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,70,NA,30000108467,234012672,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0577,A,889,Weak-A,constrained,weakening/weaken_antecedent/weaken_antecedent_60_10_10.trace,raw/0889,checks/0889/audit.json,raw/0889/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3482)
+	at java.base/java.util.ArrayList.grow(ArrayList.java:237)
+	at java.base/java.util.ArrayList.grow(ArrayList.java:244)
+	at java.base/java.util.ArrayList.add(ArrayList.java:483)
+	at java.base/java.util.ArrayList.add(ArrayList.java:496)
+	at kodkod.engine.satlab.MaxSATSolver.addClause(MaxSATSolver.java:89)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:346)
+	at kodkod.engine.fo",Alloy translation/solver,NA,NA,NA,26206920596,3518017536,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0388,A,893,moreDetailedTest,plain,moreDetailedTest/0029.trace,raw/0893,checks/0893/audit.json,raw/0893/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000168926,1675345920,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0578,A,900,Weak-A,constrained,weakening/weaken_antecedent/weaken_antecedent_65_10_10.trace,raw/0900,checks/0900/audit.json,raw/0900/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000108518,3460521984,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0332,M,917,increasingNumVariables,plain,increasingNumVariables/0028.trace,raw/0917,checks/0917/audit.json,raw/0917/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,37,NA,30000150912,205852672,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0332,A,918,increasingNumVariables,plain,increasingNumVariables/0028.trace,raw/0918,checks/0918/audit.json,raw/0918/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000162985,906833920,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0435,A,921,moreDetailedTest,plain,moreDetailedTest/0076.trace,raw/0921,checks/0921/audit.json,raw/0921/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000115648,1486581760,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0435,M,922,moreDetailedTest,plain,moreDetailedTest/0076.trace,raw/0922,checks/0922/audit.json,raw/0922/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000106306,348790784,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0316,A,923,increasingNumVariables,plain,increasingNumVariables/0012.trace,raw/0923,checks/0923/audit.json,raw/0923/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000105730,923176960,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0533,A,926,RR,constrained,robot/RRtrace/order7.trace,raw/0926,checks/0926/audit.json,raw/0926/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.minisat.constraints.cnf.OriginalBinaryClause.brandNewClause(OriginalBinaryClause.java:72)
+	at org.sat4j.pb.constraints.UnitBinaryWLClauseConstructor.constructClause(UnitBinaryWLClauseConstructor.java:54)
+	at org.sat4j.pb.constraints.AbstractPBClauseCardConstrDataStructure.constructClause(AbstractPBClauseCardConstrDataStructure.java:181)
+	at org.sat4j.pb.constraints.AbstractPBClauseCardConstrDataStructure.createClause(AbstractPBClauseCardConst",Alloy translation/solver,NA,NA,NA,13529336109,3495813120,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0062,A,936,5to10Traces,plain,5to10Traces/0062.trace,raw/0936,checks/0936/audit.json,raw/0936/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000121517,2279366656,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0174,A,937,5to10Traces,plain,5to10Traces/0181.trace,raw/0937,checks/0937/audit.json,raw/0937/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000175185,1481945088,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0180,A,940,5to10Traces,plain,5to10Traces/0187.trace,raw/0940,checks/0940/audit.json,raw/0940/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000128093,2648465408,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0222,A,947,baseTest,plain,baseTest/0032.trace,raw/0947,checks/0947/audit.json,raw/0947/receipt.json,CAPACITY,NA,CAPACITY,1,"Exception in thread ""main"" Type error:
+Translation capacity exceeded.
+In this scope, universe contains 2026 atoms
+and relations of arity 3 cannot be represented.
+Visit http://alloy.mit.edu/ for advice on refactoring.
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.rethrow(TranslateAlloyToKodkod.java:411)
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:533)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+",Alloy translation capacity,NA,NA,NA,6029484971,583942144,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0313,A,950,increasingNumVariables,plain,increasingNumVariables/0009.trace,raw/0950,checks/0950/audit.json,raw/0950/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000174430,720429056,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0286,A,958,equal,plain,equal/0025.trace,raw/0958,checks/0958/audit.json,raw/0958/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000109455,1433677824,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0390,A,961,moreDetailedTest,plain,moreDetailedTest/0031.trace,raw/0961,checks/0961/audit.json,raw/0961/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000128085,1476845568,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0065,A,964,5to10Traces,plain,5to10Traces/0065.trace,raw/0964,checks/0964/audit.json,raw/0964/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000096918,2588057600,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0231,A,973,baseTest,plain,baseTest/0041.trace,raw/0973,checks/0973/audit.json,raw/0973/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000184292,1896923136,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0534,A,975,RR,constrained,robot/RRtrace/order8.trace,raw/0975,checks/0975/audit.json,raw/0975/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at kodkod.engine.satlab.MaxSATSolver.addClause(MaxSATSolver.java:89)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:321)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodkod.engine.bool.MultiGate.accept(MultiGate.java:91)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:311)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodko",Alloy translation/solver,NA,NA,NA,16418213198,3505782784,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0433,M,981,moreDetailedTest,plain,moreDetailedTest/0074.trace,raw/0981,checks/0981/audit.json,raw/0981/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000214045,310972416,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0433,A,982,moreDetailedTest,plain,moreDetailedTest/0074.trace,raw/0982,checks/0982/audit.json,raw/0982/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000176108,1681088512,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0183,A,984,5to10Traces,plain,5to10Traces/0190.trace,raw/0984,checks/0984/audit.json,raw/0984/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000117331,1600294912,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0325,A,985,increasingNumVariables,plain,increasingNumVariables/0021.trace,raw/0985,checks/0985/audit.json,raw/0985/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000153268,1066704896,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0325,M,986,increasingNumVariables,plain,increasingNumVariables/0021.trace,raw/0986,checks/0986/audit.json,raw/0986/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,20,NA,30000166054,220483584,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":21117210705,""fromCall"":5,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0046,A,987,5to10Traces,plain,5to10Traces/0046.trace,raw/0987,checks/0987/audit.json,raw/0987/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000170665,642396160,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0453,A,989,moreDetailedTest,plain,moreDetailedTest/0094.trace,raw/0989,checks/0989/audit.json,raw/0989/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000129521,2300583936,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0086,A,1000,5to10Traces,plain,5to10Traces/0087.trace,raw/1000,checks/1000/audit.json,raw/1000/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000116251,2648268800,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0184,A,1012,5to10Traces,plain,5to10Traces/0191.trace,raw/1012,checks/1012/audit.json,raw/1012/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000124894,3467558912,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0287,A,1017,equal,plain,equal/0026.trace,raw/1017,checks/1017/audit.json,raw/1017/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000125433,2976145408,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0348,M,1021,increasingNumVariables,plain,increasingNumVariables/0044.trace,raw/1021,checks/1021/audit.json,raw/1021/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,135,NA,30000112013,217223168,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0348,A,1022,increasingNumVariables,plain,increasingNumVariables/0044.trace,raw/1022,checks/1022/audit.json,raw/1022/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000135242,858779648,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0371,A,1026,moreDetailedTest,plain,moreDetailedTest/0012.trace,raw/1026,checks/1026/audit.json,raw/1026/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000127120,753717248,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0324,A,1029,increasingNumVariables,plain,increasingNumVariables/0020.trace,raw/1029,checks/1029/audit.json,raw/1029/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000114813,997011456,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0324,M,1030,increasingNumVariables,plain,increasingNumVariables/0020.trace,raw/1030,checks/1030/audit.json,raw/1030/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,20,NA,30000111109,203071488,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":18250122380,""fromCall"":5,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0477,A,1031,moreDetailedTest,plain,moreDetailedTest/0118.trace,raw/1031,checks/1031/audit.json,raw/1031/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000120734,1687490560,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0083,A,1035,5to10Traces,plain,5to10Traces/0084.trace,raw/1035,checks/1035/audit.json,raw/1035/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000123565,1270972416,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0083,M,1036,5to10Traces,plain,5to10Traces/0084.trace,raw/1036,checks/1036/audit.json,raw/1036/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,18,NA,30000124819,452251648,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":25579059227,""fromCall"":4,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0200,A,1038,baseTest,plain,baseTest/0010.trace,raw/1038,checks/1038/audit.json,raw/1038/receipt.json,CAPACITY,NA,CAPACITY,1,"Exception in thread ""main"" Type error:
+Translation capacity exceeded.
+In this scope, universe contains 1526 atoms
+and relations of arity 3 cannot be represented.
+Visit http://alloy.mit.edu/ for advice on refactoring.
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.rethrow(TranslateAlloyToKodkod.java:411)
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:533)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+",Alloy translation capacity,NA,NA,NA,3650860270,521596928,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0264,A,1040,equal,plain,equal/0003.trace,raw/1040,checks/1040/audit.json,raw/1040/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000119279,1492246528,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0482,A,1042,moreDetailedTest,plain,moreDetailedTest/0123.trace,raw/1042,checks/1042/audit.json,raw/1042/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000108803,3454881792,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0239,A,1043,disjunctedExistence,plain,disjunctedExistence/0015.trace,raw/1043,checks/1043/audit.json,raw/1043/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000107153,1402429440,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0239,M,1044,disjunctedExistence,plain,disjunctedExistence/0015.trace,raw/1044,checks/1044/audit.json,raw/1044/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,36,NA,30000146139,427339776,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0260,M,1045,disjunctedExistence,plain,disjunctedExistence/0069.trace,raw/1045,checks/1045/audit.json,raw/1045/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,134,NA,30000117557,971538432,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0260,A,1046,disjunctedExistence,plain,disjunctedExistence/0069.trace,raw/1046,checks/1046/audit.json,raw/1046/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000107908,2415144960,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0512,A,1052,P-safe,constrained,peterson/extra_traces/safety2.trace,raw/1052,checks/1052/audit.json,raw/1052/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.<init>(Vec.java:100)
+	at org.sat4j.core.Vec.<init>(Vec.java:74)
+	at org.sat4j.minisat.constraints.cnf.Lits.getFromPool(Lits.java:125)
+	at org.sat4j.minisat.core.Solver.dimacs2internal(Solver.java:180)
+	at org.sat4j.minisat.core.Solver.addClause(Solver.java:400)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecor",Alloy translation/solver,NA,NA,NA,29030420912,3481833472,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0366,A,1054,moreDetailedTest,plain,moreDetailedTest/0007.trace,raw/1054,checks/1054/audit.json,raw/1054/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000132548,2082643968,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0585,A,1055,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_100_10_10.trace,raw/1055,checks/1055/audit.json,raw/1055/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000132862,3478548480,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0519,A,1057,RA,constrained,robot/RAtrace/final4.trace,raw/1057,checks/1057/audit.json,raw/1057/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.minisat.constraints.cnf.Lits.getFromPool(Lits.java:125)
+	at org.sat4j.minisat.core.Solver.dimacs2internal(Solver.java:180)
+	at org.sat4j.minisat.core.Solver.addClause(Solver.java:400)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.maxsat.WeightedMaxSatDecorator.a",Alloy translation/solver,NA,NA,NA,15300731612,3480018944,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0327,M,1059,increasingNumVariables,plain,increasingNumVariables/0023.trace,raw/1059,checks/1059/audit.json,raw/1059/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,20,NA,30000115638,210165760,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0327,A,1060,increasingNumVariables,plain,increasingNumVariables/0023.trace,raw/1060,checks/1060/audit.json,raw/1060/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000114314,1211179008,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0278,A,1063,equal,plain,equal/0017.trace,raw/1063,checks/1063/audit.json,raw/1063/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000132518,1964978176,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0207,A,1065,baseTest,plain,baseTest/0017.trace,raw/1065,checks/1065/audit.json,raw/1065/receipt.json,CAPACITY,NA,CAPACITY,1,"Exception in thread ""main"" Type error:
+Translation capacity exceeded.
+In this scope, universe contains 1529 atoms
+and relations of arity 3 cannot be represented.
+Visit http://alloy.mit.edu/ for advice on refactoring.
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.rethrow(TranslateAlloyToKodkod.java:411)
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:533)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+",Alloy translation capacity,NA,NA,NA,4792827684,575156224,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0514,A,1075,P-safe,constrained,peterson/extra_traces/safety4.trace,raw/1075,checks/1075/audit.json,raw/1075/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.<init>(Vec.java:100)
+	at org.sat4j.core.Vec.<init>(Vec.java:74)
+	at org.sat4j.minisat.constraints.cnf.Lits.getFromPool(Lits.java:125)
+	at org.sat4j.minisat.core.Solver.dimacs2internal(Solver.java:180)
+	at org.sat4j.minisat.core.Solver.addClause(Solver.java:400)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecor",Alloy translation/solver,NA,NA,NA,29464531582,3470966784,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0425,M,1081,moreDetailedTest,plain,moreDetailedTest/0066.trace,raw/1081,checks/1081/audit.json,raw/1081/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,18,NA,30000129095,831860736,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":24561986508,""fromCall"":4,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0425,A,1082,moreDetailedTest,plain,moreDetailedTest/0066.trace,raw/1082,checks/1082/audit.json,raw/1082/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000113669,1695653888,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0191,A,1084,baseTest,plain,baseTest/0001.trace,raw/1084,checks/1084/audit.json,raw/1084/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000122324,1456168960,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0178,A,1085,5to10Traces,plain,5to10Traces/0185.trace,raw/1085,checks/1085/audit.json,raw/1085/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000118914,2317312000,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0267,A,1088,equal,plain,equal/0006.trace,raw/1088,checks/1088/audit.json,raw/1088/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000114550,765792256,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0210,A,1092,baseTest,plain,baseTest/0020.trace,raw/1092,checks/1092/audit.json,raw/1092/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000184749,1963143168,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0241,A,1093,disjunctedExistence,plain,disjunctedExistence/0021.trace,raw/1093,checks/1093/audit.json,raw/1093/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000118622,2117373952,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0241,M,1094,disjunctedExistence,plain,disjunctedExistence/0021.trace,raw/1094,checks/1094/audit.json,raw/1094/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,36,NA,30000114700,551456768,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0532,A,1097,RR,constrained,robot/RRtrace/order6.trace,raw/1097,checks/1097/audit.json,raw/1097/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.VecInt.ensure(VecInt.java:309)
+	at org.sat4j.core.VecInt.growTo(VecInt.java:301)
+	at org.sat4j.minisat.core.Heap.setBounds(Heap.java:111)
+	at org.sat4j.minisat.orders.VarOrderHeap.init(VarOrderHeap.java:211)
+	at org.sat4j.pb.orders.VarOrderHeapObjective.init(VarOrderHeapObjective.java:68)
+	at org.sat4j.minisat.core.Solver.isSatisfiable(Solver.java:1900)
+	at org.sat4j.tools.SolverDecorator.isSatisfiable(SolverDecorator.java:114)
+	at org.s",Alloy translation/solver,NA,NA,NA,11644242277,3501076480,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0048,A,1099,5to10Traces,plain,5to10Traces/0048.trace,raw/1099,checks/1099/audit.json,raw/1099/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000131356,976609280,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0034,A,1106,5to10Traces,plain,5to10Traces/0034.trace,raw/1106,checks/1106/audit.json,raw/1106/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000111843,1642221568,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0259,A,1108,disjunctedExistence,plain,disjunctedExistence/0067.trace,raw/1108,checks/1108/audit.json,raw/1108/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.ensure(Vec.java:176)
+	at org.sat4j.core.Vec.push(Vec.java:183)
+	at org.sat4j.minisat.core.Solver.addConstr(Solver.java:2164)
+	at org.sat4j.minisat.core.Solver.addClause(Solver.java:401)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.maxsat.WeightedMaxSat",Alloy translation/solver,NA,NA,NA,24169216026,3502170112,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0215,A,1109,baseTest,plain,baseTest/0025.trace,raw/1109,checks/1109/audit.json,raw/1109/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000106896,2000519168,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0546,A,1113,Weak-A,constrained,weakening/weaken_antecedent/weaken_antecedent_100_10_10.trace,raw/1113,checks/1113/audit.json,raw/1113/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000174427,3468627968,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0176,A,1116,5to10Traces,plain,5to10Traces/0183.trace,raw/1116,checks/1116/audit.json,raw/1116/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000126386,1867960320,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0347,A,1121,increasingNumVariables,plain,increasingNumVariables/0043.trace,raw/1121,checks/1121/audit.json,raw/1121/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000117665,726106112,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0347,M,1122,increasingNumVariables,plain,increasingNumVariables/0043.trace,raw/1122,checks/1122/audit.json,raw/1122/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,135,NA,30000094231,208498688,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0082,A,1124,5to10Traces,plain,5to10Traces/0083.trace,raw/1124,checks/1124/audit.json,raw/1124/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000105164,2221453312,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0362,A,1126,moreDetailedTest,plain,moreDetailedTest/0003.trace,raw/1126,checks/1126/audit.json,raw/1126/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000110661,1286795264,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0302,A,1132,equal,plain,equal/0041.trace,raw/1132,checks/1132/audit.json,raw/1132/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000135894,752697344,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0251,A,1133,disjunctedExistence,plain,disjunctedExistence/0055.trace,raw/1133,checks/1133/audit.json,raw/1133/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000199906,2463727616,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0251,M,1134,disjunctedExistence,plain,disjunctedExistence/0055.trace,raw/1134,checks/1134/audit.json,raw/1134/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,134,NA,30000121845,406523904,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0397,A,1135,moreDetailedTest,plain,moreDetailedTest/0038.trace,raw/1135,checks/1135/audit.json,raw/1135/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000128371,1699504128,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0331,M,1139,increasingNumVariables,plain,increasingNumVariables/0027.trace,raw/1139,checks/1139/audit.json,raw/1139/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,37,NA,30000143476,193314816,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":10410046253,""fromCall"":5,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0331,A,1140,increasingNumVariables,plain,increasingNumVariables/0027.trace,raw/1140,checks/1140/audit.json,raw/1140/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000117468,737980416,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0080,A,1142,5to10Traces,plain,5to10Traces/0081.trace,raw/1142,checks/1142/audit.json,raw/1142/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000159031,2066190336,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0529,A,1146,RR,constrained,robot/RRtrace/order2.trace,raw/1146,checks/1146/audit.json,raw/1146/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.<init>(Vec.java:100)
+	at org.sat4j.core.Vec.<init>(Vec.java:74)
+	at org.sat4j.minisat.constraints.cnf.Lits.getFromPool(Lits.java:123)
+	at org.sat4j.minisat.core.Solver.dimacs2internal(Solver.java:180)
+	at org.sat4j.minisat.core.Solver.addClause(Solver.java:400)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecor",Alloy translation/solver,NA,NA,NA,13147487906,3480674304,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0574,A,1152,Weak-A,constrained,weakening/weaken_antecedent/weaken_antecedent_50_10_10.trace,raw/1152,checks/1152/audit.json,raw/1152/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at kodkod.engine.satlab.MaxSATSolver.addClause(MaxSATSolver.java:89)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:321)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodkod.engine.bool.MultiGate.accept(MultiGate.java:91)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:311)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator$1.visit(Bool2CNFTranslator.java:72)
+	at kodko",Alloy translation/solver,NA,NA,NA,17444210722,3480461312,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0364,M,1157,moreDetailedTest,plain,moreDetailedTest/0005.trace,raw/1157,checks/1157/audit.json,raw/1157/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,10,NA,30000196174,389738496,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":4268655939,""fromCall"":4,""gains"":[-7],""objective"":[7],""valid"":true}"
+T0364,A,1158,moreDetailedTest,plain,moreDetailedTest/0005.trace,raw/1158,checks/1158/audit.json,raw/1158/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000124567,1600249856,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0049,A,1160,5to10Traces,plain,5to10Traces/0049.trace,raw/1160,checks/1160/audit.json,raw/1160/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000105810,1710444544,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0221,A,1161,baseTest,plain,baseTest/0031.trace,raw/1161,checks/1161/audit.json,raw/1161/receipt.json,CAPACITY,NA,CAPACITY,1,"Exception in thread ""main"" Type error:
+Translation capacity exceeded.
+In this scope, universe contains 1526 atoms
+and relations of arity 3 cannot be represented.
+Visit http://alloy.mit.edu/ for advice on refactoring.
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.rethrow(TranslateAlloyToKodkod.java:411)
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:533)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+",Alloy translation capacity,NA,NA,NA,3601339684,518361088,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0238,M,1163,disjunctedExistence,plain,disjunctedExistence/0012.trace,raw/1163,checks/1163/audit.json,raw/1163/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,36,NA,30000187493,353865728,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0238,A,1164,disjunctedExistence,plain,disjunctedExistence/0012.trace,raw/1164,checks/1164/audit.json,raw/1164/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000104507,1293508608,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0616,A,1170,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_60_10_10.trace,raw/1170,checks/1170/audit.json,raw/1170/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3482)
+	at java.base/java.util.ArrayList.grow(ArrayList.java:237)
+	at java.base/java.util.ArrayList.grow(ArrayList.java:244)
+	at java.base/java.util.ArrayList.add(ArrayList.java:483)
+	at java.base/java.util.ArrayList.add(ArrayList.java:496)
+	at kodkod.engine.satlab.MaxSATSolver.addClause(MaxSATSolver.java:89)
+	at kodkod.engine.fol2sat.Bool2CNFTranslator.visit(Bool2CNFTranslator.java:321)
+	at kodkod.engine.fo",Alloy translation/solver,NA,NA,NA,26477389918,3529121792,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0317,A,1171,increasingNumVariables,plain,increasingNumVariables/0013.trace,raw/1171,checks/1171/audit.json,raw/1171/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000131337,1049731072,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0078,M,1173,5to10Traces,plain,5to10Traces/0079.trace,raw/1173,checks/1173/audit.json,raw/1173/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,18,NA,30000134689,330264576,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0078,A,1174,5to10Traces,plain,5to10Traces/0079.trace,raw/1174,checks/1174/audit.json,raw/1174/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000167983,1921396736,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0052,A,1181,5to10Traces,plain,5to10Traces/0052.trace,raw/1181,checks/1181/audit.json,raw/1181/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000160594,1685848064,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0517,A,1186,RA,constrained,robot/RAtrace/final22.trace,raw/1186,checks/1186/audit.json,raw/1186/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.<init>(Vec.java:100)
+	at org.sat4j.core.Vec.<init>(Vec.java:74)
+	at org.sat4j.minisat.constraints.cnf.Lits.getFromPool(Lits.java:125)
+	at org.sat4j.minisat.core.Solver.dimacs2internal(Solver.java:180)
+	at org.sat4j.minisat.core.Solver.addClause(Solver.java:400)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecor",Alloy translation/solver,NA,NA,NA,17572578143,3464060928,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0370,A,1187,moreDetailedTest,plain,moreDetailedTest/0011.trace,raw/1187,checks/1187/audit.json,raw/1187/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000101006,3472257024,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0370,M,1188,moreDetailedTest,plain,moreDetailedTest/0011.trace,raw/1188,checks/1188/audit.json,raw/1188/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,10,NA,30000114910,1016041472,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":10042237301,""fromCall"":3,""gains"":[-7],""objective"":[7],""valid"":true}"
+T0349,M,1189,increasingNumVariables,plain,increasingNumVariables/0045.trace,raw/1189,checks/1189/audit.json,raw/1189/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,135,NA,30000167297,213262336,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0349,A,1190,increasingNumVariables,plain,increasingNumVariables/0045.trace,raw/1190,checks/1190/audit.json,raw/1190/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000111589,995676160,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0584,A,1192,Weak-A,constrained,weakening/weaken_antecedent/weaken_antecedent_95_10_10.trace,raw/1192,checks/1192/audit.json,raw/1192/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000227427,3486027776,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0391,A,1196,moreDetailedTest,plain,moreDetailedTest/0032.trace,raw/1196,checks/1196/audit.json,raw/1196/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000202205,1822289920,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0059,A,1198,5to10Traces,plain,5to10Traces/0059.trace,raw/1198,checks/1198/audit.json,raw/1198/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000348776,2012139520,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0256,A,1199,disjunctedExistence,plain,disjunctedExistence/0063.trace,raw/1199,checks/1199/audit.json,raw/1199/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000168400,2296410112,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0256,M,1200,disjunctedExistence,plain,disjunctedExistence/0063.trace,raw/1200,checks/1200/audit.json,raw/1200/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,134,NA,30000171168,617639936,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0188,A,1203,5to10Traces,plain,5to10Traces/0195.trace,raw/1203,checks/1203/audit.json,raw/1203/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.minisat.orders.AbstractPhaserecordingSelectionStrategy.init(AbstractPhaserecordingSelectionStrategy.java:48)
+	at org.sat4j.minisat.orders.VarOrderHeap.init(VarOrderHeap.java:208)
+	at org.sat4j.pb.orders.VarOrderHeapObjective.init(VarOrderHeapObjective.java:68)
+	at org.sat4j.minisat.core.Solver.isSatisfiable(Solver.java:1900)
+	at org.sat4j.tools.SolverDecorator.isSatisfiable(SolverDecorator.java:114)
+	at org.sat4j.pb.PseudoOptDecorator.admitAB",Alloy translation/solver,NA,NA,NA,15683627261,3493789696,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0368,A,1206,moreDetailedTest,plain,moreDetailedTest/0009.trace,raw/1206,checks/1206/audit.json,raw/1206/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000118014,2321207296,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0053,A,1208,5to10Traces,plain,5to10Traces/0053.trace,raw/1208,checks/1208/audit.json,raw/1208/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000115304,2608324608,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0429,A,1215,moreDetailedTest,plain,moreDetailedTest/0070.trace,raw/1215,checks/1215/audit.json,raw/1215/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000126334,1228865536,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0429,M,1216,moreDetailedTest,plain,moreDetailedTest/0070.trace,raw/1216,checks/1216/audit.json,raw/1216/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,18,NA,30000106964,249131008,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":12377915165,""fromCall"":5,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0266,A,1219,equal,plain,equal/0005.trace,raw/1219,checks/1219/audit.json,raw/1219/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000109096,3444576256,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0266,M,1220,equal,plain,equal/0005.trace,raw/1220,checks/1220/audit.json,raw/1220/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,10,NA,30000135619,1010155520,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":11851805840,""fromCall"":3,""gains"":[-7],""objective"":[7],""valid"":true}"
+T0167,A,1228,5to10Traces,plain,5to10Traces/0174.trace,raw/1228,checks/1228/audit.json,raw/1228/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000126870,1960742912,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0032,A,1231,5to10Traces,plain,5to10Traces/0032.trace,raw/1231,checks/1231/audit.json,raw/1231/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000124605,1274335232,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0189,A,1234,5to10Traces,plain,5to10Traces/0196.trace,raw/1234,checks/1234/audit.json,raw/1234/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000116817,1993605120,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0609,A,1236,Weak-C,constrained,weakening/weaken_consequent/weaken_consequent_30_10_10.trace,raw/1236,checks/1236/audit.json,raw/1236/receipt.json,OOM,NA,OOM,1,"Exception in thread ""main"" Fatal error:
+Unknown exception occurred: java.lang.OutOfMemoryError: Java heap space
+	at edu.mit.csail.sdg.translator.TranslateAlloyToKodkod.execute_command(TranslateAlloyToKodkod.java:541)
+	at cmu.s3d.ltl.learning.LTLLearner.learn(LTLLearner.kt:181)
+	at cmu.s3d.ltl.learning.LTLLearner.learn$default(LTLLearner.kt:167)
+	at AtlasOnceKt.main(AtlasOnce.kt:25)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.sat4j.core.Vec.<init>(Vec.java:100)
+	at org.sat4j.core.Vec.<init>(Vec.java:74)
+	at org.sat4j.minisat.constraints.cnf.Lits.getFromPool(Lits.java:123)
+	at org.sat4j.minisat.core.Solver.dimacs2internal(Solver.java:180)
+	at org.sat4j.minisat.core.Solver.addClause(Solver.java:400)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecorator.addClause(SolverDecorator.java:235)
+	at org.sat4j.tools.SolverDecor",Alloy translation/solver,NA,NA,NA,11688915079,3496345600,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0206,A,1240,baseTest,plain,baseTest/0016.trace,raw/1240,checks/1240/audit.json,raw/1240/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000110018,889688064,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0071,A,1241,5to10Traces,plain,5to10Traces/0072.trace,raw/1241,checks/1241/audit.json,raw/1241/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000116734,1186406400,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0071,M,1242,5to10Traces,plain,5to10Traces/0072.trace,raw/1242,checks/1242/audit.json,raw/1242/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,verified witness only,18,NA,30000106729,234213376,NA,NA,NONE,NA,NO_CLAIM,NA,NA,"{""badSamples"":[],""checkedNs"":15425547457,""fromCall"":5,""gains"":[-8],""objective"":[8],""valid"":true}"
+T0438,A,1243,moreDetailedTest,plain,moreDetailedTest/0079.trace,raw/1243,checks/1243/audit.json,raw/1243/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000103707,2341306368,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0438,M,1244,moreDetailedTest,plain,moreDetailedTest/0079.trace,raw/1244,checks/1244/audit.json,raw/1244/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,pending ASK,no verified witness logged,67,NA,30000172683,470040576,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
+T0036,A,1246,5to10Traces,plain,5to10Traces/0036.trace,raw/1246,checks/1246/audit.json,raw/1246/receipt.json,OUTER_TIMEOUT,NA,OUTER_TIMEOUT,-9,NA,learn (scope unknown),NA,NA,NA,30000194445,1485242368,NA,NA,NONE,NA,NO_CLAIM,NA,NA,NA
