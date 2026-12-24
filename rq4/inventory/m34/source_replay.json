@@ -1,0 +1,1 @@
+{"input":[56,72],"path":[5,8],"expected":[83,76],"events":["usr3_ai1_ce1","none"],"c_stdout":["83"],"c_stderr":["Invalid input: 72"],"java_first_path":["usr3_ai1_ce1","REJECT"],"java_access":213,"java_access_failed":1,"java_logs":3404,"java_logs_failed":1470}

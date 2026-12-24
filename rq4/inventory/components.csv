@@ -1,0 +1,4 @@
+component_id,grade,rows,unique,official_matches,constant_true,constant_false,dual,certified_dual,logs,extended,within_limit
+m217,T,40,20,20,11,4,5,5,3607,3607,3411
+m34,X,40,20,20,14,1,5,0,3404,3404,3326
+m85,X,40,20,20,10,1,9,0,3607,3607,1584

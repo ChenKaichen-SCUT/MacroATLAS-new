@@ -1,0 +1,17 @@
+--- S/algorithm_tree_new.py	2024-08-10 00:23:59.000000000 +0800
++++ SO/algorithm_tree_new.py	2026-12-24 23:29:55.871049130 +0800
+@@ -851,6 +851,14 @@
+ 
+             cLTL = LTL.substitute_sketch_type_0(substitutions)
+             cLTL.reduce()
++            import os, json
++            def export(node):
++                if node.left is None:
++                    return node.label
++                return [node.label,export(node.left)]+([] if node.right is None else [export(node.right)])
++            with open(os.path.join(os.environ["RQ_OUT"],"formula.json"),"x") as stream:
++                json.dump(export(cLTL),stream)
++                stream.write("\n")
+ 
+             if print_output:
+                 print(cLTL.prettyPrint(True))

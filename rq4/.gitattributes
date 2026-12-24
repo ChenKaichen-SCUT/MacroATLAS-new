@@ -1,0 +1,9 @@
+# The kit, observation patches, compact records and frozen input checks bind exact bytes.
+protocol/** -text -whitespace
+public_inputs/** -text -whitespace
+private/** -text -whitespace
+inventory/** -text -whitespace
+delivery/** -text -whitespace
+validation/** -text -whitespace
+reports/** -text -whitespace
+reproduce/** text eol=lf

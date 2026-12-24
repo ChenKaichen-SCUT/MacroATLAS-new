@@ -1,0 +1,17 @@
+{
+  "scope": "hand-derived only, not a solver run",
+  "P1": {
+    "right": "x0",
+    "vector": [
+      2,
+      4
+    ]
+  },
+  "P2": {
+    "right": "F0",
+    "vector": [
+      2,
+      3
+    ]
+  }
+}
