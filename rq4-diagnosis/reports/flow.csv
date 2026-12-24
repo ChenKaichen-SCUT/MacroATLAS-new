@@ -1,0 +1,7 @@
+component_id,task_kind,raw,unique,certified,certified_truth_matches,dual,within_budget,constructible,sufficient,representable,dispatched,eligibility_losses,M_L,M_V,A_L,A_V,S_L,S_V
+m217,repair,40,20,20,20,5,3,3,3,3,3,"{""CONSTANT_ON_MODEL"":15,""REF_OUT_OF_SCOPE"":2}",2,2,0,0,NA,NA
+m217,completion,40,20,20,20,5,3,3,3,3,3,"{""CONSTANT_ON_MODEL"":15,""REF_OUT_OF_SCOPE"":2}",3,2,0,0,2,1
+m34,repair,40,20,0,0,0,0,0,0,0,0,"{""MODEL_X"":20}",NA,NA,NA,NA,NA,NA
+m34,completion,40,20,0,0,0,0,0,0,0,0,"{""MODEL_X"":20}",NA,NA,NA,NA,NA,NA
+m85,repair,40,20,0,0,0,0,0,0,0,0,"{""MODEL_X"":20}",NA,NA,NA,NA,NA,NA
+m85,completion,40,20,0,0,0,0,0,0,0,0,"{""MODEL_X"":20}",NA,NA,NA,NA,NA,NA

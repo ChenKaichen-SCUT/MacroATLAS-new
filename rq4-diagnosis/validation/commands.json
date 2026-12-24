@@ -1,0 +1,3056 @@
+{
+  "scope": "phase commands normalized to variables. Outer successes include individual failures and timeouts. Details of nested preflight and formal commands follow.",
+  "phases": [
+    {
+      "phase": "G0",
+      "command": "sha256sum -c SHA256SUMS [KIT and E1]",
+      "exit": 0
+    },
+    {
+      "phase": "G0",
+      "command": "python3 -B reproduce/verify_public.py [E1]",
+      "exit": 0
+    },
+    {
+      "phase": "G0",
+      "command": "python3 -B $KIT/regression/check_rq4.py $OLD",
+      "exit": 0
+    },
+    {
+      "phase": "G0",
+      "command": "diff -u $KIT/regression/recalc.json recalc.json",
+      "exit": 0
+    },
+    {
+      "phase": "G0",
+      "command": "python3 -B $KIT/inspect_v1.py $OLD/rq4 $PRIVATE",
+      "exit": 0
+    },
+    {
+      "phase": "G0",
+      "command": "python3 -B $KIT/verify_schedule.py $OLD/rq4 --post",
+      "exit": 0
+    },
+    {
+      "phase": "G0",
+      "command": "python3 -B $KIT/bound_laws.py",
+      "exit": 0
+    },
+    {
+      "phase": "G0",
+      "command": "diff -u $KIT/laws_expected.json laws.json",
+      "exit": 0
+    },
+    {
+      "phase": "G0",
+      "command": "historical receipt comparison and external verification from old M",
+      "exit": 0
+    },
+    {
+      "phase": "G0",
+      "command": "E1 Spot products with explicit lasso evaluation",
+      "exit": 0
+    },
+    {
+      "phase": "G1",
+      "command": "git commit [S 8cc9df1]",
+      "exit": 0
+    },
+    {
+      "phase": "G1",
+      "command": "git commit [O d2ddf55]",
+      "exit": 0
+    },
+    {
+      "phase": "G1",
+      "command": "git commit [P 73d8619]",
+      "exit": 0
+    },
+    {
+      "phase": "G2",
+      "command": "independent pre-production source enumeration and rejection controls",
+      "exit": 0
+    },
+    {
+      "phase": "G2",
+      "command": "python3 -B m_history.py --sessions",
+      "exit": 0
+    },
+    {
+      "phase": "G2",
+      "command": "python3 -B more_sessions.py --sessions",
+      "exit": 0
+    },
+    {
+      "phase": "G2",
+      "command": "python3 -B mechanism.py",
+      "exit": 0
+    },
+    {
+      "phase": "G2",
+      "command": "bash runner/guest.sh diagnostic",
+      "exit": 0
+    },
+    {
+      "phase": "G2",
+      "command": "bash launcher/guest.sh adjusted",
+      "exit": 0
+    },
+    {
+      "phase": "G2",
+      "command": "python3 -B front.py",
+      "exit": 0
+    },
+    {
+      "phase": "G2",
+      "command": "java -Xms512m -Xmx4g -Xss16m -XX:MaxJavaStackTraceDepth=12000 -cp .:A/bin/Atlas.jar Front front/228-6-32-0 orig",
+      "exit": 0
+    },
+    {
+      "phase": "G2",
+      "command": "python3 -B native.py",
+      "exit": 0
+    },
+    {
+      "phase": "G2",
+      "command": "python3 -B inspect_paths.py",
+      "exit": 0
+    },
+    {
+      "phase": "G2",
+      "command": "python3 -B revalidate.py",
+      "exit": 0
+    },
+    {
+      "phase": "G2",
+      "command": "python3 -B evidence.py",
+      "exit": 0
+    },
+    {
+      "phase": "G2",
+      "command": "python3 -B finish_history.py",
+      "exit": 0
+    },
+    {
+      "phase": "G3",
+      "command": "git commit [integrate 435bfe0]",
+      "exit": 0
+    },
+    {
+      "phase": "G3",
+      "command": "python -B dry.py test",
+      "exit": 0
+    },
+    {
+      "phase": "G3",
+      "command": "git commit [candidate 1169722]",
+      "exit": 0
+    },
+    {
+      "phase": "G4",
+      "command": "git archive $REV",
+      "exit": 0
+    },
+    {
+      "phase": "G4",
+      "command": "python -B review.py",
+      "exit": 0
+    },
+    {
+      "phase": "G4",
+      "command": "javac -cp lib/AlloyMax-1.0.3.jar -d target/classes scripts/ReleaseSolver.java",
+      "exit": 0
+    },
+    {
+      "phase": "G4",
+      "command": "python -B tests/closure/check_retention.py ../B $REV",
+      "exit": 0
+    },
+    {
+      "phase": "G4",
+      "command": "git archive $REV [fresh C]",
+      "exit": 0
+    },
+    {
+      "phase": "G4",
+      "command": "sh scripts/build.sh",
+      "exit": 0
+    },
+    {
+      "phase": "G4",
+      "command": "python -B tests/closure/check_retention.py ../C-new",
+      "exit": 0
+    },
+    {
+      "phase": "G4",
+      "command": "python -B tests/closure/check_retention.py ../C-unseen $REV",
+      "exit": 0
+    },
+    {
+      "phase": "G4",
+      "command": "python -B tests/closure/retention_controls.py ../C-new",
+      "exit": 0
+    },
+    {
+      "phase": "G4",
+      "command": "bash $DRIVER/python_env.sh",
+      "exit": 0
+    },
+    {
+      "phase": "G4",
+      "command": "bash $DRIVER/prepare.sh $M_REPO $A_REPO $S_REPO",
+      "exit": 0
+    },
+    {
+      "phase": "G4",
+      "command": "python3 -B $KIT/verify_schedule.py out",
+      "exit": 0
+    },
+    {
+      "phase": "G4",
+      "command": "git commit [preregistration 6852efd]",
+      "exit": 0
+    },
+    {
+      "phase": "G5",
+      "command": "bash $DRIVER/guest.sh official",
+      "exit": 0
+    },
+    {
+      "phase": "G6",
+      "command": "bash $DRIVER/assess.sh",
+      "exit": 0
+    },
+    {
+      "phase": "G6",
+      "command": "env/bin/python -B $DRIVER/replay.py [within assess]",
+      "exit": 0
+    },
+    {
+      "phase": "G6",
+      "command": "env/bin/python -B $DRIVER/replay_models.py out [within assess]",
+      "exit": 0
+    },
+    {
+      "phase": "G6",
+      "command": "python3 -B $KIT/verify_schedule.py out --post",
+      "exit": 0
+    },
+    {
+      "phase": "G6",
+      "command": "env/bin/python -B open_regions.py",
+      "exit": 0
+    },
+    {
+      "phase": "G6",
+      "command": "env/bin/python -B $DRIVER/publish.py $PUBLIC",
+      "exit": 0
+    },
+    {
+      "phase": "G6",
+      "command": "python3 -B validation/audit_final.py $PUBLIC",
+      "exit": 0
+    },
+    {
+      "phase": "G6",
+      "command": "python3 -B $PUBLIC/reproduce/verify_public.py",
+      "exit": 0
+    }
+  ],
+  "invocations": {
+    "official": [
+      {
+        "id": "33cf22b08742d688",
+        "tool": "M",
+        "uid": 3000,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/33cf22b08742d688-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 4361855473,
+        "sha256": "dfdc1ad2a253fdd9e7547539562b6c890ab25477adbacd8d15fa267d54afd3e2"
+      },
+      {
+        "id": "33cf22b08742d688",
+        "tool": "A",
+        "uid": 3001,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 27558706048,
+        "sha256": "dfdc1ad2a253fdd9e7547539562b6c890ab25477adbacd8d15fa267d54afd3e2"
+      },
+      {
+        "id": "33cf22b08742d688",
+        "tool": "S",
+        "uid": 3002,
+        "argv": [
+          "python3",
+          "-B",
+          "main.py",
+          "-i",
+          "/in/job.trace",
+          "-s",
+          "|(!(F(f)),U(?1,|(f,a)))",
+          "-m",
+          "tree"
+        ],
+        "exit_code": -9,
+        "deadline": true,
+        "elapsed_ns": 180019338191,
+        "sha256": "8756e09d4f22069f0f07e328a0e2e6d4719ba506a6ac08a00892843306f8acc3"
+      },
+      {
+        "id": "bf03249e0eba295a",
+        "tool": "A",
+        "uid": 3003,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 20654111884,
+        "sha256": "393cd2f8fd0651987942b8344078ba2723aebf0a573133a1ef464acdd580f4a7"
+      },
+      {
+        "id": "bf03249e0eba295a",
+        "tool": "S",
+        "uid": 3004,
+        "argv": [
+          "python3",
+          "-B",
+          "main.py",
+          "-i",
+          "/in/job.trace",
+          "-s",
+          "|(!(F(f)),U(!(&(&(a,!(f)),X(?1))),|(f,b)))",
+          "-m",
+          "tree"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 133681672139,
+        "sha256": "f8500789a90717c4045d0061432c88eed2786bfcdd8a0d33425554103d2e8341"
+      },
+      {
+        "id": "bf03249e0eba295a",
+        "tool": "M",
+        "uid": 3005,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/bf03249e0eba295a-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 22602332631,
+        "sha256": "393cd2f8fd0651987942b8344078ba2723aebf0a573133a1ef464acdd580f4a7"
+      },
+      {
+        "id": "c3cc8145a76b4b2a",
+        "tool": "S",
+        "uid": 3006,
+        "argv": [
+          "python3",
+          "-B",
+          "main.py",
+          "-i",
+          "/in/job.trace",
+          "-s",
+          "G(|(!(&(e,F(c))),U(|(!(d),?1),c)))",
+          "-m",
+          "tree"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 137313579073,
+        "sha256": "f050b613bc7f5995c1ab435705ad451c6dfd38f5da6535a630b2bf00bfe78baf"
+      },
+      {
+        "id": "c3cc8145a76b4b2a",
+        "tool": "M",
+        "uid": 3007,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/c3cc8145a76b4b2a-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 10956278553,
+        "sha256": "aa4ebfc7cac7253b9a05ee050864d032c16ce80b9b72eb7aa6049bb4179c3f0a"
+      },
+      {
+        "id": "c3cc8145a76b4b2a",
+        "tool": "A",
+        "uid": 3008,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 31853346598,
+        "sha256": "aa4ebfc7cac7253b9a05ee050864d032c16ce80b9b72eb7aa6049bb4179c3f0a"
+      },
+      {
+        "id": "dfc1aae3bcb443d8",
+        "tool": "M",
+        "uid": 3009,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/dfc1aae3bcb443d8-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 11270773513,
+        "sha256": "33c3a9374d7330cb475432d225f604e4b4967e4d90e12c2a2c85ac6637581d08"
+      },
+      {
+        "id": "dfc1aae3bcb443d8",
+        "tool": "A",
+        "uid": 3010,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 20269874625,
+        "sha256": "33c3a9374d7330cb475432d225f604e4b4967e4d90e12c2a2c85ac6637581d08"
+      },
+      {
+        "id": "b42ec6fc11c2dc63",
+        "tool": "A",
+        "uid": 3011,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 54038080457,
+        "sha256": "fe47a4097a68b627b71ba490f5e50d713bfc019ac44fc128e19d8c29957c8080"
+      },
+      {
+        "id": "b42ec6fc11c2dc63",
+        "tool": "M",
+        "uid": 3012,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/b42ec6fc11c2dc63-M/out/native"
+        ],
+        "exit_code": -9,
+        "deadline": true,
+        "elapsed_ns": 180025913740,
+        "sha256": "fe47a4097a68b627b71ba490f5e50d713bfc019ac44fc128e19d8c29957c8080"
+      },
+      {
+        "id": "7aadeb573dfc05e6",
+        "tool": "M",
+        "uid": 3013,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/7aadeb573dfc05e6-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 11932660964,
+        "sha256": "9ef1055e405545d7112ac64d0e65feba4872378198faa952e96ab6f9588f0ee6"
+      },
+      {
+        "id": "7aadeb573dfc05e6",
+        "tool": "A",
+        "uid": 3014,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 20633379975,
+        "sha256": "9ef1055e405545d7112ac64d0e65feba4872378198faa952e96ab6f9588f0ee6"
+      },
+      {
+        "id": "a375da5907b150e0",
+        "tool": "M",
+        "uid": 3015,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/a375da5907b150e0-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 9703622740,
+        "sha256": "00a3aba71022b27467e71aeef1aa8b727b3de830155bcfb4e5b59aeea71fe9f6"
+      },
+      {
+        "id": "a375da5907b150e0",
+        "tool": "S",
+        "uid": 3016,
+        "argv": [
+          "python3",
+          "-B",
+          "main.py",
+          "-i",
+          "/in/job.trace",
+          "-s",
+          "G(|(!(&(e,F(c))),U(|(!(d),?1),c)))",
+          "-m",
+          "tree"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 115346001211,
+        "sha256": "f13ea230299b2646b26fcc1fd249d671cebe0feab192730d207306f8d918430f"
+      },
+      {
+        "id": "a375da5907b150e0",
+        "tool": "A",
+        "uid": 3017,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 41766247458,
+        "sha256": "00a3aba71022b27467e71aeef1aa8b727b3de830155bcfb4e5b59aeea71fe9f6"
+      },
+      {
+        "id": "6636f6d0e50237ed",
+        "tool": "S",
+        "uid": 3018,
+        "argv": [
+          "python3",
+          "-B",
+          "main.py",
+          "-i",
+          "/in/job.trace",
+          "-s",
+          "|(!(F(f)),U(?1,|(f,a)))",
+          "-m",
+          "tree"
+        ],
+        "exit_code": -9,
+        "deadline": true,
+        "elapsed_ns": 180018889668,
+        "sha256": "17cb629ccb10f1d51813edcc9d87b41188931c8f012ef9223cee1a3c4184d6c6"
+      },
+      {
+        "id": "6636f6d0e50237ed",
+        "tool": "A",
+        "uid": 3019,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 21500905303,
+        "sha256": "a95a73d52f27abe2db1914d0786674c8920ce04fda733ae30a52731297dea9c9"
+      },
+      {
+        "id": "6636f6d0e50237ed",
+        "tool": "M",
+        "uid": 3020,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/6636f6d0e50237ed-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 3183911792,
+        "sha256": "a95a73d52f27abe2db1914d0786674c8920ce04fda733ae30a52731297dea9c9"
+      },
+      {
+        "id": "731b30c50e019ba8",
+        "tool": "A",
+        "uid": 3021,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 21844651850,
+        "sha256": "7ce0355ab397a8087953e7ca7a8b7a896a98de1bc47eccaeaff7a65441b3b37b"
+      },
+      {
+        "id": "731b30c50e019ba8",
+        "tool": "M",
+        "uid": 3022,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/731b30c50e019ba8-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 22248536381,
+        "sha256": "7ce0355ab397a8087953e7ca7a8b7a896a98de1bc47eccaeaff7a65441b3b37b"
+      },
+      {
+        "id": "731b30c50e019ba8",
+        "tool": "S",
+        "uid": 3023,
+        "argv": [
+          "python3",
+          "-B",
+          "main.py",
+          "-i",
+          "/in/job.trace",
+          "-s",
+          "|(!(F(f)),U(!(&(&(a,!(f)),X(?1))),|(f,b)))",
+          "-m",
+          "tree"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 170443580213,
+        "sha256": "33f42f07ac581e0e14c7db80383ef8cac3801c788fac148d17802cc37c7a479d"
+      },
+      {
+        "id": "25271d7a28b93136",
+        "tool": "A",
+        "uid": 3024,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 23891424888,
+        "sha256": "244ae75c181490e71926cc29a528d1282af58308f1a2b38cb6f489dfe4b8d216"
+      },
+      {
+        "id": "25271d7a28b93136",
+        "tool": "M",
+        "uid": 3025,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/25271d7a28b93136-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 13894313589,
+        "sha256": "244ae75c181490e71926cc29a528d1282af58308f1a2b38cb6f489dfe4b8d216"
+      },
+      {
+        "id": "3e8731b305119592",
+        "tool": "M",
+        "uid": 3026,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/3e8731b305119592-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 9055444506,
+        "sha256": "4ab8e48cd47d920a19121895d1368892fed7af5a7eb535f8c3cd10be5ba45e80"
+      },
+      {
+        "id": "3e8731b305119592",
+        "tool": "A",
+        "uid": 3027,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 14814966069,
+        "sha256": "4ab8e48cd47d920a19121895d1368892fed7af5a7eb535f8c3cd10be5ba45e80"
+      },
+      {
+        "id": "b13a3ca8faf0dd43",
+        "tool": "A",
+        "uid": 3028,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 48830406082,
+        "sha256": "de0a28678a53ac98af7952ce797efd15919cd7347b9f8919c27a59192b60d485"
+      },
+      {
+        "id": "b13a3ca8faf0dd43",
+        "tool": "M",
+        "uid": 3029,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/b13a3ca8faf0dd43-M/out/native"
+        ],
+        "exit_code": -9,
+        "deadline": true,
+        "elapsed_ns": 180026986244,
+        "sha256": "de0a28678a53ac98af7952ce797efd15919cd7347b9f8919c27a59192b60d485"
+      },
+      {
+        "id": "c36178b4fd437b09",
+        "tool": "M",
+        "uid": 3030,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/c36178b4fd437b09-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 12545283610,
+        "sha256": "d9c77d1cb26a8cd99057ffd1c49377f80bfaa7ef59658e0ff5648ac4a2742071"
+      },
+      {
+        "id": "c36178b4fd437b09",
+        "tool": "A",
+        "uid": 3031,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 43993103791,
+        "sha256": "d9c77d1cb26a8cd99057ffd1c49377f80bfaa7ef59658e0ff5648ac4a2742071"
+      },
+      {
+        "id": "c36178b4fd437b09",
+        "tool": "S",
+        "uid": 3032,
+        "argv": [
+          "python3",
+          "-B",
+          "main.py",
+          "-i",
+          "/in/job.trace",
+          "-s",
+          "G(|(!(&(e,F(c))),U(|(!(d),?1),c)))",
+          "-m",
+          "tree"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 157415186560,
+        "sha256": "8834966b06f228a73d5ceaf431711017e42bad7b722cdf6605378c34caf68b0c"
+      },
+      {
+        "id": "6520cec3149dedd6",
+        "tool": "A",
+        "uid": 3033,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 24837458854,
+        "sha256": "83bc918c582327101b454433bb0c8c612070cd47869514c8c17befd22afafd2b"
+      },
+      {
+        "id": "6520cec3149dedd6",
+        "tool": "S",
+        "uid": 3034,
+        "argv": [
+          "python3",
+          "-B",
+          "main.py",
+          "-i",
+          "/in/job.trace",
+          "-s",
+          "|(!(F(f)),U(!(&(&(a,!(f)),X(?1))),|(f,b)))",
+          "-m",
+          "tree"
+        ],
+        "exit_code": -9,
+        "deadline": true,
+        "elapsed_ns": 180018824534,
+        "sha256": "39d893d7ef6122400fed5922b2de387f92113441c869ea112d7d06c11129924b"
+      },
+      {
+        "id": "6520cec3149dedd6",
+        "tool": "M",
+        "uid": 3035,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/6520cec3149dedd6-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 27457725343,
+        "sha256": "83bc918c582327101b454433bb0c8c612070cd47869514c8c17befd22afafd2b"
+      },
+      {
+        "id": "b6e0bf8c8f924ba2",
+        "tool": "S",
+        "uid": 3036,
+        "argv": [
+          "python3",
+          "-B",
+          "main.py",
+          "-i",
+          "/in/job.trace",
+          "-s",
+          "|(!(F(f)),U(?1,|(f,a)))",
+          "-m",
+          "tree"
+        ],
+        "exit_code": -9,
+        "deadline": true,
+        "elapsed_ns": 180021632733,
+        "sha256": "23548072030d30c5c162ba22dd26781c3d98ffac4a4b8e812d9e11ebf701162b"
+      },
+      {
+        "id": "b6e0bf8c8f924ba2",
+        "tool": "M",
+        "uid": 3037,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/b6e0bf8c8f924ba2-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 3690194176,
+        "sha256": "ffe8ab01415908512dbc6c777b171c05d5ea609a31bad084152b77638f3df83c"
+      },
+      {
+        "id": "b6e0bf8c8f924ba2",
+        "tool": "A",
+        "uid": 3038,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 20269342785,
+        "sha256": "ffe8ab01415908512dbc6c777b171c05d5ea609a31bad084152b77638f3df83c"
+      },
+      {
+        "id": "12be5ef4a51f5ce4",
+        "tool": "M",
+        "uid": 3039,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/12be5ef4a51f5ce4-M/out/native"
+        ],
+        "exit_code": -9,
+        "deadline": true,
+        "elapsed_ns": 180029480029,
+        "sha256": "7d35c24b2cfda369bd417cee1a7b45c80dbb96ea4002d926fc3bc5e0fe3c0862"
+      },
+      {
+        "id": "12be5ef4a51f5ce4",
+        "tool": "A",
+        "uid": 3040,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 53745793293,
+        "sha256": "7d35c24b2cfda369bd417cee1a7b45c80dbb96ea4002d926fc3bc5e0fe3c0862"
+      },
+      {
+        "id": "0185355cc7dd744f",
+        "tool": "A",
+        "uid": 3041,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 23283755215,
+        "sha256": "e1380ca9b1f282893f7df5c0008d7dd308fd8fdc5f9ce4079adc2e6921b30865"
+      },
+      {
+        "id": "0185355cc7dd744f",
+        "tool": "M",
+        "uid": 3042,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/0185355cc7dd744f-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 12073418081,
+        "sha256": "e1380ca9b1f282893f7df5c0008d7dd308fd8fdc5f9ce4079adc2e6921b30865"
+      },
+      {
+        "id": "7831f04df2212adf",
+        "tool": "M",
+        "uid": 3043,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/7831f04df2212adf-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 10158184275,
+        "sha256": "5370d953c2337d030c636d54dad2fd36a2f466388d8e0df3055c1a0c610fb0b7"
+      },
+      {
+        "id": "7831f04df2212adf",
+        "tool": "A",
+        "uid": 3044,
+        "argv": [
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 18819289578,
+        "sha256": "5370d953c2337d030c636d54dad2fd36a2f466388d8e0df3055c1a0c610fb0b7"
+      }
+    ],
+    "check": [
+      {
+        "id": "smoke-A",
+        "tool": "M",
+        "uid": 3000,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/smoke-A-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 186381772,
+        "sha256": "9971e985b1ab31041ce13361fac66d84cc20605d4b51362fd3e8d85cee22d58c"
+      },
+      {
+        "id": "smoke-A",
+        "tool": "A0",
+        "uid": 3001,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/smoke-A-A0/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 1116422530,
+        "sha256": "9971e985b1ab31041ce13361fac66d84cc20605d4b51362fd3e8d85cee22d58c"
+      },
+      {
+        "id": "smoke-A",
+        "tool": "A",
+        "uid": 3002,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/smoke-A-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 1093409964,
+        "sha256": "9971e985b1ab31041ce13361fac66d84cc20605d4b51362fd3e8d85cee22d58c"
+      },
+      {
+        "id": "smoke-A",
+        "tool": "S0",
+        "uid": 3003,
+        "argv": [
+          "python3",
+          "-B",
+          "main.py",
+          "-i",
+          "/in/job.trace",
+          "-s",
+          "G(->(a,F(?1)))",
+          "-m",
+          "tree"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 170135549,
+        "sha256": "bb7ddef818975198095fdbb85541b0b0b88d913b6d1471584071da617745e828"
+      },
+      {
+        "id": "smoke-A",
+        "tool": "S",
+        "uid": 3004,
+        "argv": [
+          "python3",
+          "-B",
+          "main.py",
+          "-i",
+          "/in/job.trace",
+          "-s",
+          "G(->(a,F(?1)))",
+          "-m",
+          "tree"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 150503920,
+        "sha256": "bb7ddef818975198095fdbb85541b0b0b88d913b6d1471584071da617745e828"
+      },
+      {
+        "id": "smoke-B",
+        "tool": "M",
+        "uid": 3005,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/smoke-B-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 180710750,
+        "sha256": "71264b046b8c700bf2a4149cd06930cc21a343aaae4752abd146cbdb785cb5a4"
+      },
+      {
+        "id": "smoke-B",
+        "tool": "A",
+        "uid": 3006,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/smoke-B-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 808653731,
+        "sha256": "71264b046b8c700bf2a4149cd06930cc21a343aaae4752abd146cbdb785cb5a4"
+      },
+      {
+        "id": "P1",
+        "tool": "A0",
+        "uid": 3007,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/P1-A0/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 648624607,
+        "sha256": "be1ac4a71c6aba1bbdf2343b6365d47a73a855338dc6f9a1ad280aa7eb864dc2"
+      },
+      {
+        "id": "P1",
+        "tool": "A",
+        "uid": 3008,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/P1-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 667070378,
+        "sha256": "be1ac4a71c6aba1bbdf2343b6365d47a73a855338dc6f9a1ad280aa7eb864dc2"
+      },
+      {
+        "id": "P1",
+        "tool": "M",
+        "uid": 3009,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/P1-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 145504271,
+        "sha256": "be1ac4a71c6aba1bbdf2343b6365d47a73a855338dc6f9a1ad280aa7eb864dc2"
+      },
+      {
+        "id": "P1-rename",
+        "tool": "A",
+        "uid": 3010,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/P1-rename-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 677847507,
+        "sha256": "3962441c0cbd7ec0c1d07ba3de03751144c607eb701d51e033ec88e8442be8fe"
+      },
+      {
+        "id": "P1-rename",
+        "tool": "M",
+        "uid": 3011,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/P1-rename-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 148477648,
+        "sha256": "3962441c0cbd7ec0c1d07ba3de03751144c607eb701d51e033ec88e8442be8fe"
+      },
+      {
+        "id": "P1-reverse",
+        "tool": "A",
+        "uid": 3012,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/P1-reverse-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 652202221,
+        "sha256": "6be1d03bb5d071d805daafdc65e5e40391ebb2cb982fc4ec34a256800af9868d"
+      },
+      {
+        "id": "P1-reverse",
+        "tool": "M",
+        "uid": 3013,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/P1-reverse-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 146357683,
+        "sha256": "6be1d03bb5d071d805daafdc65e5e40391ebb2cb982fc4ec34a256800af9868d"
+      },
+      {
+        "id": "P2",
+        "tool": "A0",
+        "uid": 3014,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/P2-A0/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 651219478,
+        "sha256": "91e3e4e2bffed184513695edafe1f86235c1b1ba7e1d32fb3984a11b290ade82"
+      },
+      {
+        "id": "P2",
+        "tool": "A",
+        "uid": 3015,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/P2-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 657230278,
+        "sha256": "91e3e4e2bffed184513695edafe1f86235c1b1ba7e1d32fb3984a11b290ade82"
+      },
+      {
+        "id": "P2",
+        "tool": "M",
+        "uid": 3016,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/P2-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 141112459,
+        "sha256": "91e3e4e2bffed184513695edafe1f86235c1b1ba7e1d32fb3984a11b290ade82"
+      },
+      {
+        "id": "P2-rename",
+        "tool": "A",
+        "uid": 3017,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/P2-rename-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 649107920,
+        "sha256": "84d81d043638fb5eb963dc3b1d345d028ffd437faff1257accd37eba4e399e5b"
+      },
+      {
+        "id": "P2-rename",
+        "tool": "M",
+        "uid": 3018,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/P2-rename-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 137060052,
+        "sha256": "84d81d043638fb5eb963dc3b1d345d028ffd437faff1257accd37eba4e399e5b"
+      },
+      {
+        "id": "P2-reverse",
+        "tool": "A",
+        "uid": 3019,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/P2-reverse-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 706009305,
+        "sha256": "d15b23a4f379326e443d992e81fe83f651c8debaba1c1886e8a017a36ad6d227"
+      },
+      {
+        "id": "P2-reverse",
+        "tool": "M",
+        "uid": 3020,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/P2-reverse-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 148032963,
+        "sha256": "d15b23a4f379326e443d992e81fe83f651c8debaba1c1886e8a017a36ad6d227"
+      },
+      {
+        "id": "fixed-ok",
+        "tool": "M",
+        "uid": 3021,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/fixed-ok-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 147241487,
+        "sha256": "d66d7ac7b6e17a5c72d454afa35a2b813a545be1118f3c5b224e5bde075152e2"
+      },
+      {
+        "id": "fixed-ok",
+        "tool": "A",
+        "uid": 3022,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/fixed-ok-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 675400178,
+        "sha256": "d66d7ac7b6e17a5c72d454afa35a2b813a545be1118f3c5b224e5bde075152e2"
+      },
+      {
+        "id": "fixed-bad",
+        "tool": "M",
+        "uid": 3023,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/fixed-bad-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 54843294,
+        "sha256": "c9bd8231fe197b2691977dde4cdc38481ff865bcf0fe9db8ef69ac20a2ab7c05"
+      },
+      {
+        "id": "fixed-bad",
+        "tool": "A",
+        "uid": 3024,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/fixed-bad-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 699254359,
+        "sha256": "c9bd8231fe197b2691977dde4cdc38481ff865bcf0fe9db8ef69ac20a2ab7c05"
+      },
+      {
+        "id": "repeat",
+        "tool": "M",
+        "uid": 3025,
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/solve_extensions.py",
+          "--request",
+          "/in/job.trace",
+          "--timeout-ms",
+          "180000",
+          "--output",
+          "/runs/repeat-M/out/native"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 136435702,
+        "sha256": "e90dd095c853966d098d49874298dca40efc6583929866e050f08d175c323158"
+      },
+      {
+        "id": "repeat",
+        "tool": "A",
+        "uid": 3026,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/repeat-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 718374109,
+        "sha256": "e90dd095c853966d098d49874298dca40efc6583929866e050f08d175c323158"
+      },
+      {
+        "id": "repeat",
+        "tool": "S",
+        "uid": 3027,
+        "argv": [
+          "python3",
+          "-B",
+          "main.py",
+          "-i",
+          "/in/job.trace",
+          "-s",
+          "G(G(&(a,?1)))",
+          "-m",
+          "tree"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 137812643,
+        "sha256": "ddf271c183cfecca88e7c8f2ec1f173712bde4b52dbe9c87aeb3b3061f1b3f25"
+      }
+    ],
+    "diagnostic": [
+      {
+        "id": "synthetic",
+        "tool": "A0",
+        "uid": 3000,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/synthetic-A0/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 30466988937,
+        "sha256": "be5e68b744c7f420308e16daf0aeadc0ffcb0b3c8745e6beeffb44f740ba643e"
+      },
+      {
+        "id": "synthetic",
+        "tool": "A",
+        "uid": 3001,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/synthetic-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 30606590609,
+        "sha256": "be5e68b744c7f420308e16daf0aeadc0ffcb0b3c8745e6beeffb44f740ba643e"
+      },
+      {
+        "id": "large16",
+        "tool": "A0",
+        "uid": 3002,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/large16-A0/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 32334934664,
+        "sha256": "be5e68b744c7f420308e16daf0aeadc0ffcb0b3c8745e6beeffb44f740ba643e"
+      },
+      {
+        "id": "large16",
+        "tool": "A",
+        "uid": 3003,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/large16-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 30767358095,
+        "sha256": "be5e68b744c7f420308e16daf0aeadc0ffcb0b3c8745e6beeffb44f740ba643e"
+      },
+      {
+        "id": "cold16",
+        "tool": "A0",
+        "uid": 3004,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/cold16-A0/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 3619143981,
+        "sha256": "9971e985b1ab31041ce13361fac66d84cc20605d4b51362fd3e8d85cee22d58c"
+      },
+      {
+        "id": "cold16",
+        "tool": "A",
+        "uid": 3005,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/cold16-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 3651103303,
+        "sha256": "9971e985b1ab31041ce13361fac66d84cc20605d4b51362fd3e8d85cee22d58c"
+      }
+    ],
+    "adjusted": [
+      {
+        "id": "large16",
+        "tool": "A0",
+        "uid": 3000,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/large16-A0/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": -9,
+        "deadline": true,
+        "elapsed_ns": 180054566276,
+        "sha256": "be5e68b744c7f420308e16daf0aeadc0ffcb0b3c8745e6beeffb44f740ba643e"
+      },
+      {
+        "id": "large16",
+        "tool": "A",
+        "uid": 3001,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/large16-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": -9,
+        "deadline": true,
+        "elapsed_ns": 180028156835,
+        "sha256": "be5e68b744c7f420308e16daf0aeadc0ffcb0b3c8745e6beeffb44f740ba643e"
+      },
+      {
+        "id": "cold16",
+        "tool": "A0",
+        "uid": 3002,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/cold16-A0/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 3444300948,
+        "sha256": "9971e985b1ab31041ce13361fac66d84cc20605d4b51362fd3e8d85cee22d58c"
+      },
+      {
+        "id": "cold16",
+        "tool": "A",
+        "uid": 3003,
+        "argv": [
+          "/bin/strace",
+          "-f",
+          "-s",
+          "350",
+          "-e",
+          "trace=execve,openat",
+          "-o",
+          "/runs/cold16-A/out/exec",
+          "java",
+          "-Djava.library.path=./lib",
+          "-cp",
+          "bin/Atlas.jar",
+          "cmu.s3d.ltl.app.CLIKt",
+          "-f",
+          "/in/job.trace",
+          "-s",
+          "OpenWBOWeighted",
+          "-T",
+          "180"
+        ],
+        "exit_code": 0,
+        "deadline": false,
+        "elapsed_ns": 3685778064,
+        "sha256": "9971e985b1ab31041ce13361fac66d84cc20605d4b51362fd3e8d85cee22d58c"
+      }
+    ]
+  },
+  "frontend": [
+    {
+      "h": 228,
+      "n": 6,
+      "r": 32,
+      "dense": 0,
+      "change": "orig",
+      "input": "be5e68b744c7f420308e16daf0aeadc0ffcb0b3c8745e6beeffb44f740ba643e",
+      "script": "2de16a215043eacd23fc943f44bfc729da6c2a80984e9b801ec8fcf26af1a29d",
+      "positive": 115,
+      "negative": 1254,
+      "rc": 1,
+      "SOE": true,
+      "stages": [
+        "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+        "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+        "parsed task",
+        "learner",
+        "formatted 469839",
+        "parse 469839"
+      ],
+      "first": [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        "at Front.main(Front.java:42)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+      ],
+      "last": [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+      ],
+      "top": [
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+          853
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+          2
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+          1
+        ],
+        [
+          "at Front.main(Front.java:42)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+          1
+        ]
+      ],
+      "frames": 864
+    },
+    {
+      "h": 228,
+      "n": 6,
+      "r": 32,
+      "dense": 0,
+      "change": "n",
+      "input": "be5e68b744c7f420308e16daf0aeadc0ffcb0b3c8745e6beeffb44f740ba643e",
+      "script": "2de16a215043eacd23fc943f44bfc729da6c2a80984e9b801ec8fcf26af1a29d",
+      "positive": 115,
+      "negative": 1254,
+      "rc": 1,
+      "SOE": true,
+      "stages": [
+        "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+        "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+        "parsed task",
+        "learner",
+        "formatted 469839",
+        "parse 470291"
+      ],
+      "first": [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        "at Front.main(Front.java:42)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+      ],
+      "last": [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+      ],
+      "top": [
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+          853
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+          2
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+          1
+        ],
+        [
+          "at Front.main(Front.java:42)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+          1
+        ]
+      ],
+      "frames": 864
+    },
+    {
+      "h": 228,
+      "n": 6,
+      "r": 32,
+      "dense": 0,
+      "change": "f",
+      "input": "be5e68b744c7f420308e16daf0aeadc0ffcb0b3c8745e6beeffb44f740ba643e",
+      "script": "2de16a215043eacd23fc943f44bfc729da6c2a80984e9b801ec8fcf26af1a29d",
+      "positive": 115,
+      "negative": 1254,
+      "rc": 0,
+      "SOE": false,
+      "stages": [
+        "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+        "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+        "parsed task",
+        "learner",
+        "formatted 469839",
+        "parse 549999",
+        "parsed 1"
+      ],
+      "first": [],
+      "last": [],
+      "top": [],
+      "frames": 0
+    },
+    {
+      "h": 228,
+      "n": 6,
+      "r": 32,
+      "dense": 0,
+      "change": "nf",
+      "input": "be5e68b744c7f420308e16daf0aeadc0ffcb0b3c8745e6beeffb44f740ba643e",
+      "script": "2de16a215043eacd23fc943f44bfc729da6c2a80984e9b801ec8fcf26af1a29d",
+      "positive": 115,
+      "negative": 1254,
+      "rc": 0,
+      "SOE": false,
+      "stages": [
+        "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+        "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+        "parsed task",
+        "learner",
+        "formatted 469839",
+        "parse 550451",
+        "parsed 1"
+      ],
+      "first": [],
+      "last": [],
+      "top": [],
+      "frames": 0
+    },
+    {
+      "h": 64,
+      "n": 6,
+      "r": 32,
+      "dense": 0,
+      "change": "orig",
+      "input": "1635b6eb05275249290284dc27dbb953f7abff7348d2edb6110c9c65083658f6",
+      "script": "3cc92d75add380e4e9d58d97b9bff1a63b329b1fb0f699edd671f37d301494e4",
+      "positive": 33,
+      "negative": 352,
+      "rc": 0,
+      "SOE": false,
+      "stages": [
+        "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+        "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+        "parsed task",
+        "learner",
+        "formatted 127344",
+        "parse 127344",
+        "parsed 1"
+      ],
+      "first": [],
+      "last": [],
+      "top": [],
+      "frames": 0
+    },
+    {
+      "h": 128,
+      "n": 6,
+      "r": 32,
+      "dense": 0,
+      "change": "orig",
+      "input": "fd8d12494964a2c4f54b1818bfe3f0f1e2b910172cd19fd80d22d1dbfd9adaee",
+      "script": "f6384b7189bea3333604f5a7076c7ea9cef828349aefd4e225dcd645bb33a30c",
+      "positive": 65,
+      "negative": 704,
+      "rc": 0,
+      "SOE": false,
+      "stages": [
+        "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+        "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+        "parsed task",
+        "learner",
+        "formatted 256739",
+        "parse 256739",
+        "parsed 1"
+      ],
+      "first": [],
+      "last": [],
+      "top": [],
+      "frames": 0
+    },
+    {
+      "h": 160,
+      "n": 6,
+      "r": 32,
+      "dense": 0,
+      "change": "orig",
+      "input": "9538dca8281bca3e35bbcda74faa429f623297c3734f8aba2292078437fdb1e4",
+      "script": "c0df1c18bf4cd7bef375a6cda8895a79ac809dffd57c2fc2884c1e89af44fc54",
+      "positive": 81,
+      "negative": 880,
+      "rc": 1,
+      "SOE": true,
+      "stages": [
+        "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+        "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+        "parsed task",
+        "learner",
+        "formatted 324931",
+        "parse 324931"
+      ],
+      "first": [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        "at Front.main(Front.java:42)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+      ],
+      "last": [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+      ],
+      "top": [
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+          853
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+          2
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+          1
+        ],
+        [
+          "at Front.main(Front.java:42)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+          1
+        ]
+      ],
+      "frames": 864
+    },
+    {
+      "h": 192,
+      "n": 6,
+      "r": 32,
+      "dense": 0,
+      "change": "orig",
+      "input": "6cd310b883803683882133c22e7fb9a267f3c5fd2c25d4ed228d932b1ec699ab",
+      "script": "531b7adfebcaf201724a0bda410cae600f3a14caef2efcd23e800ca4823c87db",
+      "positive": 97,
+      "negative": 1056,
+      "rc": 1,
+      "SOE": true,
+      "stages": [
+        "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+        "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+        "parsed task",
+        "learner",
+        "formatted 393123",
+        "parse 393123"
+      ],
+      "first": [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        "at Front.main(Front.java:42)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+      ],
+      "last": [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+      ],
+      "top": [
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+          853
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+          2
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+          1
+        ],
+        [
+          "at Front.main(Front.java:42)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+          1
+        ]
+      ],
+      "frames": 864
+    },
+    {
+      "h": 208,
+      "n": 6,
+      "r": 32,
+      "dense": 0,
+      "change": "orig",
+      "input": "fa09d9ba77cc9e54f7396c9801ac490d67a68a9ff119886f17322383c4bf3052",
+      "script": "d8027c594522b2cb5e27acb178896a1a2c6b980ed4f556c27b728738264664c1",
+      "positive": 105,
+      "negative": 1144,
+      "rc": 1,
+      "SOE": true,
+      "stages": [
+        "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+        "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+        "parsed task",
+        "learner",
+        "formatted 427219",
+        "parse 427219"
+      ],
+      "first": [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        "at Front.main(Front.java:42)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+      ],
+      "last": [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+      ],
+      "top": [
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+          853
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+          2
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+          1
+        ],
+        [
+          "at Front.main(Front.java:42)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+          1
+        ]
+      ],
+      "frames": 864
+    },
+    {
+      "h": 220,
+      "n": 6,
+      "r": 32,
+      "dense": 0,
+      "change": "orig",
+      "input": "44b5270e7a4ffe8cfc8fe6c64f58787ea359287f056d9ea13cdb7b6bfc14e3bc",
+      "script": "3ef6a22cc5b758109db2eca2084b675feb9f287caef6efe3ccbc0f5913bbba40",
+      "positive": 111,
+      "negative": 1210,
+      "rc": 1,
+      "SOE": true,
+      "stages": [
+        "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+        "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+        "parsed task",
+        "learner",
+        "formatted 452791",
+        "parse 452791"
+      ],
+      "first": [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        "at Front.main(Front.java:42)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+      ],
+      "last": [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+      ],
+      "top": [
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+          853
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+          2
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+          1
+        ],
+        [
+          "at Front.main(Front.java:42)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+          1
+        ]
+      ],
+      "frames": 864
+    },
+    {
+      "h": 228,
+      "n": 5,
+      "r": 32,
+      "dense": 0,
+      "change": "orig",
+      "input": "3fdf9eba40570d1c0f69f1a8ddf1e6a45dfa62a1d553d68cda129a90710cb018",
+      "script": "b879fc61da07636bf581c33d9beb2121aaeed7d53e1394ba7aeb10b51721f259",
+      "positive": 93,
+      "negative": 1050,
+      "rc": 1,
+      "SOE": true,
+      "stages": [
+        "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+        "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+        "parsed task",
+        "learner",
+        "formatted 393099",
+        "parse 393099"
+      ],
+      "first": [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        "at Front.main(Front.java:42)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+      ],
+      "last": [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+      ],
+      "top": [
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+          853
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+          2
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+          1
+        ],
+        [
+          "at Front.main(Front.java:42)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+          1
+        ]
+      ],
+      "frames": 864
+    },
+    {
+      "h": 228,
+      "n": 6,
+      "r": 32,
+      "dense": 1,
+      "change": "orig",
+      "input": "c60e35f28c790fa4a728dad4f17cdcc9022518233293bd0693272fc466199c2b",
+      "script": "30ea882a855929cd27e613cbc6c458c1eece83d359a7243b2dbc9219d23bffdf",
+      "positive": 526,
+      "negative": 844,
+      "rc": 0,
+      "SOE": false,
+      "stages": [
+        "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+        "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+        "parsed task",
+        "learner",
+        "formatted 469839",
+        "parse 469839",
+        "parsed 1"
+      ],
+      "first": [],
+      "last": [],
+      "top": [],
+      "frames": 0
+    },
+    {
+      "h": 228,
+      "n": 6,
+      "r": 2,
+      "dense": 0,
+      "change": "orig",
+      "input": "52a37b747c7c8458ff1f5b0eb2b59afdbbfe65e1d04081fdffbad5821f81755c",
+      "script": "6fe933764b1b4f984e99bf07f8a8d1ce069c2e83ff0ebf6f34870e49c82a6b4c",
+      "positive": 114,
+      "negative": 1254,
+      "rc": 1,
+      "SOE": true,
+      "stages": [
+        "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+        "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+        "parsed task",
+        "learner",
+        "formatted 35255",
+        "parse 35255"
+      ],
+      "first": [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        "at Front.main(Front.java:42)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+      ],
+      "last": [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+      ],
+      "top": [
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+          853
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+          2
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+          1
+        ],
+        [
+          "at Front.main(Front.java:42)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+          1
+        ]
+      ],
+      "frames": 864
+    },
+    {
+      "h": 228,
+      "n": 6,
+      "r": 8,
+      "dense": 0,
+      "change": "orig",
+      "input": "f61bec6f1df9dbe4736f42fcdd7be10dd010f9b0334d6c90ec5f941fdecea4b7",
+      "script": "45e335eafef47e89876cc76e34144b49ff04a6677a8ae5565780a051b58695b4",
+      "positive": 115,
+      "negative": 1254,
+      "rc": 1,
+      "SOE": true,
+      "stages": [
+        "[-Xms512m, -Xmx4g, -XX:MaxJavaStackTraceDepth=12000]",
+        "stack VM option: ThreadStackSize value: 1024  origin: DEFAULT (read-only)",
+        "parsed task",
+        "learner",
+        "formatted 122165",
+        "parse 122165"
+      ],
+      "first": [
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+        "at Front.main(Front.java:42)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+        "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)"
+      ],
+      "last": [
+        "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+        "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+        "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+        "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+        "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:360)"
+      ],
+      "top": [
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:712)",
+          853
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprUnary.resolve(ExprUnary.java:422)",
+          2
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromFile(CompUtil.java:369)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompUtil.parseEverything_fromString(CompUtil.java:426)",
+          1
+        ],
+        [
+          "at Front.main(Front.java:42)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprBinary.resolve(ExprBinary.java:552)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.ExprList.resolve(ExprList.java:268)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.ast.Expr.resolve_as_formula(Expr.java:289)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveFacts(CompModule.java:1795)",
+          1
+        ],
+        [
+          "at edu.mit.csail.sdg.parser.CompModule.resolveAll(CompModule.java:2162)",
+          1
+        ]
+      ],
+      "frames": 864
+    }
+  ],
+  "nonfinal_checks": [
+    "G3a detected an aliasing bug in the independent replay test, corrected in 435bfe0",
+    "a one-nanosecond change within a valid interval is not evidence of corruption, replaced by an out-of-window mutation",
+    "a disposable fault fixture reused a directory name, corrected before freeze",
+    "cross-run comparison of clock-bearing parent digests replaced by verifying each chain with its own checked time",
+    "audit_final needs the public diagnosis tree and was repeated on the packaged data after a private-directory path check"
+  ]
+}

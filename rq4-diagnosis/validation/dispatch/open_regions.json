@@ -1,0 +1,404 @@
+[
+  {
+    "pack_id": "b42ec6fc11c2dc63",
+    "component": "m217",
+    "property_id": "11",
+    "seed": "17",
+    "receipt": "7381403c6832b99d886b6089fbd34566a1274932fb3a709972645d5beb509ff5",
+    "input": "fe47a4097a68b627b71ba490f5e50d713bfc019ac44fc128e19d8c29957c8080",
+    "terminal": "TIMEOUT",
+    "elapsed_ns": 180025913740,
+    "actual_exit": -9,
+    "session": "b7871143fbed9376f31097bbb62e0ea11946cbebc536e09d881df0680de6d457",
+    "frames": [
+      {
+        "op": "BEGIN",
+        "seq": 1,
+        "vars": 719720,
+        "clause_count": 5619048,
+        "sha256": "dc29fc273a452bdc07364a6adc3f8b2f6a9efa080505ef72649b5a77e8816605",
+        "chain": "dc29fc273a452bdc07364a6adc3f8b2f6a9efa080505ef72649b5a77e8816605",
+        "start_ns": 11925167727,
+        "flushed_ns": 12012906391,
+        "budget_ms": 168074,
+        "reply": "OK",
+        "back_ns": 13286623941,
+        "work_ns": 1139675526
+      },
+      {
+        "op": "APPEND",
+        "seq": 2,
+        "vars": 730252,
+        "clause_count": 37026,
+        "sha256": "689f7355aa504fa40070bb2442e0e8f1ebf937f2da9ff10c15192a4fe45fd63f",
+        "chain": "dc29fc273a452bdc07364a6adc3f8b2f6a9efa080505ef72649b5a77e8816605",
+        "start_ns": 13401453683,
+        "flushed_ns": 13402448915,
+        "budget_ms": 166598,
+        "reply": "OK",
+        "back_ns": 13535107511,
+        "work_ns": 129787849
+      },
+      {
+        "op": "ASK",
+        "seq": 3,
+        "vars": 730252,
+        "clause_count": 0,
+        "sha256": "56127f9771285a2cccebc29bd97dd1ce35dcbe9acdec022d9d5f35f0b4b545a8",
+        "chain": "e1b856da588cc8f0190e0a02bc069431bfca12d452dded321cb62b6c64945bdd",
+        "start_ns": 13535555817,
+        "flushed_ns": 13535832678,
+        "budget_ms": 166464,
+        "reply": null,
+        "query": {
+          "kind": "CAPPED",
+          "step": 1,
+          "m": 14,
+          "after": null,
+          "incumbent": null,
+          "locks": [],
+          "threshold": null,
+          "layer": {
+            "base": "FEASIBLE",
+            "t": 22,
+            "mu": 14,
+            "minimum": 22,
+            "cap": 22,
+            "maxLive": 14,
+            "full": true,
+            "equal": true,
+            "membership": 22,
+            "parents": [
+              299
+            ],
+            "upper": 22
+          }
+        },
+        "assumption_count": 339,
+        "query_hash": "4b9763074a8de6a194f1456ca942c8ca3d2ea473bcb2104559e8f76426b008e5"
+      }
+    ],
+    "first_ceiling": 22,
+    "excluded_through": 13,
+    "prefix": 14,
+    "capacity": 15,
+    "conditional_transfer": null,
+    "remaining": {
+      "pending": {
+        "kind": "CAPPED",
+        "step": 1,
+        "m": 14,
+        "after": null,
+        "incumbent": null,
+        "locks": [],
+        "threshold": null,
+        "layer": {
+          "base": "FEASIBLE",
+          "t": 22,
+          "mu": 14,
+          "minimum": 22,
+          "cap": 22,
+          "maxLive": 14,
+          "full": true,
+          "equal": true,
+          "membership": 22,
+          "parents": [
+            299
+          ],
+          "upper": 22
+        }
+      },
+      "remaining_upper": 22,
+      "outside": {
+        "region": "outside",
+        "h": 15,
+        "k": 13,
+        "mu": 15,
+        "edge": 15,
+        "proofIds": [
+          299
+        ],
+        "upper": [
+          22,
+          -23
+        ],
+        "conditional": {
+          "t": 22,
+          "minimum": 23
+        },
+        "reason": "OPEN"
+      },
+      "no_verified_incumbent": true
+    },
+    "final_worker_time": "unknown",
+    "delivered": false
+  },
+  {
+    "pack_id": "b13a3ca8faf0dd43",
+    "component": "m217",
+    "property_id": "11",
+    "seed": "41",
+    "receipt": "ef057c958b9429537d4c81c15de19fcc862d38ed3c76dfd72d3bd73b5928a434",
+    "input": "de0a28678a53ac98af7952ce797efd15919cd7347b9f8919c27a59192b60d485",
+    "terminal": "TIMEOUT",
+    "elapsed_ns": 180026986244,
+    "actual_exit": -9,
+    "session": "43836db5e9a98cd7bbbe829735ece8c6419f8e84aabffe5d4d3ae41fa21e2ea1",
+    "frames": [
+      {
+        "op": "BEGIN",
+        "seq": 1,
+        "vars": 684127,
+        "clause_count": 5409600,
+        "sha256": "9be23c6ca0e9c8bf1bf0ae3c15c8376575b11310868448d0c2b63b33af77ece2",
+        "chain": "9be23c6ca0e9c8bf1bf0ae3c15c8376575b11310868448d0c2b63b33af77ece2",
+        "start_ns": 11411771767,
+        "flushed_ns": 11494213075,
+        "budget_ms": 168588,
+        "reply": "OK",
+        "back_ns": 12722099530,
+        "work_ns": 1092386155
+      },
+      {
+        "op": "APPEND",
+        "seq": 2,
+        "vars": 694659,
+        "clause_count": 37026,
+        "sha256": "9f01f00fa104cc443fffc6a6bc884c5022223c39e898bf966a9c6e143716dcff",
+        "chain": "9be23c6ca0e9c8bf1bf0ae3c15c8376575b11310868448d0c2b63b33af77ece2",
+        "start_ns": 12817899888,
+        "flushed_ns": 12819089438,
+        "budget_ms": 167182,
+        "reply": "OK",
+        "back_ns": 12890410140,
+        "work_ns": 70081947
+      },
+      {
+        "op": "ASK",
+        "seq": 3,
+        "vars": 694659,
+        "clause_count": 0,
+        "sha256": "1fd626b5bf88ef24ff8effdf51ba56891efdb021d49be9f2c8e8e5b5d590adbd",
+        "chain": "83c62599f0db1aeaf684e4586b5565befcb47b37245348d66693586a7b644d01",
+        "start_ns": 12890527754,
+        "flushed_ns": 12890679521,
+        "budget_ms": 167109,
+        "reply": null,
+        "query": {
+          "kind": "CAPPED",
+          "step": 1,
+          "m": 14,
+          "after": null,
+          "incumbent": null,
+          "locks": [],
+          "threshold": null,
+          "layer": {
+            "base": "FEASIBLE",
+            "t": 22,
+            "mu": 14,
+            "minimum": 22,
+            "cap": 22,
+            "maxLive": 14,
+            "full": true,
+            "equal": true,
+            "membership": 22,
+            "parents": [
+              299
+            ],
+            "upper": 22
+          }
+        },
+        "assumption_count": 339,
+        "query_hash": "4b9763074a8de6a194f1456ca942c8ca3d2ea473bcb2104559e8f76426b008e5"
+      }
+    ],
+    "first_ceiling": 22,
+    "excluded_through": 13,
+    "prefix": 14,
+    "capacity": 15,
+    "conditional_transfer": null,
+    "remaining": {
+      "pending": {
+        "kind": "CAPPED",
+        "step": 1,
+        "m": 14,
+        "after": null,
+        "incumbent": null,
+        "locks": [],
+        "threshold": null,
+        "layer": {
+          "base": "FEASIBLE",
+          "t": 22,
+          "mu": 14,
+          "minimum": 22,
+          "cap": 22,
+          "maxLive": 14,
+          "full": true,
+          "equal": true,
+          "membership": 22,
+          "parents": [
+            299
+          ],
+          "upper": 22
+        }
+      },
+      "remaining_upper": 22,
+      "outside": {
+        "region": "outside",
+        "h": 15,
+        "k": 13,
+        "mu": 15,
+        "edge": 15,
+        "proofIds": [
+          299
+        ],
+        "upper": [
+          22,
+          -23
+        ],
+        "conditional": {
+          "t": 22,
+          "minimum": 23
+        },
+        "reason": "OPEN"
+      },
+      "no_verified_incumbent": true
+    },
+    "final_worker_time": "unknown",
+    "delivered": false
+  },
+  {
+    "pack_id": "12be5ef4a51f5ce4",
+    "component": "m217",
+    "property_id": "11",
+    "seed": "83",
+    "receipt": "a30fa5cf6e6f9dd4a83b9673764447f84c9ae607066d7eb8b8721a73022732f6",
+    "input": "7d35c24b2cfda369bd417cee1a7b45c80dbb96ea4002d926fc3bc5e0fe3c0862",
+    "terminal": "TIMEOUT",
+    "elapsed_ns": 180029480029,
+    "actual_exit": -9,
+    "session": "69b1ab8b3ae5c97b98ceb6e4e56a313e7ba6a8167f6e11a05745685190544187",
+    "frames": [
+      {
+        "op": "BEGIN",
+        "seq": 1,
+        "vars": 782019,
+        "clause_count": 6485608,
+        "sha256": "0d9f8f7731174991424f1e4dbfaf23d9edf523421a30da94fdae76737ee427bb",
+        "chain": "0d9f8f7731174991424f1e4dbfaf23d9edf523421a30da94fdae76737ee427bb",
+        "start_ns": 13684351248,
+        "flushed_ns": 13783982729,
+        "budget_ms": 166315,
+        "reply": "OK",
+        "back_ns": 15321175941,
+        "work_ns": 1385851483
+      },
+      {
+        "op": "APPEND",
+        "seq": 2,
+        "vars": 792551,
+        "clause_count": 37026,
+        "sha256": "d143d607d0047ef1d5760a77b077db6809ea7293889fc34d2a08fb135c04f881",
+        "chain": "0d9f8f7731174991424f1e4dbfaf23d9edf523421a30da94fdae76737ee427bb",
+        "start_ns": 15411808993,
+        "flushed_ns": 15413665735,
+        "budget_ms": 164588,
+        "reply": "OK",
+        "back_ns": 15448532896,
+        "work_ns": 33708375
+      },
+      {
+        "op": "ASK",
+        "seq": 3,
+        "vars": 792551,
+        "clause_count": 0,
+        "sha256": "e57d7040d5e72e6143c871170c0c62a3db3870ffc52c7caf50377c32eddea509",
+        "chain": "830eb53628e357959a32a4b36ab9af659cac346d3f853c465c35edbb2555b8b6",
+        "start_ns": 15448656510,
+        "flushed_ns": 15449761896,
+        "budget_ms": 164551,
+        "reply": null,
+        "query": {
+          "kind": "CAPPED",
+          "step": 1,
+          "m": 14,
+          "after": null,
+          "incumbent": null,
+          "locks": [],
+          "threshold": null,
+          "layer": {
+            "base": "FEASIBLE",
+            "t": 22,
+            "mu": 14,
+            "minimum": 22,
+            "cap": 22,
+            "maxLive": 14,
+            "full": true,
+            "equal": true,
+            "membership": 22,
+            "parents": [
+              299
+            ],
+            "upper": 22
+          }
+        },
+        "assumption_count": 339,
+        "query_hash": "4b9763074a8de6a194f1456ca942c8ca3d2ea473bcb2104559e8f76426b008e5"
+      }
+    ],
+    "first_ceiling": 22,
+    "excluded_through": 13,
+    "prefix": 14,
+    "capacity": 15,
+    "conditional_transfer": null,
+    "remaining": {
+      "pending": {
+        "kind": "CAPPED",
+        "step": 1,
+        "m": 14,
+        "after": null,
+        "incumbent": null,
+        "locks": [],
+        "threshold": null,
+        "layer": {
+          "base": "FEASIBLE",
+          "t": 22,
+          "mu": 14,
+          "minimum": 22,
+          "cap": 22,
+          "maxLive": 14,
+          "full": true,
+          "equal": true,
+          "membership": 22,
+          "parents": [
+            299
+          ],
+          "upper": 22
+        }
+      },
+      "remaining_upper": 22,
+      "outside": {
+        "region": "outside",
+        "h": 15,
+        "k": 13,
+        "mu": 15,
+        "edge": 15,
+        "proofIds": [
+          299
+        ],
+        "upper": [
+          22,
+          -23
+        ],
+        "conditional": {
+          "t": 22,
+          "minimum": 23
+        },
+        "reason": "OPEN"
+      },
+      "no_verified_incumbent": true
+    },
+    "final_worker_time": "unknown",
+    "delivered": false
+  }
+]

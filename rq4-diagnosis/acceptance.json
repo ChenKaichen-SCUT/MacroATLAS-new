@@ -1,0 +1,394 @@
+{
+  "study": "RQ4 diagnosis",
+  "repository": "ChenKaichen-SCUT/MacroATLAS-new",
+  "algorithm": "main",
+  "results": "results/rq4-diagnosis",
+  "original": "9a289b13e647c5c7159837b385749de497373b87",
+  "gates": {
+    "G0": {
+      "evidence": [
+        "diagnosis/g0.json",
+        "diagnosis/receipt-check.json",
+        "diagnosis/old-products.json",
+        "diagnosis/laws.json",
+        "diagnosis/recalc.json",
+        "diagnosis/schedule.json"
+      ],
+      "historical_receipts": 45,
+      "old_M_certificates": 9,
+      "product_instances": 20,
+      "attachment_comparison": "identical"
+    },
+    "G1": {
+      "evidence": [
+        "spec/retention/semantics.md",
+        "spec/retention/obligations.md",
+        "theory/retention/proof.md",
+        "spec/retention/qualification.md"
+      ],
+      "initial_S_O_P": [
+        "8cc9df1498f2ad1835846f023d96f15ee0623607",
+        "d2ddf55bb2699a823d91cd7a674928039bf610c2",
+        "73d8619c651aa1cba65ea83451f1e428346ad4dd"
+      ],
+      "followup_S_O_P": [
+        "037b326d1f2dbab6ec3d6c27f9e5c1b0f17e9cec",
+        "ee06bf3cb2b3254f7ae56c57759b88234330f6b9",
+        "f4c4aefcf205b16d77cbf08bb7e9a8ccac7995ff"
+      ],
+      "rules": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12"
+      ]
+    },
+    "G2": {
+      "evidence": [
+        "G2.sha256",
+        "diagnosis/DIAGNOSIS.md",
+        "diagnosis/a-stack.csv",
+        "diagnosis/m-timeout.csv",
+        "diagnosis/choices.json",
+        "diagnosis/independent-before-production.json",
+        "diagnosis/models/decisions.json",
+        "diagnosis/divergences.csv"
+      ],
+      "checker": "5c0ab19c54585157680761addff3c1696330d8d5",
+      "preregistered_generator": "c999ddc8223f6502338939307d950935d51019ad",
+      "decision": "43ef4ac24d21bf7c6cc947f45625b04b95e20ee3",
+      "preproduction_cases": 38,
+      "grades": {
+        "m217": "T",
+        "m34": "X",
+        "m85": "X"
+      },
+      "historical_A": "18 SOE, exact historical frame unavailable. Synthetic recurrence supports ExprBinary.resolve left operand.",
+      "historical_M": "9 timeouts, 6 infeasible cost probes and 3 unresolved retention probes. Last backend time unknown."
+    },
+    "G3": {
+      "evidence": [
+        "proof-map.tsv",
+        "protocol/dry.json"
+      ],
+      "integration": "435bfe098d1151beeef59999c3c1c01ed0565899",
+      "candidate": "1169722c107ba96fe3da4db4e71b485c7cc479e7",
+      "driver_dry": {
+        "components": 2,
+        "calls": 60,
+        "zero_component": true,
+        "rejected": {
+          "missing": "refused",
+          "repeat": "refused",
+          "order": "refused",
+          "component": "refused",
+          "grade": "refused",
+          "wrong_build": "refused"
+        },
+        "generator": {
+          "log_draws": 2,
+          "log_length_or_dead": 1,
+          "model_draws": 4000,
+          "product_draws": 360
+        }
+      }
+    },
+    "G4": {
+      "evidence": [
+        "validation/algorithm/A.md",
+        "validation/algorithm/A.json",
+        "validation/algorithm/B.json",
+        "validation/algorithm/C.json",
+        "validation/algorithm/C-held.json",
+        "validation/algorithm/controls.json",
+        "validation/algorithm/COVERAGE.md",
+        "protocol/preflight_summary.json",
+        "protocol/check-terminal.json",
+        "protocol/schedule-before.json",
+        "protocol/export.json",
+        "protocol/plan.json",
+        "protocol/freeze.json"
+      ],
+      "code_review_then_fresh_then_clean": {
+        "exhaustive": 54,
+        "fresh": 12,
+        "prefixes": 144,
+        "source_graphs": 7664,
+        "bases": 65,
+        "exhaustive_bit_bases": 61,
+        "asks": 104,
+        "exhaustive_bit_asks": 100,
+        "wrap_witness_only": [
+          16,
+          -16
+        ],
+        "damage": 102,
+        "faults": {
+          "TIMEOUT": "TIMEOUT",
+          "UNKNOWN": "UNKNOWN",
+          "double": "BACKEND_ERROR",
+          "empty": "BACKEND_ERROR",
+          "exit": "BACKEND_ERROR",
+          "partial": "BACKEND_ERROR",
+          "preseal": -9
+        }
+      },
+      "preflight": "C01-C10",
+      "registration": "6852efd3c95fc67a98f21f623d5b984e6c7297f0",
+      "pins": {
+        "image": "5ecf5ef63d612c62566abd8cc921fb66d0842985ec63cf465a20d2435749bbd3",
+        "plan": "f20f3f58f2f451f2055ddb97aa0f82c0b59ffa08951efb9b0d51f0ec0f17261d",
+        "inputs": "b8ccdc9b8d0c577476f4d131f2759e504d6aaf8100fbe9ec30396f625a919e15",
+        "candidate": "1169722c107ba96fe3da4db4e71b485c7cc479e7"
+      }
+    },
+    "G5": {
+      "evidence": [
+        "protocol/schedule.csv",
+        "protocol/official-terminal.json",
+        "protocol/measured_guest.json",
+        "reports/results.csv",
+        "reports/strata.csv",
+        "reports/contrasts.csv",
+        "reports/repair.csv",
+        "reports/mechanisms.json",
+        "validation/dispatch/wire.csv",
+        "validation/dispatch/open_regions.json",
+        "validation/dispatch/atlas_observations.csv"
+      ],
+      "dispatches": 1,
+      "invocation_groups": {
+        "official": 45,
+        "check": 28,
+        "diagnostic": 6,
+        "adjusted": 4
+      },
+      "terminal": {
+        "ASK_flushed": 9,
+        "ASK_returned": 6,
+        "A_query_rows": 0,
+        "A_stack": 18,
+        "A_task_records": 18,
+        "B07_exclusions": 0,
+        "B08_flushed": 9,
+        "repair_calls": 9
+      },
+      "scoring": {
+        "checked": 45,
+        "counts": {
+          "original": {
+            "systems": 1,
+            "properties": 3,
+            "packs": 18,
+            "calls": 45,
+            "legal": 20,
+            "passed": 14
+          },
+          "additional": {
+            "systems": 0,
+            "properties": 0,
+            "packs": 0,
+            "calls": 0,
+            "legal": 0,
+            "passed": 0
+          }
+        },
+        "strata": 252,
+        "contrasts": 324,
+        "weights": 93,
+        "delivery": {
+          "VALID": 20,
+          "SOE": 18,
+          "TIMEOUT": 7
+        },
+        "equivalence": {
+          "PASS": 14,
+          "NA": 25,
+          "FAIL": 6
+        },
+        "per_tool": {
+          "A": {
+            "legal": 0,
+            "passed": 0
+          },
+          "M": {
+            "legal": 15,
+            "passed": 12
+          },
+          "S": {
+            "legal": 5,
+            "passed": 2
+          }
+        }
+      },
+      "additional_net": "NA",
+      "completed_B07_transfers": 0
+    },
+    "G6": {
+      "evidence": [
+        "protocol/schedule-after.json",
+        "reports/replay.json",
+        "reports/pairs.json",
+        "validation/independent.json",
+        "validation/audit_final.py",
+        "validation/commands.json",
+        "REPRODUCING.md"
+      ],
+      "full_replay": {
+        "raw_receipts": 45,
+        "training_checks": 20,
+        "graph_checks": 15,
+        "M_certificates": 15,
+        "model_replays": 20,
+        "recomputed_reports": 18,
+        "recomputed_inventory_files": 11
+      },
+      "restored_private_replay": "matched using same locked environment and referenced source data",
+      "public_model_replay": {
+        "graphs": 15,
+        "training_words": 640,
+        "holdout_words": 3369,
+        "directions": 40,
+        "candidates": 20,
+        "witnesses": 6
+      },
+      "independent_counts": "exact",
+      "recomputed_tables": "byte-identical",
+      "new_private_archive_checks": [
+        "gzip -t",
+        "tar --compare",
+        "fresh extract",
+        "replay",
+        "model replay",
+        "dispatch and unfinished probes"
+      ]
+    }
+  },
+  "command_ledger": "validation/commands.json",
+  "supplemental_commands": [
+    {
+      "command": "python3 -B collect_private.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 -B commands.py > commands.json",
+      "exit": 0
+    },
+    {
+      "command": "bash $DRIVER/archive.sh $PRIVATE_NEW",
+      "exit": 0
+    },
+    {
+      "command": "tar -xzf $PRIVATE_NEW [fresh directory]",
+      "exit": 0
+    },
+    {
+      "command": "env/bin/python -B $DRIVER/seal.py verify official",
+      "exit": 0
+    },
+    {
+      "command": "env/bin/python -B $DRIVER/replay.py",
+      "exit": 0
+    },
+    {
+      "command": "cmp out/reports/replay.json $BUNDLE/reports/replay.json",
+      "exit": 0
+    },
+    {
+      "command": "env/bin/python -B $DRIVER/replay_models.py out",
+      "exit": 0
+    },
+    {
+      "command": "env/bin/python -B $BUNDLE/validation/dispatch/open_regions.py",
+      "exit": 0
+    },
+    {
+      "command": "cmp recovered-questions.json $BUNDLE/validation/dispatch/open_regions.json",
+      "exit": 0
+    },
+    {
+      "command": "env/bin/python -B $BUNDLE/validation/dispatch/summarize_dispatch.py crosscheck",
+      "exit": 0
+    },
+    {
+      "command": "diff -r crosscheck $DISPATCH_TABLES",
+      "exit": 0
+    },
+    {
+      "command": "$O/env/bin/python -B $BUNDLE/validation/probes/history_receipts.py [E1]",
+      "exit": 0
+    },
+    {
+      "command": "$O/env/bin/python -B $BUNDLE/validation/probes/old_products.py [E1]",
+      "exit": 0
+    },
+    {
+      "command": "python3 -B $KIT/verify_schedule.py out --post",
+      "exit": 0
+    },
+    {
+      "command": "python3 -B $BUNDLE/protocol/summarize_pairs.py protocol/schedule.csv reports/results.csv",
+      "exit": 0
+    },
+    {
+      "command": "python3 -B $BUNDLE/validation/audit_final.py .",
+      "exit": 0
+    },
+    {
+      "command": "env/bin/python -B $DRIVER/publish.py $BUNDLE --seal",
+      "exit": 0
+    },
+    {
+      "command": "sha256sum --quiet -c SHA256SUMS",
+      "exit": 0
+    },
+    {
+      "command": "sha256sum --quiet -c ../G2.sha256 [diagnosis]",
+      "exit": 0
+    },
+    {
+      "command": "python3 -B reproduce/verify_public.py",
+      "exit": 0
+    },
+    {
+      "command": "env/bin/python -B $BUNDLE/reproduce/replay_models.py $BUNDLE",
+      "exit": 0
+    }
+  ],
+  "limits": [
+    "One certified arithmetic system. No additional T component.",
+    "No direct historical A frame or evidence of scored A backend execution.",
+    "Three M repair first queries unanswered. Offline finite case analysis never counted as deliveries.",
+    "Large UNSAT trusts SAT4J. Model checking and native state observation trust the listed tools. Finite checks do not verify the entire compiler.",
+    "Guest reported 2111.998 MHz. No runtime scaling. No 623 or 138 study. No paper edits."
+  ],
+  "archives": {
+    "private": {
+      "name": "RQ4-diagnosis-private.tar.gz",
+      "bytes": 524705514,
+      "sha256": "a45ca1608dc29ddb01e189300a407d88b63df52d05ac95d891bde170878f5485",
+      "distribution": "local only"
+    },
+    "public": {
+      "name": "RQ4-diagnosis-public.tar",
+      "bytes": 14581760,
+      "packer": "validation/pack_public.py",
+      "proof_files": {
+        "proof-map.tsv": "c8708edb7a755277dcb6333a6a98d235564bb285593939b48add6300cb67166d",
+        "spec/retention/semantics.md": "5e5114d456fa4042fc6e9f92d36fb6ab4ac4ef700fa104b222772597d18a8a3e",
+        "spec/retention/obligations.md": "405002d4a143d2760035e8ad1b1fb8f7927f5aaabf3363f0ed71278b23acbf08",
+        "spec/retention/qualification.md": "2a9bb263297c718a1de41ad7a0c4bf287fc923d2faa715b2c424dcc3ff47770a",
+        "theory/retention/proof.md": "61388049869af0cd121dfe38ee54b8dcd51baa61061ca467a2fd8200a2e39878"
+      },
+      "checksum": "external .sha256 sidecar"
+    }
+  }
+}

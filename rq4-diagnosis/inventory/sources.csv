@@ -1,0 +1,7 @@
+component_id,property_id,task_kind,log_attempts,log_unique,log_duplicate,log_overlength,model_attempts,model_unique,model_duplicate,product_attempts,product_duplicate,product_unique,positive,negative,shared_rings
+m217,1,completion,3607,291,3120,196,4000,3012,988,684,393,291,2480,1114,0
+m217,1,repair,3607,291,3120,196,4000,2747,1253,684,446,238,2207,1069,0
+m217,11,completion,3607,291,3120,196,4000,3038,962,705,375,330,3534,125,1
+m217,11,repair,3607,291,3120,196,4000,3021,979,705,378,327,3515,124,1
+m217,5,completion,3607,305,3106,196,4000,2986,1014,606,388,218,3414,95,1
+m217,5,repair,3607,306,3105,196,4000,3163,837,606,353,253,3613,109,1

@@ -1,0 +1,48 @@
+{
+  "checked": 45,
+  "counts": {
+    "original": {
+      "systems": 1,
+      "properties": 3,
+      "packs": 18,
+      "calls": 45,
+      "legal": 20,
+      "passed": 14
+    },
+    "additional": {
+      "systems": 0,
+      "properties": 0,
+      "packs": 0,
+      "calls": 0,
+      "legal": 0,
+      "passed": 0
+    }
+  },
+  "strata": 252,
+  "contrasts": 324,
+  "weights": 93,
+  "delivery": {
+    "VALID": 20,
+    "SOE": 18,
+    "TIMEOUT": 7
+  },
+  "equivalence": {
+    "PASS": 14,
+    "NA": 25,
+    "FAIL": 6
+  },
+  "per_tool": {
+    "A": {
+      "legal": 0,
+      "passed": 0
+    },
+    "M": {
+      "legal": 15,
+      "passed": 12
+    },
+    "S": {
+      "legal": 5,
+      "passed": 2
+    }
+  }
+}

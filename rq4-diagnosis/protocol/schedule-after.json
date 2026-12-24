@@ -1,0 +1,10 @@
+{
+  "packs": 18,
+  "calls": 45,
+  "pools": {
+    "completion_three": 9,
+    "repair_pair": 9
+  },
+  "v1_packs": 18,
+  "results_checked": true
+}

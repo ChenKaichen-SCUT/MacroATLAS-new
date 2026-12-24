@@ -1,0 +1,3 @@
+component_id,property_id,task_kind,pool,seed,pack_id,comparator,M_wall_s,other_wall_s,M_edits,other_edits,M_retained,other_retained
+m217,5,completion,completion_three,17,bf03249e0eba295a,S,22.602332631,133.681672139,,,,
+m217,5,completion,completion_three,41,731b30c50e019ba8,S,22.248536381,170.443580213,,,,
