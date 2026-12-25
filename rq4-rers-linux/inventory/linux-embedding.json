@@ -1,0 +1,428 @@
+{
+  "L1": {
+    "cells": {
+      "11": 2900,
+      "10": 542,
+      "00": 545
+    },
+    "attempts": 4096,
+    "distinct": 3987,
+    "graphs": [
+      {
+        "objects": 10,
+        "visible": 10,
+        "global_edges": 18,
+        "reachable_edges": 18,
+        "detached": 0,
+        "cost": [
+          18
+        ]
+      },
+      {
+        "objects": 10,
+        "visible": 10,
+        "global_edges": 18,
+        "reachable_edges": 18,
+        "detached": 0,
+        "cost": [
+          14,
+          18
+        ],
+        "r": 14,
+        "P": 16,
+        "fixed": 1,
+        "editable_kept": 13,
+        "editable_total": 15,
+        "unreachable_old": [],
+        "new_nodes": 1,
+        "changes": [
+          [
+            "Or2",
+            0,
+            "x5",
+            "add7"
+          ],
+          [
+            "Or2",
+            1,
+            "x4",
+            "x2"
+          ]
+        ],
+        "old": {
+          "objects": 9,
+          "visible": 9,
+          "global_edges": 16,
+          "reachable_edges": 16,
+          "detached": 0,
+          "cost": [
+            16,
+            16
+          ],
+          "r": 16,
+          "P": 16,
+          "fixed": 1,
+          "editable_kept": 15,
+          "editable_total": 15,
+          "unreachable_old": [],
+          "new_nodes": 0
+        }
+      }
+    ]
+  },
+  "L2": {
+    "cells": {
+      "11": 2871,
+      "00": 517,
+      "01": 273,
+      "10": 227
+    },
+    "attempts": 4096,
+    "distinct": 3888,
+    "graphs": [
+      {
+        "objects": 8,
+        "visible": 8,
+        "global_edges": 14,
+        "reachable_edges": 14,
+        "detached": 0,
+        "cost": [
+          14
+        ]
+      },
+      {
+        "objects": 8,
+        "visible": 8,
+        "global_edges": 14,
+        "reachable_edges": 14,
+        "detached": 0,
+        "cost": [
+          13,
+          14
+        ],
+        "r": 13,
+        "P": 14,
+        "fixed": 1,
+        "editable_kept": 12,
+        "editable_total": 13,
+        "unreachable_old": [],
+        "new_nodes": 0,
+        "changes": [
+          [
+            "Neg0",
+            0,
+            "x3",
+            "x5"
+          ]
+        ],
+        "old": {
+          "objects": 8,
+          "visible": 8,
+          "global_edges": 14,
+          "reachable_edges": 14,
+          "detached": 0,
+          "cost": [
+            14,
+            14
+          ],
+          "r": 14,
+          "P": 14,
+          "fixed": 1,
+          "editable_kept": 13,
+          "editable_total": 13,
+          "unreachable_old": [],
+          "new_nodes": 0
+        }
+      }
+    ]
+  },
+  "L3": {
+    "cells": {
+      "11": 3251,
+      "00": 708,
+      "10": 136,
+      "01": 1
+    },
+    "attempts": 4097,
+    "distinct": 4096,
+    "graphs": [
+      {
+        "objects": 13,
+        "visible": 13,
+        "global_edges": 23,
+        "reachable_edges": 23,
+        "detached": 0,
+        "cost": [
+          23
+        ]
+      },
+      {
+        "objects": 14,
+        "visible": 13,
+        "global_edges": 24,
+        "reachable_edges": 23,
+        "detached": 1,
+        "cost": [
+          19,
+          24
+        ],
+        "r": 19,
+        "P": 24,
+        "fixed": 1,
+        "editable_kept": 18,
+        "editable_total": 23,
+        "unreachable_old": [
+          "Or1"
+        ],
+        "new_nodes": 1,
+        "changes": [
+          [
+            "And1",
+            1,
+            "Or1",
+            "Neg0"
+          ],
+          [
+            "Neg0",
+            0,
+            "x7",
+            "x4"
+          ],
+          [
+            "Or1",
+            0,
+            "x1",
+            "x0"
+          ],
+          [
+            "Or1",
+            1,
+            "x9",
+            "x0"
+          ],
+          [
+            "Until0",
+            0,
+            "Neg0",
+            "add12"
+          ]
+        ],
+        "old": {
+          "objects": 13,
+          "visible": 13,
+          "global_edges": 24,
+          "reachable_edges": 24,
+          "detached": 0,
+          "cost": [
+            24,
+            24
+          ],
+          "r": 24,
+          "P": 24,
+          "fixed": 1,
+          "editable_kept": 23,
+          "editable_total": 23,
+          "unreachable_old": [],
+          "new_nodes": 0
+        }
+      }
+    ]
+  },
+  "L4": {
+    "cells": {
+      "11": 2907,
+      "01": 478,
+      "00": 566,
+      "10": 144
+    },
+    "attempts": 4096,
+    "distinct": 4095,
+    "graphs": [
+      {
+        "objects": 12,
+        "visible": 12,
+        "global_edges": 22,
+        "reachable_edges": 22,
+        "detached": 0,
+        "cost": [
+          22
+        ]
+      },
+      {
+        "objects": 16,
+        "visible": 12,
+        "global_edges": 26,
+        "reachable_edges": 22,
+        "detached": 4,
+        "cost": [
+          6,
+          26
+        ],
+        "r": 6,
+        "P": 28,
+        "fixed": 1,
+        "editable_kept": 5,
+        "editable_total": 27,
+        "unreachable_old": [
+          "Or0",
+          "Or2",
+          "Or6",
+          "Or7"
+        ],
+        "new_nodes": 1,
+        "changes": [
+          [
+            "And0",
+            0,
+            "x10",
+            "And1"
+          ],
+          [
+            "And0",
+            1,
+            "x11",
+            "x4"
+          ],
+          [
+            "And1",
+            0,
+            "Or4",
+            "x10"
+          ],
+          [
+            "And1",
+            1,
+            "Until0",
+            "x11"
+          ],
+          [
+            "Or0",
+            0,
+            "x7",
+            "x0"
+          ],
+          [
+            "Or0",
+            1,
+            "x6",
+            "x0"
+          ],
+          [
+            "Or1",
+            1,
+            "x1",
+            "x3"
+          ],
+          [
+            "Or2",
+            0,
+            "Or7",
+            "x0"
+          ],
+          [
+            "Or2",
+            1,
+            "x14",
+            "x0"
+          ],
+          [
+            "Or3",
+            0,
+            "Or5",
+            "x7"
+          ],
+          [
+            "Or3",
+            1,
+            "x12",
+            "x6"
+          ],
+          [
+            "Or4",
+            0,
+            "x0",
+            "Or1"
+          ],
+          [
+            "Or4",
+            1,
+            "x5",
+            "x12"
+          ],
+          [
+            "Or5",
+            0,
+            "Or0",
+            "x13"
+          ],
+          [
+            "Or5",
+            1,
+            "x3",
+            "x2"
+          ],
+          [
+            "Or6",
+            0,
+            "Or2",
+            "x0"
+          ],
+          [
+            "Or6",
+            1,
+            "x9",
+            "x0"
+          ],
+          [
+            "Or7",
+            0,
+            "x13",
+            "x0"
+          ],
+          [
+            "Or7",
+            1,
+            "x2",
+            "x0"
+          ],
+          [
+            "Or8",
+            0,
+            "And1",
+            "add5"
+          ],
+          [
+            "Or8",
+            1,
+            "Or6",
+            "Or5"
+          ],
+          [
+            "Until0",
+            1,
+            "Or1",
+            "Or4"
+          ]
+        ],
+        "old": {
+          "objects": 15,
+          "visible": 15,
+          "global_edges": 28,
+          "reachable_edges": 28,
+          "detached": 0,
+          "cost": [
+            28,
+            28
+          ],
+          "r": 28,
+          "P": 28,
+          "fixed": 1,
+          "editable_kept": 27,
+          "editable_total": 27,
+          "unreachable_old": [],
+          "new_nodes": 0
+        }
+      }
+    ]
+  }
+}

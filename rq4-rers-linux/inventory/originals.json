@@ -1,0 +1,243 @@
+{
+  "archive": {
+    "path": "benchmarks/rers.tar.xz",
+    "blob": "06ebf781ff2eb0ec5483bac4763b3a97f7072834",
+    "sha256": "dbddc81ae5d4132e76ebc93e5935221642e9258df7c571acc7d107e33db149af",
+    "bytes": 2683684
+  },
+  "smv": {
+    "RERS_LTL/m106.nusmv": "2fdfea08811441245f4c890ba935a0fc749ac974e28b5dfe7a79fce7e3f97c53",
+    "RERS_LTL/m135.nusmv": "2e54443fea04d306287b0dd9e2c539f9ff7aa49edd13b86418bbdacfd6087f46",
+    "RERS_LTL/m158.nusmv": "894a30435038ed2d2a95e71a2518bb9d8433a35655d4b0ed7e5ddfdcdea35479",
+    "RERS_LTL/m159.nusmv": "c11a992a8ffdd2371e37542fb3419718d1178544be141f203a0159419582163b",
+    "RERS_LTL/m164.nusmv": "a6b21f3b36ad12e774562a7aa151b50b93aa6ff1ce9574b41b2a5f61cae7a455",
+    "RERS_LTL/m167.nusmv": "26a7225fd52767a7eefcc320b6ece92f85b32ae6858a65041ddffefc059c6d80",
+    "RERS_LTL/m172.nusmv": "c45a94e438e8807b512c3b94fe936b5a00ea2a0add11d8048571afae0deeba27",
+    "RERS_LTL/m173.nusmv": "0dd34f22dd532ef942a7c7d3f98ea659472a3a0e2944d4c6037ccd3ad8a6c7b0",
+    "RERS_LTL/m181.nusmv": "d7d8b0ada739f00d3b8514d9424f3f5449a4beb6024d611b101ba82120e67f0d",
+    "RERS_LTL/m182.nusmv": "91a2f7f2d34c54a384daabab9b7629ce6449a63fc97ebc186cf1da4ae48f349e",
+    "RERS_LTL/m183.nusmv": "99ada3758fa513c1c5e817e034bd9ebf2ca73e0acff42f8afb8d524f753a7b6e",
+    "RERS_LTL/m185.nusmv": "96b2e340c5e6a312ef365860e6e08482907fa72ac8b451fe4c261f0213479d0d",
+    "RERS_LTL/m189.nusmv": "063e17a75b806f26123be83b349342cb8273218e2f24bd23ef1514b232b819c2",
+    "RERS_LTL/m190.nusmv": "4a5b330950daf1fdb93c2de3b78de2a820010a290eced2b982e9ec89c85b6bd6",
+    "RERS_LTL/m196.nusmv": "3aebd7ec7a02826929697bab1fbec3f49755905f30db54d0e7742651b954ce6b",
+    "RERS_LTL/m199.nusmv": "0e66554da4c70903adbf9f83ab3992e1147fea02bab828543083d630f3d2ee25",
+    "RERS_LTL/m201.nusmv": "78d6ca8cbef4c4687353b1730d0e54611bb36b881853ac1854739a606ca07ddc",
+    "RERS_LTL/m217.nusmv": "71ffd6eace8d05430da3a5d61a87556169b2f39a8a41dbe34fa6a9dd41ce671d",
+    "RERS_LTL/m22.nusmv": "d8914f60bb87c1ed33df9687c53ec55d2f7e290f5294af2558569c249111e785",
+    "RERS_LTL/m24.nusmv": "8e97af616b096dcc6d1cd9c1cab1e02995572298b58ff842f5e1f7604d182733",
+    "RERS_LTL/m27.nusmv": "7f0ef79bff68c0a26f7a65c99b7b8f1a4af84f7dde5a23fdca9b462f3d111be8",
+    "RERS_LTL/m34.nusmv": "8c79eb89ed7963f231117726c8eb4c280d0440cb533853d842a6ce61ac66b44a",
+    "RERS_LTL/m41.nusmv": "13d43c24f68b5bc2639b1bafcf7c720089b63e55cb004bd3cb131a3b68ecbf96",
+    "RERS_LTL/m45.nusmv": "4621cda604f982a21f78b30404a2c56b2ca9a6fc07233287d8558d56f881f6a9",
+    "RERS_LTL/m49.nusmv": "cef79b56b5970a46430bdc96a5e5a4247fc8aacbf9e74d4277532624377c70d9",
+    "RERS_LTL/m54.nusmv": "05728f1192bcdbfb4cebca7687aabc4a4f457a557c9e66aa639e398dde8aa088",
+    "RERS_LTL/m55.nusmv": "d0c29d29684b40f8c3666874f6f8c635ac43b0db3ce14551b3144687a2995b8b",
+    "RERS_LTL/m76.nusmv": "23c6ec0cc7d4e665549a49d15a23fe7fe223032c59f12ee373c59fa5edca8a3f",
+    "RERS_LTL/m85.nusmv": "c0f001aa34d41893366dd4adc2f3c13d14776960e3cca9a6b3c2824361fdca17",
+    "RERS_LTL/m95.nusmv": "9d66414d83fc93680aa6d2ada76af3fa9c02af6520f28ece4478185e430d2161",
+    "RERS_LTL/m132.nusmv": "25c6e603af2cc75dc0cf75318f2aed14d8cab4c937cf40a5ec9831a8cc160103",
+    "RERS_LTL/m131.nusmv": "b27e6d580e881268ab6c6d73d03cf19a5cd8a5be4a900d227b1b31886e4bdf4d",
+    "RERS_LTL/m65.nusmv": "ecc823012c5663fec628988ad64532f858631062bcf0819987daccab925fcad2"
+  },
+  "dot": {
+    "m106.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m106.dot",
+      "blob": "f602a23a67dfa0489c3adf6d939815b8445e150d",
+      "sha256": "5a08e94c987ecc2890d294d4183a28607aa4d4b12ebb9b1eedb4d16764774dfa",
+      "bytes": 311639
+    },
+    "m131.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m131.dot",
+      "blob": "abd90c9a8fa0eb5558736bc3f5a046a1cdfa4d62",
+      "sha256": "cf6e979aa130a25d45c4b9aeddad43c5c6254ad0bf3efbe14208b53634c7dff5",
+      "bytes": 8720972
+    },
+    "m132.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m132.dot",
+      "blob": "8b095eadb02da72c325459af003a6251fe5a37a5",
+      "sha256": "ecff6b4b4b7f40267c508c28e40b6b364bb2034837f65a67f04aae6936dab0cc",
+      "bytes": 22271368
+    },
+    "m135.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m135.dot",
+      "blob": "796790cef9cd078a98042632165a4a7b1d90ed61",
+      "sha256": "9b7083e117fbe139e9d0b92d964328a50364142a4a5629ca1e727262250faf7e",
+      "bytes": 474811
+    },
+    "m158.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m158.dot",
+      "blob": "596a90732d6234122307cb9cdc429227bc291516",
+      "sha256": "61760fb19def4c9e833e8ab9aa75f7c62130a33e48863380ab2e071ebc515eaa",
+      "bytes": 158228
+    },
+    "m159.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m159.dot",
+      "blob": "5441e2a1434bb4b861e2fef168d43b693c66af45",
+      "sha256": "f8640552050f88777a7921d4f09f141c1443396aecdd7d993a08dde93cdeef5a",
+      "bytes": 169637
+    },
+    "m164.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m164.dot",
+      "blob": "7c196020d450aa929faf5371e4d735e9dd42950c",
+      "sha256": "8a0e7d0e2b19e4ba8578791a227cb23c388a8c4563a266960446ec71c151884d",
+      "bytes": 206327
+    },
+    "m167.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m167.dot",
+      "blob": "e5a0baf71359645350d5825f5ae53e1b0e90a13b",
+      "sha256": "ae6e7aa912fb02ae24e0ca7ec3b27dd3565b0c84581016904c01e0775863425f",
+      "bytes": 1177699
+    },
+    "m172.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m172.dot",
+      "blob": "311d0b731ebb67524e168e40a28bbe24d154270f",
+      "sha256": "988ce3adcdce401a77e0d81c111697239b28566fe581064d020bde731d12459a",
+      "bytes": 526620
+    },
+    "m173.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m173.dot",
+      "blob": "4ad90a43246b036a3f3d598a72117ff9f5f53433",
+      "sha256": "4740d7d6ece32ae5c0de5edef9e095f68522caa32628a60595fe59ee37c8cbba",
+      "bytes": 634093
+    },
+    "m181.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m181.dot",
+      "blob": "b1eb1a6abe50b7cba6c60d812bbce96d219edd1e",
+      "sha256": "ec0fd65435c1fa6a70c92301d64f2ef7c2caca928bf1b7aa01bceba7d7dc4940",
+      "bytes": 6082539
+    },
+    "m182.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m182.dot",
+      "blob": "953c9956578e1fd0a6b587dc1811ff4c6db6cd2d",
+      "sha256": "6ea66cb4fc405ab12080adeb2be60e65b6c97286c7d2ccfb69676d6963443b39",
+      "bytes": 2346654
+    },
+    "m183.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m183.dot",
+      "blob": "65bd6dfaab9799e6605e684c68beb1cb6c42d824",
+      "sha256": "f5a7179c95f6e9ffcde2cdc436d68f617e5f50b0c6feca47a6c9f2e65dd09bc3",
+      "bytes": 5461
+    },
+    "m185.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m185.dot",
+      "blob": "48085b03ac24c967acec9ccf91a6b50cc272a6f5",
+      "sha256": "619be73cc9f1f6d115d1e6d5abfcb09cc3d760eea6ee1528a2641e1018ba6468",
+      "bytes": 654886
+    },
+    "m189.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m189.dot",
+      "blob": "bc9bb879926490b8c9fe0aafd4790e9f30b08ef8",
+      "sha256": "10bffcd9adf51e48d86900338fc3592f882538ec20c5dc9c81226dd2d910695c",
+      "bytes": 1910047
+    },
+    "m190.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m190.dot",
+      "blob": "986daa34f90380355bce7be56e850b2d5fd194fc",
+      "sha256": "d43bb8d2d2df9a3c83a4bb1109999ea0017a586794e2e7488e7bc01472557f0b",
+      "bytes": 1141112
+    },
+    "m196.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m196.dot",
+      "blob": "19cf631041dff4b60414c23d0a6daad2f6a78a4d",
+      "sha256": "6df6b800bb14cafa261824113e46a9d86a2a34c05451ef0efbee4d625797c713",
+      "bytes": 94628
+    },
+    "m199.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m199.dot",
+      "blob": "4ee7e8c2ec7bef501fc925f4830267cd42078aa2",
+      "sha256": "fa92b22c3ee6f8805e011b6ec44d8abc36175d6278b62ad4579f72e9de09606c",
+      "bytes": 70699
+    },
+    "m201.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m201.dot",
+      "blob": "ecf86e25581e256acf36ef26956ac6ee466c1034",
+      "sha256": "481d626181dc73fc78994f8e47ddde8a281e00138413b08a555237a4934517b5",
+      "bytes": 530260
+    },
+    "m217.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m217.dot",
+      "blob": "818f57c1d566ebf287d84c82e0f90ca5d09a0f99",
+      "sha256": "711be03b8f680c69f800dc00ae36d77853ddd7d2b5c2827ec8cf0d36291f87c1",
+      "bytes": 104182
+    },
+    "m22.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m22.dot",
+      "blob": "83c7d4c186d079d2b7e42bd8c0973ea9d5b9899b",
+      "sha256": "5fe2b2e2b5e1a971c2052505a0f0a68ac737f8fe06188bcc08d2c591698b7450",
+      "bytes": 472381
+    },
+    "m24.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m24.dot",
+      "blob": "fc5c04ca734d5b80917113f3bff1772dfb3e3cdd",
+      "sha256": "1b3142acd8ae0da5378a41e83f61a841d7ac6a5468f37a045cf387c9ca3b74fd",
+      "bytes": 1384189
+    },
+    "m27.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m27.dot",
+      "blob": "8efde8ecc2dca86faec5305f146a6bfb69a32fe4",
+      "sha256": "61be777db3af321457ed0abcbb17bbb535b52d6c58598568b05a2f25d78b3fc0",
+      "bytes": 1884965
+    },
+    "m34.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m34.dot",
+      "blob": "31e941826514cc4bcc70c32eef6f217c04d2c948",
+      "sha256": "597d0f33b55658a57239a9c6bc0cab3996d7778cf1df27668cf721774dffa15c",
+      "bytes": 396686
+    },
+    "m41.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m41.dot",
+      "blob": "b02929cbaa8748cf3a0fe903f025d936fe601533",
+      "sha256": "fd2d82bff1e22bf7bd54649398561fb3b3bc635072dd21a9c2efd7ec53bdbf1c",
+      "bytes": 56156
+    },
+    "m45.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m45.dot",
+      "blob": "af1696f1648b7e73fea65e710a4aa777bbfef576",
+      "sha256": "788e2b44214361c2de513e6e2904447e3c7f470de14744140a51ef1163cf047a",
+      "bytes": 273308
+    },
+    "m49.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m49.dot",
+      "blob": "312abc24a9d6a0e3eeeca4ece413452b7b68869e",
+      "sha256": "da17442aed6e165bdf95d05b9c24a0c918729538105aa7391bb380f96665f4ed",
+      "bytes": 503154
+    },
+    "m54.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m54.dot",
+      "blob": "0978e231bb8ef15f923379e7ff1e68f027f88a23",
+      "sha256": "30bb4b4bb3aab5c27f3678821e3f41b5f40516edd2a4dfba1afc7ac8ed14aa0c",
+      "bytes": 13860
+    },
+    "m55.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m55.dot",
+      "blob": "919e7b54a3e1232d249b3a7424301ec3379e4066",
+      "sha256": "cf9edc0604e4b340c2ad46c36730463b9a25525ed0c8d53b951941d93f686e66",
+      "bytes": 1346180
+    },
+    "m65.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m65.dot",
+      "blob": "c85d1921728cf95e2c92b8891515726b5d8cc615",
+      "sha256": "f2444797f6852c6a8484d87aff6b48a3c9a4408961305254428a5230f7110377",
+      "bytes": 6550658
+    },
+    "m76.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m76.dot",
+      "blob": "50904061c0068e7dfaf4b64568d51054fe7e1810",
+      "sha256": "8c55f611522edaa9ad788b4afbcf943f6dc3769c0a4047b8b7c2a4d3375d6e0c",
+      "bytes": 260469
+    },
+    "m85.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m85.dot",
+      "blob": "034a56ac33756f27d7753a48c3bd59ccd51c2eee",
+      "sha256": "ff2fc6ce27db15de0cc5270cc2c1f605af85c9d5e63dfa1e1361a5c8642038c8",
+      "bytes": 13091050
+    },
+    "m95.dot": {
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles/m95.dot",
+      "blob": "4dca87f833261abb83e56c75a01d3ddfbfc52c53",
+      "sha256": "d4463ec6cae74b55e67bd802b3540393024b0ea5deb6abad6899214b0140fe8e",
+      "bytes": 154166
+    }
+  }
+}

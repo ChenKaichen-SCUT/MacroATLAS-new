@@ -1,0 +1,1773 @@
+[
+  {
+    "task": "Linux-L1-sleep-C",
+    "verified": 121,
+    "competitors": 513,
+    "pool": 3987,
+    "checked_steps": 96
+  },
+  {
+    "task": "Linux-L1-sleep-HIST",
+    "verified": 120,
+    "competitors": 215,
+    "pool": 3987,
+    "checked_steps": 96
+  },
+  {
+    "task": "Linux-L2-sleep-C",
+    "verified": 126,
+    "competitors": 424,
+    "pool": 3888,
+    "checked_steps": 96
+  },
+  {
+    "task": "Linux-L2-sleep-HIST",
+    "verified": 126,
+    "competitors": 164,
+    "pool": 3888,
+    "checked_steps": 96
+  },
+  {
+    "task": "Linux-L3-sleep-C",
+    "verified": 120,
+    "competitors": 949,
+    "pool": 4096,
+    "checked_steps": 96
+  },
+  {
+    "task": "Linux-L3-sleep-HIST",
+    "verified": 122,
+    "competitors": 481,
+    "pool": 4096,
+    "checked_steps": 96
+  },
+  {
+    "task": "Linux-L4-sleep-C",
+    "verified": 122,
+    "competitors": 1215,
+    "pool": 4095,
+    "checked_steps": 96
+  },
+  {
+    "task": "Linux-L4-sleep-HIST",
+    "verified": 126,
+    "competitors": 683,
+    "pool": 4095,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m131-p0-C",
+    "verified": 108,
+    "competitors": 148,
+    "pool": 708,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m131-p6-AP",
+    "verified": 87,
+    "competitors": 167,
+    "pool": 561,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m131-p6-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 561,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m131-p6-XCH",
+    "verified": 88,
+    "competitors": 178,
+    "pool": 561,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m131-p8-AP",
+    "verified": 32,
+    "competitors": 26,
+    "pool": 331,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m131-p8-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 331,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m135-p2-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 485,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m135-p7-C",
+    "verified": 112,
+    "competitors": 270,
+    "pool": 587,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m135-p7-XCH",
+    "verified": 108,
+    "competitors": 252,
+    "pool": 587,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m158-p13-AP",
+    "verified": 32,
+    "competitors": 86,
+    "pool": 715,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m158-p13-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 715,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m158-p13-XCH",
+    "verified": 117,
+    "competitors": 92,
+    "pool": 715,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m158-p16-AP",
+    "verified": 32,
+    "competitors": 84,
+    "pool": 715,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m158-p16-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 715,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m158-p16-XCH",
+    "verified": 32,
+    "competitors": 82,
+    "pool": 715,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m158-p18-AP",
+    "verified": 32,
+    "competitors": 162,
+    "pool": 741,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m158-p18-C",
+    "verified": 121,
+    "competitors": 270,
+    "pool": 741,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m158-p18-XCH",
+    "verified": 32,
+    "competitors": 162,
+    "pool": 741,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m158-p5-AP",
+    "verified": 119,
+    "competitors": 236,
+    "pool": 761,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m158-p5-C",
+    "verified": 32,
+    "competitors": 343,
+    "pool": 761,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m158-p5-XCH",
+    "verified": 32,
+    "competitors": 226,
+    "pool": 761,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m159-p15-AP",
+    "verified": 112,
+    "competitors": 84,
+    "pool": 668,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m159-p15-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 668,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m159-p15-XCH",
+    "verified": 32,
+    "competitors": 82,
+    "pool": 668,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m159-p16-AP",
+    "verified": 32,
+    "competitors": 157,
+    "pool": 704,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m159-p16-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 704,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m159-p16-U",
+    "verified": 119,
+    "competitors": 156,
+    "pool": 704,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m159-p16-XCH",
+    "verified": 122,
+    "competitors": 166,
+    "pool": 704,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m159-p18-AP",
+    "verified": 32,
+    "competitors": 236,
+    "pool": 666,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m159-p18-C",
+    "verified": 32,
+    "competitors": 343,
+    "pool": 666,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m159-p18-XCH",
+    "verified": 32,
+    "competitors": 226,
+    "pool": 666,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m159-p2-AP",
+    "verified": 32,
+    "competitors": 115,
+    "pool": 693,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m159-p2-C",
+    "verified": 77,
+    "competitors": 270,
+    "pool": 693,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m159-p2-XCH",
+    "verified": 32,
+    "competitors": 112,
+    "pool": 693,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m159-p3-AP",
+    "verified": 32,
+    "competitors": 36,
+    "pool": 648,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m159-p3-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 648,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p0-AP",
+    "verified": 32,
+    "competitors": 47,
+    "pool": 729,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p0-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 729,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p0-XCH",
+    "verified": 32,
+    "competitors": 43,
+    "pool": 729,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p11-AP",
+    "verified": 110,
+    "competitors": 167,
+    "pool": 596,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m164-p11-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 596,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p11-U",
+    "verified": 32,
+    "competitors": 166,
+    "pool": 596,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p11-XCH",
+    "verified": 32,
+    "competitors": 178,
+    "pool": 596,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p12-AP",
+    "verified": 32,
+    "competitors": 84,
+    "pool": 768,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p12-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 768,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p12-XCH",
+    "verified": 32,
+    "competitors": 82,
+    "pool": 768,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p13-AP",
+    "verified": 32,
+    "competitors": 173,
+    "pool": 796,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p13-C",
+    "verified": 32,
+    "competitors": 343,
+    "pool": 796,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p13-U",
+    "verified": 114,
+    "competitors": 174,
+    "pool": 796,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m164-p13-XCH",
+    "verified": 32,
+    "competitors": 171,
+    "pool": 796,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p15-AP",
+    "verified": 32,
+    "competitors": 115,
+    "pool": 724,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p15-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 724,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p15-XCH",
+    "verified": 32,
+    "competitors": 112,
+    "pool": 724,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p16-AP",
+    "verified": 32,
+    "competitors": 36,
+    "pool": 484,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p16-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 484,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p16-XCH",
+    "verified": 32,
+    "competitors": 36,
+    "pool": 484,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p19-AP",
+    "verified": 32,
+    "competitors": 94,
+    "pool": 824,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p19-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 824,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p19-XCH",
+    "verified": 32,
+    "competitors": 93,
+    "pool": 824,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p2-AP",
+    "verified": 32,
+    "competitors": 36,
+    "pool": 505,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p2-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 505,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p2-XCH",
+    "verified": 98,
+    "competitors": 36,
+    "pool": 505,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m164-p4-AP",
+    "verified": 32,
+    "competitors": 164,
+    "pool": 754,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m164-p4-C",
+    "verified": 117,
+    "competitors": 270,
+    "pool": 754,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m164-p4-XCH",
+    "verified": 32,
+    "competitors": 162,
+    "pool": 754,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p0-AP",
+    "verified": 32,
+    "competitors": 103,
+    "pool": 697,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p0-C",
+    "verified": 32,
+    "competitors": 343,
+    "pool": 697,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p10-AP",
+    "verified": 32,
+    "competitors": 115,
+    "pool": 547,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p10-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 547,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p10-U",
+    "verified": 93,
+    "competitors": 115,
+    "pool": 547,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m167-p10-XCH",
+    "verified": 32,
+    "competitors": 112,
+    "pool": 547,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p12-AP",
+    "verified": 32,
+    "competitors": 167,
+    "pool": 643,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p12-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 643,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p12-XCH",
+    "verified": 120,
+    "competitors": 178,
+    "pool": 643,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m167-p15-AP",
+    "verified": 32,
+    "competitors": 86,
+    "pool": 570,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p15-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 570,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p15-XCH",
+    "verified": 32,
+    "competitors": 93,
+    "pool": 570,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p3-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 640,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p6-C",
+    "verified": 32,
+    "competitors": 343,
+    "pool": 651,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p7-AP",
+    "verified": 97,
+    "competitors": 171,
+    "pool": 632,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m167-p7-C",
+    "verified": 32,
+    "competitors": 343,
+    "pool": 632,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p7-U",
+    "verified": 32,
+    "competitors": 172,
+    "pool": 632,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p7-XCH",
+    "verified": 32,
+    "competitors": 171,
+    "pool": 632,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m167-p8-C",
+    "verified": 111,
+    "competitors": 343,
+    "pool": 563,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m172-p0-AP",
+    "verified": 32,
+    "competitors": 173,
+    "pool": 759,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p0-C",
+    "verified": 119,
+    "competitors": 343,
+    "pool": 759,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m172-p0-XCH",
+    "verified": 32,
+    "competitors": 171,
+    "pool": 759,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p1-AP",
+    "verified": 32,
+    "competitors": 115,
+    "pool": 695,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p1-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 695,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p15-AP",
+    "verified": 32,
+    "competitors": 276,
+    "pool": 734,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p15-C",
+    "verified": 32,
+    "competitors": 343,
+    "pool": 734,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p15-XCH",
+    "verified": 32,
+    "competitors": 292,
+    "pool": 734,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p17-AP",
+    "verified": 80,
+    "competitors": 84,
+    "pool": 660,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m172-p17-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 660,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p17-U",
+    "verified": 82,
+    "competitors": 85,
+    "pool": 660,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m172-p17-XCH",
+    "verified": 32,
+    "competitors": 82,
+    "pool": 660,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p4-AP",
+    "verified": 32,
+    "competitors": 114,
+    "pool": 700,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p4-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 700,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p5-C",
+    "verified": 32,
+    "competitors": 343,
+    "pool": 706,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p7-C",
+    "verified": 32,
+    "competitors": 148,
+    "pool": 643,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p8-AP",
+    "verified": 32,
+    "competitors": 167,
+    "pool": 756,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p8-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 756,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m172-p8-XCH",
+    "verified": 119,
+    "competitors": 184,
+    "pool": 756,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m173-p0-AP",
+    "verified": 32,
+    "competitors": 171,
+    "pool": 836,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p0-C",
+    "verified": 32,
+    "competitors": 343,
+    "pool": 836,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p0-XCH",
+    "verified": 32,
+    "competitors": 171,
+    "pool": 836,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p15-AP",
+    "verified": 32,
+    "competitors": 47,
+    "pool": 797,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p15-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 797,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p15-XCH",
+    "verified": 32,
+    "competitors": 43,
+    "pool": 797,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p17-AP",
+    "verified": 32,
+    "competitors": 167,
+    "pool": 705,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p17-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 705,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p17-U",
+    "verified": 32,
+    "competitors": 166,
+    "pool": 705,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p17-XCH",
+    "verified": 32,
+    "competitors": 178,
+    "pool": 705,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p18-AP",
+    "verified": 32,
+    "competitors": 68,
+    "pool": 888,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p18-C",
+    "verified": 117,
+    "competitors": 270,
+    "pool": 888,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m173-p18-U",
+    "verified": 113,
+    "competitors": 69,
+    "pool": 888,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m173-p3-AP",
+    "verified": 32,
+    "competitors": 26,
+    "pool": 545,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p3-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 545,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p8-AP",
+    "verified": 121,
+    "competitors": 68,
+    "pool": 807,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m173-p8-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 807,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p8-U",
+    "verified": 32,
+    "competitors": 69,
+    "pool": 807,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p9-AP",
+    "verified": 32,
+    "competitors": 139,
+    "pool": 646,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p9-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 646,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m173-p9-XCH",
+    "verified": 93,
+    "competitors": 163,
+    "pool": 646,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m181-p2-AP",
+    "verified": 83,
+    "competitors": 157,
+    "pool": 588,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m181-p2-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 588,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m181-p2-U",
+    "verified": 83,
+    "competitors": 156,
+    "pool": 588,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m181-p2-XCH",
+    "verified": 86,
+    "competitors": 166,
+    "pool": 588,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m181-p3-AP",
+    "verified": 32,
+    "competitors": 26,
+    "pool": 411,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m181-p3-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 411,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m181-p6-AP",
+    "verified": 32,
+    "competitors": 173,
+    "pool": 747,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m181-p6-C",
+    "verified": 103,
+    "competitors": 343,
+    "pool": 747,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m181-p6-XCH",
+    "verified": 32,
+    "competitors": 171,
+    "pool": 747,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m182-p6-AP",
+    "verified": 102,
+    "competitors": 174,
+    "pool": 377,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m182-p6-C",
+    "verified": 102,
+    "competitors": 343,
+    "pool": 377,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m182-p6-U",
+    "verified": 100,
+    "competitors": 174,
+    "pool": 377,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m182-p6-XCH",
+    "verified": 108,
+    "competitors": 171,
+    "pool": 377,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m185-p0-AP",
+    "verified": 32,
+    "competitors": 114,
+    "pool": 377,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p0-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 377,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p11-AP",
+    "verified": 32,
+    "competitors": 47,
+    "pool": 408,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p11-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 408,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p11-XCH",
+    "verified": 32,
+    "competitors": 43,
+    "pool": 408,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p12-AP",
+    "verified": 32,
+    "competitors": 276,
+    "pool": 397,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p12-C",
+    "verified": 92,
+    "competitors": 343,
+    "pool": 397,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m185-p12-U",
+    "verified": 32,
+    "competitors": 275,
+    "pool": 397,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p12-XCH",
+    "verified": 32,
+    "competitors": 292,
+    "pool": 397,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p13-AP",
+    "verified": 32,
+    "competitors": 26,
+    "pool": 440,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p13-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 440,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p14-AP",
+    "verified": 32,
+    "competitors": 114,
+    "pool": 386,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p14-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 386,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p17-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 424,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p17-XCH",
+    "verified": 32,
+    "competitors": 212,
+    "pool": 424,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p18-C",
+    "verified": 32,
+    "competitors": 148,
+    "pool": 261,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p19-AP",
+    "verified": 32,
+    "competitors": 49,
+    "pool": 448,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p19-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 448,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p2-AP",
+    "verified": 32,
+    "competitors": 68,
+    "pool": 417,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p2-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 417,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p2-U",
+    "verified": 101,
+    "competitors": 69,
+    "pool": 417,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m185-p7-AP",
+    "verified": 79,
+    "competitors": 236,
+    "pool": 406,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m185-p7-C",
+    "verified": 32,
+    "competitors": 343,
+    "pool": 406,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m185-p7-XCH",
+    "verified": 75,
+    "competitors": 244,
+    "pool": 406,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m199-p17-AP",
+    "verified": 32,
+    "competitors": 188,
+    "pool": 820,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m199-p17-C",
+    "verified": 110,
+    "competitors": 270,
+    "pool": 820,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m199-p17-XCH",
+    "verified": 114,
+    "competitors": 197,
+    "pool": 820,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m199-p18-AP",
+    "verified": 103,
+    "competitors": 174,
+    "pool": 791,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m199-p18-C",
+    "verified": 32,
+    "competitors": 343,
+    "pool": 791,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m199-p18-U",
+    "verified": 101,
+    "competitors": 174,
+    "pool": 791,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m199-p18-XCH",
+    "verified": 32,
+    "competitors": 171,
+    "pool": 791,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m22-p19-AP",
+    "verified": 73,
+    "competitors": 26,
+    "pool": 105,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m22-p19-C",
+    "verified": 72,
+    "competitors": 205,
+    "pool": 105,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m22-p4-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 79,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m45-p1-AP",
+    "verified": 109,
+    "competitors": 173,
+    "pool": 831,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m45-p1-C",
+    "verified": 32,
+    "competitors": 343,
+    "pool": 831,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m45-p1-XCH",
+    "verified": 111,
+    "competitors": 171,
+    "pool": 831,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m45-p16-C",
+    "verified": 84,
+    "competitors": 148,
+    "pool": 196,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m45-p9-AP",
+    "verified": 32,
+    "competitors": 167,
+    "pool": 739,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m45-p9-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 739,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m45-p9-U",
+    "verified": 112,
+    "competitors": 166,
+    "pool": 739,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m45-p9-XCH",
+    "verified": 32,
+    "competitors": 178,
+    "pool": 739,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m49-p0-AP",
+    "verified": 32,
+    "competitors": 68,
+    "pool": 336,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m49-p0-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 336,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m49-p0-U",
+    "verified": 104,
+    "competitors": 69,
+    "pool": 336,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m49-p13-AP",
+    "verified": 32,
+    "competitors": 26,
+    "pool": 715,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m49-p13-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 715,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m49-p7-AP",
+    "verified": 32,
+    "competitors": 114,
+    "pool": 651,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m49-p7-C",
+    "verified": 92,
+    "competitors": 270,
+    "pool": 651,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m49-p8-AP",
+    "verified": 32,
+    "competitors": 68,
+    "pool": 114,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m49-p8-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 114,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m49-p9-AP",
+    "verified": 112,
+    "competitors": 189,
+    "pool": 768,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m49-p9-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 768,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m49-p9-U",
+    "verified": 32,
+    "competitors": 188,
+    "pool": 768,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m49-p9-XCH",
+    "verified": 113,
+    "competitors": 202,
+    "pool": 768,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m55-p12-AP",
+    "verified": 79,
+    "competitors": 189,
+    "pool": 517,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m55-p12-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 517,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m55-p12-U",
+    "verified": 81,
+    "competitors": 188,
+    "pool": 517,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m55-p12-XCH",
+    "verified": 32,
+    "competitors": 202,
+    "pool": 517,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m55-p13-AP",
+    "verified": 32,
+    "competitors": 94,
+    "pool": 517,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m55-p13-C",
+    "verified": 111,
+    "competitors": 270,
+    "pool": 517,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m55-p13-XCH",
+    "verified": 115,
+    "competitors": 93,
+    "pool": 517,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m55-p7-AP",
+    "verified": 32,
+    "competitors": 86,
+    "pool": 435,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m55-p7-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 435,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m55-p7-XCH",
+    "verified": 32,
+    "competitors": 92,
+    "pool": 435,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m65-p13-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 557,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m65-p13-XCH",
+    "verified": 32,
+    "competitors": 202,
+    "pool": 557,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m65-p14-C",
+    "verified": 32,
+    "competitors": 205,
+    "pool": 549,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m65-p19-AP",
+    "verified": 32,
+    "competitors": 167,
+    "pool": 561,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m65-p19-C",
+    "verified": 98,
+    "competitors": 270,
+    "pool": 561,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m65-p19-U",
+    "verified": 95,
+    "competitors": 166,
+    "pool": 561,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m65-p19-XCH",
+    "verified": 32,
+    "competitors": 178,
+    "pool": 561,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m65-p3-AP",
+    "verified": 86,
+    "competitors": 139,
+    "pool": 540,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m65-p3-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 540,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m65-p3-U",
+    "verified": 32,
+    "competitors": 139,
+    "pool": 540,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m65-p3-XCH",
+    "verified": 32,
+    "competitors": 144,
+    "pool": 540,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m65-p9-AP",
+    "verified": 32,
+    "competitors": 276,
+    "pool": 466,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m65-p9-C",
+    "verified": 32,
+    "competitors": 343,
+    "pool": 466,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m65-p9-U",
+    "verified": 32,
+    "competitors": 275,
+    "pool": 466,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m65-p9-XCH",
+    "verified": 104,
+    "competitors": 292,
+    "pool": 466,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m76-p0-AP",
+    "verified": 115,
+    "competitors": 218,
+    "pool": 906,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m76-p0-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 906,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m76-p0-XCH",
+    "verified": 121,
+    "competitors": 252,
+    "pool": 906,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m76-p1-AP",
+    "verified": 32,
+    "competitors": 114,
+    "pool": 899,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m76-p1-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 899,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m76-p19-C",
+    "verified": 106,
+    "competitors": 148,
+    "pool": 560,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m76-p3-AP",
+    "verified": 32,
+    "competitors": 68,
+    "pool": 921,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m76-p3-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 921,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m76-p3-U",
+    "verified": 117,
+    "competitors": 69,
+    "pool": 921,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m95-p10-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 769,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m95-p16-AP",
+    "verified": 32,
+    "competitors": 162,
+    "pool": 602,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m95-p16-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 602,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m95-p16-XCH",
+    "verified": 32,
+    "competitors": 162,
+    "pool": 602,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m95-p17-AP",
+    "verified": 32,
+    "competitors": 167,
+    "pool": 795,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m95-p17-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 795,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m95-p17-XCH",
+    "verified": 32,
+    "competitors": 178,
+    "pool": 795,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m95-p2-AP",
+    "verified": 32,
+    "competitors": 115,
+    "pool": 640,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m95-p2-C",
+    "verified": 32,
+    "competitors": 270,
+    "pool": 640,
+    "checked_steps": 32
+  },
+  {
+    "task": "RERS-m95-p2-U",
+    "verified": 105,
+    "competitors": 115,
+    "pool": 640,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m95-p2-XCH",
+    "verified": 105,
+    "competitors": 112,
+    "pool": 640,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m95-p7-AP",
+    "verified": 111,
+    "competitors": 167,
+    "pool": 632,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m95-p7-C",
+    "verified": 106,
+    "competitors": 270,
+    "pool": 632,
+    "checked_steps": 96
+  },
+  {
+    "task": "RERS-m95-p7-XCH",
+    "verified": 32,
+    "competitors": 178,
+    "pool": 632,
+    "checked_steps": 32
+  },
+  {
+    "task": "DEV-m183-p14-C",
+    "verified": 62,
+    "competitors": 148,
+    "pool": 897,
+    "checked_steps": 32
+  },
+  {
+    "task": "DEV-m24-p13-XCH",
+    "verified": 48,
+    "competitors": 89,
+    "pool": 626,
+    "checked_steps": 32
+  },
+  {
+    "task": "DEV-m41-p3-U",
+    "verified": 62,
+    "competitors": 85,
+    "pool": 488,
+    "checked_steps": 32
+  },
+  {
+    "task": "DEV-m54-p11-AP",
+    "verified": 63,
+    "competitors": 236,
+    "pool": 867,
+    "checked_steps": 32
+  },
+  {
+    "task": "DEV-m54-p2-AP",
+    "verified": 61,
+    "competitors": 26,
+    "pool": 783,
+    "checked_steps": 32
+  }
+]

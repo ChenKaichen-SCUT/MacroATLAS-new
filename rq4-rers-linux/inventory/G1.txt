@@ -1,0 +1,58 @@
+MacroATLAS-RQ4-RERS-Linux.md: OK
+README.md: OK
+anchors/census.csv: OK
+anchors/linux.json: OK
+anchors/slots.csv: OK
+anchors/tasks.csv: OK
+anchors.py: OK
+check_ledger.py: OK
+check_linux.py: OK
+protocol.json: OK
+survey/balance.py: OK
+survey/capacity.py: OK
+survey/checkdot.py: OK
+survey/constructibility.py: OK
+survey/inventory/dot.csv: OK
+survey/output/all-signal-replay.csv: OK
+survey/output/all-signals.csv: OK
+survey/output/all-signals.jsonl: OK
+survey/output/capacity.csv: OK
+survey/output/components.csv: OK
+survey/output/construction.csv: OK
+survey/output/dot-replay.txt: OK
+survey/output/mutation-options.csv: OK
+survey/output/screen.csv: OK
+survey/output/witnesses.jsonl: OK
+survey/refs.json: OK
+survey/signal_probe.py: OK
+survey/summary.py: OK
+survey/survey_rers.py: OK
+survey/verify_signals.py: OK
+templates/fields.tsv: OK
+tests/source_counts.py: OK
+tests/test_ledger.py: OK
+census.csv 3231f45805a4667f42cb1466b7c4c1fa1fdb76cf783728674c5f8a578c300df9
+tasks.csv df15537d414dd9776f4daf4f73df5a1971353b1ca496725351eaf522aafe7170
+slots.csv e74e987db7a6537f1fbd8028e81eabfd3d121e0998f5c3d8631740a05ae9391a
+Source-only inventory: 600 rows, 248 task templates, 1126 potential slots. No learning has been run.
+Source snapshots consistent. 19 RERS components, 89 completion / 151 repair templates. Linux 4 / 4.
+Potential slots 589 + 537 = 1126, learner time cap 56.3 hours before deduplication. No solver run.
+test_alias (test_ledger.Test.test_alias) ... ok
+test_drop (test_ledger.Test.test_drop) ... ok
+test_duplicate_receipt (test_ledger.Test.test_duplicate_receipt) ... ok
+test_duplicated_slot (test_ledger.Test.test_duplicated_slot) ... ok
+test_late_or_falsified (test_ledger.Test.test_late_or_falsified) ... ok
+test_miss (test_ledger.Test.test_miss) ... ok
+test_normal (test_ledger.Test.test_normal) ... ok
+test_one_side (test_ledger.Test.test_one_side) ... ok
+test_performance (test_ledger.Test.test_performance) ... ok
+test_real_alias (test_ledger.Test.test_real_alias) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.150s
+
+OK
+census.csv 3231f45805a4667f42cb1466b7c4c1fa1fdb76cf783728674c5f8a578c300df9
+tasks.csv df15537d414dd9776f4daf4f73df5a1971353b1ca496725351eaf522aafe7170
+slots.csv e74e987db7a6537f1fbd8028e81eabfd3d121e0998f5c3d8631740a05ae9391a
+Source-only inventory: 600 rows, 248 task templates, 1126 potential slots. No learning has been run.
