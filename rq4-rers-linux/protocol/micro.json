@@ -1,0 +1,97 @@
+{
+  "word_bits": "a low, b high",
+  "until": [
+    {
+      "v": [
+        1
+      ],
+      "j": 0,
+      "y": false
+    },
+    {
+      "v": [
+        2
+      ],
+      "j": 0,
+      "y": true
+    },
+    {
+      "v": [
+        1,
+        2
+      ],
+      "j": 0,
+      "y": true
+    },
+    {
+      "v": [
+        3,
+        1
+      ],
+      "j": 1,
+      "y": true
+    }
+  ],
+  "rotate": {
+    "v": [
+      0,
+      1,
+      2
+    ],
+    "j": 1,
+    "H": 6,
+    "expected": [
+      0,
+      1,
+      2,
+      1,
+      2,
+      1
+    ],
+    "loop": 4
+  },
+  "io": {
+    "edges": [
+      [
+        0,
+        "i:a",
+        "o:none",
+        1
+      ],
+      [
+        1,
+        "i:b",
+        "o:u__v",
+        1
+      ]
+    ],
+    "loop": 1,
+    "observed": [
+      "i:a",
+      "o:none",
+      "o:u__v"
+    ],
+    "expected": [
+      1,
+      2,
+      0,
+      4
+    ]
+  },
+  "graph": {
+    "Uaa_edges": 1,
+    "Uab_Uba_same_pairs": true,
+    "disconnected_old": {
+      "Linux": true,
+      "RERS": false
+    }
+  },
+  "faults": {
+    "A_parent_zero_child_SOE": "SOE",
+    "S_preSAT_only": "NO_OUTPUT",
+    "M_killed_incumbent": "TIMEOUT",
+    "missing_direction": "UNKNOWN",
+    "witness_corrupt": "UNKNOWN",
+    "cross_request": "VERIFY_FAILED"
+  }
+}

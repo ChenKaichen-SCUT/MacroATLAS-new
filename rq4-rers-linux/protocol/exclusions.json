@@ -1,0 +1,25 @@
+{
+  "whole_task_only_before_learning": [
+    "SOURCE_SEMANTICS_CONTRADICTION",
+    "REFERENCE_NOT_EMBEDDABLE",
+    "NO_SEMANTIC_CHANGE",
+    "INVALID_SOURCE_EDIT",
+    "INSUFFICIENT_DISTINCT_WORDS"
+  ],
+  "failed_delivery": [
+    "TIMEOUT",
+    "OOM",
+    "SOE",
+    "CAPACITY",
+    "PARSE_REJECT",
+    "UNSUPPORTED",
+    "NATIVE_UNSAT",
+    "NO_OUTPUT",
+    "INVALID",
+    "STRUCTURE_FAILED",
+    "OVER_BUDGET",
+    "VERIFY_FAILED",
+    "ERROR"
+  ],
+  "infrastructure": "preserve all starts and missing terminals, never remap to BLOCK or rerun a started slot"
+}

@@ -1,0 +1,35 @@
+diff -ru --strip-trailing-cr A/src/main/kotlin/cmu/s3d/ltl/learning/LTLLearner.kt AO/src/main/kotlin/cmu/s3d/ltl/learning/LTLLearner.kt
+--- A/src/main/kotlin/cmu/s3d/ltl/learning/LTLLearner.kt	2024-12-21 08:07:38.000000000 +0800
++++ AO/src/main/kotlin/cmu/s3d/ltl/learning/LTLLearner.kt	2026-12-25 03:37:31.004603977 +0800
+@@ -178,6 +178,8 @@
+             val world = CompUtil.parseEverything_fromString(reporter, alloyScript)
+             val options = alloyOptions()
+             val command = world.allCommands.first()
++            val hash = java.security.MessageDigest.getInstance("SHA-256").digest(alloyScript.toByteArray()).joinToString("") { "%02x".format(it) }
++            java.io.File(System.getenv("RQ_OUT"), "queries.tsv").appendText("$n\t$hash\t${options.solver}\n")
+             val solution = TranslateAlloyToKodkod.execute_command(reporter, world.allReachableSigs, command, options)
+ 
+             if (solution.satisfiable()) {
+diff -ru --strip-trailing-cr A/src/main/kotlin/cmu/s3d/ltl/learning/LTLLearningSolution.kt AO/src/main/kotlin/cmu/s3d/ltl/learning/LTLLearningSolution.kt
+--- A/src/main/kotlin/cmu/s3d/ltl/learning/LTLLearningSolution.kt	2024-12-21 08:07:38.000000000 +0800
++++ AO/src/main/kotlin/cmu/s3d/ltl/learning/LTLLearningSolution.kt	2026-12-25 03:37:31.004603977 +0800
+@@ -39,6 +39,19 @@
+     }
+ 
+     fun getLTL2(): String {
++        // Read the first returned instance in this call, including unreachable nodes.
++        val ns = alloySolution.eval(CompUtil.parseOneExpression_fromString(world, "DAGNode")) as A4TupleSet
++        fun quote(v: String?) = if (v == null) "null" else "\"" + v + "\""
++        val graph = ns.joinToString(",") {
++            val id = it.atom(0)
++            val item = getNodeAndChildren(id)
++            quote(id)+":["+quote(item.left)+","+quote(item.right)+"]"
++        }
++        val ids = ns.map { it.atom(0) }.toSet()
++        val sigs = world.allReachableSigs.filter { it.label.startsWith("this/") }.joinToString(",") { sig ->
++            quote(sig.label.removePrefix("this/"))+":"+alloySolution.eval(sig).map { it.atom(0) }.filter { it in ids }.joinToString(",", "[", "]") { quote(it) }
++        }
++        java.io.File(System.getenv("RQ_OUT"),"graph.json").writeText("{\"scope\":"+numOfNode+",\"root\":"+quote(getRoot())+",\"nodes\":{"+graph+"},\"sigs\":{"+sigs+"}}\n")
+         val root = getRoot()
+         return getLTL2(root)
+     }

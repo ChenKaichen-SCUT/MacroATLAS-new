@@ -1,0 +1,170 @@
+{
+  "version": "rq4-rers-linux-v1",
+  "algorithm_edits": false,
+  "study_root": "rq4-rers-linux",
+  "read_only": {
+    "M": {
+      "repo": "ChenKaichen-SCUT/MacroATLAS-new",
+      "commit": "1169722c107ba96fe3da4db4e71b485c7cc479e7",
+      "backend": "incremental SAT4J",
+      "entry": "scripts/solve_extensions.py",
+      "tree": "f33c323834786fcc1e1b781e16c561057c131a7f",
+      "export_list": "85c464e8a6800d457a150ba12895814b1e7cad4a086b513450558bb21115f590"
+    },
+    "A": {
+      "repo": "cmu-soda/ATLAS",
+      "commit": "e0cd7f88b309126421103d858617a0042138e39c",
+      "selector": "OpenWBOWeighted",
+      "policy": "native first SAT",
+      "internal_seconds": 180,
+      "tree": "ce5d35f1d21d8f3e18ecc4e6b8bcaaa71ac86e5e",
+      "export_list": "81eb4d685f60edeee061b2b0b45c28506211e50607c36957e5ef8e95770f341c"
+    },
+    "S": {
+      "repo": "rajarshi008/LTLSketcher",
+      "commit": "17723afb1ae4d32c98a43376187e83350411fbbb",
+      "mode": "tree",
+      "maximumSize": 30,
+      "optional_suffix": false,
+      "optional_bmc": false,
+      "tree": "4681ca5ccd3f936170e27f470d34a328c01db662",
+      "export_list": "76a4debd7d8fa383277d94840d059b49d3bad52a69120098fe5f11be70b69cc9"
+    },
+    "previous_results": {
+      "repo": "ChenKaichen-SCUT/MacroATLAS-new",
+      "commit": "199fbe63562f3d92d63286d849dc0700c79e04a4",
+      "prefix": "rq4-diagnosis",
+      "tree": "bead8c06c8469bb44f705ddb08c64f72edff1c5c"
+    },
+    "source_archive": {
+      "repo": "JLaumen/mc-hammer-artifact",
+      "commit": "db899b75803ffc642221347d191643ab52798fe9",
+      "path": "benchmarks/rers.tar.xz",
+      "sha256": "dbddc81ae5d4132e76ebc93e5935221642e9258df7c571acc7d107e33db149af",
+      "tree": "7ec28df5e7ec4cdebd69787de39f8c0414b6eedc"
+    },
+    "source_dot": {
+      "repo": "MasWag/FalCAuN",
+      "commit": "260b2f42d9c72682f174687e9391b5f9bb812bfe",
+      "path": "example/emsoft2025/WhiteBoxMealy/dotfiles",
+      "tree": "d3577c1b254596f6590ebf15afcb33aabcde65aa"
+    },
+    "linux": "anchors/linux.json"
+  },
+  "prior_training": [
+    "m34",
+    "m85",
+    "m217"
+  ],
+  "dev": [
+    "m24",
+    "m41",
+    "m54",
+    "m183"
+  ],
+  "quarantine": [
+    "m189",
+    "m190"
+  ],
+  "ops": [
+    "G",
+    "F",
+    "!",
+    "U",
+    "&",
+    "|",
+    "->",
+    "X"
+  ],
+  "caps_non_ap": {
+    "RERS": 15,
+    "Linux": 16
+  },
+  "history_reference": "abbb74ff6399b62601bea45aca5ab30b3448d1e5692e8da56dc01090563ef37e",
+  "common": {
+    "vm_cores": 4,
+    "vm_ram_gib": 8,
+    "swap": false,
+    "max_parallel_learners": 1,
+    "learning_wall_s": 180,
+    "blind_wall_s_both_directions": 60,
+    "m_certificate_wall_s": 180,
+    "mutation_kinds": [
+      "AP_same_channel",
+      "swap_U",
+      "exchange_operator_children"
+    ],
+    "positive": 16,
+    "negative": 16,
+    "primary": "D17",
+    "sensitivity": [
+      "R17",
+      "D41",
+      "D83"
+    ],
+    "tools": {
+      "completion": [
+        "M",
+        "A",
+        "S"
+      ],
+      "repair": [
+        "M",
+        "A"
+      ]
+    }
+  },
+  "slots_pre_data": {
+    "rers": {
+      "properties": 89,
+      "completion": 89,
+      "repair": 151,
+      "primary_calls": 569,
+      "sensitivity_calls": 477
+    },
+    "linux": {
+      "completion": 4,
+      "repair": 4,
+      "primary_calls": 20,
+      "sensitivity_calls": 60
+    },
+    "total_slots": 1126
+  },
+  "outputs": {
+    "public": "after scoring only, respect source terms, do not publish raw logs, personal identifiers, secrets, unsafe binaries or bundled files without redistribution rights",
+    "validation": "no confirmation of performance required"
+  },
+  "kit_sha256": "d0e3c2f7e5caa1d998f05abae5c1fc509d3d5f9b8b9769e952def17405b42a49",
+  "zip_sha256": "0731f05afce464d8485506d261d68977546de4a09258ea0d87c35eff276dfa43",
+  "contracts": {
+    "protocol/binaries.sha256": "304abfc60ed1eba65847c54f486122298efb336de36e841281742ee146f7900c",
+    "protocol/conda.json": "6019b8d1094d7771264576415db004d10e946e66284ce645366fa41c157f3ada",
+    "protocol/exclusions.json": "47fa543e6db6fe623ec3f4a69c74272c860ff8a2bb16822cc2c3b802d07792f9",
+    "protocol/micro.json": "cefe71df4bf783438b9d6071748891e3154b7488144d8bf309b978c089d23703",
+    "protocol/observer-A.diff": "4f5647060864180924071e0a572c0c0f09a1668875bd7db4cd560dbb0bc7029e",
+    "protocol/observer-S.diff": "509297a22cf9c0d8eb01ec5982c3a0d6b02fda2222d1b7d7a6150ab3f3c45489",
+    "protocol/pip.txt": "9aadfb9a9ec41f4195257b3e82729f9db11cf75a7e5057221c1771f678e7d48d",
+    "protocol/source-contract.md": "4bc56dc41088d40007422856ae0caf28e32222024951132c280c59d2af4d7bc6",
+    "protocol/ubuntu.json": "790ce98e31a12f7c187d53cd163fc796e09b748fcc76e8d784a751bb346e69c4",
+    "protocol/verification-contract.md": "07958024bc1f7107b93711baf45ebfd6e71a5f2f3cae760170825c558d623667"
+  },
+  "anchors": {
+    "census.csv": "3231f45805a4667f42cb1466b7c4c1fa1fdb76cf783728674c5f8a578c300df9",
+    "linux.json": "e8b402e899c698eb8962323266831d91884c3180d27875f850538614dda2fa26",
+    "tasks.csv": "df15537d414dd9776f4daf4f73df5a1971353b1ca496725351eaf522aafe7170",
+    "slots.csv": "e74e987db7a6537f1fbd8028e81eabfd3d121e0998f5c3d8631740a05ae9391a"
+  },
+  "cpus": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "release": "results/rq4-rers-linux",
+  "linux_parents": {
+    "00f0dadde8c5036fe6462621a6920549036dce70": "bf86059874ab651eaba9e6e0dd9aa0bc072d2648",
+    "42545589e36390e74a848c517a62eafaa6b8526c": "b255fc56f4e85fb34a491be9aa31bece3f4f3958",
+    "8fc4e16c75c012c93721a5b87f35d9f7e198dd01": "42545589e36390e74a848c517a62eafaa6b8526c",
+    "28e68d3cdc8adf6215e6334222b710d07fb1c1c5": "8fc4e16c75c012c93721a5b87f35d9f7e198dd01"
+  }
+}
