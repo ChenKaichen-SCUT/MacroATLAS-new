@@ -1,0 +1,3 @@
+track,tool,sample,arm,variant,planned,blocked,N,RUN,ALIAS,interrupted,L,V,FAIL,UNKNOWN,undelivered,failures,stages,L_N,V_N,V_L,upper,certificate_L,strict_V,component_V,shape_V
+R-R,A,main,D17,all,151,0,151,151,0,0,0,0,0,0,151,"{""OOM"":2,""SOE"":137,""TIMEOUT"":12}","{""unknown"":151}",0,0,NA,0,NA,NA,0,0
+R-R,M,main,D17,all,151,0,151,151,0,0,49,45,4,0,102,"{""TIMEOUT"":102}","{""unknown"":102}",0.324503311,0.298013245,0.918367347,0.298013245,49,45,0.264202172,0.257862718

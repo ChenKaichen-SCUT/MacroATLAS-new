@@ -1,0 +1,4 @@
+Reconstructed Counter({'A': 482, 'M': 482, 'S': 162}) 1126 distinct positions, no exclusions or aliases
+plan sha256 c51e554a11e06807f9aef031075345d06d95bcf1756ba75cd693a6666584e588 actions {'RUN': 1126}
+Structural ledger check only. RUN outcomes 1126 blind states {'NA': 817, 'FAIL': 90, 'PASS': 219}
+OFFLINE REPLAY OK 482 unique packs, 1126 raw receipts, 309 legal, 112 verified witnesses, 0 original certificate timeouts, 19 tables and report

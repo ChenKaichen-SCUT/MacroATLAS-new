@@ -1,0 +1,11 @@
+{"stage": "inventory", "argv": ["inventory", "--kit", "$KIT", "--work", "$WORK"], "started": 1798170406773745646, "ended": 1798170410045268061, "exit": 0}
+{"stage": "sources", "argv": ["sources", "--kit", "$KIT", "--work", "$WORK"], "started": 1798170569129205641, "ended": 1798170577119313707, "exit": 0}
+{"stage": "tasks", "argv": ["tasks", "--kit", "$KIT", "--work", "$WORK"], "started": 1798171044855665401, "ended": 1798171071840071375, "exit": 0}
+{"stage": "samples", "argv": ["samples", "--kit", "$KIT", "--work", "$WORK"], "started": 1798171604152283403, "ended": 1798171613984004698, "exit": 0}
+{"stage": "preflight", "argv": ["preflight", "--kit", "$KIT", "--work", "$WORK"], "started": 1798172828215115676, "ended": 1798172847948405809, "exit": 0}
+{"stage": "freeze", "argv": ["freeze", "--kit", "$KIT", "--work", "$WORK"], "started": 1798173357693747703, "ended": 1798173402653634976, "exit": 0}
+{"stage": "dispatch", "argv": ["dispatch", "--kit", "$KIT", "--work", "$WORK", "--frozen", "c51e554a11e06807f9aef031075345d06d95bcf1756ba75cd693a6666584e588", "--dry-run"], "started": 1798173413357293103, "ended": 1798173419261722257, "exit": 0}
+{"stage": "dispatch", "argv": ["dispatch", "--kit", "$KIT", "--work", "$WORK", "--frozen", "c51e554a11e06807f9aef031075345d06d95bcf1756ba75cd693a6666584e588"], "started": 1798173485596016637, "ended": 1798265549301714582, "exit": 0}
+{"stage": "blind", "argv": ["blind", "--kit", "$KIT", "--work", "$WORK"], "started": 1798265552143379245, "ended": 1798270267371420535, "exit": 0}
+{"stage": "summarize", "argv": ["summarize", "--kit", "$KIT", "--work", "$WORK"], "started": 1798270268489024726, "ended": 1798270277911354723, "exit": 0}
+{"stage": "replay", "argv": ["replay", "--kit", "$KIT", "--work", "$WORK", "--offline"], "started": 1798270277980347714, "ended": 1798273000313811361, "exit": 0}
