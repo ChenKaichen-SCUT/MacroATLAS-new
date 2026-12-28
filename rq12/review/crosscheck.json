@@ -1,0 +1,13 @@
+{
+  "A_delivery_with_native": 466,
+  "check_timeout": 50,
+  "delivered": 1498,
+  "failed_before_native": 38,
+  "first_match_stops": 90,
+  "learning": 2007,
+  "no_claim": 82,
+  "query_files_verified": 541,
+  "source_valid": 1353,
+  "strict_improvement_excluded": 491,
+  "weighted_selected": 623
+}

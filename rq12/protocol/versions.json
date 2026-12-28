@@ -1,0 +1,152 @@
+{
+  "paper": {
+    "url": "https://eskang.github.io/assets/papers/icse25-atlas.pdf",
+    "location": "VIII, VIII-A and Table I, pp. 9–11",
+    "scope": "4 cores, 3.8 GHz, Linux, 8 GB, 180 s. OpenWBO, Flie SAT and enumeration for constrained, one LTLSketcher run on given template, expected hit accounting."
+  },
+  "M": {
+    "repo": "ChenKaichen-SCUT/MacroATLAS-new",
+    "commit": "1169722c107ba96fe3da4db4e71b485c7cc479e7",
+    "base": "https://github.com/ChenKaichen-SCUT/MacroATLAS-new/tree/1169722c107ba96fe3da4db4e71b485c7cc479e7",
+    "build": "sh scripts/build.sh",
+    "entry": [
+      "python3",
+      "-B",
+      "scripts/solve_extensions.py",
+      "--request",
+      "/input/original.trace",
+      "--timeout-ms",
+      "180000",
+      "--output",
+      "/out/native"
+    ],
+    "sources": [
+      "Dockerfile",
+      "scripts/build.sh",
+      "scripts/solve_extensions.py",
+      "method/release/search.py:486–534",
+      "method/release/backends.py",
+      "spec/single/contract.md",
+      "spec/single/closure.md"
+    ],
+    "decision": "published final scope and SAT4J, same raw input, default proof output"
+  },
+  "A": {
+    "repo": "cmu-soda/ATLAS",
+    "commit": "e0cd7f88b309126421103d858617a0042138e39c",
+    "base": "https://github.com/cmu-soda/ATLAS/tree/e0cd7f88b309126421103d858617a0042138e39c",
+    "entry": [
+      "java",
+      "-Djava.library.path=./lib",
+      "-cp",
+      "bin/Atlas.jar",
+      "cmu.s3d.ltl.app.CLIKt",
+      "-f",
+      "/input/original.trace",
+      "-s",
+      "OpenWBOWeighted",
+      "-T",
+      "180"
+    ],
+    "release": "https://github.com/cmu-soda/ATLAS/releases/download/v1.0.2/Atlas.jar",
+    "deposit": "https://zenodo.org/records/14578202",
+    "archive_md5": "d60fecbcdf54d47a9c00a791865365bd",
+    "jar_sha256": "0a019dadb01163c83d2fe2dfec35776cbd52e6a3c2b1ddae4528a409fe853372",
+    "sources": [
+      "README.md:182",
+      "src/main/kotlin/cmu/s3d/ltl/app/CLI.kt:23,36,56,102–145",
+      "src/main/kotlin/cmu/s3d/ltl/learning/LTLLearningSolution.kt:41,71",
+      "Atlas.jar/OSGI-OPT/src/kodkod/engine/satlab/SATFactory.java and ExternalMaxSolver.java"
+    ],
+    "decision": "README benchmark sets OpenWBOWeighted instead of CLI fallback SAT4JMax. Default incremental scopes. No -e, no -A. Authored child heap flags unchanged. JDK 21 within documented Java >=8."
+  },
+  "F": {
+    "repo": "ivan-gavran/samples2LTL",
+    "commit": "49b72a8eb14371e4d21b3c70bd9aff860b49c251",
+    "base": "https://github.com/ivan-gavran/samples2LTL/tree/49b72a8eb14371e4d21b3c70bd9aff860b49c251",
+    "entry": [
+      "/opt/f/bin/python3",
+      "-B",
+      "/observer/flie.py",
+      "/input/flie.trace"
+    ],
+    "sources": [
+      "README.md:9",
+      "requirements.txt",
+      "utils/Traces.py:247",
+      "measureSolvingTime.py:61,69",
+      "solverRuns.py:12",
+      "formulaBuilder/satQuerying.py:14,27"
+    ],
+    "decision": "Python 3.6.15, exact locked dependencies. finalDepth=2**depthOfSolution+numVariables. Keywords avoid positional Queue in step. Plain default one, constrained maxNumOfFormulas=float(\"inf\") and external expected matching. One native call, startValue=step=1, default DagSATEncoding.",
+    "limitation": "ATLAS deposit lists no original Flie enumeration driver. The unlimited argument and output adapter reconstruct the prescribed protocol. Historical private driver identity is unknown."
+  },
+  "S": {
+    "repo": "rajarshi008/LTLSketcher",
+    "commit": "17723afb1ae4d32c98a43376187e83350411fbbb",
+    "base": "https://github.com/rajarshi008/LTLSketcher/tree/17723afb1ae4d32c98a43376187e83350411fbbb",
+    "entry": [
+      "python3",
+      "main.py",
+      "-i",
+      "/input/sketch.trace",
+      "-s",
+      "<plan.sketch>"
+    ],
+    "sources": [
+      "main.py:31–34,46,74",
+      "global_variables.py:2–9",
+      "sample.py:182",
+      "algorithm_tree_new.py:13,853",
+      {
+        "path": "benchmark_results/peterson/peterson_ltlsketch.csv",
+        "blob": "9e6c53a425956394e37f5c03092ffcfee8efe9d8",
+        "rows": 30,
+        "columns_one_based": [
+          1,
+          2
+        ]
+      },
+      {
+        "path": "benchmark_results/robot/robot_ltlsketch.csv",
+        "blob": "4487176eb5a7dbacbbb0542c6937a235809072fe",
+        "rows": 20,
+        "columns_one_based": [
+          1,
+          2
+        ]
+      },
+      {
+        "path": "benchmark_results/voting/voting_ltlsketch.csv",
+        "blob": "4a6db950672467dace03cf013745d2d06508202c",
+        "rows": 10,
+        "columns_one_based": [
+          1,
+          2
+        ]
+      },
+      {
+        "path": "benchmark_results/weakening/weakening_ltlsketch.csv",
+        "blob": "2814d12ddbe9486e75b8d6182b8f7bca65912569",
+        "rows": 78,
+        "columns_one_based": [
+          1,
+          2
+        ]
+      }
+    ],
+    "decision": "Published default tree, maximumSize 30, build_solution True, suffix and bmc false, original printing and reduce_sample. Unpinned packages frozen once.",
+    "limitation": "Sketch sources and single run are specified. All private historical switches and dependency versions are unknown."
+  },
+  "Z": {
+    "entry": [
+      "/opt/z/bin/python",
+      "-B",
+      "/oracle/judge.py"
+    ],
+    "source": "MacroATLAS-RQ1-RQ2.md §§5–7",
+    "environment": "Python 3.12.3, Lark 1.3.1, z3-solver 4.14.1.0, isolated /opt/z",
+    "decision": "Single standard Solver.check with remaining timeout. No replay."
+  },
+  "binding": "native.sha256, dependencies.sha256, image.sha256, frozen.sha256"
+}

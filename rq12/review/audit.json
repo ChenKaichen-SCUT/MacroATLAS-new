@@ -1,0 +1,17 @@
+{
+  "learning": 2007,
+  "oracle_dispatches": 541,
+  "unique_tokens": 2548,
+  "check_calls": 541,
+  "full_replay": true,
+  "protocol_issues": 0,
+  "overlaps": 0,
+  "negative_findings": 0,
+  "scope_status": "COMPLETE_SCOPED",
+  "counterexample_found": false,
+  "frozen": "52e84a57cabb5285cd8a287c81b2d4836e7f8f34047b48fa4e25c61d61259f02",
+  "sealed_tar": "fc917ae6338348c37f18c57636a845fc23f739eaa503e091855a657b9fbdc089",
+  "begin_unix_ns": 1798294918259462545,
+  "learning_closed_ns": 1798412093653302474,
+  "checks_closed_ns": 1798426317208878341
+}

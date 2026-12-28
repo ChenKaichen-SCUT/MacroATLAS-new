@@ -1,0 +1,2 @@
+protocol/conversion.json -text whitespace=cr-at-eol
+protocol/images.txt -text whitespace=cr-at-eol

@@ -1,0 +1,45 @@
+{
+  "M": [
+    "python3",
+    "-B",
+    "scripts/solve_extensions.py",
+    "--request",
+    "/input/original.trace",
+    "--timeout-ms",
+    "180000",
+    "--output",
+    "/out/native"
+  ],
+  "A": [
+    "java",
+    "-Djava.library.path=./lib",
+    "-cp",
+    "bin/Atlas.jar",
+    "cmu.s3d.ltl.app.CLIKt",
+    "-f",
+    "/input/original.trace",
+    "-s",
+    "OpenWBOWeighted",
+    "-T",
+    "180"
+  ],
+  "F": [
+    "/opt/f/bin/python3",
+    "-B",
+    "/observer/flie.py",
+    "/input/flie.trace"
+  ],
+  "S": [
+    "python3",
+    "main.py",
+    "-i",
+    "/input/sketch.trace",
+    "-s",
+    "<plan.sketch>"
+  ],
+  "Z": [
+    "/opt/z/bin/python",
+    "-B",
+    "/oracle/judge.py"
+  ]
+}

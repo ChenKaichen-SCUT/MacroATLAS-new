@@ -1,0 +1,4 @@
+track,valid_per_delivery,confirmed_per_claim,confirmed_per_all
+plain,403/403,353/403,353/485
+constrained,138/138,138/138,138/138
+all,541/541,491/541,491/623

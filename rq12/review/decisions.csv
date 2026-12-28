@@ -1,0 +1,4 @@
+status,answer,stage,count
+NO_CLAIM,NOT_RUN,,82
+OPT_CONFIRMED,UNSAT,done,491
+UNRESOLVED,TIMEOUT,check,50

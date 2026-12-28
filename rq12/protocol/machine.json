@@ -1,0 +1,32 @@
+{
+  "guest": "Ubuntu 24.04.5 LTS Linux 7.0.0-56-generic x86_64",
+  "cpu": "Intel Core i7-13700F",
+  "vcpus": 4,
+  "affinity": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "allocated_MiB": 8192,
+  "preflight_memtotal_kib": 8126412,
+  "swap": false,
+  "guest_mhz": 2111.998,
+  "target_mhz": 3800,
+  "frequency": "reported guest nominal frequency, physical turbo and contention uncontrolled",
+  "host": "Windows-11-10.0.26300-SP0",
+  "virtualization": "KVM, QEMU 10.2.1 under WSL2 Docker Desktop, no guest network, one guest, no private limits",
+  "ubuntu_image": "ubuntu:24.04",
+  "linux_host_image": "ubuntu:26.04",
+  "flie_image": "python:3.6.15-slim-buster",
+  "jvm": "OpenJDK 21.0.13.1",
+  "python": "3.12.3 (F 3.6.15)",
+  "raw_runtime_capture": "ledger/session/<boot_id>.json",
+  "deadline_ns": 180000000000,
+  "clock": "time.monotonic_ns()",
+  "deviations": [
+    "CPU nominal 2.112 GHz vs 3.8 GHz target",
+    "virtualization and observation overhead",
+    "private historical environments not specified"
+  ]
+}

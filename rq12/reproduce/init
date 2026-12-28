@@ -1,0 +1,61 @@
+#!/bin/bash
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export HOME=/root LC_ALL=C.UTF-8 PYTHONDONTWRITEBYTECODE=1
+export TZ=UTC
+finish() {
+  echo "init return $?"
+  sync
+  /bin/busybox poweroff -f
+}
+trap finish EXIT
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+if ! test -c /dev/vda && ! test -b /dev/vda; then mount -t devtmpfs devtmpfs /dev; fi
+mkdir -p /dev/shm /dev/pts /sys/fs/cgroup /run /var/tmp /tmp /root
+mount -t tmpfs tmpfs /dev/shm
+mount -t devpts devpts /dev/pts
+mount -t cgroup2 cgroup2 /sys/fs/cgroup
+for k in netfs 9pnet 9pnet_virtio 9p; do /bin/busybox insmod /ks/$k.ko; done
+mount -t 9p -o trans=virtio,version=9p2000.L,msize=524288,cache=none ledger /ledger
+mount -t 9p -o trans=virtio,version=9p2000.L,msize=524288,cache=none,ro stage /stage
+mount -t ext4 -o noatime /dev/vdb /scratch
+chmod 700 /scratch
+echo '+memory +pids' >/sys/fs/cgroup/cgroup.subtree_control
+echo -950 >/proc/1/oom_score_adj
+if grep -qw 'rq12=preflight' /proc/cmdline; then
+  echo 'Preflight only'
+  cd /ledger
+  mkdir -p preflight
+  cat /proc/cpuinfo >preflight/cpuinfo
+  cat /proc/meminfo >preflight/meminfo
+  lscpu >preflight/cpu
+  cat /proc/swaps >preflight/swaps
+  uname -a
+  nproc
+  df -h /ledger /scratch /
+  ls -l /study/A/lib
+  java -version
+  python3 -V
+  LD_LIBRARY_PATH=/opt/f/lib /opt/f/bin/python3 -B -V
+  /opt/s/bin/python -B -V
+  /opt/z/bin/python -B -V
+  mkdir -p /sys/fs/cgroup/preflight
+  test -f /sys/fs/cgroup/preflight/cgroup.kill
+  rmdir /sys/fs/cgroup/preflight
+  if test -f /stage/probe.tar; then
+    tar -xf /stage/probe.tar -C /rq
+    python3 -B /rq/driver/preflight.py
+  fi
+  echo PRECHECK_EXIT_OK
+else
+  cd /stage
+  sha256sum --check batch.sha256
+  tar -xf batch.tar -C /rq
+  cd /rq
+  sha256sum --quiet --check protocol/frozen.sha256
+  python3 -B -u /rq/driver/batch.py
+  echo BATCH_EXIT_OK
+fi
+sync
+umount /scratch

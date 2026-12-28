@@ -1,0 +1,80 @@
+{
+  "a": {
+    "repo": "cmu-soda/ATLAS",
+    "commit": "e0cd7f88b309126421103d858617a0042138e39c"
+  },
+  "f": {
+    "repo": "ivan-gavran/samples2LTL",
+    "commit": "49b72a8eb14371e4d21b3c70bd9aff860b49c251"
+  },
+  "l": {
+    "repo": "rajarshi008/LTLSketcher",
+    "commit": "17723afb1ae4d32c98a43376187e83350411fbbb"
+  },
+  "m": {
+    "repo": "ChenKaichen-SCUT/MacroATLAS-new",
+    "commit": "1169722c107ba96fe3da4db4e71b485c7cc479e7"
+  },
+  "metadata": {
+    "repo": "ChenKaichen-SCUT/MacroATLAS-new",
+    "commit": "e7354889b48d8dd05c2747ff6bbf7fa99b59c632",
+    "path": "artifacts/623-first-pass/meta/kit/tasks.csv",
+    "git_blob": "1e98ac9ba779caec1b5e11ebb910d710817602c9",
+    "columns": [
+      "task_id",
+      "track",
+      "family",
+      "relative_path",
+      "git_blob",
+      "bytes",
+      "original_sha256"
+    ]
+  },
+  "sketch_sources": [
+    {
+      "path": "benchmark_results/peterson/peterson_ltlsketch.csv",
+      "blob": "9e6c53a425956394e37f5c03092ffcfee8efe9d8",
+      "rows": 30,
+      "columns_one_based": [
+        1,
+        2
+      ]
+    },
+    {
+      "path": "benchmark_results/robot/robot_ltlsketch.csv",
+      "blob": "4487176eb5a7dbacbbb0542c6937a235809072fe",
+      "rows": 20,
+      "columns_one_based": [
+        1,
+        2
+      ]
+    },
+    {
+      "path": "benchmark_results/voting/voting_ltlsketch.csv",
+      "blob": "4a6db950672467dace03cf013745d2d06508202c",
+      "rows": 10,
+      "columns_one_based": [
+        1,
+        2
+      ]
+    },
+    {
+      "path": "benchmark_results/weakening/weakening_ltlsketch.csv",
+      "blob": "2814d12ddbe9486e75b8d6182b8f7bca65912569",
+      "rows": 78,
+      "columns_one_based": [
+        1,
+        2
+      ]
+    }
+  ],
+  "generation": {
+    "key": "sha256(ASCII(\"RQ12/v1/\"+relative_path)) ascending",
+    "rotation": "left by count of earlier tasks of the same track modulo group length",
+    "groups": {
+      "plain": "MAF",
+      "constrained": "MAFS"
+    },
+    "note": "These are planned dispatches, not results. No historical performance fields were imported."
+  }
+}
