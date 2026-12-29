@@ -1,0 +1,15 @@
+{
+ "utc": "2026-12-29T02:47:42.289782+00:00",
+ "QEMU": "0d87c85c1048193d224f8ae51b108fda7451ee7d702f3167e421eb357d8061ed",
+ "QEMU_version": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
+ "guest_ext4": "e4c518a9a259e7198827e20d61f33454a42ff8279a208350ef878d7440efb504",
+ "init_overlay": "/rq3init",
+ "variants_utc": {
+  "BASE": "2026-12-29T02:37:21.366832+00:00",
+  "A_ONLY": "2026-12-29T02:37:22.471923+00:00"
+ },
+ "draft_mount": true,
+ "formal_dispatch": 0,
+ "frequency": "guest nominal only, host turbo and contention uncontrolled",
+ "paper_unchanged": true
+}

@@ -1,0 +1,29 @@
+{
+  "version": "RQ3/v1",
+  "groups": {
+    "plain": 485,
+    "constrained": 138,
+    "all": 623
+  },
+  "pairs": [
+    [
+      "BASE",
+      "A_ONLY"
+    ],
+    [
+      "A_ONLY",
+      "FULL"
+    ]
+  ],
+  "budget_ns": 180000000000,
+  "success": "protocol_ok && delivered && source_valid && report_ok; delivered requires timely OPTIMAL root, receipt, end and cleanup",
+  "failure": "detect protocol errors separately; kernel/native OOM, external >budget or watchdog, internal timeout >=budget, controlled CAPACITY, other actual failures including UNSAT retain receipt and raw wall_ns",
+  "capacity": "physical capacity exceeded at layout = layout; configured circuit limit = gate; other controlled CAPACITY = other; an actual kernel kill or JVM OOM is independent",
+  "Avg180": "sum(success ? wall_ns / 1e9 : 180) / N; NA for damaged protocol, no deletion",
+  "comparison": "N01,N10,N11,N00,net,Avg180_X-Avg180_Y; median of raw wall_ns_X / wall_ns_Y on joint valid identical vectors; expose all conflicts and withhold conclusions",
+  "work": "complete same-value pairs only; report signed X-Y totals and medians with denominator; no extrapolation for failures",
+  "ask": "FLUSH ASK; separate returned, completed, verified and effective_base. Partial traces supply lower bounds or NA",
+  "size": "per closed session base + appended; peak and cumulative separate. Attempted, materialized, confirmed and closed separate",
+  "mechanism": "guide 10.3 and 10.4. Same m closed pairing; actual k versus k0 on identical queries and regions; count transfer tightening separately from local proof",
+  "proof": "conditional-on-decisions; source-audited translation, inference and noninterference; no re-solving; contradictions invalidate interpretation"
+}

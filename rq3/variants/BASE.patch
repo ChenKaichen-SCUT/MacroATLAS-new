@@ -1,0 +1,236 @@
+--- a/method/release/search.py
++++ b/method/release/search.py
+@@ -96,7 +96,7 @@
+         self.intent=path/"intent.jsonl"
+         self.intent.touch(exist_ok=False)
+         self.worker=Worker(path/"worker.log")
+-        self.command=dict(protocol="prefix-cnf-4-retention",build=build_id(),semantics="atlas-release",scopePolicy="final-scope",
++        self.command=dict(protocol="rq3-base-v1",build=build_id(),semantics="atlas-release",scopePolicy="final-scope",
+                      engine="macro",fallback=False,timeoutMs=timeout_ms,limits=rectangles.limits())
+         save(path/"command.json",self.command)
+         self.r=self.command|dict(steps=[],timeline=[],readNs=0,firstVerifiedNs=None,inferenceNs=0,cleanupNs=0,
+@@ -232,6 +232,7 @@
+         require(sum(k.startswith("port/") for k in c.inputs)==self.layout["estimatedPorts"],"ports")
+         self.program.seal()
+         self.levels=self.program.levels
++        self.neutral_targets()
+         require([x["priority"] for x in self.levels]==self.f["ranks"],"rank registration")
+         goals=dict(levels=self.levels,terms=list(self.program.terms.values()))
+         save(self.folder/"goals.json",goals)
+@@ -343,36 +344,45 @@
+         self.time_check()
+         return candidate
+ 
+-    def first(self,base):
+-        """B07, B09. A capped miss normally requires the unbounded predicate."""
+-        self.transfer=None
+-        self.attained=False
+-        f=self.f
+-        s=f["retention"]
+-        m=self.layout["slots"]
+-        if s["enabled"]:
+-            mu=max(f["M"],f["k"]+1,self.prev["m"]+1 if self.prev else 0)
+-            target=retention.ceiling(f,m)
+-            while target>=s["lower"]:
+-                capped=retention.layer(f,base,m,mu,target,True)
+-                hit=self.decide("CAPPED",layer=capped)
+-                if not hit:
+-                    if (s["hereditary"] and base!="DELTA" and m>=s["internal"] and
+-                        capped["full"] and capped["cap"]>=s["P"]):
+-                        last=self.history[-1]
+-                        require(last["status"]=="UNSAT","saturation premise")
+-                        self.transfer=dict(step=self.layout["step"],m=m,session=self.sid,parent=f["proofIds"][-1],
+-                              P=target,bound=target-1,projectedCost=target,source=len(self.history),
+-                              query=last["query"],checkedNs=last["checkedNs"],chain=last["chain"])
+-                        f.update(transferred=target-1,proofIds=f["proofIds"]+[digest(data(self.transfer))])
+-                    else:
+-                        hit=self.decide("REWARD",layer=retention.layer(f,base,m,mu,target,False))
+-                if hit:
+-                    require(hit["values"]["gains"][0]==target,"reward attainment")
+-                    self.attained=True
+-                    return hit
+-                target-=1
+-        return self.decide(base)
++    def neutral_targets(self):
++        # P4. Independent syntactic inventory, without any constraint analysis.
++        from .relations import operands
++        expected={}
++        def add(key,priority,kind,direction):
++            require(key not in expected,"duplicated objective")
++            expected[key]=(priority,kind,direction)
++        def visit(node,owner):
++            op=node[0]
++            if op in frontend.OBJECTIVE:
++                add(("source",node[1],owner),node[2],op,1 if op=="maxsome" else -1)
++            elif op=="qall":
++                visit(node[3],owner)
++            elif op in ("and","if","implies"):
++                for sub in node[2:] if op=="and" else node[3:]:
++                    visit(sub,owner)
++        for pos,rank,owner,expr in self.p["facts"]:
++            if rank is None: visit(expr,owner)
++            else:
++                for j,_ in enumerate(operands(expr)): add(("soft",pos,j),rank,"soft",1)
++        add(("default",),0,"minsome",-1)
++        high=max(x[0] for x in expected.values())
++        for i,obj in enumerate(reversed(self.p["objectives"]),1):
++            kind=obj["kind"]
++            add(("json",i),high+i,kind,-1 if kind.startswith("min") else 1)
++        terms=self.program.terms
++        require(list(terms)==list(expected),"objective origins")
++        for key,row in terms.items():
++            require(tuple(row["origin"])==key and (row["priority"],row["kind"],row["direction"])==expected[key],
++                    "objective metadata")
++        edge=terms[("default",)]
++        require([k for k,v in expected.items() if v[0]==0]==[("default",)] and edge["nonempty"]
++                and edge["expr"]=="l+r" and tuple(self.program.edge.values())==edge["bits"]
++                and any(label=="implicit/nonempty" for label,_ in self.program.c.facts),"default edge objective")
++        ranks=sorted({v[0] for v in expected.values()},reverse=True)
++        require([row["priority"] for row in self.levels]==ranks,"declaration priorities")
++        self.f.update(ranks=ranks,upper=[0 if r==0 else None for r in ranks])
++        save(self.path/"target.json",active_bounds.evidence(self.f))
++
+ 
+     def lex(self,seed):
+         # A positive difference is only an attainer. All LEVEL queries use the entire prefix.
+@@ -409,6 +419,26 @@
+                 "inherited attainer")
+         self.time_check()
+ 
++    def current_negative(self):
++        # P2, P4d. Same-session history was reset by begin_prefix.
++        last=self.history[-1]
++        query=dict(kind="FEASIBLE",m=self.layout["slots"],step=self.layout["step"],
++                   locks=[],threshold=None,after=None,incumbent=None,layer=None)
++        require(last["status"]=="UNSAT" and last["query"]==query and last["candidate"] is None
++                and last["chain"]==self.chain and last["cursor"]==self.high,"current prefix negative")
++        source=last
++        if last["action"]=="REUSE":
++            require(0<last["reference"]<len(self.history),"negative reference")
++            source=self.history[last["reference"]-1]
++        require(source["status"]=="UNSAT" and source["query"]==query and
++                (source["action"]=="ASK" and source["call"] is not None or
++                 source["action"]=="FALSE" and -1 in source["assumptions"] or
++                 source["action"]=="LOAD_CONFLICT" and self.conflict),"negative basis")
++        return dict(request=self.rid,root=self.f["proofIds"][0],parent=self.f["proofIds"][-1],
++                    m=self.layout["slots"],session=self.sid,closedAt=self.sequence,
++                    decision={k:last[k] for k in ("query","status","action","call","reference",
++                             "chain","cursor","assumptions")})
++
+     def execute(self,request):
+         self.time_check()
+         opening=self.elapsed()
+@@ -424,63 +454,41 @@
+         self.stage="inference"
+         start=self.elapsed()
+         try:
+-            bd=domain.bound(p,self.a,self.time_check)
+-            save(self.path/"bounds.json",dict(allocation=self.a,bounds=active_bounds.evidence(bd)))
+-            self.f=active_bounds.derive(p,self.a,bd)
+-            save(self.path/"target.json",active_bounds.evidence(self.f))
++            C=self.a["effective"]-p["n"]
++            root=digest(data(["rq3-base-v1",self.rid,self.a,C,"nonempty-edge"]))
++            self.f=dict(C=C,scope=self.a["request"],operators=bool(p["ops"]),M=0,D=0,E=1,k=-1,
++                        impossible=False,retention=dict(enabled=False,reason="rq3-baseline"),proofIds=[root])
++            save(self.path/"bounds.json",dict(allocation=self.a,inference="not_used",
++                 bounds=dict(root=root,basis="allocation and implicit/nonempty",prior=None)))
+         finally: self.phase("inference",start,"inferenceNs")
+         self.time_check()
+-        if self.f["impossible"]: return None,"CONFLICT"
+-        m=rectangles.start(self.f)
+-        self.f["k"]=m-1
+-        best=self.prev=None
+-        while True:
+-            self.time_check()
+-            step=len(self.r["steps"])+1
+-            self.stage="layout"
+-            self.layout=rectangles.layout(p,self.a,step,m)
+-            self.folder=self.path/f"step-{step}-{m}"
+-            self.folder.mkdir()
+-            before=self.r["actualCalls"]
+-            self.begin_prefix()
+-            seed=self.first("FEASIBLE" if not self.prev else "DELTA" if best else "EXTEND")
+-            inherited=seed is None and best is not None
+-            cost=0
+-            if inherited:
+-                self.stage="inherit"
+-                start=self.elapsed()
+-                try: self.inherit(best)
+-                finally: cost=self.phase("inherit",start,"verifyNs")
+-            elif seed:
+-                best=self.lex(seed)
+-            self.exchange("END")
+-            prior=self.f["k"]
+-            exclusion=None
+-            if best is None:
+-                first=self.history[-1]
+-                require(first["status"]=="UNSAT" and
+-                        (first["query"]["kind"]=="FEASIBLE" and step==1 or
+-                         first["query"]["kind"]=="EXTEND" and first["query"]["after"]==prior==m-1),
+-                        "incomplete prefix exclusion")
+-                exclusion=dict(request=self.rid,root=self.f["proofIds"][0],parent=self.f["proofIds"][-1],
+-                               old=prior,m=m,session=self.sid,closedAt=self.sequence,
+-                               decision={k:first[k] for k in ("query","status","action","call","reference",
+-                                         "chain","cursor","assumptions")})
+-                self.f.update(k=m,proofIds=self.f["proofIds"]+[digest(data(exclusion))])
+-            self.program=self.history=self.levels=None
+-            vector=best["values"]["gains"] if best else None
+-            residual=active_bounds.outside(self.f,m,vector)
+-            self.prev=dict(transfer=self.transfer,step=step,m=m,kBefore=prior,kAfter=self.f["k"],emptyProof=exclusion,after=self.prev["m"] if self.prev else None,gains=vector,
+-                           fromCall=best["fromCall"] if best else None,calls=self.r["actualCalls"]-before,
+-                           inherited=inherited,inheritNs=cost,outside=active_bounds.evidence(residual),stats=self.stats,
+-                           byKind=self.by,locks=self.locks,M_lb=self.f["M"],D_lb=self.f["D"],E_lb=self.f["E"],
+-                           proofIds=self.f["proofIds"],w=self.layout["w"],s=p["B"],effectiveScope=self.a["effective"],
+-                           C=self.f["C"])
+-            self.r["steps"].append(self.prev)
+-            save(self.folder/"result.json",self.prev)
+-            if residual["reason"]!="OPEN": return best,residual["reason"]
+-            require(m<self.f["C"],"nonprogress")
+-            m+=1
++        m=C
++        self.prev=self.transfer=None
++        self.attained=False
++        step=1
++        self.stage="layout"
++        self.layout=rectangles.layout(p,self.a,step,m)
++        self.folder=self.path/f"step-{step}-{m}"
++        self.folder.mkdir()
++        before=self.r["actualCalls"]
++        self.begin_prefix()
++        seed=self.decide("FEASIBLE")
++        best=self.lex(seed) if seed is not None else None
++        self.exchange("END")
++        prior=self.f["k"]
++        exclusion=self.current_negative() if best is None else None
++        self.program=self.history=self.levels=None
++        vector=best["values"]["gains"] if best else None
++        residual=dict(reason="EMPTY",m_eq_C=True,remaining="not_used")
++        step_record=dict(transfer=self.transfer,step=step,m=m,kBefore=prior,kAfter=self.f["k"],emptyProof=exclusion,after=None,gains=vector,
++                       fromCall=best["fromCall"] if best else None,calls=self.r["actualCalls"]-before,
++                       inherited=False,inheritNs=0,outside=active_bounds.evidence(residual),stats=self.stats,
++                       byKind=self.by,locks=self.locks,M_lb=self.f["M"],D_lb=self.f["D"],E_lb=self.f["E"],
++                       proofIds=self.f["proofIds"],w=self.layout["w"],s=p["B"],effectiveScope=self.a["effective"],
++                       C=self.f["C"])
++        self.r["steps"].append(step_record)
++        save(self.folder/"result.json",step_record)
++        return best,"EMPTY"
+ 
+ 
+ def solve(request,output,timeout_ms=120000):
+@@ -523,8 +531,14 @@
+     else:
+         state.update(status="OPTIMAL" if best else "UNSAT",domain="COMPLETE@final-scope",uncovered=[],
+                      proofLevel="conditional-on-decisions" if run.negatives else "no-negative-decision",
+-                     certificate=dict(proofIds=run.f["proofIds"],
+-                         excluded=[0,run.f["C"] if run.f["impossible"] else run.f["k"]],reason=reason,fromCall=best["fromCall"] if best else None))
++                     certificate=dict(proofIds=run.f["proofIds"],request=run.rid,allocation=run.a,
++                         C=run.f["C"],reason=reason,fromCall=best["fromCall"] if best else None,
++                         excluded=([0,run.f["C"]] if run.f["impossible"] else
++                                   [0,run.f["k"]] if run.f["k"]>=0 else None),
++                         session=None if run.f["impossible"] else run.sid,
++                         stepHash=digest(data(state["steps"][-1])) if state["steps"] else None,
++                         negative=state["steps"][-1]["emptyProof"] if state["steps"] else None,
++                         locks=state["steps"][-1]["locks"] if state["steps"] else []))
+         if best:
+             state.update(witness=best["witness"])
+             state.update({key:best["values"][key] for key in ("objective","directions","gains")})
