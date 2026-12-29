@@ -1,0 +1,27 @@
+ID	命题	前提	推理	代码函数	读写状态	运行证据字段	失败出口
+P1a	原分配不变	同原文和作用域	singleton 归一后提升容量	frontend.load/domain.allocate/Run.execute:412-423	p→a,rid	request.json,input.trace,effectiveScope,allocation	INVALID_INPUT 或审计拒绝
+P1b	前缀双向保持	n≤w≤n+C	拓扑填充与活动前缀逆投影，套索最小不动点	encoding.construct/recover/operation/temporal	p,a,w→program,graph	manifest.layout,inputs,candidate.witness	CAPACITY 或 CHECK_FAILED
+P1c	全向量精确	目标激活且按环境计	元组真值归纳与负项平移	Program.register/eval/credit/measures	p,guard→terms,levels	goals,components,directions,gains	拒绝向量差异
+P2a	会话隔离	只追加等价门	定义唯一扩展，独立 BEGIN 与 END	Run.begin_prefix/segment/exchange/ReleaseSolver.operation	sid,high,chain,history→新会话	manifest,events,段文件,conflict	无完整会话不闭合
+P2b	谓词等价	完整等式阈值与区域	assumptions 临时，引用同会话同谓词	Run.decide/Program.query_literals	layer.base,after,incumbent,locks,history→assumptions	intent,queries,reference,cursor,chain	未决不能作阴性
+P2c	正例来源	投影完整	重算电路与真实全图，约束切片	Run.check_sat/domain.verify	assignment→candidate	values,fromCall,checkedNs	CHECK_FAILED
+P3	整域层锁	真实种子且上下界有序	整前缀二分收缩至相等	Run.lex:377-403	seed,attained,k,proofIds→locks,best	LEVEL,threshold,locks.attainer	反序或越界拒绝
+P4a	Base 协议与中性界	无推理	仅分配和默认非空	Run.__init__:89-107/execute:424-435	a,rid→f,k=-1,prev=None	command.protocol,bounds,proofIds	协议污染拒绝
+P4b	Base 中性登记	已 seal，默认唯一零层	独立声明遍历与真实层对账	Run.begin_prefix:233-237/neutral_targets	facts,terms→ranks,upper	target,goals,implicit/nonempty	登记不一致拒绝
+P4c	Base 只一次	m=C	全域 FEASIBLE 加 P3	Run.execute:436-483/decide	prev,transfer=None,attained=False→best	steps,after,kBefore,kAfter,m_eq_C	容量拒绝或谓词越域拒绝
+P4d	Base 与 A_ONLY 当前负证据	当前完整无条件阴性	同会话 FEASIBLE，无其他层或差集	Run.execute:457-469/current_negative	history,sid,layout→emptyProof	decision,closedAt,session,chain	阴性不足拒绝
+P5a	静态守卫有效	必需硬项，类型与实例已证	单调推论及覆盖分支取弱界	Analysis.run/saturate/activate/branch	p,a→facts,guard	bounds.facts,premises,guard,witnessClasses	未知放宽或审计拒绝
+P5b	静态起点	先排除 conflict	相异计数与可达叶界，M≥M0	Analysis.conclude/active_bounds.derive/rectangles.start	facts→M,D,E,impossible,k0	bounds.root,target,首步 m	冲突有证才判空
+P5c	局部条件价	单一可识别激活目标	局部投影，独立乘积取最小	retention.analysis/price/layer	aliases,pairs,frontier→minimum,maxLive	target.retention,query.layer	未知不强化
+P5d	冗余限制	真实命中位和区域	等价与必需入边及地址次序	Program.restrict_reward/retention.address_checks	full,equal→assumptions	query.layer,queries.assumptions	切片或计分不符拒绝
+P5e	B07	hereditary,internal≤m,full,cap≥P,非 DELTA 完整阴性	封闭出边使删除外点保持真，投影成本 P	Run.first:354-367	history→transfer,transferred,proofIds	transfer.source,parent,session,chain	缺前提必须 REWARD
+P5f	收益锁定	上层全排除	先成本切片后无限制收益，穷尽仍查基础	Run.first:346-375/lex	layer.base,mu→attained,seed	CAPPED,REWARD,FEASIBLE,locks	未证不得锁定
+P5g	A_ONLY 快照	静态仅一次	每轮新顶层和 ID 列表，嵌套只读	Run.__init__/execute:424-445	static→f,k0,prev,transfer,attained,best	protocol,target,kBefore,kAfter,proofIds	发现跨轮父项拒绝
+P5h	A_ONLY 独立	整域 FEASIBLE	mu 不含旧 m，所有差集入口不可达	Run.first:354/execute:446-456	prev=None,seed→lex，无 inherit	layer.base,after,incumbent,fromCall,inheritNs	越域或继承拒绝
+P6a	外域判停	当前闭合和全域上界	分首分低与等值两种情况	active_bounds.outside/excludes	C,m,k,gains→outside	outside.reason,conditional,upper,mu	未知保持 OPEN
+P6b	A_ONLY 进展	OPEN 且 m<C	写日志后丢弃局部状态，m 加一	Run.execute:470-483	step_record→steps，不回读结论	steps,result.json,w	nonprogress 拒绝
+P7a	FULL 连续空	首轮或完整旧空链	差集与空旧域覆盖新域	Run.execute:446-469	prev,k,proofIds→k=m	EXTEND,after,emptyProof,parent	不连续拒绝
+P7b	FULL 严格改善	旧最优有达到者	DELTA 阳性只给种子，阴性复核旧图	Run.decide/lex/inherit	prev,best→incumbent,best	DELTA,gains,fromCall,inherited	旧图或来源不符拒绝
+P7c	FULL 跨轮上界	完整 P5e 祖先	全域上界限制任一后继前缀	Run.first/retention.ceiling	transferred,proofIds→upper	transfer,layer.parents,upper	无祖先拒绝
+P8a	副本根覆盖	完整闭合且清理成功	空先验用 null 或真实静态区间，绑定最后证据	solve:486-534	steps,best,sid,a→certificate	request,allocation,excluded,reason,fromCall,stepHash,end	缺证不认可
+P8b	资源与唯一性	原硬限与唯一槽位	严格内外计时，所有失败保留	rectangles.layout/Circuit.poll/solve/machine.measure	token,start,deadline→receipt	STARTED,pid,receipt,failedStage,end	容量超时中断均非 UNSAT

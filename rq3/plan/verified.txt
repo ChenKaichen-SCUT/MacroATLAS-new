@@ -1,0 +1,3 @@
+PLAN_OK 623 paths, 621 blobs, 485 plain + 138 constrained, 1869 slots, balanced
+optional checks {'source': True, 'rq12': True, 'files_checked': 35, 'trace_files_checked': 623}
+This checks input files only. No experiment ran.

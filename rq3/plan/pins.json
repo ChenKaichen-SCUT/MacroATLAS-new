@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "source": {
+    "repo": "ChenKaichen-SCUT/MacroATLAS-new",
+    "commit": "1169722c107ba96fe3da4db4e71b485c7cc479e7"
+  },
+  "rq12": {
+    "repo": "ChenKaichen-SCUT/MacroATLAS-new",
+    "commit": "248d6cecc382fa2e4feea2257555d41de8ae2c44"
+  },
+  "atlas": {
+    "repo": "cmu-soda/ATLAS",
+    "commit": "e0cd7f88b309126421103d858617a0042138e39c"
+  },
+  "rq12_original_csv_sha256": "1b88c8ce66e885819cbf41482b02421bbed8c31ef62d29644b7a1d8af58acbc6",
+  "jar_sha256": "724cd5ed894e8ea2df773654db143fbe13144acd42bda2ed0cf833af72c7ec22",
+  "pinned_blobs": [
+    {
+      "tree": "source",
+      "path": "method/release/active_bounds.py",
+      "git_blob": "6f5adf1b8ff03b15496ee8ec1b8f5af9f4cbe08d"
+    },
+    {
+      "tree": "source",
+      "path": "method/release/backends.py",
+      "git_blob": "5e4a416d8d452c1d73b8d2b2e4bd2ff59fe7d723"
+    },
+    {
+      "tree": "source",
+      "path": "method/release/domain.py",
+      "git_blob": "3438a6a66f3bbc477b5aa30c8ff69e9ee3408b5a"
+    },
+    {
+      "tree": "source",
+      "path": "method/release/encoding.py",
+      "git_blob": "1adf91ad40398a39a6ba7fddebf860c558136edf"
+    },
+    {
+      "tree": "source",
+      "path": "method/release/frontend.py",
+      "git_blob": "7e247e5d901d7a0358deae855e539f338c48c191"
+    },
+    {
+      "tree": "source",
+      "path": "method/release/gates.py",
+      "git_blob": "c30f0701d51bdaf915b6807bdda92a5f6b087e15"
+    },
+    {
+      "tree": "source",
+      "path": "method/release/inference.py",
+      "git_blob": "38ce7720e616ad7df64faddeb919fc9fa0714765"
+    },
+    {
+      "tree": "source",
+      "path": "method/release/rectangles.py",
+      "git_blob": "04c8b2d00cf912417a9b8dd1127e3f0f49548314"
+    },
+    {
+      "tree": "source",
+      "path": "method/release/relations.py",
+      "git_blob": "8ac9c5e5be171203a5cdc8eba1797a7b905dad6a"
+    },
+    {
+      "tree": "source",
+      "path": "method/release/retention.py",
+      "git_blob": "baf771ca10a2a3eab429adab7a1fec5f58b445b5"
+    },
+    {
+      "tree": "source",
+      "path": "method/release/search.py",
+      "git_blob": "1728f79cf1f8980c56865c680f7f07f60aee221b"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/README.md",
+      "git_blob": "019d1a6d804d2edd0d25db94fe72f732722ab2a7"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/SHA256SUMS",
+      "git_blob": "2d33af9c6c5865e3939cec7f055839f3d35140a4"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/concrete/check.py",
+      "git_blob": "d000eeaaee5b339d511d5da212214efeb1aa2941"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/concrete/source.py",
+      "git_blob": "47ff19b5b13b14e95c27c932b2c10f1bdbe939bf"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/driver/batch.py",
+      "git_blob": "40951d4a1e76331ab18a731baab742e2f74d2ab6"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/driver/machine.py",
+      "git_blob": "c846d8a56f454eff1d4fcf2895a451aea6976782"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/plan/sources.json",
+      "git_blob": "065ff9a397486949cf6c577eb9a46301861b6a29"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/plan/tasks.csv",
+      "git_blob": "1c7374c7b21dedeb9ffc532a64a7dbf369f329bf"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/protocol/commands.json",
+      "git_blob": "88264ef479e6915696171acf025fd8723bbb8f4d"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/protocol/machine.json",
+      "git_blob": "d1cc758033bc209b48f59204f97abf9ca8188d73"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/protocol/observer-map.md",
+      "git_blob": "8b19ec34e08aa5ceeefde03d16213b75d83196c9"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/protocol/versions.json",
+      "git_blob": "10af3d3a7198742f85f55fecebe94d51a0b64dab"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/reproduce/boot.sh",
+      "git_blob": "742be3ebae720d8801b5a81ba89480991bdf7ccc"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/reproduce/init",
+      "git_blob": "0623d9c97155706baa1e9e7e8fd737c68237ab3e"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/review/derive.py",
+      "git_blob": "234ed3c2c1628121e157b1dfc5374afac75d19c6"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/review/observe.py",
+      "git_blob": "39d698d1ab63f0e3fff937c4452799b94d7f9d65"
+    },
+    {
+      "tree": "rq12",
+      "path": "rq12/review/recompute.py",
+      "git_blob": "194f1cdad26d401736fdfbf6374fc6cea488bdad"
+    },
+    {
+      "tree": "source",
+      "path": "scripts/ReleaseSolver.java",
+      "git_blob": "5497edcc3d0963dbfb68bf896f88bc9a7fd6dccd"
+    },
+    {
+      "tree": "source",
+      "path": "scripts/build.sh",
+      "git_blob": "ba415f34476b4a3400fcf19882deddf5524b14e3"
+    },
+    {
+      "tree": "source",
+      "path": "scripts/solve_extensions.py",
+      "git_blob": "1597ce20a46a6b0b94867ac0e963ad90e51b7861"
+    },
+    {
+      "tree": "source",
+      "path": "spec/retention/semantics.md",
+      "git_blob": "93da9dab0d75c18b374a2c00957379b3619212a0"
+    },
+    {
+      "tree": "source",
+      "path": "spec/single/contract.md",
+      "git_blob": "a4dc9d2d4bc8a2701e849e2e3f2c2f9223e61ebf"
+    },
+    {
+      "tree": "source",
+      "path": "theory/retention/proof.md",
+      "git_blob": "7d235c168bdde2cb459e0e5f8e71e2c3c6678d8d"
+    },
+    {
+      "tree": "source",
+      "path": "theory/single/closure.md",
+      "git_blob": "1c088b36e34fba116c14828796a3ff8c32b8e950"
+    }
+  ]
+}
