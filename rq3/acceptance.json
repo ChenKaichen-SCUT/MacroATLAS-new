@@ -1,0 +1,378 @@
+{
+ "archive": {
+  "bytes": 5075765975,
+  "local_index": "review/archives.csv",
+  "name": "RQ3-evidence.tar.zst",
+  "partial_pointer_correction": {
+   "corrected_sha256": "519f43383e048e874195ea6dc0503f530e8df0f87153d7e96a9a24a26213a601",
+   "field": "evidence",
+   "rows": {
+    "None": 271,
+    "SAT": 2676,
+    "UNSAT": 5127
+   },
+   "scoring_changed": false,
+   "source_sha256": "f41c740cfb77934f30eb7aaabb31e0d08987e3819b76902fe57bb7f5de6d66e3",
+   "updated": 271
+  },
+  "sha256": "6f005ade03b3c301e7ef92f7405cdd26798bd3332086a25b6793daf7dcaba05e"
+ },
+ "checks": {
+  "G0_inputs": {
+   "evidence": [
+    "plan/tasks.csv",
+    "plan/inventory.json",
+    "plan/verified.txt",
+    "review/checks.json"
+   ],
+   "expected": {
+    "blobs": 621,
+    "objectives": {
+     "maxR_minE": 20,
+     "minE": 603
+    },
+    "paths": 623,
+    "raw_match": 623,
+    "tracks": {
+     "constrained": 138,
+     "plain": 485
+    }
+   },
+   "observed": {
+    "blobs": 621,
+    "objectives": {
+     "maxR_minE": 20,
+     "minE": 603
+    },
+    "paths": 623,
+    "raw_match": 623,
+    "tracks": {
+     "constrained": 138,
+     "plain": 485
+    }
+   },
+   "status": "PASS"
+  },
+  "G1_G2_proofs_and_sources": {
+   "evidence": [
+    "proof/G1.json",
+    "proof/map.tsv",
+    "proof/locations.tsv",
+    "proof/flow.md",
+    "plan/g0.json",
+    "plan/g2.json",
+    "variants/whitelist.json"
+   ],
+   "expected": {
+    "branches": {
+     "main": {
+      "clean": true,
+      "head": "1169722c107ba96fe3da4db4e71b485c7cc479e7"
+     },
+     "rq1-rq2": {
+      "clean": true,
+      "head": "248d6cecc382fa2e4feea2257555d41de8ae2c44"
+     },
+     "rq4": {
+      "clean": true,
+      "head": "9a289b13e647c5c7159837b385749de497373b87"
+     },
+     "rq4-diagnosis": {
+      "clean": true,
+      "head": "199fbe63562f3d92d63286d849dc0700c79e04a4"
+     },
+     "rq4-rers-linux": {
+      "clean": true,
+      "head": "eaeb7c04951c9119fa144af6a45348092289860b"
+     }
+    },
+    "diff": {
+     "A_ONLY": [
+      "method/release/search.py"
+     ],
+     "BASE": [
+      "method/release/search.py"
+     ],
+     "FULL": []
+    },
+    "function_map": true,
+    "paper_changed": 0,
+    "proof_precedes_edits": true,
+    "rules": 26,
+    "source_ok": true
+   },
+   "observed": {
+    "branches": {
+     "main": {
+      "clean": true,
+      "head": "1169722c107ba96fe3da4db4e71b485c7cc479e7"
+     },
+     "rq1-rq2": {
+      "clean": true,
+      "head": "248d6cecc382fa2e4feea2257555d41de8ae2c44"
+     },
+     "rq4": {
+      "clean": true,
+      "head": "9a289b13e647c5c7159837b385749de497373b87"
+     },
+     "rq4-diagnosis": {
+      "clean": true,
+      "head": "199fbe63562f3d92d63286d849dc0700c79e04a4"
+     },
+     "rq4-rers-linux": {
+      "clean": true,
+      "head": "eaeb7c04951c9119fa144af6a45348092289860b"
+     }
+    },
+    "diff": {
+     "A_ONLY": [
+      "method/release/search.py"
+     ],
+     "BASE": [
+      "method/release/search.py"
+     ],
+     "FULL": []
+    },
+    "function_map": true,
+    "paper_changed": 0,
+    "proof_precedes_edits": true,
+    "rules": 26,
+    "source_ok": true
+   },
+   "status": "PASS"
+  },
+  "G3_environment": {
+   "evidence": [
+    "plan/rq2-machine.json",
+    "driver/machine.py",
+    "plan/g2.json",
+    "local ledger/session, review/archives.csv",
+    "review/checks.json"
+   ],
+   "expected": {
+    "boots": 1,
+    "manifest": "9364c401760a899b4d0424da0867a6535dcc3c8d7ba7cba9755a1f0613977399",
+    "protocol": 1869,
+    "resources": [
+     {
+      "MHz": 2111.998,
+      "cpu": true,
+      "jvm": true,
+      "kernel": true,
+      "memory_kib": 8126412,
+      "mounted": true,
+      "no_swap": true,
+      "python": "Python 3.12.3",
+      "ubuntu": true,
+      "vcpus": 4
+     }
+    ]
+   },
+   "observed": {
+    "boots": 1,
+    "manifest": "9364c401760a899b4d0424da0867a6535dcc3c8d7ba7cba9755a1f0613977399",
+    "protocol": 1869,
+    "resources": [
+     {
+      "MHz": 2111.998,
+      "cpu": true,
+      "jvm": true,
+      "kernel": true,
+      "memory_kib": 8126412,
+      "mounted": true,
+      "no_swap": true,
+      "python": "Python 3.12.3",
+      "ubuntu": true,
+      "vcpus": 4
+     }
+    ]
+   },
+   "status": "PASS"
+  },
+  "G3_unique_dispatch": {
+   "evidence": [
+    "plan/slots.csv",
+    "driver/batch.py",
+    "review/checks.json",
+    "local formal.log, ledger/BATCH, ledger/LEARNING_CLOSED, ledger/raw/*/{STARTED,pid.json,receipt.json,index.json}"
+   ],
+   "expected": {
+    "arms": {
+     "A_ONLY": 623,
+     "BASE": 623,
+     "FULL": 623
+    },
+    "ended": 1869,
+    "extra": 0,
+    "indices": 1869,
+    "missing": 0,
+    "other_tools": 0,
+    "overlap": 0,
+    "receipts": 1869,
+    "seals": 1869,
+    "slots_by_track": {
+     "constrained": 414,
+     "plain": 1455
+    },
+    "started": 1869,
+    "unclean": 0,
+    "unique_pairs": 1869,
+    "unique_tokens": 1869
+   },
+   "observed": {
+    "arms": {
+     "A_ONLY": 623,
+     "BASE": 623,
+     "FULL": 623
+    },
+    "ended": 1869,
+    "extra": 0,
+    "indices": 1869,
+    "missing": 0,
+    "other_tools": 0,
+    "overlap": 0,
+    "receipts": 1869,
+    "seals": 1869,
+    "slots_by_track": {
+     "constrained": 414,
+     "plain": 1455
+    },
+    "started": 1869,
+    "unclean": 0,
+    "unique_pairs": 1869,
+    "unique_tokens": 1869
+   },
+   "status": "PASS"
+  },
+  "G4_ablation_and_counters": {
+   "evidence": [
+    "audit/decisions.py",
+    "audit/wire.py",
+    "audit/sessions.py",
+    "proof/flow.md",
+    "review/steps.jsonl",
+    "review/exceptions.csv",
+    "local review/queries.jsonl"
+   ],
+   "expected": {
+    "completed": 7651,
+    "failures": 362,
+    "first": 623,
+    "issues": 0,
+    "open_ASK": 271,
+    "partial_disclosed": 271,
+    "static": 623,
+    "verified": 7651
+   },
+   "observed": {
+    "completed": 7651,
+    "failures": 362,
+    "first": 623,
+    "issues": 0,
+    "open_ASK": 271,
+    "partial_disclosed": 271,
+    "static": 623,
+    "verified": 7651
+   },
+   "status": "PASS"
+  },
+  "G4_graphs_and_claims": {
+   "evidence": [
+    "audit/concrete/check.py",
+    "audit/decisions.py",
+    "review/checks.json",
+    "review/cross.json",
+    "review/runs.jsonl",
+    "review/issues.json"
+   ],
+   "expected": {
+    "conflicts": 0,
+    "false_claims": 0,
+    "issues": 0,
+    "source_and_report": 1507,
+    "untraced_stops": 0,
+    "unverified_unsat": 0,
+    "verified": 1507
+   },
+   "observed": {
+    "conflicts": 0,
+    "false_claims": 0,
+    "issues": 0,
+    "source_and_report": 1507,
+    "untraced_stops": 0,
+    "unverified_unsat": 0,
+    "verified": 1507
+   },
+   "status": "PASS"
+  },
+  "G5_coverage": {
+   "evidence": [
+    "review/pairs.csv",
+    "review/summary.csv",
+    "review/contrasts.csv",
+    "review/mechanisms.csv",
+    "review/work.csv",
+    "review/common_m.csv",
+    "review/REPORT.md"
+   ],
+   "expected": {
+    "contrasts": 6,
+    "groups": [
+     "all",
+     "constrained",
+     "plain"
+    ],
+    "mechanisms": 6,
+    "pairs": 623,
+    "summary": 9,
+    "unpaired": 0
+   },
+   "observed": {
+    "contrasts": 6,
+    "groups": [
+     "all",
+     "constrained",
+     "plain"
+    ],
+    "mechanisms": 6,
+    "pairs": 623,
+    "summary": 9,
+    "unpaired": 0
+   },
+   "status": "PASS"
+  },
+  "G6_archive_recomputation": {
+   "evidence": [
+    "recomputation.json",
+    "review/link-check.json",
+    "post/recompute.py",
+    "post/compare_light.py",
+    "REPRODUCING.md",
+    "local RQ3-evidence.tar.zst.sha256"
+   ],
+   "expected": {
+    "archive_checksums": true,
+    "identical": true,
+    "light_tables": true,
+    "matching_files": 16,
+    "normalized_queries": true
+   },
+   "observed": {
+    "archive_checksums": true,
+    "identical": true,
+    "light_tables": true,
+    "matching_files": 16,
+    "normalized_queries": true
+   },
+   "status": "PASS"
+  }
+ },
+ "limitations": [
+  "Negative answers remain conditional on SAT4J and translation",
+  "Static derivations and isolation are source-audited",
+  "Timeout tails retain the last confirmed event only",
+  "Single batch, uncontrolled host dynamic frequency",
+  "Raw evidence is private"
+ ],
+ "result": "COMPLETE_SCOPED"
+}

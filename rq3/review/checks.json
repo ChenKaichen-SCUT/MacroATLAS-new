@@ -1,0 +1,117 @@
+{
+ "archive_bytes": 3827344421,
+ "archive_files": 55124,
+ "arms": {
+  "A_ONLY": 623,
+  "BASE": 623,
+  "FULL": 623
+ },
+ "blobs": 621,
+ "boots": 1,
+ "chronology": [
+  "2026-12-29T02:34:47.827347+00:00",
+  "2026-12-29T02:37:21.366832+00:00",
+  "2026-12-29T02:47:53.045732+00:00"
+ ],
+ "closed_steps": 3990,
+ "comparisons": {
+  "common_closed": 2063,
+  "common_models": 2158,
+  "equal_objectives": 1408,
+  "projected_comparisons": 5055,
+  "same_first": 623,
+  "same_static": 623
+ },
+ "compatibility_changes": 10,
+ "conflicts": 0,
+ "contrasts": 6,
+ "counters": {
+  "actualCalls": 7922,
+  "completedCalls": 7651,
+  "logicalQueries": 8074,
+  "returnedCalls": 7651,
+  "verifiedCalls": 7651
+ },
+ "discharged": {
+  "ASK": 7922,
+  "LOAD_CONFLICT": 152
+ },
+ "distinct_graphs_within_slots": 2621,
+ "end_utc": "2026-12-29T21:11:44.978584+00:00",
+ "ended": 1869,
+ "exceptions": 362,
+ "functions": 506,
+ "graph_and_report": 1507,
+ "indices": 1869,
+ "issues": 0,
+ "manifest": "9364c401760a899b4d0424da0867a6535dcc3c8d7ba7cba9755a1f0613977399",
+ "mechanisms": 6,
+ "native_terminal": 1598,
+ "negative": 5127,
+ "objectives": {
+  "maxR_minE": 20,
+  "minE": 603
+ },
+ "official_claims": {
+  "NONE": 362,
+  "OPTIMAL": 1507
+ },
+ "open_sent": 271,
+ "overlap": 0,
+ "pairs": 623,
+ "paths": 623,
+ "proof": {
+  "conditional-on-decisions": 1188,
+  "no-negative-decision": 319
+ },
+ "protocol": 1869,
+ "reaped_orphans": 271,
+ "receipts": 1869,
+ "resources": [
+  {
+   "MHz": 2111.998,
+   "cpu": true,
+   "jvm": true,
+   "kernel": true,
+   "memory_kib": 8126412,
+   "mounted": true,
+   "no_swap": true,
+   "python": "Python 3.12.3",
+   "ubuntu": true,
+   "vcpus": 4
+  }
+ ],
+ "rule_rows": 26,
+ "sat": 2676,
+ "seals": 1869,
+ "slots_by_track": {
+  "constrained": 414,
+  "plain": 1455
+ },
+ "start_utc": "2026-12-29T02:48:18.019560+00:00",
+ "started": 1869,
+ "steps": 4352,
+ "summary": 9,
+ "terminations": {
+  "OK": 1507,
+  "TIMEOUT": 271,
+  "TRANSLATION_CAPACITY": 91
+ },
+ "tracks": {
+  "constrained": 138,
+  "plain": 485
+ },
+ "trees": {
+  "A_ONLY": [
+   "method/release/search.py"
+  ],
+  "BASE": [
+   "method/release/search.py"
+  ],
+  "FULL": []
+ },
+ "unclean": 0,
+ "unique_pairs": 1869,
+ "unique_tokens": 1869,
+ "verified_claims": 1507
+}

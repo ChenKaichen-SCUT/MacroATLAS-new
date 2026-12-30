@@ -1,0 +1,68 @@
+{
+ "archive_members": 11944,
+ "archive_sha256": "6f005ade03b3c301e7ef92f7405cdd26798bd3332086a25b6793daf7dcaba05e",
+ "checked_pending_references": 271,
+ "expected": {
+  "archives.csv": "1b3fabd51771a04e0ecb62718d449f6590acfff57585e4f6d880687b670a3367",
+  "checks.json": "aa2f6f01c1e82123c6b6c8b5662776d41df1ea99fd1f957959be086d9bb04769",
+  "common_m.csv": "b6b39dfab344ca1e093a9f753b08f30826675df2c7bbd813b7b359aa206f3713",
+  "conflicts.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "contrasts.csv": "d1aec1d8bee3eecacfc801f17937830ae1531dc0fa326438ab959b7495f06b0f",
+  "cross.json": "c3968c783d83e098a62e104f4a5229a8a89dd820414f0b51d320a9c403a20a01",
+  "exceptions.csv": "2e76bb92c324636fd6c65409a3e9c0b0bf60cb37aeed4ef787ef9a73b2a2bd80",
+  "issues.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "mechanisms.csv": "4f0d7e8f7a8b0d81e9c5e27b3f2c2f6a9377494a52772884c25780804d494764",
+  "pairs.csv": "d528a35ad5de558d764f6115fa35bf27aa28d19c04e586f0dbc5eaf9bd7293fc",
+  "queries.jsonl": "f41c740cfb77934f30eb7aaabb31e0d08987e3819b76902fe57bb7f5de6d66e3",
+  "runs.jsonl": "91a041dc7486579cfde6f83fa89a06368b778df6a49b42042fcd12608f28036a",
+  "steps.csv": "a5b8b14cc5c1860e61c79bd58ff35729f4500f98ff192b9b57a494f61f90cd48",
+  "steps.jsonl": "f2021f734910553c2c9273697026691ad49a1728eff2f891f67c52c50dd0ed41",
+  "summary.csv": "0d09cc2a6d51511df34672259a5aa81350e3fd1ed419b943f2c6f57790f3a581",
+  "work.csv": "9705e6bef8bd4e2fb9cb4ae102f0c4dea7acc78af702809de2f6008c80687899"
+ },
+ "finish_utc": "2026-12-30T03:00:50.876669+00:00",
+ "identical": true,
+ "mode": "offline",
+ "observed": {
+  "archives.csv": "1b3fabd51771a04e0ecb62718d449f6590acfff57585e4f6d880687b670a3367",
+  "checks.json": "aa2f6f01c1e82123c6b6c8b5662776d41df1ea99fd1f957959be086d9bb04769",
+  "common_m.csv": "b6b39dfab344ca1e093a9f753b08f30826675df2c7bbd813b7b359aa206f3713",
+  "conflicts.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "contrasts.csv": "d1aec1d8bee3eecacfc801f17937830ae1531dc0fa326438ab959b7495f06b0f",
+  "cross.json": "c3968c783d83e098a62e104f4a5229a8a89dd820414f0b51d320a9c403a20a01",
+  "exceptions.csv": "2e76bb92c324636fd6c65409a3e9c0b0bf60cb37aeed4ef787ef9a73b2a2bd80",
+  "issues.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "mechanisms.csv": "4f0d7e8f7a8b0d81e9c5e27b3f2c2f6a9377494a52772884c25780804d494764",
+  "pairs.csv": "d528a35ad5de558d764f6115fa35bf27aa28d19c04e586f0dbc5eaf9bd7293fc",
+  "queries.jsonl": "f41c740cfb77934f30eb7aaabb31e0d08987e3819b76902fe57bb7f5de6d66e3",
+  "runs.jsonl": "91a041dc7486579cfde6f83fa89a06368b778df6a49b42042fcd12608f28036a",
+  "steps.csv": "a5b8b14cc5c1860e61c79bd58ff35729f4500f98ff192b9b57a494f61f90cd48",
+  "steps.jsonl": "f2021f734910553c2c9273697026691ad49a1728eff2f891f67c52c50dd0ed41",
+  "summary.csv": "0d09cc2a6d51511df34672259a5aa81350e3fd1ed419b943f2c6f57790f3a581",
+  "work.csv": "9705e6bef8bd4e2fb9cb4ae102f0c4dea7acc78af702809de2f6008c80687899"
+ },
+ "pointer_repair": {
+  "corrected_sha256": "519f43383e048e874195ea6dc0503f530e8df0f87153d7e96a9a24a26213a601",
+  "field": "evidence",
+  "rows": {
+   "None": 271,
+   "SAT": 2676,
+   "UNSAT": 5127
+  },
+  "scoring_changed": false,
+  "source_sha256": "f41c740cfb77934f30eb7aaabb31e0d08987e3819b76902fe57bb7f5de6d66e3",
+  "updated": 271
+ },
+ "public_aggregate_hashes": {
+  "common_m.csv": "b6b39dfab344ca1e093a9f753b08f30826675df2c7bbd813b7b359aa206f3713",
+  "conflicts.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "contrasts.csv": "d1aec1d8bee3eecacfc801f17937830ae1531dc0fa326438ab959b7495f06b0f",
+  "exceptions.csv": "2e76bb92c324636fd6c65409a3e9c0b0bf60cb37aeed4ef787ef9a73b2a2bd80",
+  "mechanisms.csv": "4f0d7e8f7a8b0d81e9c5e27b3f2c2f6a9377494a52772884c25780804d494764",
+  "pairs.csv": "d528a35ad5de558d764f6115fa35bf27aa28d19c04e586f0dbc5eaf9bd7293fc",
+  "summary.csv": "0d09cc2a6d51511df34672259a5aa81350e3fd1ed419b943f2c6f57790f3a581",
+  "work.csv": "9705e6bef8bd4e2fb9cb4ae102f0c4dea7acc78af702809de2f6008c80687899"
+ },
+ "start_utc": "2026-12-30T02:57:38.407926+00:00",
+ "workers": 8
+}
